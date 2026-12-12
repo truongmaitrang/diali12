@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Địa lí 12 - Luyện tập & Ôn thi Tốt nghiệp THPT</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #0284c7;
+      --bg: #f0fdfa;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --practice-bg: #fef3c7;
+      --practice-text: #92400e;
+      --radius: 14px;
+      --shadow: 0 4px 14px rgba(15, 118, 110, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
+      color: #ffffff;
+      padding: 24px 16px 28px;
+      text-align: center;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 6px 20px rgba(15, 118, 110, 0.22);
+    }
+
+    .badge-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 0.92rem;
+      opacity: 0.92;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    .stats-bar {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-top: -18px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      min-width: 190px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #0284c7);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .exam-toggle-btn {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .exam-info {
+      display: none;
+      margin-top: 12px;
+      background: #ffffff;
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      box-shadow: var(--shadow);
+    }
+
+    .exam-info.open {
+      display: block;
+    }
+
+    .exam-info ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .exam-info li {
+      margin-bottom: 4px;
+    }
+
+    .controls {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 14px 12px 40px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      background: #ffffff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+      color: #64748b;
+      pointer-events: none;
+    }
+
+    .filter-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .filter-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex: 0 0 auto;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .part-section {
+      margin-top: 22px;
+    }
+
+    .part-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-left: 4px;
+    }
+
+    .part-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .part-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .lesson-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .lesson-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      padding: 14px 15px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .lesson-card:hover,
+    .lesson-card:active {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.12);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .lesson-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .tag-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tag-practice {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--practice-bg);
+      color: var(--practice-text);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .tag-ready {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--success-bg);
+      color: var(--success);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .tag-score {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #dbeafe;
+      color: #1d4ed8;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .lesson-name {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .card-footer {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .card-cta {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      margin-top: 34px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 0 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge-top">🌍 SGK Kết nối tri thức với cuộc sống</div>
+    <h1>ĐỊA LÍ 12 — LUYỆN TẬP ONLINE</h1>
+    <p>Hệ thống tóm tắt kiến thức & trắc nghiệm chuẩn đề thi Tốt nghiệp THPT</p>
+  </header>
+
+  <div class="container">
+    <div class="stats-bar">
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Tiến độ luyện tập trên máy này</span>
+          <span id="progressText">0 / 35 bài</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+      <button class="exam-toggle-btn" id="examToggleBtn" type="button">📋 Cấu trúc đề thi</button>
+    </div>
+
+    <div class="exam-info" id="examInfo">
+      <strong>Cấu trúc đề thi Tốt nghiệp THPT môn Địa lí (50 phút — 10 điểm):</strong>
+      <ul>
+        <li><strong>Phần I (18 câu — 4,5 điểm):</strong> Trắc nghiệm 4 lựa chọn (0,25 điểm/câu).</li>
+        <li><strong>Phần II (4 câu — 4,0 điểm):</strong> Trắc nghiệm Đúng/Sai, mỗi câu 4 ý (đúng 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ).</li>
+        <li><strong>Phần III (6 câu — 1,5 điểm):</strong> Trả lời ngắn — tính toán số liệu địa lí (0,25 điểm/câu).</li>
+      </ul>
+      <div style="margin-top:6px; color:#0f766e; font-weight:600;">💡 Mẹo: Học sinh nhớ nhập đúng Họ tên và Lớp trước khi nộp bài để hệ thống lưu điểm vào bảng điểm của cô nhé!</div>
+    </div>
+
+    <div class="controls">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Tìm nhanh theo số bài hoặc tên bài (vd: bài 1, dân số, đông nam bộ)..." />
+      </div>
+
+      <div class="filter-scroll" id="filterBar">
+        <button class="chip active" data-part="all" type="button">Tất cả (35)</button>
+        <button class="chip" data-part="1" type="button">Phần 1: Tự nhiên</button>
+        <button class="chip" data-part="2" type="button">Phần 2: Dân cư</button>
+        <button class="chip" data-part="3" type="button">Phần 3: Ngành kinh tế</button>
+        <button class="chip" data-part="4" type="button">Phần 4: Vùng KT–XH</button>
+        <button class="chip" data-part="5" type="button">Phần 5: Địa phương</button>
+      </div>
+    </div>
+
+    <main id="lessonContainer"></main>
+  </div>
+
+  <footer>
+    <strong>Trường Trung cấp Kỹ thuật Vân Phong</strong><br />
+    Hệ thống tự luyện tập môn Địa lí 12 — Làm lại không giới hạn, xáo trộn câu hỏi tự động.
+  </footer>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH NHANH CHO GIÁO VIÊN:
+    // Khi cô tải lên file baiX.html nào thì thêm số bài vào mảng bên dưới
+    // để hiện nhãn xanh "✅ Đã mở". (Ví dụ: [1, 2, 11, 12])
+    // Lưu ý: Dù chưa thêm vào mảng, bấm vào thẻ vẫn mở thẳng link baiX.html.
+    // =========================================================================
+    const READY_LESSONS = [8, 9];
+
+    const PARTS = [
+      {
+        id: "1",
+        icon: "⛰️",
+        title: "Phần 1: Địa lí tự nhiên",
+        lessons: [
+          { num: 1, name: "Vị trí địa lí và phạm vi lãnh thổ", practice: false },
+          { num: 2, name: "Thiên nhiên nhiệt đới ẩm gió mùa", practice: false },
+          { num: 3, name: "Sự phân hoá đa dạng của thiên nhiên", practice: false },
+          { num: 4, name: "Thực hành: Viết báo cáo về sự phân hoá tự nhiên Việt Nam", practice: true },
+          { num: 5, name: "Vấn đề sử dụng hợp lí tài nguyên thiên nhiên và bảo vệ môi trường", practice: false },
+          { num: 6, name: "Thực hành: Tuyên truyền sử dụng hợp lí tài nguyên thiên nhiên hoặc bảo vệ môi trường ở địa phương", practice: true }
+        ]
+      },
+      {
+        id: "2",
+        icon: "👥",
+        title: "Phần 2: Địa lí dân cư",
+        lessons: [
+          { num: 7, name: "Dân số Việt Nam", practice: false },
+          { num: 8, name: "Lao động và việc làm", practice: false },
+          { num: 9, name: "Đô thị hoá", practice: false },
+          { num: 10, name: "Thực hành: Viết báo cáo về một chủ đề dân cư ở Việt Nam", practice: true }
+        ]
+      },
+      {
+        id: "3",
+        icon: "🏭",
+        title: "Phần 3: Địa lí các ngành kinh tế",
+        lessons: [
+          { num: 11, name: "Chuyển dịch cơ cấu kinh tế", practice: false },
+          { num: 12, name: "Vấn đề phát triển ngành nông nghiệp", practice: false },
+          { num: 13, name: "Vấn đề phát triển ngành lâm nghiệp và thuỷ sản", practice: false },
+          { num: 14, name: "Tổ chức lãnh thổ nông nghiệp", practice: false },
+          { num: 15, name: "Thực hành: Tìm hiểu vai trò, tình hình phát triển và chuyển dịch cơ cấu ngành nông nghiệp, lâm nghiệp và thuỷ sản", practice: true },
+          { num: 16, name: "Chuyển dịch cơ cấu ngành công nghiệp", practice: false },
+          { num: 17, name: "Một số ngành công nghiệp", practice: false },
+          { num: 18, name: "Một số hình thức tổ chức lãnh thổ công nghiệp", practice: false },
+          { num: 19, name: "Thực hành: Vẽ biểu đồ, nhận xét và giải thích tình hình phát triển ngành công nghiệp", practice: true },
+          { num: 20, name: "Vai trò, các nhân tố ảnh hưởng đến sự phát triển và phân bố các ngành dịch vụ", practice: false },
+          { num: 21, name: "Giao thông vận tải và bưu chính viễn thông", practice: false },
+          { num: 22, name: "Thương mại và du lịch", practice: false },
+          { num: 23, name: "Thực hành: Tìm hiểu sự phát triển một số ngành dịch vụ", practice: true }
+        ]
+      },
+      {
+        id: "4",
+        icon: "🗺️",
+        title: "Phần 4: Địa lí các vùng kinh tế – xã hội",
+        lessons: [
+          { num: 24, name: "Khai thác thế mạnh ở Trung du và miền núi phía Bắc", practice: false },
+          { num: 25, name: "Phát triển kinh tế – xã hội ở Đồng bằng sông Hồng", practice: false },
+          { num: 26, name: "Thực hành: Tìm hiểu vấn đề phát triển kinh tế biển ở Đồng bằng sông Hồng", practice: true },
+          { num: 27, name: "Phát triển kinh tế – xã hội ở Bắc Trung Bộ", practice: false },
+          { num: 28, name: "Phát triển kinh tế – xã hội ở Duyên hải Nam Trung Bộ và Tây Nguyên (Nam Trung Bộ)", practice: false },
+          { num: 29, name: "Thực hành: Phân tích ý nghĩa của phát triển kinh tế – xã hội đối với quốc phòng, an ninh ở Duyên hải Nam Trung Bộ và Tây Nguyên (Nam Trung Bộ)", practice: true },
+          { num: 30, name: "Phát triển kinh tế – xã hội ở Đông Nam Bộ", practice: false },
+          { num: 31, name: "Sử dụng hợp lí tự nhiên để phát triển kinh tế ở Đồng bằng sông Cửu Long", practice: false },
+          { num: 32, name: "Thực hành: Viết báo cáo về biến đổi khí hậu ở Đồng bằng sông Cửu Long", practice: true },
+          { num: 33, name: "Phát triển kinh tế và đảm bảo quốc phòng, an ninh ở Biển Đông và các đảo, quần đảo", practice: false },
+          { num: 34, name: "Thực hành: Viết báo cáo tuyên truyền về bảo vệ chủ quyền biển, đảo của Việt Nam", practice: true }
+        ]
+      },
+      {
+        id: "5",
+        icon: "📍",
+        title: "Phần 5: Địa lí địa phương",
+        lessons: [
+          { num: 35, name: "Thực hành: Tìm hiểu địa lí địa phương", practice: true }
+        ]
+      }
+    ];
+
+    let activePart = "all";
+    let searchKeyword = "";
+
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d");
+    }
+
+    function getBestScore(num) {
+      try {
+        return localStorage.getItem("diali12_score_bai" + num);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function updateProgress() {
+      let total = 0;
+      let completed = 0;
+      PARTS.forEach(p => {
+        p.lessons.forEach(l => {
+          total++;
+          if (getBestScore(l.num) !== null) completed++;
+        });
+      });
+      document.getElementById("progressText").textContent = `${completed} / ${total} bài`;
+      document.getElementById("progressFill").style.width = `${Math.round((completed / total) * 100)}%`;
+    }
+
+    function renderLessons() {
+      const container = document.getElementById("lessonContainer");
+      const normKey = normalizeText(searchKeyword.trim());
+      let html = "";
+      let totalShown = 0;
+
+      PARTS.forEach(part => {
+        if (activePart !== "all" && part.id !== activePart) return;
+
+        const filtered = part.lessons.filter(lesson => {
+          if (!normKey) return true;
+          const combined = normalizeText(`bai ${lesson.num} ${lesson.name}`);
+          return combined.includes(normKey);
+        });
+
+        if (filtered.length === 0) return;
+        totalShown += filtered.length;
+
+        html += `
+          <section class="part-section">
+            <div class="part-header">
+              <div class="part-icon">${part.icon}</div>
+              <h2 class="part-title">${part.title}</h2>
+            </div>
+            <div class="lesson-grid">
+        `;
+
+        filtered.forEach(lesson => {
+          const isReady = READY_LESSONS.includes(lesson.num);
+          const bestScore = getBestScore(lesson.num);
+
+          html += `
+            <a class="lesson-card" href="bai${lesson.num}.html">
+              <div>
+                <div class="card-top">
+                  <span class="lesson-num">Bài ${lesson.num}</span>
+                  <div class="tag-row">
+                    ${lesson.practice ? '<span class="tag-practice">Thực hành</span>' : ''}
+                    ${isReady ? '<span class="tag-ready">✅ Đã mở</span>' : ''}
+                    ${bestScore !== null ? `<span class="tag-score">⭐ ${bestScore} đ</span>` : ''}
+                  </div>
+                </div>
+                <p class="lesson-name">${lesson.name}</p>
+              </div>
+              <div class="card-footer">
+                <span>${lesson.practice ? 'Kĩ năng & thực hành' : 'Lý thuyết & Trắc nghiệm'}</span>
+                <span class="card-cta">Luyện tập →</span>
+              </div>
+            </a>
+          `;
+        });
+
+        html += `
+            </div>
+          </section>
+        `;
+      });
+
+      if (totalShown === 0) {
+        html = `<div class="empty-state">Không tìm thấy bài học nào khớp với từ khóa "<strong>${searchKeyword}</strong>".</div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchKeyword = e.target.value;
+      renderLessons();
+    });
+
+    document.getElementById("filterBar").addEventListener("click", e => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      activePart = btn.dataset.part;
+      renderLessons();
+    });
+
+    document.getElementById("examToggleBtn").addEventListener("click", () => {
+      document.getElementById("examInfo").classList.toggle("open");
+    });
+
+    updateProgress();
+    renderLessons();
+  </script>
+</body>
+</html>

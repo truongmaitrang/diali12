@@ -1,0 +1,2645 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Bài 9: Đô thị hoá – Địa lí 12</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #f0fdfa;
+      --accent: #d97706;
+      --accent-dark: #b45309;
+      --accent-soft: #fffbeb;
+      --blue: #0284c7;
+      --blue-dark: #0369a1;
+      --blue-soft: #f0f9ff;
+      --navy: #0f294a;
+      --green: #15803d;
+      --green-dark: #166534;
+      --green-soft: #f0fdf4;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY TOPBAR)
+    ========================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-nav:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-nav.home {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-nav.home:hover {
+      background: var(--primary-dark);
+      color: #fff;
+    }
+
+    .btn-nav.exam-nav {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .btn-nav.exam-nav:hover {
+      background: var(--blue-dark);
+      color: #fff;
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-font {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f3f4f6;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-font:hover {
+      background: #e5e7eb;
+    }
+
+    /* =========================================================
+       THÔNG BÁO NỔI (TOAST) - THAY THẾ ALERT
+    ========================================================== */
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1200;
+      max-width: 92%;
+      width: 400px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      color: #ffffff;
+      background: #15803d;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      display: none;
+    }
+
+    .toast-box.show {
+      display: block;
+    }
+
+    .toast-box.error {
+      background: #b91c1c;
+    }
+
+    /* =========================================================
+       CONTAINER & HERO BANNER
+    ========================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #115e59 0%, #0f766e 55%, #0284c7 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.24);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 1.42rem;
+      line-height: 1.35;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 0.95rem;
+      opacity: 0.96;
+    }
+
+    /* =========================================================
+       CARD & FORM HỌC SINH
+    ========================================================== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    @media (max-width: 640px) {
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.24rem;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-navy:hover {
+      background: var(--blue-dark);
+    }
+
+    .btn-navy:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-soft);
+    }
+
+    .save-status {
+      font-size: 0.86rem;
+      color: var(--green);
+      margin-top: 8px;
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+
+    /* Lưới tiến độ 3 phần (2 mục + Kiểm tra chung) */
+    .progress-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .progress-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .prog-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f9fafb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .prog-item.exam-prog {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      grid-column: 1 / -1;
+    }
+
+    .prog-item.done {
+      background: var(--green-soft);
+      border-color: #86efac;
+    }
+
+    .prog-score {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.92rem;
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+
+    .prog-item.exam-prog .prog-score {
+      color: var(--blue-dark);
+    }
+
+    .prog-item.done .prog-score {
+      color: var(--green);
+    }
+
+    /* =========================================================
+       CÁC MỤC NỘI DUNG CHÍNH
+    ========================================================== */
+    .section-wrap {
+      scroll-margin-top: 68px;
+      margin-bottom: 28px;
+    }
+
+    .section-banner {
+      background: linear-gradient(90deg, #0f766e, #0d9488);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 14px 14px 0 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-banner.blue {
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+    }
+
+    .section-banner.exam {
+      background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 55%, #0f766e 100%);
+    }
+
+    .section-body {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      padding: 18px 16px;
+    }
+
+    /* Đồng hồ đếm ngược cố định gọn gàng khi đang thi */
+    .floating-timer {
+      position: fixed;
+      top: 62px;
+      right: 14px;
+      z-index: 150;
+      background: var(--navy);
+      color: #fef08a;
+      border: 2px solid #f59e0b;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.28);
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .floating-timer.show {
+      display: inline-flex;
+    }
+
+    .floating-timer.urgent {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    .timer-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #fef08a;
+      white-space: nowrap;
+    }
+
+    .timer-badge.urgent {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    /* Hộp lý thuyết, tư liệu, từ khóa */
+    .theory-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .theory-box h3 {
+      margin: 0 0 8px;
+      color: var(--primary-dark);
+      font-size: 1.04rem;
+    }
+
+    .theory-list {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+
+    .theory-list li {
+      margin-bottom: 6px;
+    }
+
+    .quote-box {
+      background: var(--blue-soft);
+      border-left: 4px solid var(--blue);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-style: italic;
+      color: #0c4a6e;
+    }
+
+    .quote-src {
+      display: block;
+      margin-top: 6px;
+      font-style: normal;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #0369a1;
+    }
+
+    .keyword-box {
+      background: #fffbeb;
+      border: 1px dashed #f59e0b;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 12px 0 0;
+      font-size: 0.94rem;
+    }
+
+    .keyword-box strong {
+      color: var(--accent-dark);
+    }
+
+    .exam-intro {
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-left: 5px solid var(--navy);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .exam-start-box {
+      text-align: center;
+      padding: 24px 16px;
+      border: 2px dashed #93c5fd;
+      border-radius: 14px;
+      background: #f8fafc;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================
+       SƠ ĐỒ SVG & BẢNG CUỘN NGANG
+    ========================================================== */
+    .diagram-box {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      max-width: 820px;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .btn-zoom {
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-zoom:hover {
+      background: #e0f2fe;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.93rem;
+    }
+
+    th {
+      background: #f0fdfa;
+      color: var(--primary-dark);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid #99f6e4;
+      border-right: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th.num-col, td.num-col {
+      text-align: center;
+    }
+
+    th:last-child, td:last-child {
+      border-right: none;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* =========================================================
+       GIAO DIỆN BÀI TẬP LUYỆN TẬP
+    ========================================================== */
+    .quiz-divider {
+      margin: 22px 0 14px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.95rem;
+    }
+
+    .quiz-divider.navy {
+      border-left-color: var(--navy);
+    }
+
+    .quiz-divider .pts-tag {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .quiz-divider.navy .pts-tag {
+      background: var(--navy);
+    }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .q-card.correct {
+      border-color: #22c55e;
+      background: #f0fdf4;
+    }
+
+    .q-card.wrong {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .q-card.partial {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .q-text {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #111827;
+    }
+
+    .q-num {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .opt-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .opt-label:hover {
+      border-color: #5eead4;
+      background: #f0fdfa;
+    }
+
+    .opt-label input[type="radio"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .opt-label.opt-correct {
+      border-color: #16a34a !important;
+      background: #dcfce7 !important;
+      font-weight: 600;
+    }
+
+    .opt-label.opt-wrong {
+      border-color: #dc2626 !important;
+      background: #fee2e2 !important;
+    }
+
+    /* Đúng / Sai */
+    .tf-item {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tf-text {
+      flex: 1 1 250px;
+    }
+
+    .tf-btns {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tf-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: #f9fafb;
+    }
+
+    .tf-choice input {
+      accent-color: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .tf-item.tf-right {
+      border-color: #22c55e;
+      background: #dcfce7;
+    }
+
+    .tf-item.tf-wrong {
+      border-color: #ef4444;
+      background: #fee2e2;
+    }
+
+    /* Trả lời ngắn (Phần III Địa lí) */
+    .sa-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .sa-input {
+      width: 190px;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .sa-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .sa-input.sa-right {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .sa-input.sa-wrong {
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #7f1d1d;
+    }
+
+    .sa-unit {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .sa-hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .explain-box {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--blue);
+      font-size: 0.9rem;
+      color: #1e293b;
+    }
+
+    .explain-box.show {
+      display: block;
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+      border: 2px solid #93c5fd;
+    }
+
+    .result-box.show {
+      display: block;
+    }
+
+    .result-score-big {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .result-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 8px 0;
+      font-size: 0.92rem;
+    }
+
+    .result-pill {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .sync-msg {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--blue-dark);
+    }
+
+    /* =========================================================
+       MODAL PHÓNG TO SƠ ĐỒ SVG
+    ========================================================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.85);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1000px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-body {
+      overflow: auto;
+      padding: 16px;
+      text-align: center;
+      background: #f8fafc;
+      flex: 1;
+    }
+
+    #zoomContainer {
+      display: inline-block;
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    #zoomContainer svg {
+      width: 820px;
+      max-width: none;
+      height: auto;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- THANH ĐIỀU HƯỚNG CỐ ĐỊNH -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-group">
+        <a href="index.html" class="btn-nav home">← Trang chủ</a>
+        <a href="#muc1" class="btn-nav">Mục 1</a>
+        <a href="#muc2" class="btn-nav">Mục 2</a>
+        <a href="#tongket" class="btn-nav">Bảng tổng kết</a>
+        <a href="#kiemtrachung" class="btn-nav exam-nav">📝 Kiểm tra chung</a>
+      </div>
+      <div class="font-controls" aria-label="Điều chỉnh cỡ chữ">
+        <button type="button" class="btn-font" onclick="changeFont(-0.1)" title="Giảm cỡ chữ">A-</button>
+        <button type="button" class="btn-font" onclick="resetFont()" title="Cỡ chữ mặc định">A</button>
+        <button type="button" class="btn-font" onclick="changeFont(0.1)" title="Tăng cỡ chữ">A+</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ĐỒNG HỒ ĐẾM NGƯỢC CỐ ĐỊNH KHI LÀM BÀI KIỂM TRA CHUNG -->
+  <div id="floatingTimer" class="floating-timer" aria-live="off">⏱️ 50:00</div>
+
+  <!-- THÔNG BÁO NỔI (THAY THẾ ALERT) -->
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <main class="container">
+    <!-- BANNER TIÊU ĐỀ -->
+    <header class="hero">
+      <div class="hero-badge">ĐỊA LÍ 12 • KẾT NỐI TRI THỨC • PHẦN 2: ĐỊA LÍ DÂN CƯ</div>
+      <h1>BÀI 9: ĐÔ THỊ HOÁ</h1>
+    </header>
+
+    <!-- THÔNG TIN HỌC SINH & TIẾN ĐỘ 3 PHẦN -->
+    <section class="card" id="studentCard" style="scroll-margin-top: 72px;">
+      <h2 class="card-title">👤 Thông tin học sinh &amp; Tiến độ làm bài</h2>
+      <div class="student-grid">
+        <div class="field">
+          <label for="studentName">Họ và tên học sinh (*)</label>
+          <input type="text" id="studentName" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="studentClass">Lớp (*)</label>
+          <input type="text" id="studentClass" placeholder="Ví dụ: 12A1" />
+        </div>
+        <button type="button" class="btn-primary" onclick="saveStudentInfo(true)">Lưu thông tin</button>
+      </div>
+      <div id="saveStatus" class="save-status"></div>
+
+      <div class="progress-grid">
+        <a href="#muc1" class="prog-item" id="prog-muc1">
+          <span><strong>Mục 1:</strong> Đặc điểm đô thị hoá</span>
+          <span class="prog-score" id="score-muc1">Chưa làm</span>
+        </a>
+        <a href="#muc2" class="prog-item" id="prog-muc2">
+          <span><strong>Mục 2:</strong> Ảnh hưởng đến KT – XH</span>
+          <span class="prog-score" id="score-muc2">Chưa làm</span>
+        </a>
+        <a href="#kiemtrachung" class="prog-item exam-prog" id="prog-exam">
+          <span><strong>📝 Kiểm tra chung cuối bài (18 TN + 4 Đ/S + 6 TLN • 50 phút)</strong></span>
+          <span class="prog-score" id="score-exam">Chưa làm</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SƠ ĐỒ TỔNG QUAN TOÀN BÀI (SVG #1) -->
+    <section class="card">
+      <h2 class="card-title">🗺️ Nhìn nhanh toàn bài: Kiến thức trọng tâm Bài 9 – Đô thị hoá</h2>
+      <div class="diagram-box">
+        <svg id="svg-overview" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan Bài 9: Đô thị hoá ở Việt Nam')">
+          <rect x="0" y="0" width="820" height="265" rx="12" fill="#f0fdfa"/>
+          <rect x="145" y="14" width="530" height="44" rx="10" fill="#0f766e"/>
+          <text x="410" y="41" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">BÀI 9: ĐÔ THỊ HOÁ Ở VIỆT NAM (CẬP NHẬT SỐ LIỆU 2024)</text>
+
+          <line x1="220" y1="58" x2="108" y2="92" stroke="#0f766e" stroke-width="2.5"/>
+          <line x1="345" y1="58" x2="309" y2="92" stroke="#0284c7" stroke-width="2.5"/>
+          <line x1="475" y1="58" x2="511" y2="92" stroke="#15803d" stroke-width="2.5"/>
+          <line x1="600" y1="58" x2="712" y2="92" stroke="#dc2626" stroke-width="2.5"/>
+
+          <rect x="16" y="92" width="184" height="156" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+          <text x="108" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#115e59">1. LỊCH SỬ &amp; CNH</text>
+          <text x="28" y="142" font-size="11.5" fill="#1f2937">• Đầu tiên: Thành Cổ Loa</text>
+          <text x="28" y="162" font-size="11.5" fill="#1f2937">• Đến 1975: diễn ra chậm</text>
+          <text x="28" y="184" font-size="11.5" font-weight="bold" fill="#0f766e">• Từ 1986: tăng nhanh</text>
+          <text x="28" y="206" font-size="11.5" fill="#1f2937">• 2024: 39,0 tr (38,5%)</text>
+          <text x="28" y="226" font-size="11.5" fill="#1f2937">• Thấp hơn TG (57,7%)</text>
+
+          <rect x="217" y="92" width="184" height="156" rx="10" fill="#eff6ff" stroke="#0284c7" stroke-width="2"/>
+          <text x="309" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">2. MẠNG LƯỚI &amp; VÙNG</text>
+          <text x="229" y="142" font-size="11.5" font-weight="bold" fill="#0369a1">• Hơn 900 đô thị (2024)</text>
+          <text x="229" y="162" font-size="11.5" fill="#1f2937">• Mở rộng rộng, cao, ngầm</text>
+          <text x="229" y="184" font-size="11.5" fill="#1f2937">• TT KT, VH, sáng tạo</text>
+          <text x="229" y="206" font-size="11.5" font-weight="bold" fill="#0f766e">• Cao nhất: ĐNB (62,8%)</text>
+          <text x="229" y="226" font-size="11.5" fill="#1f2937">• Thấp: TD&amp;MNPB (23,9%)</text>
+
+          <rect x="419" y="92" width="184" height="156" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+          <text x="511" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d">3. ẢNH HƯỞNG TÍCH CỰC</text>
+          <text x="431" y="142" font-size="11.5" font-weight="bold" fill="#15803d">• Đóng góp 70% GDP</text>
+          <text x="431" y="162" font-size="11.5" fill="#1f2937">  (chỉ 38,4% lao động)</text>
+          <text x="431" y="184" font-size="11.5" fill="#1f2937">• Chuyển dịch CN – DV</text>
+          <text x="431" y="206" font-size="11.5" fill="#1f2937">• LĐ đào tạo: 42,4%</text>
+          <text x="431" y="226" font-size="11.5" fill="#1f2937">• Lan toả lối sống mới</text>
+
+          <rect x="620" y="92" width="184" height="156" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+          <text x="712" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#b91c1c">4. TIÊU CỰC &amp; GIẢI PHÁP</text>
+          <text x="632" y="142" font-size="11.5" fill="#1f2937">• Quá tải hạ tầng, ùn tắc</text>
+          <text x="632" y="162" font-size="11.5" fill="#1f2937">• Sức ép việc làm, nhà ở</text>
+          <text x="632" y="184" font-size="11.5" fill="#1f2937">• Ô nhiễm, mất đất NN</text>
+          <text x="632" y="208" font-size="11.5" font-weight="bold" fill="#0f766e">→ Quy hoạch đồng bộ,</text>
+          <text x="632" y="228" font-size="11.5" font-weight="bold" fill="#0f766e">  đô thị xanh, thông minh</text>
+        </svg>
+        <div class="diagram-caption">
+          <span>💡 <strong>Mẹo nhớ nhanh:</strong> <strong>4 đặc điểm</strong> (Cổ Loa → 1986 → 38,5% → ĐNB cao nhất) + <strong>2 mặt ảnh hưởng</strong> (70% GDP vs quá tải hạ tầng).</span>
+          <button type="button" class="btn-zoom" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan Bài 9: Đô thị hoá ở Việt Nam')">🔍 Phóng to sơ đồ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 1: ĐẶC ĐIỂM ĐÔ THỊ HOÁ Ở VIỆT NAM
+    ========================================================== -->
+    <section class="section-wrap" id="muc1">
+      <div class="section-banner">
+        <span>1. Đặc điểm đô thị hoá ở Việt Nam</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (4 đặc điểm bám sát SGK Địa lí 12)</h3>
+          <ul class="theory-list">
+            <li><strong>Lịch sử đô thị hoá:</strong> Đô thị đầu tiên ở nước ta là <strong>Thành Cổ Loa</strong> (thế kỉ III TCN) với chức năng hành chính — kinh đô Nhà nước Âu Lạc. Từ thời phong kiến đến năm 1975, đô thị hoá diễn ra <strong>chậm</strong>, tỉ lệ dân thành thị thấp. Từ công cuộc <strong>Đổi mới (1986)</strong> đến nay, đô thị hoá diễn ra nhanh hơn, gắn chặt với công nghiệp hoá, hiện đại hoá.</li>
+            <li><strong>Đô thị hoá gắn với công nghiệp hoá, hiện đại hoá:</strong> Số dân thành thị và tỉ lệ dân thành thị nước ta <strong>tăng liên tục</strong>. Năm 2024, số dân thành thị đạt <strong>39,0 triệu người</strong>, chiếm <strong>38,5%</strong> tổng số dân. Tuy nhiên, tỉ lệ này vẫn còn thấp hơn nhiều so với mức trung bình thế giới năm 2024 (<strong>57,7%</strong>). Xuất hiện ngày càng nhiều đô thị hiện đại, đô thị xanh, đô thị thông minh.</li>
+            <li><strong>Đô thị ngày càng mở rộng không gian và chức năng:</strong> Năm 2024, cả nước có <strong>hơn 900 đô thị</strong> phân bố rộng khắp; không gian đô thị mở rộng cả về <strong>chiều rộng, chiều cao và không gian ngầm</strong>. Chức năng mở rộng từ hành chính thành <strong>trung tâm kinh tế, văn hoá, đổi mới sáng tạo</strong>, thu hút đầu tư và lan toả phát triển đến các vùng lân cận.</li>
+            <li><strong>Mức độ đô thị hoá khác nhau giữa các vùng, các tỉnh, thành phố (2024):</strong> Vùng có tỉ lệ dân thành thị cao nhất là <strong>Đông Nam Bộ (62,8%)</strong>; tiếp đến Đồng bằng sông Hồng (38,1%), Duyên hải Nam Trung Bộ và Tây Nguyên (37,1%), Đồng bằng sông Cửu Long (28,6%), Bắc Trung Bộ (26,1%); thấp nhất là <strong>Trung du và miền núi phía Bắc (23,9%)</strong>. Xét theo tỉnh/thành phố: TP. Hồ Chí Minh cao nhất cả nước (<strong>78,1%</strong>), Quảng Ninh (69,0%), Huế (52,8%), Hà Nội (49,1%); nhiều tỉnh thuần nông còn thấp như Vĩnh Long (17,9%).</li>
+          </ul>
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 1:</strong> Thành Cổ Loa (thế kỉ III TCN) • Nhanh từ <strong>Đổi mới 1986</strong> • 2024: <strong>39,0 triệu người (38,5%)</strong> &lt; Thế giới (<strong>57,7%</strong>) • <strong>Hơn 900 đô thị</strong> • Cao nhất: <strong>Đông Nam Bộ (62,8%)</strong>, <strong>TP. HCM (78,1%)</strong> • Thấp nhất: <strong>TD&amp;MNPB (23,9%)</strong>.
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tiêu chí (Bảng 9 SGK – Số dân và tỉ lệ dân thành thị Việt Nam)</th>
+                <th class="num-col">1980</th>
+                <th class="num-col">1990</th>
+                <th class="num-col">2000</th>
+                <th class="num-col">2010</th>
+                <th class="num-col">2024</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Số dân thành thị</strong> (triệu người)</td>
+                <td class="num-col">10,1</td>
+                <td class="num-col">12,9</td>
+                <td class="num-col">18,7</td>
+                <td class="num-col">26,5</td>
+                <td class="num-col"><strong>39,0</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Tỉ lệ dân thành thị</strong> (%)</td>
+                <td class="num-col">19,2</td>
+                <td class="num-col">19,5</td>
+                <td class="num-col">24,1</td>
+                <td class="num-col">30,4</td>
+                <td class="num-col"><strong>38,5</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Sơ đồ SVG #2 (Mục 1) -->
+        <div class="diagram-box">
+          <svg id="svg-muc1" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: 4 đặc điểm đô thị hoá ở Việt Nam')">
+            <rect x="0" y="0" width="820" height="265" rx="12" fill="#ffffff"/>
+            <rect x="190" y="14" width="440" height="44" rx="10" fill="#0f766e"/>
+            <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">1. ĐẶC ĐIỂM ĐÔ THỊ HOÁ Ở VIỆT NAM</text>
+
+            <line x1="250" y1="58" x2="112" y2="92" stroke="#0f766e" stroke-width="2.5"/>
+            <line x1="360" y1="58" x2="310" y2="92" stroke="#0284c7" stroke-width="2.5"/>
+            <line x1="460" y1="58" x2="510" y2="92" stroke="#15803d" stroke-width="2.5"/>
+            <line x1="570" y1="58" x2="708" y2="92" stroke="#b45309" stroke-width="2.5"/>
+
+            <rect x="18" y="92" width="188" height="156" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+            <text x="112" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#115e59">LỊCH SỬ ĐÔ THỊ</text>
+            <text x="30" y="142" font-size="11.5" fill="#1f2937">• Đầu tiên: Cổ Loa</text>
+            <text x="30" y="160" font-size="11.5" fill="#1f2937">  (thế kỉ III TCN)</text>
+            <text x="30" y="184" font-size="11.5" fill="#1f2937">• Đến 1975: chậm,</text>
+            <text x="30" y="202" font-size="11.5" fill="#1f2937">  tỉ lệ dân đô thị thấp</text>
+            <text x="30" y="226" font-size="11.5" font-weight="bold" fill="#0f766e">• Từ 1986: nhanh hơn</text>
+
+            <rect x="216" y="92" width="188" height="156" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+            <text x="310" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">GẮN VỚI CNH – HĐH</text>
+            <text x="228" y="142" font-size="11.5" fill="#1f2937">• Dân thành thị tăng</text>
+            <text x="228" y="160" font-size="11.5" fill="#1f2937">  liên tục 1980–2024</text>
+            <text x="228" y="184" font-size="11.5" font-weight="bold" fill="#0369a1">• 2024: 39,0 tr (38,5%)</text>
+            <text x="228" y="206" font-size="11.5" fill="#1f2937">• Còn thấp hơn mức</text>
+            <text x="228" y="224" font-size="11.5" fill="#1f2937">  thế giới (57,7%)</text>
+
+            <rect x="416" y="92" width="188" height="156" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+            <text x="510" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d">KHÔNG GIAN &amp; CN</text>
+            <text x="428" y="142" font-size="11.5" font-weight="bold" fill="#15803d">• Hơn 900 đô thị</text>
+            <text x="428" y="164" font-size="11.5" fill="#1f2937">• Mở rộng chiều rộng,</text>
+            <text x="428" y="182" font-size="11.5" fill="#1f2937">  chiều cao &amp; ngầm</text>
+            <text x="428" y="206" font-size="11.5" fill="#1f2937">• TT kinh tế, văn hoá,</text>
+            <text x="428" y="224" font-size="11.5" fill="#1f2937">  đổi mới sáng tạo</text>
+
+            <rect x="614" y="92" width="188" height="156" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+            <text x="708" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">PHÂN HOÁ VÙNG</text>
+            <text x="626" y="142" font-size="11.5" font-weight="bold" fill="#b45309">• Cao nhất: ĐNB 62,8%</text>
+            <text x="626" y="164" font-size="11.5" fill="#1f2937">• ĐBSH: 38,1%</text>
+            <text x="626" y="184" font-size="11.5" fill="#1f2937">• DHNTB &amp; TN: 37,1%</text>
+            <text x="626" y="204" font-size="11.5" fill="#1f2937">• Thấp: TD&amp;MNPB 23,9%</text>
+            <text x="626" y="226" font-size="11.5" font-weight="bold" fill="#0f766e">• TP.HCM cao nhất 78,1%</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ tóm tắt Mục 1 (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: 4 đặc điểm đô thị hoá ở Việt Nam')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <!-- Biểu đồ SVG #3 (So sánh 6 vùng kinh tế - xã hội năm 2024) -->
+        <div class="diagram-box">
+          <svg id="svg-chart-vung" viewBox="0 0 820 250" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-chart-vung', 'Biểu đồ tỉ lệ dân thành thị theo 6 vùng kinh tế – xã hội năm 2024 (%)')">
+            <rect x="0" y="0" width="820" height="250" rx="12" fill="#ffffff"/>
+            <text x="410" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#115e59">TỈ LỆ DÂN THÀNH THỊ THEO 6 VÙNG KINH TẾ – XÃ HỘI NĂM 2024 (%)</text>
+
+            <!-- Đường mức trung bình cả nước 38.5%: start x=270, 1%=6px => 270 + 231 = 501 -->
+            <line x1="501" y1="36" x2="501" y2="232" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,4"/>
+            <text x="508" y="47" font-size="11.5" font-weight="bold" fill="#b91c1c">Trung bình cả nước: 38,5%</text>
+
+            <text x="260" y="72" text-anchor="end" font-size="12.5" font-weight="bold" fill="#0f172a">Đông Nam Bộ</text>
+            <rect x="270" y="56" width="377" height="22" rx="5" fill="#0f766e"/>
+            <text x="655" y="72" font-size="12.5" font-weight="bold" fill="#0f766e">62,8% (Cao nhất)</text>
+
+            <text x="260" y="104" text-anchor="end" font-size="12.5" fill="#1f2937">Đồng bằng sông Hồng</text>
+            <rect x="270" y="88" width="229" height="22" rx="5" fill="#0284c7"/>
+            <text x="507" y="104" font-size="12.5" font-weight="bold" fill="#0369a1">38,1%</text>
+
+            <text x="260" y="136" text-anchor="end" font-size="12.5" fill="#1f2937">Duyên hải Nam Trung Bộ &amp; Tây Nguyên</text>
+            <rect x="270" y="120" width="223" height="22" rx="5" fill="#0ea5e9"/>
+            <text x="501" y="136" font-size="12.5" font-weight="bold" fill="#0369a1">37,1%</text>
+
+            <text x="260" y="168" text-anchor="end" font-size="12.5" fill="#1f2937">Đồng bằng sông Cửu Long</text>
+            <rect x="270" y="152" width="172" height="22" rx="5" fill="#14b8a6"/>
+            <text x="450" y="168" font-size="12.5" font-weight="bold" fill="#0f766e">28,6%</text>
+
+            <text x="260" y="200" text-anchor="end" font-size="12.5" fill="#1f2937">Bắc Trung Bộ</text>
+            <rect x="270" y="184" width="157" height="22" rx="5" fill="#5eead4"/>
+            <text x="435" y="200" font-size="12.5" font-weight="bold" fill="#0f766e">26,1%</text>
+
+            <text x="260" y="232" text-anchor="end" font-size="12.5" font-weight="bold" fill="#0f172a">Trung du và miền núi phía Bắc</text>
+            <rect x="270" y="216" width="143" height="22" rx="5" fill="#94a3b8"/>
+            <text x="421" y="232" font-size="12.5" font-weight="bold" fill="#475569">23,9% (Thấp nhất)</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Biểu đồ so sánh tỉ lệ dân thành thị 6 vùng kinh tế – xã hội năm 2024 (bấm để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-chart-vung', 'Biểu đồ tỉ lệ dân thành thị theo 6 vùng kinh tế – xã hội năm 2024 (%)')">🔍 Phóng to biểu đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc1"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 2: ẢNH HƯỞNG CỦA ĐÔ THỊ HOÁ ĐẾN PHÁT TRIỂN KT – XH
+    ========================================================== -->
+    <section class="section-wrap" id="muc2">
+      <div class="section-banner blue">
+        <span>2. Ảnh hưởng của đô thị hoá đến phát triển kinh tế – xã hội</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (Tích cực, Tiêu cực &amp; Định hướng)</h3>
+          <ul class="theory-list">
+            <li><strong>Ảnh hưởng tích cực – Kinh tế:</strong> Đô thị là <strong>động lực tăng trưởng kinh tế</strong> chủ yếu của đất nước. Năm 2024, khu vực đô thị chỉ chiếm <strong>38,4% lao động</strong> đang làm việc nhưng đóng góp tới <strong>70% GDP</strong> cả nước và tạo nguồn thu chủ yếu cho ngân sách nhà nước; thúc đẩy chuyển dịch cơ cấu kinh tế và lao động sang công nghiệp – xây dựng, dịch vụ có năng suất cao; thu hút mạnh đầu tư (FDI), phát triển khoa học – công nghệ.</li>
+            <li><strong>Ảnh hưởng tích cực – Xã hội &amp; Hạ tầng:</strong> Góp phần nâng cao chất lượng nguồn nhân lực (năm 2024, tỉ lệ lao động từ 15 tuổi trở lên đã qua đào tạo ở thành thị đạt <strong>42,4%</strong>, cao hơn nhiều so với nông thôn <strong>19,7%</strong>); tạo nhiều việc làm, tăng thu nhập, nâng cấp hạ tầng kĩ thuật – xã hội (điện, nước, giao thông, trường học, bệnh viện) và lan toả lối sống văn minh sang nông thôn.</li>
+            <li><strong>Ảnh hưởng tiêu cực (khi đô thị hoá tự phát, thiếu quy hoạch):</strong> Gây <strong>quá tải cơ sở hạ tầng</strong> (ùn tắc giao thông, ngập úng, thiếu nhà ở, quá tải trường học, bệnh viện); tạo sức ép về việc làm, thất nghiệp, chênh lệch giàu nghèo, vấn đề an ninh trật tự; gia tăng <strong>ô nhiễm môi trường</strong> (không khí, nguồn nước, tiếng ồn, rác thải) và thu hẹp diện tích đất nông nghiệp, không gian xanh.</li>
+            <li><strong>Định hướng phát triển bền vững:</strong> Gắn phát triển đô thị với quy hoạch đồng bộ cơ sở hạ tầng, bảo vệ môi trường, phát triển mô hình <strong>đô thị xanh, đô thị thông minh</strong> và đảm bảo an sinh xã hội.</li>
+          </ul>
+
+          <div class="quote-box">
+            “Năm 2024, khu vực đô thị Việt Nam chỉ chiếm 38,4% tổng số lao động đang làm việc của cả nước nhưng đã đóng góp tới 70% GDP và tạo nguồn thu chủ yếu cho ngân sách. Tỉ lệ lao động từ 15 tuổi trở lên đã qua đào tạo ở khu vực thành thị đạt 42,4%, cao gấp hơn 2 lần khu vực nông thôn (19,7%).”
+            <span class="quote-src">— Số liệu trọng tâm Bài 9, SGK Địa lí 12 (Kết nối tri thức, bản cập nhật 2024)</span>
+          </div>
+
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 2:</strong> Đô thị chiếm <strong>38,4% lao động</strong> → đóng góp <strong>70% GDP</strong> • Lao động qua đào tạo: thành thị <strong>42,4%</strong> vs nông thôn <strong>19,7%</strong> • Tiêu cực khi tự phát: quá tải hạ tầng, ùn tắc, ngập úng, ô nhiễm, mất đất NN • Giải pháp: <strong>quy hoạch đồng bộ, đô thị xanh – thông minh</strong>.
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 50%;">✅ Ảnh hưởng tích cực</th>
+                <th style="width: 50%;">⚠️ Ảnh hưởng tiêu cực (nếu tự phát)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  • <strong>Kinh tế:</strong> Đóng góp <strong>70% GDP</strong> (38,4% lao động), tạo nguồn thu lớn cho ngân sách; chuyển dịch cơ cấu kinh tế sang CN – DV; hút mạnh FDI.<br/>
+                  • <strong>Xã hội:</strong> Tạo việc làm, tăng thu nhập; lao động qua đào tạo đạt <strong>42,4%</strong>; nâng cấp hạ tầng kĩ thuật – xã hội; lan toả lối sống văn minh sang nông thôn.
+                </td>
+                <td>
+                  • <strong>Hạ tầng:</strong> Quá tải giao thông (ùn tắc), ngập úng, thiếu nhà ở, quá tải trường học và bệnh viện.<br/>
+                  • <strong>Xã hội:</strong> Sức ép việc làm, thất nghiệp, gia tăng khoảng cách giàu nghèo, tệ nạn và an ninh trật tự.<br/>
+                  • <strong>Môi trường:</strong> Ô nhiễm không khí, nước, rác thải; thu hẹp đất nông nghiệp và diện tích cây xanh.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Sơ đồ SVG #4 (Mục 2) -->
+        <div class="diagram-box">
+          <svg id="svg-muc2" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc2', 'Sơ đồ Mục 2: Ảnh hưởng của đô thị hoá đến phát triển kinh tế – xã hội')">
+            <rect x="0" y="0" width="820" height="265" rx="12" fill="#ffffff"/>
+            <rect x="155" y="14" width="510" height="44" rx="10" fill="#0369a1"/>
+            <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">2. ẢNH HƯỞNG CỦA ĐÔ THỊ HOÁ ĐẾN PHÁT TRIỂN KT – XH</text>
+
+            <line x1="300" y1="58" x2="215" y2="90" stroke="#15803d" stroke-width="2.5"/>
+            <line x1="520" y1="58" x2="605" y2="90" stroke="#dc2626" stroke-width="2.5"/>
+
+            <rect x="20" y="90" width="380" height="160" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+            <text x="210" y="114" text-anchor="middle" font-size="14" font-weight="bold" fill="#15803d">✅ ẢNH HƯỞNG TÍCH CỰC (ĐỘNG LỰC)</text>
+            <text x="34" y="138" font-size="12" font-weight="bold" fill="#166534">• Kinh tế: Chiếm 38,4% LĐ → đóng góp 70% GDP</text>
+            <text x="34" y="160" font-size="12" fill="#1f2937">• Chuyển dịch cơ cấu KT &amp; LĐ sang CN – DV; hút FDI.</text>
+            <text x="34" y="182" font-size="12" fill="#1f2937">• LĐ qua đào tạo thành thị 42,4% (&gt; nông thôn 19,7%).</text>
+            <text x="34" y="204" font-size="12" fill="#1f2937">• Nâng cấp hạ tầng, tăng thu nhập, cải thiện phúc lợi.</text>
+            <text x="34" y="226" font-size="12" fill="#1f2937">• Lan toả lối sống văn minh, hiện đại sang nông thôn.</text>
+
+            <rect x="420" y="90" width="380" height="160" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+            <text x="610" y="114" text-anchor="middle" font-size="14" font-weight="bold" fill="#b91c1c">⚠️ ẢNH HƯỞNG TIÊU CỰC &amp; GIẢI PHÁP</text>
+            <text x="434" y="138" font-size="12" fill="#1f2937">• Quá tải hạ tầng: ùn tắc, ngập úng, thiếu nhà ở, y tế.</text>
+            <text x="434" y="160" font-size="12" fill="#1f2937">• Áp lực việc làm, thất nghiệp, giàu nghèo, an ninh.</text>
+            <text x="434" y="182" font-size="12" fill="#1f2937">• Ô nhiễm không khí, nước, rác thải; mất đất nông nghiệp.</text>
+            <rect x="434" y="196" width="352" height="44" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+            <text x="610" y="214" text-anchor="middle" font-size="11.8" font-weight="bold" fill="#166534">🌱 Giải pháp: Quy hoạch đồng bộ, bảo vệ môi trường,</text>
+            <text x="610" y="232" text-anchor="middle" font-size="11.8" font-weight="bold" fill="#166534">phát triển đô thị xanh và đô thị thông minh.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ tóm tắt Mục 2 (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc2', 'Sơ đồ Mục 2: Ảnh hưởng của đô thị hoá đến phát triển kinh tế – xã hội')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc2"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BẢNG TỔNG KẾT TOÀN BÀI & CÔNG THỨC TÍNH TOÁN (#tongket)
+    ========================================================== -->
+    <section class="card" id="tongket" style="scroll-margin-top: 68px;">
+      <h2 class="card-title">📊 Bảng hệ thống tổng kết toàn bộ Bài 9 &amp; Công thức tính nhanh</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 28%;">Nội dung trọng tâm</th>
+              <th style="width: 72%;">Kiến thức cốt lõi &amp; Số liệu bắt buộc nhớ (năm 2024)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Lịch sử đô thị hoá</strong></td>
+              <td>Đô thị đầu tiên: <strong>Thành Cổ Loa</strong> (thế kỉ III TCN). Từ thời phong kiến đến 1975 diễn ra chậm; từ <strong>Đổi mới (1986)</strong> diễn ra nhanh hơn, gắn với CNH – HĐH.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Quy mô &amp; tỉ lệ dân thành thị</strong></td>
+              <td>Tăng liên tục từ 10,1 triệu người / 19,2% (1980) lên <strong>39,0 triệu người / 38,5%</strong> (2024); dân nông thôn còn 61,5%. Vẫn thấp hơn mức trung bình thế giới (<strong>57,7%</strong>).</td>
+            </tr>
+            <tr>
+              <td><strong>3. Mạng lưới &amp; phân hoá vùng</strong></td>
+              <td>Cả nước có <strong>hơn 900 đô thị</strong>, mở rộng chiều rộng – cao – ngầm. Vùng cao nhất: <strong>Đông Nam Bộ (62,8%)</strong>; thấp nhất: <strong>Trung du và miền núi phía Bắc (23,9%)</strong>. Tỉnh/TP cao nhất: <strong>TP. HCM (78,1%)</strong>, thấp: Vĩnh Long (17,9%).</td>
+            </tr>
+            <tr>
+              <td><strong>4. Ảnh hưởng tích cực &amp; tiêu cực</strong></td>
+              <td><strong>Tích cực:</strong> Chiếm <strong>38,4% lao động</strong> nhưng đóng góp <strong>70% GDP</strong>; lao động qua đào tạo thành thị <strong>42,4%</strong> (nông thôn <strong>19,7%</strong>).<br/><strong>Tiêu cực (tự phát):</strong> Quá tải hạ tầng, ùn tắc, thất nghiệp, ô nhiễm, thu hẹp đất nông nghiệp → Hướng đi: <strong>quy hoạch đồng bộ, đô thị xanh – thông minh</strong>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 34%;">Dạng toán Trả lời ngắn (Phần III)</th>
+              <th style="width: 44%;">Công thức tính nhanh</th>
+              <th style="width: 22%;">Đơn vị thường gặp</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tăng thêm / Mức chênh lệch</strong></td>
+              <td>Giá trị lớn − Giá trị nhỏ (cùng đơn vị đo)</td>
+              <td>triệu người, %</td>
+            </tr>
+            <tr>
+              <td><strong>Gấp bao nhiêu lần / Tốc độ tăng (%)</strong></td>
+              <td>• Gấp mấy lần = Giá trị A ÷ Giá trị B<br/>• Tốc độ tăng (%) = (Năm sau ÷ Năm đầu) × 100</td>
+              <td>lần, %</td>
+            </tr>
+            <tr>
+              <td><strong>Tỉ lệ phần còn lại (nông thôn)</strong></td>
+              <td>100% − Tỉ lệ thành thị (%)</td>
+              <td>%</td>
+            </tr>
+            <tr>
+              <td><strong>Tính tổng số dân cả nước</strong></td>
+              <td>(Số dân thành thị ÷ Tỉ lệ dân thành thị %) × 100</td>
+              <td>triệu người</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BÀI KIỂM TRA CHUNG CUỐI BÀI (#kiemtrachung)
+    ========================================================== -->
+    <section class="section-wrap" id="kiemtrachung">
+      <div class="section-banner exam">
+        <span>📝 BÀI KIỂM TRA CHUNG CUỐI BÀI 9 (CHUẨN ĐỀ THI TỐT NGHIỆP THPT)</span>
+        <span class="timer-badge" id="examTimerBadge">⏱️ 50:00</span>
+      </div>
+      <div class="section-body">
+        <div class="exam-intro">
+          <strong>📌 Cấu trúc chuẩn đề thi tốt nghiệp THPT môn Địa lí (28 câu = 10,0 điểm • Thời gian: 50 phút):</strong><br/>
+          • <strong>Phần I (18 câu Trắc nghiệm nhiều phương án – 4,5 điểm):</strong> Tự động rút ngẫu nhiên <strong>9 câu/mục × 2 mục = 18 câu</strong>, mỗi câu 0,25 điểm.<br/>
+          • <strong>Phần II (4 câu Trắc nghiệm Đúng/Sai – 4,0 điểm):</strong> Gồm <strong>2 câu/mục × 2 mục = 4 câu</strong>, chấm đúng quy tắc chuẩn của Bộ GD&amp;ĐT: đúng 1 ý = <strong>0,1đ</strong>; 2 ý = <strong>0,25đ</strong>; 3 ý = <strong>0,5đ</strong>; 4 ý = <strong>1,0đ</strong>.<br/>
+          • <strong>Phần III (6 câu Trắc nghiệm trả lời ngắn – 1,5 điểm):</strong> Gồm <strong>3 câu/mục × 2 mục = 6 câu</strong>, mỗi câu 0,25 điểm (nhập dấu phẩy <code>,</code> hay dấu chấm <code>.</code> đều được chấm đúng).
+        </div>
+
+        <div id="examStartScreen" class="exam-start-box">
+          <p style="margin: 0 0 14px; font-weight: 600; color: #334155;">
+            Em hãy nhập đầy đủ <strong>Họ và tên</strong> và <strong>Lớp</strong> ở đầu trang, sau đó bấm nút bên dưới để bắt đầu tính giờ 50 phút.
+          </p>
+          <button type="button" class="btn-navy" onclick="startExam()">🚀 Bắt đầu làm bài (50 phút)</button>
+        </div>
+
+        <div id="quiz-exam" class="hidden"></div>
+      </div>
+    </section>
+
+    <footer>
+      Trường Trung cấp Kỹ thuật Vân Phong • Bài 9 – Địa lí 12 (Kết nối tri thức) • Chuẩn đề thi tốt nghiệp THPT
+    </footer>
+  </main>
+
+  <!-- MODAL PHÓNG TO SƠ ĐỒ SVG -->
+  <div class="modal-backdrop" id="zoomModal" onclick="if(event.target===this) closeZoom()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="zoomTitle">Sơ đồ minh họa</strong>
+        <div class="font-controls">
+          <button type="button" class="btn-font" onclick="zoomDiagram(-0.2)">➖ Thu nhỏ</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0)">100%</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0.2)">➕ Phóng to</button>
+          <button type="button" class="btn-nav home" onclick="closeZoom()">✕ Đóng</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="zoomContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH GOOGLE APPS SCRIPT LƯU ĐIỂM
+    // =========================================================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxaPbm3T1Oo_lBM0-lbz_ess_wTcw6jXq2-sbiIOiGxSKzYg7s--xu485bi7j5f1GIwPA/exec";
+    const SHEET_NAME = "Địa 12 - Bài 9";
+    const LESSON_NAME = "Địa 12 - Bài 9: Đô thị hoá";
+
+    // =========================================================================
+    // NGÂN HÀNG 24 CÂU TN + 4 CÂU ĐÚNG/SAI (16 Ý) + 6 CÂU TRẢ LỜI NGẮN
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        id: "muc1",
+        num: 1,
+        sheetLabel: "Mục 1 (Đặc điểm đô thị hoá)",
+        mcq: [
+          {
+            q: "Đô thị đầu tiên được hình thành trên lãnh thổ nước ta (vào thế kỉ III trước Công nguyên) là",
+            opts: [
+              "Thành Cổ Loa.",
+              "Thăng Long.",
+              "Phố Hiến.",
+              "Hội An."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Thế kỉ III TCN, Thành Cổ Loa là đô thị đầu tiên ở nước ta với chức năng kinh đô của Nhà nước Âu Lạc."
+          },
+          {
+            q: "Đặc điểm nổi bật của quá trình đô thị hoá ở nước ta từ thời phong kiến đến năm 1975 là",
+            opts: [
+              "diễn ra chậm, tỉ lệ dân thành thị còn thấp.",
+              "diễn ra rất nhanh, hình thành nhiều siêu đô thị.",
+              "gắn chặt với sự phát triển của đô thị thông minh.",
+              "tỉ lệ dân thành thị luôn vượt xa dân nông thôn."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Từ thời phong kiến đến năm 1975, do kinh tế nông nghiệp và chiến tranh kéo dài, đô thị hoá diễn ra chậm, tỉ lệ dân thành thị thấp."
+          },
+          {
+            q: "Quá trình đô thị hoá ở nước ta diễn ra nhanh hơn kể từ mốc thời gian nào sau đây?",
+            opts: [
+              "Từ công cuộc Đổi mới (năm 1986).",
+              "Từ đầu thế kỉ XVIII.",
+              "Trong giai đoạn 1954 – 1975.",
+              "Từ trước thế kỉ XIX."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Từ công cuộc Đổi mới (1986) đến nay, đô thị hoá ở nước ta diễn ra nhanh hơn, gắn với công nghiệp hoá, hiện đại hoá."
+          },
+          {
+            q: "Năm 2024, số dân thành thị và tỉ lệ dân thành thị nước ta lần lượt đạt",
+            opts: [
+              "39,0 triệu người và 38,5%.",
+              "26,5 triệu người và 30,4%.",
+              "39,0 triệu người và 57,7%.",
+              "18,7 triệu người và 24,1%."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Theo Bảng 9 SGK Địa lí 12 (KNTT mới), năm 2024 dân thành thị nước ta đạt 39,0 triệu người, chiếm 38,5% tổng số dân."
+          },
+          {
+            q: "Tính đến năm 2024, tổng số đô thị trên phạm vi cả nước ta là khoảng",
+            opts: [
+              "hơn 900 đô thị.",
+              "chưa tới 300 đô thị.",
+              "khoảng 450 đô thị.",
+              "trên 2.000 đô thị."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Mạng lưới đô thị nước ta phát triển rộng khắp với hơn 900 đô thị tính đến năm 2024."
+          },
+          {
+            q: "Năm 2024, vùng kinh tế – xã hội có tỉ lệ dân thành thị cao nhất cả nước là",
+            opts: [
+              "Đông Nam Bộ (62,8%).",
+              "Đồng bằng sông Hồng (38,1%).",
+              "Duyên hải Nam Trung Bộ và Tây Nguyên (37,1%).",
+              "Đồng bằng sông Cửu Long (28,6%)."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Đông Nam Bộ dẫn đầu cả nước về tỉ lệ dân thành thị năm 2024 với 62,8%."
+          },
+          {
+            q: "Năm 2024, vùng kinh tế – xã hội có tỉ lệ dân thành thị thấp nhất cả nước là",
+            opts: [
+              "Trung du và miền núi phía Bắc (23,9%).",
+              "Bắc Trung Bộ (26,1%).",
+              "Đồng bằng sông Cửu Long (28,6%).",
+              "Đồng bằng sông Hồng (38,1%)."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Trung du và miền núi phía Bắc có tỉ lệ dân thành thị thấp nhất cả nước năm 2024 (23,9%)."
+          },
+          {
+            q: "So với mức trung bình của thế giới năm 2024 (57,7%), tỉ lệ dân thành thị của nước ta (38,5%)",
+            opts: [
+              "vẫn còn thấp hơn đáng kể.",
+              "đã cao hơn rất nhiều.",
+              "gần như tương đương nhau.",
+              "dẫn đầu khu vực châu Á."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Tỉ lệ dân thành thị nước ta (38,5%) còn thấp hơn mức trung bình thế giới (57,7%) là 19,2%."
+          },
+          {
+            q: "Không gian các đô thị lớn ở nước ta hiện nay đang được mở rộng theo hướng nào sau đây?",
+            opts: [
+              "Mở rộng cả về chiều rộng, chiều cao và không gian ngầm.",
+              "Chỉ mở rộng theo chiều rộng sang vùng đất ngập mặn.",
+              "Thu hẹp dần diện tích nội thị về mức trước năm 1986.",
+              "Chỉ xây dựng nhà thấp tầng ở khu vực trung tâm."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Không gian đô thị nước ta ngày càng mở rộng đa chiều: chiều rộng, chiều cao (nhà cao tầng) và không gian ngầm (metro, hầm giao thông)."
+          },
+          {
+            q: "Hiện nay, ngoài chức năng hành chính truyền thống, các đô thị nước ta còn giữ vai trò nổi bật là",
+            opts: [
+              "trung tâm kinh tế, văn hoá, đổi mới sáng tạo và lan toả phát triển.",
+              "khu vực chuyên trồng lúa nước và khai thác lâm sản tự nhiên.",
+              "nơi tập trung duy nhất các cơ sở khai thác khoáng sản thô.",
+              "vùng bảo tồn sản xuất nông nghiệp tự cung tự cấp."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Chức năng đô thị mở rộng mạnh thành trung tâm kinh tế, văn hoá, khoa học – công nghệ, đổi mới sáng tạo."
+          },
+          {
+            q: "Trong các địa phương dưới đây, nơi nào có tỉ lệ dân thành thị cao nhất cả nước vào năm 2024?",
+            opts: [
+              "Thành phố Hồ Chí Minh (78,1%).",
+              "Quảng Ninh (69,0%).",
+              "Huế (52,8%).",
+              "Hà Nội (49,1%)."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Năm 2024, TP. Hồ Chí Minh có tỉ lệ dân thành thị cao nhất cả nước (78,1%), vượt trên Quảng Ninh, Huế và Hà Nội."
+          },
+          {
+            q: "Đông Nam Bộ có tỉ lệ dân thành thị cao nhất cả nước (62,8%) chủ yếu là do",
+            opts: [
+              "trình độ công nghiệp hoá, phát triển dịch vụ cao và có trung tâm kinh tế lớn nhất cả nước là TP. Hồ Chí Minh.",
+              "có diện tích tự nhiên rộng lớn nhất trong tất cả các vùng kinh tế – xã hội.",
+              "địa hình chủ yếu là núi cao với khí hậu ôn đới quanh năm.",
+              "hoạt động sản xuất nông nghiệp trồng lúa chiếm tỉ trọng cao nhất cả nước."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Công nghiệp hoá, dịch vụ phát triển năng động và vai trò đầu tàu của TP. Hồ Chí Minh là động lực quyết định tỉ lệ đô thị hoá cao nhất của Đông Nam Bộ."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc bảng số liệu sau đây và chọn Đúng hoặc Sai cho mỗi nhận định:",
+            quote: "“Số dân thành thị và tỉ lệ dân thành thị của nước ta giai đoạn 1980 – 2024 (Bảng 9, SGK Địa lí 12 Kết nối tri thức): • Năm 1980: 10,1 triệu người (19,2%) • Năm 1990: 12,9 triệu người (19,5%) • Năm 2000: 18,7 triệu người (24,1%) • Năm 2010: 26,5 triệu người (30,4%) • Năm 2024: 39,0 triệu người (38,5%).”",
+            items: [
+              { text: "Số dân thành thị và tỉ lệ dân thành thị nước ta tăng liên tục trong giai đoạn 1980 – 2024.", ans: true, exp: "[Nhận biết] Đúng. Dân thành thị tăng từ 10,1 lên 39,0 triệu người; tỉ lệ tăng từ 19,2% lên 38,5%." },
+              { text: "Năm 2024, số dân sinh sống ở khu vực thành thị đã nhiều hơn khu vực nông thôn.", ans: false, exp: "[Nhận biết] Sai. Năm 2024 dân thành thị chiếm 38,5%, vẫn thấp hơn dân nông thôn (61,5%)." },
+              { text: "Giai đoạn 1990 – 2024 có mức tăng tỉ lệ dân thành thị nhanh hơn nhiều so với giai đoạn 1980 – 1990.", ans: true, exp: "[Thông hiểu] Đúng. 1980–1990 chỉ tăng 0,3% (19,2% → 19,5%), còn 1990–2024 tăng thêm 19,0% nhờ tác động của công cuộc Đổi mới." },
+              { text: "Từ năm 1980 đến năm 2024, số dân thành thị nước ta đã tăng gấp gần 3,9 lần.", ans: true, exp: "[Vận dụng] Đúng. 39,0 ÷ 10,1 ≈ 3,86 lần (làm tròn 3,9 lần)." }
+            ]
+          },
+          {
+            stem: "Đọc số liệu phân hoá theo vùng năm 2024 sau đây và chọn Đúng hoặc Sai cho mỗi nhận định:",
+            quote: "“Tỉ lệ dân thành thị theo 6 vùng kinh tế – xã hội nước ta năm 2024 (SGK Địa lí 12 Kết nối tri thức): Đông Nam Bộ: 62,8%; Đồng bằng sông Hồng: 38,1%; Duyên hải Nam Trung Bộ và Tây Nguyên: 37,1%; Đồng bằng sông Cửu Long: 28,6%; Bắc Trung Bộ: 26,1%; Trung du và miền núi phía Bắc: 23,9% (Trung bình cả nước: 38,5%).”",
+            items: [
+              { text: "Mức độ đô thị hoá ở nước ta phân bố đồng đều giữa tất cả các vùng kinh tế – xã hội.", ans: false, exp: "[Nhận biết] Sai. Có sự phân hoá rất lớn giữa các vùng (chênh lệch giữa vùng cao nhất và thấp nhất tới 38,9%)." },
+              { text: "Đông Nam Bộ là vùng duy nhất có tỉ lệ dân thành thị cao hơn mức trung bình cả nước năm 2024.", ans: true, exp: "[Nhận biết] Đúng. Đông Nam Bộ đạt 62,8% > 38,5%; vùng đứng thứ hai là ĐB sông Hồng (38,1%) vẫn thấp hơn nhẹ mức cả nước." },
+              { text: "Bắc Trung Bộ có tỉ lệ dân thành thị cao hơn Trung du và miền núi phía Bắc nhưng thấp hơn Đồng bằng sông Cửu Long.", ans: true, exp: "[Thông hiểu] Đúng. 23,9% (TD&MNPB) < 26,1% (BTB) < 28,6% (ĐBSCL)." },
+              { text: "Sự khác biệt tỉ lệ dân thành thị giữa các vùng chủ yếu phản ánh sự khác nhau về trình độ công nghiệp hoá và phát triển dịch vụ.", ans: true, exp: "[Vận dụng] Đúng. Vùng nào công nghiệp, dịch vụ phát triển mạnh thì khả năng thu hút dân cư đô thị càng lớn." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Theo Bảng 9 SGK, số dân thành thị nước ta năm 1980 là 10,1 triệu người và năm 2024 là 39,0 triệu người. Tính số dân thành thị nước ta năm 2024 tăng thêm bao nhiêu triệu người so với năm 1980 (làm tròn kết quả đến một chữ số thập phân).",
+            unit: "triệu người",
+            ans: 28.9,
+            exp: "[Thông hiểu] Số dân thành thị tăng thêm = 39,0 − 10,1 = 28,9 (triệu người)."
+          },
+          {
+            q: "Năm 2024, tỉ lệ dân thành thị của vùng cao nhất cả nước (Đông Nam Bộ) là 62,8% và vùng thấp nhất cả nước (Trung du và miền núi phía Bắc) là 23,9%. Tính mức chênh lệch tỉ lệ dân thành thị giữa hai vùng này (đơn vị: %, làm tròn đến một chữ số thập phân).",
+            unit: "%",
+            ans: 38.9,
+            exp: "[Thông hiểu] Mức chênh lệch = 62,8 − 23,9 = 38,9 (%)."
+          },
+          {
+            q: "Năm 2024, số dân thành thị của nước ta là 39,0 triệu người và chiếm 38,5% tổng số dân cả nước. Tính tổng số dân của nước ta năm 2024 (đơn vị: triệu người, làm tròn kết quả đến một chữ số thập phân).",
+            unit: "triệu người",
+            ans: 101.3,
+            exp: "[Vận dụng] Tổng số dân = (39,0 ÷ 38,5) × 100 ≈ 101,2987 → làm tròn là 101,3 (triệu người)."
+          }
+        ]
+      },
+      {
+        id: "muc2",
+        num: 2,
+        sheetLabel: "Mục 2 (Ảnh hưởng đến KT – XH)",
+        mcq: [
+          {
+            q: "Năm 2024, khu vực đô thị nước ta đóng góp khoảng bao nhiêu phần trăm vào GDP cả nước?",
+            opts: [
+              "70% GDP.",
+              "38,4% GDP.",
+              "42,4% GDP.",
+              "50% GDP."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Năm 2024, khu vực đô thị đóng góp tới 70% GDP cả nước và tạo nguồn thu chủ yếu cho ngân sách nhà nước."
+          },
+          {
+            q: "Năm 2024, khu vực đô thị chiếm bao nhiêu phần trăm tổng số lao động đang làm việc của cả nước?",
+            opts: [
+              "38,4%.",
+              "70,0%.",
+              "19,7%.",
+              "62,8%."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Khu vực đô thị chỉ chiếm 38,4% số lao động đang làm việc nhưng tạo ra tới 70% GDP cả nước."
+          },
+          {
+            q: "Năm 2024, tỉ lệ lao động từ 15 tuổi trở lên đã qua đào tạo ở khu vực thành thị đạt",
+            opts: [
+              "42,4%.",
+              "19,7%.",
+              "38,5%.",
+              "70,0%."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Năm 2024, tỉ lệ lao động qua đào tạo ở thành thị đạt 42,4%, cao gấp hơn 2 lần khu vực nông thôn (19,7%)."
+          },
+          {
+            q: "Đô thị hoá thúc đẩy sự chuyển dịch cơ cấu kinh tế và lao động nước ta theo hướng nào sau đây?",
+            opts: [
+              "Từ nông nghiệp sang công nghiệp – xây dựng và dịch vụ có năng suất cao hơn.",
+              "Từ công nghiệp và dịch vụ quay trở lại sản xuất nông nghiệp truyền thống.",
+              "Giảm nhanh tỉ trọng lao động đã qua đào tạo trong các ngành dịch vụ.",
+              "Tăng mạnh tỉ trọng lao động phổ thông làm việc trong ngành lâm nghiệp."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Đô thị hoá là động lực chuyển dịch cơ cấu kinh tế và lao động từ nông nghiệp sang công nghiệp – xây dựng và dịch vụ."
+          },
+          {
+            q: "Tác động tích cực của quá trình đô thị hoá đối với cơ sở hạ tầng nước ta là",
+            opts: [
+              "tăng cường nâng cấp hạ tầng kĩ thuật và xã hội (điện, nước, giao thông, trường học, bệnh viện).",
+              "làm giảm nhu cầu đầu tư xây dựng hệ thống đường giao thông đô thị.",
+              "hạn chế khả năng tiếp cận các dịch vụ y tế, giáo dục chất lượng cao.",
+              "thu hẹp quy mô mạng lưới bưu chính viễn thông và thương mại."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Đô thị hoá thúc đẩy đầu tư, nâng cấp đồng bộ hệ thống cơ sở hạ tầng kĩ thuật và hạ tầng xã hội."
+          },
+          {
+            q: "Việc đô thị chỉ chiếm 38,4% lao động nhưng đóng góp tới 70% GDP cả nước chứng tỏ",
+            opts: [
+              "đô thị là động lực tăng trưởng kinh tế mạnh mẽ, năng suất lao động cao.",
+              "năng suất lao động ở khu vực thành thị thấp hơn khu vực nông thôn.",
+              "lao động ở đô thị chủ yếu làm việc trong ngành trồng trọt và chăn nuôi.",
+              "khu vực nông thôn không còn đóng góp gì vào nền kinh tế quốc dân."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Tỉ lệ đóng góp GDP cao gần gấp đôi tỉ lệ lao động chứng tỏ năng suất lao động ở khu vực đô thị rất cao."
+          },
+          {
+            q: "Quá trình đô thị hoá nông thôn góp phần mang lại tác động tích cực nào sau đây?",
+            opts: [
+              "Lan toả lối sống văn minh thành thị và hiện đại hoá cảnh quan nông thôn.",
+              "Làm mất hoàn toàn hoạt động sản xuất lương thực ở nông thôn.",
+              "Ngăn cản sự giao lưu kinh tế, văn hoá giữa thành thị và nông thôn.",
+              "Giảm khả năng tiêu thụ các sản phẩm nông sản hàng hoá."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Đô thị hoá lan toả lối sống văn minh, cải thiện hạ tầng và mở rộng thị trường tiêu thụ cho nông thôn."
+          },
+          {
+            q: "Phát biểu nào sau đây KHÔNG phải là ảnh hưởng tích cực của đô thị hoá ở nước ta?",
+            opts: [
+              "Gây quá tải hạ tầng kĩ thuật, ùn tắc giao thông và ô nhiễm môi trường.",
+              "Tạo nguồn thu chủ yếu cho ngân sách nhà nước.",
+              "Nâng cao chất lượng nguồn nhân lực và tỉ lệ lao động qua đào tạo.",
+              "Thu hút mạnh nguồn vốn đầu tư trong nước và nước ngoài."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Quá tải hạ tầng, ùn tắc giao thông và ô nhiễm môi trường là ảnh hưởng TIÊU CỰC của đô thị hoá tự phát."
+          },
+          {
+            q: "Khi đô thị hoá diễn ra tự phát, thiếu quy hoạch đồng bộ sẽ gây ra sức ép trực tiếp nào đối với hạ tầng đô thị?",
+            opts: [
+              "Ùn tắc giao thông, ngập úng, thiếu nhà ở, quá tải trường học và bệnh viện.",
+              "Dư thừa quá nhiều nhà ở xã hội và công viên cây xanh nội đô.",
+              "Giảm đột ngột nhu cầu sử dụng điện, nước sạch sinh hoạt.",
+              "Xóa bỏ hoàn toàn tình trạng kẹt xe vào giờ cao điểm."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Khi dân số tăng nhanh vượt khả năng đáp ứng của hạ tầng sẽ dẫn tới ùn tắc, ngập úng, thiếu nhà ở, quá tải y tế và giáo dục."
+          },
+          {
+            q: "Quá trình mở rộng không gian đô thị thiếu kiểm soát gây ra hệ quả tiêu cực nào đối với tài nguyên và môi trường?",
+            opts: [
+              "Ô nhiễm không khí, nguồn nước, tăng rác thải và thu hẹp đất nông nghiệp, cây xanh.",
+              "Mở rộng nhanh diện tích rừng tự nhiên ngay trong trung tâm thành phố.",
+              "Làm giảm hẳn lượng khí thải giao thông và tiếng ồn đô thị.",
+              "Cải thiện tự nhiên chất lượng nước ở các kênh rạch nội thành."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Đô thị hoá thiếu kiểm soát gây ô nhiễm môi trường nghiêm trọng và thu hẹp quỹ đất nông nghiệp, không gian xanh."
+          },
+          {
+            q: "Vấn đề xã hội đáng lo ngại phát sinh từ dòng di cư tự phát lớn vào các thành phố lớn là",
+            opts: [
+              "sức ép việc làm, thất nghiệp, gia tăng chênh lệch giàu nghèo và vấn đề an ninh trật tự.",
+              "thiếu hụt hoàn toàn lao động phổ thông trong mọi lĩnh vực sản xuất.",
+              "làm giảm tỉ lệ lao động có trình độ đại học ở khu vực trung tâm.",
+              "xóa bỏ hoàn toàn sự chênh lệch thu nhập giữa các tầng lớp dân cư."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Dòng lao động nhập cư lớn chưa qua đào tạo gây sức ép việc làm, nhà ở, phân hoá giàu nghèo và an ninh trật tự."
+          },
+          {
+            q: "Giải pháp quan trọng nhất để phát huy mặt tích cực và hạn chế tiêu cực của đô thị hoá ở nước ta hiện nay là",
+            opts: [
+              "quy hoạch đồng bộ hạ tầng gắn với bảo vệ môi trường, phát triển đô thị xanh và đô thị thông minh.",
+              "ngừng hoàn toàn việc mở rộng các đô thị và khu công nghiệp mới.",
+              "cấm người lao động từ nông thôn di chuyển ra các thành phố làm việc.",
+              "chỉ tập trung nguồn lực phát triển duy nhất một đô thị trên cả nước."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Gắn đô thị hoá với quy hoạch đồng bộ, bảo vệ môi trường và xây dựng đô thị xanh – thông minh là giải pháp cốt lõi để phát triển bền vững."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu sau đây và chọn Đúng hoặc Sai cho mỗi nhận định:",
+            quote: "“Năm 2024, khu vực đô thị chỉ chiếm 38,4% lao động đang làm việc nhưng đóng góp tới 70% GDP cả nước và tạo nguồn thu chủ yếu cho ngân sách. Tỉ lệ lao động từ 15 tuổi trở lên đã qua đào tạo ở khu vực thành thị đạt 42,4%, cao hơn nhiều so với khu vực nông thôn (19,7%).” (SGK Địa lí 12, Kết nối tri thức)",
+            items: [
+              { text: "Khu vực đô thị giữ vai trò là động lực tăng trưởng kinh tế chủ yếu của nước ta.", ans: true, exp: "[Nhận biết] Đúng. Đô thị đóng góp 70% GDP và tạo nguồn thu chủ yếu cho ngân sách nhà nước." },
+              { text: "Tỉ lệ lao động đang làm việc ở khu vực đô thị năm 2024 cao hơn khu vực nông thôn.", ans: false, exp: "[Nhận biết] Sai. Đô thị chiếm 38,4% lao động đang làm việc, thấp hơn khu vực nông thôn (61,6%)." },
+              { text: "Tỉ lệ lao động đã qua đào tạo ở thành thị cao gấp hơn 2 lần so với ở nông thôn.", ans: true, exp: "[Thông hiểu] Đúng. 42,4% ÷ 19,7% ≈ 2,15 lần (hơn 2 lần)." },
+              { text: "Năng suất lao động xã hội bình quân ở khu vực đô thị cao hơn rõ rệt so với khu vực nông thôn.", ans: true, exp: "[Vận dụng] Đúng. Chỉ chiếm 38,4% lao động nhưng tạo tới 70% GDP chứng tỏ năng suất lao động đô thị vượt trội." }
+            ]
+          },
+          {
+            stem: "Đọc thông tin về mặt trái của đô thị hoá tự phát và định hướng phát triển đô thị sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Nếu quá trình đô thị hoá diễn ra tự phát, quy hoạch không đồng bộ sẽ làm quá tải hạ tầng kĩ thuật và xã hội (ùn tắc giao thông, ngập úng, thiếu nhà ở, quá tải trường học, bệnh viện), tạo sức ép việc làm, an ninh trật tự, thu hẹp đất nông nghiệp và gây ô nhiễm môi trường. Vì vậy, nước ta đang hướng tới phát triển đô thị xanh, đô thị thông minh và bền vững.”",
+            items: [
+              { text: "Đô thị hoá tự phát, thiếu quy hoạch sẽ gây quá tải hạ tầng giao thông, nhà ở, trường học và bệnh viện.", ans: true, exp: "[Nhận biết] Đúng. Thông tin nêu trực tiếp trong tư liệu." },
+              { text: "Mở rộng đô thị ồ ạt không làm ảnh hưởng đến diện tích đất nông nghiệp và chất lượng môi trường.", ans: false, exp: "[Nhận biết] Sai. Mở rộng đô thị thiếu kiểm soát làm thu hẹp đất nông nghiệp và gia tăng ô nhiễm môi trường." },
+              { text: "Dòng lao động nhập cư lớn chưa qua đào tạo vào các đô thị lớn dễ tạo áp lực về việc làm và an ninh trật tự.", ans: true, exp: "[Thông hiểu] Đúng. Đây là thách thức xã hội thường gặp khi tốc độ tăng dân số cơ học quá nhanh." },
+              { text: "Xây dựng đô thị xanh, đô thị thông minh kết hợp quy hoạch đồng bộ là giải pháp then chốt để đô thị hoá bền vững.", ans: true, exp: "[Vận dụng] Đúng. Mô hình này vừa giữ được động lực tăng trưởng kinh tế vừa bảo vệ môi trường và chất lượng sống." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Năm 2024, tỉ lệ lao động từ 15 tuổi trở lên đã qua đào tạo ở khu vực thành thị là 42,4% và ở khu vực nông thôn là 19,7%. Cho biết tỉ lệ lao động qua đào tạo ở thành thị cao hơn nông thôn bao nhiêu phần trăm (làm tròn đến một chữ số thập phân).",
+            unit: "%",
+            ans: 22.7,
+            exp: "[Thông hiểu] Mức cao hơn = 42,4 − 19,7 = 22,7 (%)."
+          },
+          {
+            q: "Năm 2024, tỉ lệ lao động đã qua đào tạo ở thành thị là 42,4% và ở nông thôn là 19,7%. Hỏi tỉ lệ lao động qua đào tạo ở thành thị gấp bao nhiêu lần ở nông thôn (làm tròn kết quả đến một chữ số thập phân).",
+            unit: "lần",
+            ans: 2.2,
+            exp: "[Thông hiểu] 42,4 ÷ 19,7 ≈ 2,152 → làm tròn đến một chữ số thập phân là 2,2 (lần)."
+          },
+          {
+            q: "Năm 2024, khu vực đô thị chiếm 38,4% tổng số lao động đang làm việc của cả nước. Hãy tính tỉ lệ lao động đang làm việc ở khu vực nông thôn nước ta năm 2024 (đơn vị: %, làm tròn đến một chữ số thập phân).",
+            unit: "%",
+            ans: 61.6,
+            exp: "[Vận dụng] Tỉ lệ lao động ở nông thôn = 100 − 38,4 = 61,6 (%)."
+          }
+        ]
+      }
+    ];
+
+    const sectionState = {};
+    let examState = null;
+    let examTimerInterval = null;
+    let examRemainingSeconds = 50 * 60;
+
+    // ---------- THÔNG BÁO NỔI (TOAST) ----------
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toastBox");
+      el.textContent = msg;
+      el.className = "toast-box show" + (isError ? " error" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.className = "toast-box";
+      }, 3400);
+    }
+
+    // ---------- TIỆN ÍCH CỠ CHỮ ----------
+    let fontScale = 1;
+    try {
+      fontScale = parseFloat(localStorage.getItem("diali12_font_scale") || "1");
+    } catch (e) {}
+
+    function applyFont() {
+      fontScale = Math.min(1.4, Math.max(0.85, Math.round(fontScale * 10) / 10));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+      try {
+        localStorage.setItem("diali12_font_scale", fontScale);
+      } catch (e) {}
+    }
+    function changeFont(delta) {
+      fontScale += delta;
+      applyFont();
+    }
+    function resetFont() {
+      fontScale = 1;
+      applyFont();
+    }
+
+    // ---------- PHÓNG TO SƠ ĐỒ SVG ----------
+    let currentZoom = 1;
+    function openZoom(svgId, title) {
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl) return;
+      document.getElementById("zoomTitle").textContent = title;
+      const container = document.getElementById("zoomContainer");
+      container.innerHTML = "";
+      const clone = svgEl.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.removeAttribute("onclick");
+      clone.style.cursor = "default";
+      container.appendChild(clone);
+      currentZoom = 1;
+      container.style.transform = "scale(1)";
+      document.getElementById("zoomModal").classList.add("open");
+    }
+    function zoomDiagram(delta) {
+      if (delta === 0) currentZoom = 1;
+      else currentZoom = Math.min(2.2, Math.max(0.6, Math.round((currentZoom + delta) * 10) / 10));
+      document.getElementById("zoomContainer").style.transform = `scale(${currentZoom})`;
+    }
+    function closeZoom() {
+      document.getElementById("zoomModal").classList.remove("open");
+    }
+
+    // ---------- LƯU THÔNG TIN HỌC SINH (localStorage) ----------
+    function loadStudentInfo() {
+      let savedName = "";
+      let savedClass = "";
+      try {
+        savedName = localStorage.getItem("diali12_student_name") || localStorage.getItem("studentName") || "";
+        savedClass = localStorage.getItem("diali12_student_class") || localStorage.getItem("studentClass") || "";
+      } catch (e) {}
+      document.getElementById("studentName").value = savedName;
+      document.getElementById("studentClass").value = savedClass;
+      if (savedName && savedClass) {
+        document.getElementById("saveStatus").textContent = `✅ Đã tự động điền thông tin: ${savedName} – Lớp ${savedClass}`;
+      }
+      refreshProgressUI();
+    }
+
+    function saveStudentInfo(showFeedback) {
+      const name = document.getElementById("studentName").value.trim();
+      const cls = document.getElementById("studentClass").value.trim();
+      if (!name || !cls) {
+        if (showFeedback) {
+          document.getElementById("saveStatus").style.color = "#dc2626";
+          document.getElementById("saveStatus").textContent = "⚠️ Vui lòng nhập đầy đủ Họ tên và Lớp!";
+          showToast("Vui lòng nhập đầy đủ Họ tên và Lớp!", true);
+        }
+        return false;
+      }
+      try {
+        localStorage.setItem("diali12_student_name", name);
+        localStorage.setItem("diali12_student_class", cls);
+        localStorage.setItem("studentName", name);
+        localStorage.setItem("studentClass", cls);
+      } catch (e) {}
+      if (showFeedback) {
+        document.getElementById("saveStatus").style.color = "#15803d";
+        document.getElementById("saveStatus").textContent = `✅ Đã lưu: ${name} – Lớp ${cls}`;
+        showToast("Đã lưu thông tin học sinh!");
+      }
+      return true;
+    }
+
+    function refreshProgressUI() {
+      try {
+        QUIZ_DATA.forEach(sec => {
+          const saved = localStorage.getItem(`diali12_bai9_score_${sec.id}`);
+          const progEl = document.getElementById(`prog-${sec.id}`);
+          const scoreEl = document.getElementById(`score-${sec.id}`);
+          if (saved !== null) {
+            progEl.classList.add("done");
+            scoreEl.textContent = `${saved} / 10 đ`;
+          }
+        });
+        const savedExam = localStorage.getItem("diali12_bai9_score_exam");
+        if (savedExam !== null) {
+          document.getElementById("prog-exam").classList.add("done");
+          document.getElementById("score-exam").textContent = `${savedExam} / 10 đ`;
+        }
+      } catch (e) {}
+    }
+
+    // ---------- TIỆN ÍCH XÁO TRỘN & SỐ THẬP PHÂN ----------
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function cloneAndShuffleMcq(item) {
+      const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      return { q: item.q, opts: shuffleArray(indexed), exp: item.exp };
+    }
+
+    function cloneTf(item) {
+      return {
+        stem: item.stem,
+        quote: item.quote,
+        items: item.items.map(it => ({ ...it }))
+      };
+    }
+
+    function parseVNNumber(str) {
+      if (!str) return NaN;
+      const cleaned = str.trim().replace(/\s+/g, "").replace(",", ".");
+      if (!/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+      return parseFloat(cleaned);
+    }
+
+    // ---------- A. LUYỆN TẬP TỪNG MỤC (9 TN = 4,5đ + 2 Đ/S = 4,0đ + 3 TLN = 1,5đ) ----------
+    function prepareSectionState(sec, shuffleQuestions) {
+      let mcqSource = shuffleQuestions ? shuffleArray(sec.mcq) : sec.mcq.slice();
+      let mcqList = mcqSource.slice(0, 9).map(cloneAndShuffleMcq);
+
+      let tfList = sec.tf.map(cloneTf);
+      if (shuffleQuestions) tfList = shuffleArray(tfList);
+
+      let saList = sec.sa.map(item => ({ ...item }));
+      if (shuffleQuestions) saList = shuffleArray(saList);
+
+      sectionState[sec.id] = {
+        meta: sec,
+        mcq: mcqList,
+        tf: tfList,
+        sa: saList,
+        submitted: false
+      };
+    }
+
+    function renderSectionQuiz(secId) {
+      const st = sectionState[secId];
+      const container = document.getElementById(`quiz-${secId}`);
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider">
+          <span>PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (9 câu – 0,5 điểm/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      st.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="${secId}-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="${secId}_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="${secId}-mcq-exp-${idx}">
+              <strong>Giải thích:</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN II. Trắc nghiệm Đúng / Sai (2 câu – 1 ý: 0,2đ; 2 ý: 0,5đ; 3 ý: 1,0đ; 4 ý: 2,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      st.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            ${item.quote ? `<div class="quote-box">${item.quote}</div>` : ""}
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="${secId}-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice">
+                      <input type="radio" name="${secId}_tf_${idx}_${si}" value="true" /> Đúng
+                    </label>
+                    <label class="tf-choice">
+                      <input type="radio" name="${secId}_tf_${idx}_${si}" value="false" /> Sai
+                    </label>
+                  </div>
+                </div>
+                <div class="explain-box" id="${secId}-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN III. Trắc nghiệm trả lời ngắn (3 câu – 0,5 điểm/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập giá trị số (dùng dấu phẩy <strong>,</strong> hoặc dấu chấm <strong>.</strong> đều được chấm đúng), không ghi đơn vị.</div>
+      `;
+
+      st.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="${secId}-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="${secId}-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-primary" id="${secId}-btn-submit" onclick="submitSection('${secId}')">✅ Nộp bài Mục ${st.meta.num}</button>
+          <button type="button" class="btn-secondary" onclick="retrySection('${secId}')">🔄 Làm lại &amp; Trộn đề Mục ${st.meta.num}</button>
+        </div>
+        <div class="result-box" id="${secId}-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitSection(secId) {
+      const st = sectionState[secId];
+      if (!saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi nộp bài nhé!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      const studentName = document.getElementById("studentName").value.trim();
+      const studentClass = document.getElementById("studentClass").value.trim();
+
+      // Phần I: 9 câu * 0.5 = 4.5đ
+      let mcqRight = 0;
+      st.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="${secId}_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`${secId}-mcq-${idx}`);
+        const expEl = document.getElementById(`${secId}-mcq-exp-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+
+        document.querySelectorAll(`input[name="${secId}_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`${secId}-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) {
+            document.getElementById(`${secId}-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+          }
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.5 * 100) / 100;
+
+      // Phần II: 2 câu * max 2.0đ = 4.0đ (0, 0.2, 0.5, 1.0, 2.0)
+      const tfScaleSection = [0, 0.2, 0.5, 1.0, 2.0];
+      let scoreP2 = 0;
+      let tfSubRightTotal = 0;
+      st.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="${secId}_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`${secId}-tf-${idx}-sub-${si}`);
+          const expEl = document.getElementById(`${secId}-tf-exp-${idx}-${si}`);
+
+          document.querySelectorAll(`input[name="${secId}_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRightTotal++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          expEl.classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleSection[subRight]) * 100) / 100;
+
+        const card = document.getElementById(`${secId}-tf-${idx}`);
+        if (subRight === 4) card.classList.add("correct");
+        else if (subRight === 0) card.classList.add("wrong");
+        else card.classList.add("partial");
+      });
+
+      // Phần III: 3 câu * 0.5 = 1.5đ
+      let saRight = 0;
+      st.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`${secId}-sa-inp-${idx}`);
+        const card = document.getElementById(`${secId}-sa-${idx}`);
+        const expEl = document.getElementById(`${secId}-sa-exp-${idx}`);
+        inp.disabled = true;
+
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.011) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.5 * 100) / 100;
+
+      const totalScore = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+      st.submitted = true;
+      document.getElementById(`${secId}-btn-submit`).disabled = true;
+
+      try {
+        localStorage.setItem(`diali12_bai9_score_${secId}`, totalScore.toFixed(2).replace(/\.00$/, ""));
+      } catch (e) {}
+      refreshProgressUI();
+
+      let feedback = "Em hãy đọc lại phần tóm tắt lý thuyết và bấm 'Làm lại & Trộn đề' để củng cố kiến thức nhé!";
+      if (totalScore >= 8.5) feedback = "Xuất sắc! Em đã nắm rất vững kiến thức mục này theo chuẩn đề thi tốt nghiệp!";
+      else if (totalScore >= 6.5) feedback = "Khá tốt! Em xem kĩ phần giải thích các câu sai để đạt điểm tuyệt đối nhé.";
+      else if (totalScore >= 5) feedback = "Đạt yêu cầu! Em ôn lại các từ khóa, công thức và thử làm lại lần nữa nhé.";
+
+      const resBox = document.getElementById(`${secId}-result`);
+      resBox.innerHTML = `
+        <div class="result-score-big">🎯 Điểm Mục ${st.meta.num}: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div>${feedback}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/9 câu (${scoreP1.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRightTotal}/8 ý (${scoreP2.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/3 câu (${scoreP3.toFixed(2)} đ)</span>
+        </div>
+        <div class="sync-msg" id="${secId}-sync">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      sendScoreToSheet({
+        sheetName: SHEET_NAME,
+        hoTen: studentName,
+        name: studentName,
+        lop: studentClass,
+        className: studentClass,
+        baiHoc: LESSON_NAME,
+        lesson: SHEET_NAME,
+        muc: st.meta.sheetLabel,
+        section: st.meta.sheetLabel,
+        diemP1: scoreP1.toFixed(2),
+        diemP2: scoreP2.toFixed(2),
+        diemP3: scoreP3.toFixed(2),
+        diem: totalScore.toFixed(2),
+        score: totalScore.toFixed(2),
+        tongDiem: totalScore.toFixed(2),
+        chiTiet: `PI: ${mcqRight}/9 (${scoreP1.toFixed(2)}đ) | PII: ${tfSubRightTotal}/8 ý (${scoreP2.toFixed(2)}đ) | PIII: ${saRight}/3 (${scoreP3.toFixed(2)}đ)`,
+        thoiGian: new Date().toLocaleString("vi-VN")
+      }, `${secId}-sync`);
+    }
+
+    function retrySection(secId) {
+      const sec = QUIZ_DATA.find(s => s.id === secId);
+      if (!sec) return;
+      prepareSectionState(sec, true);
+      renderSectionQuiz(secId);
+      document.getElementById(`quiz-${secId}`).scrollIntoView({ behavior: "smooth" });
+      showToast(`Đã trộn lại đề Mục ${sec.num}!`);
+    }
+
+    // ---------- B. BÀI KIỂM TRA CHUNG CUỐI BÀI (50 PHÚT • 18 TN + 4 Đ/S + 6 TLN) ----------
+    function updateExamTimerUI() {
+      const mins = String(Math.floor(examRemainingSeconds / 60)).padStart(2, "0");
+      const secs = String(examRemainingSeconds % 60).padStart(2, "0");
+      const text = `⏱️ ${mins}:${secs}`;
+      const badge = document.getElementById("examTimerBadge");
+      const floatEl = document.getElementById("floatingTimer");
+      if (badge) {
+        badge.textContent = text;
+        badge.classList.toggle("urgent", examRemainingSeconds <= 300);
+      }
+      if (floatEl) {
+        floatEl.textContent = text;
+        floatEl.classList.toggle("urgent", examRemainingSeconds <= 300);
+      }
+    }
+
+    function startCountdown() {
+      clearInterval(examTimerInterval);
+      examRemainingSeconds = 50 * 60;
+      document.getElementById("floatingTimer").classList.add("show");
+      updateExamTimerUI();
+      examTimerInterval = setInterval(() => {
+        examRemainingSeconds--;
+        updateExamTimerUI();
+        if (examRemainingSeconds <= 0) {
+          clearInterval(examTimerInterval);
+          showToast("⏰ Đã hết 50 phút! Hệ thống tự động nộp bài Kiểm tra chung.", true);
+          if (examState && !examState.submitted) {
+            submitExam(true);
+          }
+        }
+      }, 1000);
+    }
+
+    function prepareExamState() {
+      // Rút ngẫu nhiên 9 câu TN từ mỗi mục × 2 mục = 18 câu TN
+      let pickedMcq = [];
+      QUIZ_DATA.forEach(sec => {
+        const shuffled = shuffleArray(sec.mcq);
+        pickedMcq = pickedMcq.concat(shuffled.slice(0, 9).map(cloneAndShuffleMcq));
+      });
+      pickedMcq = shuffleArray(pickedMcq);
+
+      // Lấy 2 câu Đúng/Sai từ mỗi mục × 2 mục = 4 câu Đ/S
+      let pickedTf = [];
+      QUIZ_DATA.forEach(sec => {
+        sec.tf.forEach(tfItem => pickedTf.push(cloneTf(tfItem)));
+      });
+      pickedTf = shuffleArray(pickedTf);
+
+      // Lấy 3 câu Trả lời ngắn từ mỗi mục × 2 mục = 6 câu TLN
+      let pickedSa = [];
+      QUIZ_DATA.forEach(sec => {
+        sec.sa.forEach(saItem => pickedSa.push({ ...saItem }));
+      });
+      pickedSa = shuffleArray(pickedSa);
+
+      examState = {
+        mcq: pickedMcq,
+        tf: pickedTf,
+        sa: pickedSa,
+        submitted: false
+      };
+    }
+
+    function startExam() {
+      if (!saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi bắt đầu!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+      prepareExamState();
+      document.getElementById("examStartScreen").classList.add("hidden");
+      const container = document.getElementById("quiz-exam");
+      container.classList.remove("hidden");
+      renderExamQuiz();
+      startCountdown();
+      showToast("Đã bắt đầu tính giờ 50 phút cho Bài kiểm tra chung!");
+    }
+
+    function renderExamQuiz() {
+      const container = document.getElementById("quiz-exam");
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider navy">
+          <span>PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (18 câu – 0,25 điểm/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      examState.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="exam-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="exam_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="exam-mcq-exp-${idx}">
+              <strong>Giải thích:</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN II. Trắc nghiệm Đúng / Sai (4 câu – 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      examState.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            ${item.quote ? `<div class="quote-box">${item.quote}</div>` : ""}
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="exam-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice">
+                      <input type="radio" name="exam_tf_${idx}_${si}" value="true" /> Đúng
+                    </label>
+                    <label class="tf-choice">
+                      <input type="radio" name="exam_tf_${idx}_${si}" value="false" /> Sai
+                    </label>
+                  </div>
+                </div>
+                <div class="explain-box" id="exam-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN III. Trắc nghiệm trả lời ngắn (6 câu – 0,25 điểm/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập giá trị số (dùng dấu phẩy <strong>,</strong> hoặc dấu chấm <strong>.</strong> đều được chấm đúng), không ghi đơn vị.</div>
+      `;
+
+      examState.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="exam-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="exam-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-navy" id="exam-btn-submit" onclick="submitExam(false)">✅ Nộp bài Kiểm tra chung</button>
+          <button type="button" class="btn-secondary" onclick="retryExam()">🔄 Làm lại &amp; Tạo đề mới</button>
+        </div>
+        <div class="result-box" id="exam-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitExam(isAuto) {
+      if (!isAuto && !saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi nộp bài nhé!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      clearInterval(examTimerInterval);
+      document.getElementById("floatingTimer").classList.remove("show");
+
+      const studentName = document.getElementById("studentName").value.trim() || "Chưa nhập tên";
+      const studentClass = document.getElementById("studentClass").value.trim() || "Chưa nhập lớp";
+
+      // Phần I: 18 câu * 0.25 = 4.5đ
+      let mcqRight = 0;
+      examState.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="exam_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`exam-mcq-${idx}`);
+        const expEl = document.getElementById(`exam-mcq-exp-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+
+        document.querySelectorAll(`input[name="exam_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`exam-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) {
+            document.getElementById(`exam-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+          }
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.25 * 100) / 100;
+
+      // Phần II: 4 câu * max 1.0đ = 4.0đ (chuẩn Bộ GD&ĐT: 0 - 0.1 - 0.25 - 0.5 - 1.0)
+      const tfScaleExam = [0, 0.1, 0.25, 0.5, 1.0];
+      let scoreP2 = 0;
+      let tfSubRightTotal = 0;
+      examState.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="exam_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`exam-tf-${idx}-sub-${si}`);
+          const expEl = document.getElementById(`exam-tf-exp-${idx}-${si}`);
+
+          document.querySelectorAll(`input[name="exam_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRightTotal++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          expEl.classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleExam[subRight]) * 100) / 100;
+
+        const card = document.getElementById(`exam-tf-${idx}`);
+        if (subRight === 4) card.classList.add("correct");
+        else if (subRight === 0) card.classList.add("wrong");
+        else card.classList.add("partial");
+      });
+
+      // Phần III: 6 câu * 0.25 = 1.5đ
+      let saRight = 0;
+      examState.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`exam-sa-inp-${idx}`);
+        const card = document.getElementById(`exam-sa-${idx}`);
+        const expEl = document.getElementById(`exam-sa-exp-${idx}`);
+        inp.disabled = true;
+
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.011) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.25 * 100) / 100;
+
+      const totalScore = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+      examState.submitted = true;
+      document.getElementById("exam-btn-submit").disabled = true;
+
+      const scoreText = totalScore.toFixed(2).replace(/\.00$/, "");
+      try {
+        localStorage.setItem("diali12_bai9_score_exam", scoreText);
+        // Đồng bộ điểm cao nhất cho trang chủ index.html
+        const prevHome = parseFloat((localStorage.getItem("diali12_score_bai9") || "").replace(",", "."));
+        if (isNaN(prevHome) || totalScore > prevHome) {
+          localStorage.setItem("diali12_score_bai9", scoreText.replace(".", ","));
+        }
+      } catch (e) {}
+      refreshProgressUI();
+
+      const elapsed = 50 * 60 - examRemainingSeconds;
+      const eMin = String(Math.floor(elapsed / 60)).padStart(2, "0");
+      const eSec = String(elapsed % 60).padStart(2, "0");
+
+      let feedback = "Em hãy xem kĩ phần giải thích từng câu và bấm 'Làm lại & Tạo đề mới' để rèn luyện thêm nhé!";
+      if (totalScore >= 8.5) feedback = "Xuất sắc! Em đã hoàn toàn làm chủ kiến thức Bài 9 theo chuẩn đề thi tốt nghiệp THPT!";
+      else if (totalScore >= 6.5) feedback = "Khá tốt! Em xem lại các câu vận dụng, Đúng/Sai và công thức tính để nâng điểm lên mức giỏi nhé.";
+      else if (totalScore >= 5) feedback = "Đạt yêu cầu! Em ôn lại các sơ đồ tư duy và công thức rồi thử làm đề mới nhé.";
+
+      const resBox = document.getElementById("exam-result");
+      resBox.innerHTML = `
+        <div class="result-score-big" style="color: #0f294a;">🏆 Điểm Kiểm tra chung Bài 9: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div>${feedback}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/18 câu (${scoreP1.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRightTotal}/16 ý (${scoreP2.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/6 câu (${scoreP3.toFixed(2)} đ)</span>
+          <span class="result-pill">Thời gian: ${eMin}:${eSec}</span>
+        </div>
+        <div class="sync-msg" id="exam-sync">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      sendScoreToSheet({
+        sheetName: SHEET_NAME,
+        hoTen: studentName,
+        name: studentName,
+        lop: studentClass,
+        className: studentClass,
+        baiHoc: LESSON_NAME,
+        lesson: SHEET_NAME,
+        muc: "Kiểm tra chung (18 TN + 4 Đ/S + 6 TLN)",
+        section: "Kiểm tra chung (18 TN + 4 Đ/S + 6 TLN)",
+        diemP1: scoreP1.toFixed(2),
+        diemP2: scoreP2.toFixed(2),
+        diemP3: scoreP3.toFixed(2),
+        diem: totalScore.toFixed(2),
+        score: totalScore.toFixed(2),
+        tongDiem: totalScore.toFixed(2),
+        chiTiet: `PI: ${mcqRight}/18 (${scoreP1.toFixed(2)}đ) | PII: ${tfSubRightTotal}/16 ý (${scoreP2.toFixed(2)}đ) | PIII: ${saRight}/6 (${scoreP3.toFixed(2)}đ)`,
+        thoiGian: new Date().toLocaleString("vi-VN")
+      }, "exam-sync");
+    }
+
+    function retryExam() {
+      prepareExamState();
+      renderExamQuiz();
+      startCountdown();
+      document.getElementById("kiemtrachung").scrollIntoView({ behavior: "smooth" });
+      showToast("Đã tạo bộ đề Kiểm tra chung mới (50 phút)!");
+    }
+
+    // ---------- GỬI ĐIỂM GOOGLE APPS SCRIPT ----------
+    function sendScoreToSheet(payload, statusElId) {
+      const statusEl = document.getElementById(statusElId);
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        if (statusEl) {
+          statusEl.style.color = "#15803d";
+          statusEl.textContent = "✅ Đã gửi kết quả thành công lên hệ thống theo dõi!";
+        }
+      })
+      .catch(() => {
+        if (statusEl) {
+          statusEl.style.color = "#d97706";
+          statusEl.textContent = "⚠️ Chưa gửi được trực tuyến (kiểm tra mạng), nhưng điểm đã được lưu trên máy của em.";
+        }
+      });
+    }
+
+    // ---------- KHỞI TẠO TRANG ----------
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFont();
+      loadStudentInfo();
+      QUIZ_DATA.forEach(sec => {
+        prepareSectionState(sec, false);
+        renderSectionQuiz(sec.id);
+      });
+    });
+  </script>
+</body>
+</html>
