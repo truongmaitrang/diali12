@@ -1,0 +1,2580 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Bài 5: Vấn đề sử dụng hợp lí tài nguyên thiên nhiên và bảo vệ môi trường – Địa lí 12</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #f0fdfa;
+      --accent: #d97706;
+      --accent-dark: #b45309;
+      --accent-soft: #fffbeb;
+      --blue: #0284c7;
+      --blue-dark: #0369a1;
+      --blue-soft: #f0f9ff;
+      --navy: #0f294a;
+      --green: #15803d;
+      --green-dark: #166534;
+      --green-soft: #f0fdf4;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY TOPBAR)
+    ========================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-nav:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-nav.home {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-nav.home:hover {
+      background: var(--primary-dark);
+      color: #fff;
+    }
+
+    .btn-nav.exam-nav {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .btn-nav.exam-nav:hover {
+      background: var(--blue-dark);
+      color: #fff;
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-font {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f3f4f6;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-font:hover {
+      background: #e5e7eb;
+    }
+
+    /* =========================================================
+       THÔNG BÁO NỔI (TOAST) - THAY THẾ ALERT
+    ========================================================== */
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1200;
+      max-width: 92%;
+      width: 400px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      color: #ffffff;
+      background: #15803d;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      display: none;
+    }
+
+    .toast-box.show {
+      display: block;
+    }
+
+    .toast-box.error {
+      background: #b91c1c;
+    }
+
+    /* =========================================================
+       CONTAINER & HERO BANNER
+    ========================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #115e59 0%, #0f766e 55%, #0284c7 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.24);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 1.38rem;
+      line-height: 1.38;
+    }
+
+    /* =========================================================
+       CARD & FORM HỌC SINH
+    ========================================================== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    @media (max-width: 640px) {
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.18rem;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-navy:hover {
+      background: var(--blue-dark);
+    }
+
+    .btn-navy:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-soft);
+    }
+
+    .save-status {
+      font-size: 0.86rem;
+      color: var(--green);
+      margin-top: 8px;
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+
+    /* Lưới tiến độ 3 ô (2 mục + Kiểm tra chung) */
+    .progress-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .progress-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .prog-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f9fafb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .prog-item.exam-prog {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      grid-column: 1 / -1;
+    }
+
+    .prog-item.done {
+      background: var(--green-soft);
+      border-color: #86efac;
+    }
+
+    .prog-score {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.92rem;
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+
+    .prog-item.exam-prog .prog-score {
+      color: var(--blue-dark);
+    }
+
+    .prog-item.done .prog-score {
+      color: var(--green);
+    }
+
+    /* =========================================================
+       CÁC MỤC NỘI DUNG CHÍNH
+    ========================================================== */
+    .section-wrap {
+      scroll-margin-top: 68px;
+      margin-bottom: 28px;
+    }
+
+    .section-banner {
+      background: linear-gradient(90deg, #0f766e, #0d9488);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 14px 14px 0 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-banner.blue {
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+    }
+
+    .section-banner.exam {
+      background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 55%, #0f766e 100%);
+    }
+
+    .section-body {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      padding: 18px 16px;
+    }
+
+    /* Đồng hồ đếm ngược cố định góc phải khi đang thi */
+    .floating-timer {
+      position: fixed;
+      top: 62px;
+      right: 14px;
+      z-index: 150;
+      background: var(--navy);
+      color: #fef08a;
+      border: 2px solid #f59e0b;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.28);
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .floating-timer.show {
+      display: inline-flex;
+    }
+
+    .floating-timer.urgent {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    .timer-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #fef08a;
+      white-space: nowrap;
+    }
+
+    .timer-badge.urgent {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    /* Hộp lý thuyết, tư liệu, từ khóa */
+    .theory-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .theory-box h3 {
+      margin: 0 0 8px;
+      color: var(--primary-dark);
+      font-size: 1.04rem;
+    }
+
+    .theory-list {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+
+    .theory-list li {
+      margin-bottom: 7px;
+    }
+
+    .quote-box {
+      background: var(--blue-soft);
+      border-left: 4px solid var(--blue);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-style: italic;
+      color: #0c4a6e;
+    }
+
+    .keyword-box {
+      background: #fffbeb;
+      border: 1px dashed #f59e0b;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 12px 0 0;
+      font-size: 0.94rem;
+    }
+
+    .keyword-box strong {
+      color: var(--accent-dark);
+    }
+
+    .exam-intro {
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-left: 5px solid var(--navy);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .exam-start-box {
+      text-align: center;
+      padding: 24px 16px;
+      border: 2px dashed #93c5fd;
+      border-radius: 14px;
+      background: #f8fafc;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================
+       SƠ ĐỒ SVG & BẢNG CUỘN NGANG
+    ========================================================== */
+    .diagram-box {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      max-width: 820px;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .btn-zoom {
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-zoom:hover {
+      background: #e0f2fe;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.93rem;
+    }
+
+    th {
+      background: #f0fdfa;
+      color: var(--primary-dark);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid #99f6e4;
+      border-right: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th.num-col, td.num-col {
+      text-align: center;
+    }
+
+    th:last-child, td:last-child {
+      border-right: none;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* =========================================================
+       GIAO DIỆN BÀI TẬP LUYỆN TẬP
+    ========================================================== */
+    .quiz-divider {
+      margin: 22px 0 14px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.95rem;
+    }
+
+    .quiz-divider.navy {
+      border-left-color: var(--navy);
+    }
+
+    .quiz-divider .pts-tag {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .quiz-divider.navy .pts-tag {
+      background: var(--navy);
+    }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .q-card.correct { border-color: #22c55e; background: #f0fdf4; }
+    .q-card.wrong { border-color: #ef4444; background: #fef2f2; }
+    .q-card.partial { border-color: #f59e0b; background: #fffbeb; }
+
+    .q-text {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #111827;
+    }
+
+    .q-num {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .opt-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .opt-label:hover {
+      border-color: #5eead4;
+      background: #f0fdfa;
+    }
+
+    .opt-label input[type="radio"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .opt-label.opt-correct {
+      border-color: #16a34a !important;
+      background: #dcfce7 !important;
+      font-weight: 600;
+    }
+
+    .opt-label.opt-wrong {
+      border-color: #dc2626 !important;
+      background: #fee2e2 !important;
+    }
+
+    /* Đúng / Sai */
+    .tf-item {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tf-text { flex: 1 1 250px; }
+    .tf-btns { display: flex; gap: 8px; flex-shrink: 0; }
+
+    .tf-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: #f9fafb;
+    }
+
+    .tf-choice input {
+      accent-color: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .tf-item.tf-right { border-color: #22c55e; background: #dcfce7; }
+    .tf-item.tf-wrong { border-color: #ef4444; background: #fee2e2; }
+
+    /* Trả lời ngắn (Phần III Địa lí) */
+    .sa-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .sa-input {
+      width: 190px;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .sa-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .sa-input.sa-right { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .sa-input.sa-wrong { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+
+    .sa-unit { font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+
+    .sa-hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .explain-box {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--blue);
+      font-size: 0.9rem;
+      color: #1e293b;
+    }
+
+    .explain-box.show { display: block; }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+      border: 2px solid #93c5fd;
+    }
+
+    .result-box.show { display: block; }
+
+    .result-score-big {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .result-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 8px 0;
+      font-size: 0.92rem;
+    }
+
+    .result-pill {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .sync-msg {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--blue-dark);
+    }
+
+    /* =========================================================
+       MODAL PHÓNG TO SƠ ĐỒ SVG
+    ========================================================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.85);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1000px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-body {
+      overflow: auto;
+      padding: 16px;
+      text-align: center;
+      background: #f8fafc;
+      flex: 1;
+    }
+
+    #zoomContainer {
+      display: inline-block;
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    #zoomContainer svg {
+      width: 820px;
+      max-width: none;
+      height: auto;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- THANH ĐIỀU HƯỚNG CỐ ĐỊNH -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-group">
+        <a href="index.html" class="btn-nav home">← Trang chủ</a>
+        <a href="#muc1" class="btn-nav">Mục 1</a>
+        <a href="#muc2" class="btn-nav">Mục 2</a>
+        <a href="#tongket" class="btn-nav">Bảng tổng kết</a>
+        <a href="#kiemtrachung" class="btn-nav exam-nav">📝 Kiểm tra chung</a>
+      </div>
+      <div class="font-controls" aria-label="Điều chỉnh cỡ chữ">
+        <button type="button" class="btn-font" onclick="changeFont(-0.1)" title="Giảm cỡ chữ">A-</button>
+        <button type="button" class="btn-font" onclick="resetFont()" title="Cỡ chữ mặc định">A</button>
+        <button type="button" class="btn-font" onclick="changeFont(0.1)" title="Tăng cỡ chữ">A+</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ĐỒNG HỒ ĐẾM NGƯỢC CỐ ĐỊNH KHI LÀM BÀI KIỂM TRA CHUNG -->
+  <div id="floatingTimer" class="floating-timer" aria-live="off">⏱️ 50:00</div>
+
+  <!-- THÔNG BÁO NỔI (THAY THẾ ALERT) -->
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <main class="container">
+    <!-- BANNER TIÊU ĐỀ (KHÔNG CÓ THẺ <p> MÔ TẢ) -->
+    <header class="hero">
+      <div class="hero-badge">ĐỊA LÍ 12 • KẾT NỐI TRI THỨC • PHẦN 1: ĐỊA LÍ TỰ NHIÊN</div>
+      <h1 style="margin: 0;">BÀI 5: VẤN ĐỀ SỬ DỤNG HỢP LÍ TÀI NGUYÊN THIÊN NHIÊN VÀ BẢO VỆ MÔI TRƯỜNG</h1>
+    </header>
+
+    <!-- THÔNG TIN HỌC SINH & TIẾN ĐỘ 3 Ô -->
+    <section class="card" id="studentCard" style="scroll-margin-top: 72px;">
+      <h2 class="card-title">👤 Thông tin học sinh &amp; Tiến độ làm bài</h2>
+      <div class="student-grid">
+        <div class="field">
+          <label for="studentName">Họ và tên học sinh (*)</label>
+          <input type="text" id="studentName" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="studentClass">Lớp (*)</label>
+          <input type="text" id="studentClass" placeholder="Ví dụ: 12A1" />
+        </div>
+        <button type="button" class="btn-primary" onclick="saveStudentInfo(true)">Lưu thông tin</button>
+      </div>
+      <div id="saveStatus" class="save-status"></div>
+
+      <div class="progress-grid">
+        <a href="#muc1" class="prog-item" id="prog-muc1">
+          <span><strong>Mục 1:</strong> Sử dụng hợp lí TNTN</span>
+          <span class="prog-score" id="score-muc1">Chưa làm</span>
+        </a>
+        <a href="#muc2" class="prog-item" id="prog-muc2">
+          <span><strong>Mục 2:</strong> Bảo vệ môi trường</span>
+          <span class="prog-score" id="score-muc2">Chưa làm</span>
+        </a>
+        <a href="#kiemtrachung" class="prog-item exam-prog" id="prog-exam">
+          <span><strong>📝 Kiểm tra chung cuối bài (18 TN + 4 Đ/S + 6 TLN • 50 phút)</strong></span>
+          <span class="prog-score" id="score-exam">Chưa làm</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SƠ ĐỒ TỔNG QUAN TOÀN BÀI (SVG #1) -->
+    <section class="card">
+      <h2 class="card-title">🗺️ Nhìn nhanh toàn bài: 2 nội dung trọng tâm Bài 5 (SGK trang 28 – 32)</h2>
+      <div class="diagram-box">
+        <svg id="svg-overview" viewBox="0 0 820 270" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan Bài 5: Sử dụng hợp lí tài nguyên thiên nhiên và bảo vệ môi trường')">
+          <rect x="0" y="0" width="820" height="270" rx="12" fill="#f0fdfa"/>
+          <rect x="115" y="14" width="590" height="44" rx="10" fill="#0f766e"/>
+          <text x="410" y="41" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">BÀI 5: SỬ DỤNG HỢP LÍ TÀI NGUYÊN THIÊN NHIÊN &amp; BẢO VỆ MÔI TRƯỜNG</text>
+
+          <line x1="295" y1="58" x2="210" y2="90" stroke="#0f766e" stroke-width="2.5"/>
+          <line x1="525" y1="58" x2="610" y2="90" stroke="#0284c7" stroke-width="2.5"/>
+
+          <!-- Nhánh trái: Mục 1 -->
+          <rect x="18" y="90" width="382" height="164" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+          <text x="209" y="114" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#115e59">1. SỬ DỤNG HỢP LÍ 3 NHÓM TÀI NGUYÊN</text>
+          <text x="32" y="140" font-size="11.8" fill="#1f2937">• <tspan font-weight="bold" fill="#b45309">Đất:</tspan> Thoái hoá, xói mòn, mặn, phèn → Luật Đất đai,</text>
+          <text x="42" y="158" font-size="11.5" fill="#1f2937">trồng rừng đồi núi, thau chua rửa mặn đồng bằng.</text>
+          <text x="32" y="182" font-size="11.8" fill="#1f2937">• <tspan font-weight="bold" fill="#15803d">Sinh vật:</tspan> Rừng tự nhiên giảm (14,3 → 10,1 tr ha);</text>
+          <text x="42" y="200" font-size="11.5" fill="#1f2937">rừng trồng tăng (4,6 tr ha) → Luật Đa dạng sinh học.</text>
+          <text x="32" y="224" font-size="11.8" fill="#1f2937">• <tspan font-weight="bold" fill="#0284c7">Nước:</tspan> Ô nhiễm, hạ thấp nước ngầm, thiếu mùa khô →</text>
+          <text x="42" y="242" font-size="11.5" fill="#1f2937">Quản lí theo lưu vực sông, khai thác tiết kiệm.</text>
+
+          <!-- Nhánh phải: Mục 2 -->
+          <rect x="420" y="90" width="382" height="164" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+          <text x="611" y="114" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0369a1">2. VẤN ĐỀ BẢO VỆ MÔI TRƯỜNG</text>
+          <text x="434" y="140" font-size="11.8" fill="#1f2937">• <tspan font-weight="bold" fill="#dc2626">Hiện trạng:</tspan> Ô nhiễm không khí (đô thị) &amp; ô nhiễm</text>
+          <text x="444" y="158" font-size="11.5" fill="#1f2937">nguồn nước (sông, nước ngầm, nước biển).</text>
+          <text x="434" y="182" font-size="11.8" fill="#1f2937">• <tspan font-weight="bold" fill="#b45309">Nguyên nhân:</tspan> Giao thông, khí thải CN, đốt rơm rạ,</text>
+          <text x="444" y="200" font-size="11.5" fill="#1f2937">nước thải, rác thải nhựa, hoá chất BVTV, BĐKH.</text>
+          <text x="434" y="224" font-size="11.8" fill="#1f2937">• <tspan font-weight="bold" fill="#15803d">6 Giải pháp:</tspan> Luật BVMT, xử lí ô nhiễm, trồng rừng,</text>
+          <text x="444" y="242" font-size="11.5" fill="#1f2937">kinh tế tuần hoàn – xanh, phân loại rác, tuyên truyền.</text>
+        </svg>
+        <div class="diagram-caption">
+          <span>💡 <strong>Mẹo nhớ nhanh:</strong> Mục 1 nắm 3 tài nguyên (<strong>Đất – Sinh vật – Nước</strong>) • Mục 2 nắm 2 ô nhiễm (<strong>Không khí – Nước</strong>) &amp; <strong>6 giải pháp</strong>.</span>
+          <button type="button" class="btn-zoom" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan Bài 5: Sử dụng hợp lí tài nguyên thiên nhiên và bảo vệ môi trường')">🔍 Phóng to sơ đồ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 1: VẤN ĐỀ SỬ DỤNG HỢP LÍ TÀI NGUYÊN THIÊN NHIÊN
+    ========================================================== -->
+    <section class="section-wrap" id="muc1">
+      <div class="section-banner">
+        <span>1. Vấn đề sử dụng hợp lí tài nguyên thiên nhiên</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (Đất • Sinh vật • Nước — SGK trang 28 – 31)</h3>
+          <ul class="theory-list">
+            <li><strong>1. Tài nguyên đất:</strong>
+              <br/>• <em>Hiện trạng:</em> Diện tích đất canh tác bị thoái hoá ở nhiều nơi: suy giảm độ phì, xói mòn, khô hạn, kết von, nhiễm mặn, nhiễm phèn, sạt lở và bị ô nhiễm.
+              <br/>• <em>Nguyên nhân:</em> Tác động của sản xuất và sinh hoạt (chặt phá rừng, đốt rừng làm nương rẫy, lạm dụng hoá chất trong nông nghiệp, chất thải công nghiệp, nước thải sinh hoạt...); thiên tai và biến đổi khí hậu.
+              <br/>• <em>Giải pháp:</em> Thực hiện cơ chế, chính sách thông qua <strong>Luật Đất đai</strong>; áp dụng khoa học – công nghệ, kĩ thuật: ở <strong>đồi núi</strong> (bảo vệ rừng, trồng rừng chống xói mòn, giữ độ phì và giữ ẩm, hạn chế hoang mạc hoá, kết von), ở <strong>đồng bằng ven biển</strong> (canh tác hợp lí, thau chua, rửa mặn, bón phân hữu cơ, củng cố hệ thống đê ven biển, công trình thuỷ lợi); tuyên truyền, giáo dục nâng cao ý thức người dân.
+            </li>
+            <li><strong>2. Tài nguyên sinh vật:</strong>
+              <br/>• <em>Hiện trạng:</em> Suy giảm tài nguyên rừng và suy giảm đa dạng sinh học. Diện tích rừng tự nhiên giảm từ <strong>14,3 triệu ha (1943)</strong> xuống <strong>10,1 triệu ha (2021)</strong>; nhờ rừng trồng tăng (đạt <strong>4,6 triệu ha</strong> năm 2021) nên tổng diện tích rừng tăng lên <strong>14,7 triệu ha</strong>. Số lượng cá thể các loài thực vật, động vật hoang dã suy giảm nghiêm trọng, nhiều loài có nguy cơ tuyệt chủng, giảm nguồn gen di truyền. Hệ sinh thái rừng nguyên sinh còn rất ít (chủ yếu rừng thứ sinh); rừng ngập mặn, rạn san hô có nguy cơ suy giảm đáng kể.
+              <br/>• <em>Nguyên nhân:</em> Khai thác sinh vật quá mức trong nhiều năm; đốt rừng làm nương rẫy, du canh du cư, khai thác lâm sản quá mức, xả chất thải không qua xử lí, xâm nhập các loài ngoại lai; thiên tai và biến đổi khí hậu.
+              <br/>• <em>Giải pháp:</em> Thực hiện <strong>Luật Đa dạng sinh học</strong> và <strong>Luật Bảo vệ môi trường</strong>; quy hoạch, bảo vệ các khu bảo tồn thiên nhiên và vườn quốc gia; xử lí chất thải bảo vệ môi trường sống; tăng cường trồng rừng, ngăn phá rừng, cấm săn bắt động vật hoang dã trái phép, không khai thác thuỷ sản quá mức; tuyên truyền, giáo dục nâng cao ý thức.
+            </li>
+            <li><strong>3. Tài nguyên nước:</strong>
+              <br/>• <em>Hiện trạng:</em> Đáng báo động — nguồn nước mặt (sông, hồ) nhiều nơi suy giảm và ô nhiễm; nguồn nước ngầm một số khu vực hạ thấp đáng kể; nhiều nơi (đặc biệt <strong>Đồng bằng sông Cửu Long</strong>) thiếu nước ngọt cho sinh hoạt và sản xuất vào mùa khô.
+              <br/>• <em>Nguyên nhân:</em> Biến đổi khí hậu; khai thác quá mức nguồn nước; chất thải, nước thải sản xuất và sinh hoạt không qua xử lí; lạm dụng phân hoá học trong nông nghiệp; phá rừng đầu nguồn ảnh hưởng việc cung cấp nước cho dòng chảy.
+              <br/>• <em>Giải pháp:</em> Ban hành các bộ luật về sử dụng hợp lí tài nguyên nước; quản lí thống nhất <strong>theo lưu vực sông, theo nguồn nước</strong> kết hợp địa bàn hành chính và hợp tác quốc tế; khai thác tiết kiệm, an toàn, hiệu quả, đa mục tiêu, công bằng; bảo vệ và duy trì các khu vực nguồn nước quan trọng (ao, hồ, sông, bãi biển); tuyên truyền, giáo dục ý thức cộng đồng.
+            </li>
+          </ul>
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 1:</strong> <strong>Đất</strong> (Luật Đất đai; đồi núi chống xói mòn, đồng bằng thau chua rửa mặn) • <strong>Sinh vật</strong> (Rừng tự nhiên 14,3 → 10,1 tr ha; rừng trồng 4,6 tr ha; Luật Đa dạng sinh học) • <strong>Nước</strong> (ĐBSCL thiếu nước mùa khô; quản lí theo lưu vực sông).
+          </div>
+        </div>
+
+        <!-- Bảng 5 SGK: Diện tích rừng nước ta -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bảng 5 SGK – Diện tích rừng của nước ta (triệu ha)</th>
+                <th class="num-col">Năm 1943</th>
+                <th class="num-col">Năm 2010</th>
+                <th class="num-col">Năm 2021</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tổng diện tích rừng</strong></td>
+                <td class="num-col">14,3</td>
+                <td class="num-col">13,4</td>
+                <td class="num-col"><strong>14,7</strong></td>
+              </tr>
+              <tr>
+                <td>— Diện tích rừng tự nhiên</td>
+                <td class="num-col">14,3</td>
+                <td class="num-col">10,3</td>
+                <td class="num-col"><strong>10,1</strong></td>
+              </tr>
+              <tr>
+                <td>— Diện tích rừng trồng</td>
+                <td class="num-col">0,0</td>
+                <td class="num-col">3,1</td>
+                <td class="num-col"><strong>4,6</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Sơ đồ SVG #2 (Mục 1: 3 nhóm tài nguyên) -->
+        <div class="diagram-box">
+          <svg id="svg-muc1" viewBox="0 0 820 275" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: Sử dụng hợp lí 3 nhóm tài nguyên Đất – Sinh vật – Nước')">
+            <rect x="0" y="0" width="820" height="275" rx="12" fill="#ffffff"/>
+            <rect x="155" y="14" width="510" height="44" rx="10" fill="#0f766e"/>
+            <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">1. SỬ DỤNG HỢP LÍ 3 NHÓM TÀI NGUYÊN THIÊN NHIÊN</text>
+
+            <line x1="270" y1="58" x2="142" y2="88" stroke="#b45309" stroke-width="2.5"/>
+            <line x1="410" y1="58" x2="410" y2="88" stroke="#15803d" stroke-width="2.5"/>
+            <line x1="550" y1="58" x2="678" y2="88" stroke="#0284c7" stroke-width="2.5"/>
+
+            <!-- Khung 1: Đất -->
+            <rect x="14" y="88" width="256" height="172" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="142" y="112" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#b45309">TÀI NGUYÊN ĐẤT</text>
+            <text x="24" y="136" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold" fill="#dc2626">Hiện trạng:</tspan> Thoái hoá, xói mòn,</text>
+            <text x="32" y="153" font-size="11.2" fill="#1f2937">nhiễm mặn, phèn, kết von, ô nhiễm.</text>
+            <text x="24" y="176" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold">Nguyên nhân:</tspan> Phá rừng, hoá chất</text>
+            <text x="32" y="193" font-size="11.2" fill="#1f2937">nông nghiệp, chất thải, BĐKH.</text>
+            <text x="24" y="216" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold" fill="#15803d">Giải pháp:</tspan> Luật Đất đai; đồi núi</text>
+            <text x="32" y="233" font-size="11.2" fill="#1f2937">trồng rừng; ĐB thau chua rửa mặn,</text>
+            <text x="32" y="250" font-size="11.2" fill="#1f2937">bón hữu cơ, củng cố đê biển.</text>
+
+            <!-- Khung 2: Sinh vật -->
+            <rect x="282" y="88" width="256" height="172" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+            <text x="410" y="112" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#15803d">TÀI NGUYÊN SINH VẬT</text>
+            <text x="292" y="136" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold" fill="#dc2626">Hiện trạng:</tspan> Rừng tự nhiên giảm</text>
+            <text x="300" y="153" font-size="11.2" fill="#1f2937">(10,1 tr ha); giảm đa dạng sinh học.</text>
+            <text x="292" y="176" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold">Nguyên nhân:</tspan> Khai thác quá mức,</text>
+            <text x="300" y="193" font-size="11.2" fill="#1f2937">phá rừng, loài ngoại lai, BĐKH.</text>
+            <text x="292" y="216" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold" fill="#15803d">Giải pháp:</tspan> Luật ĐDSH &amp; BVMT;</text>
+            <text x="300" y="233" font-size="11.2" fill="#1f2937">vườn quốc gia, trồng rừng, cấm săn</text>
+            <text x="300" y="250" font-size="11.2" fill="#1f2937">bắt trái phép, xử lí chất thải.</text>
+
+            <!-- Khung 3: Nước -->
+            <rect x="550" y="88" width="256" height="172" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+            <text x="678" y="112" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0369a1">TÀI NGUYÊN NƯỚC</text>
+            <text x="560" y="136" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold" fill="#dc2626">Hiện trạng:</tspan> Ô nhiễm nước mặt,</text>
+            <text x="568" y="153" font-size="11.2" fill="#1f2937">hạ nước ngầm, ĐBSCL thiếu mùa khô.</text>
+            <text x="560" y="176" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold">Nguyên nhân:</tspan> BĐKH, khai thác quá</text>
+            <text x="568" y="193" font-size="11.2" fill="#1f2937">mức, nước thải, phá rừng đầu nguồn.</text>
+            <text x="560" y="216" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold" fill="#0369a1">Giải pháp:</tspan> Luật TN nước; quản lí</text>
+            <text x="568" y="233" font-size="11.2" fill="#1f2937">theo lưu vực sông, hợp tác quốc tế,</text>
+            <text x="568" y="250" font-size="11.2" fill="#1f2937">khai thác tiết kiệm, an toàn.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ tóm tắt Mục 1 (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: Sử dụng hợp lí 3 nhóm tài nguyên Đất – Sinh vật – Nước')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <!-- Biểu đồ SVG #3 (Diện tích rừng 1943 – 2010 – 2021) -->
+        <div class="diagram-box">
+          <svg id="svg-chart-rung" viewBox="0 0 820 290" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-chart-rung', 'Biểu đồ diện tích rừng của nước ta giai đoạn 1943 – 2021 (triệu ha)')">
+            <rect x="0" y="0" width="820" height="290" rx="12" fill="#ffffff"/>
+            <text x="410" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#115e59">DIỆN TÍCH RỪNG CỦA NƯỚC TA GIAI ĐOẠN 1943 – 2021 (triệu ha)</text>
+
+            <!-- Chú giải -->
+            <rect x="195" y="38" width="16" height="12" rx="3" fill="#0f766e"/>
+            <text x="217" y="48" font-size="12" font-weight="bold" fill="#0f766e">Tổng diện tích</text>
+            <rect x="350" y="38" width="16" height="12" rx="3" fill="#0284c7"/>
+            <text x="372" y="48" font-size="12" font-weight="bold" fill="#0369a1">Rừng tự nhiên</text>
+            <rect x="505" y="38" width="16" height="12" rx="3" fill="#d97706"/>
+            <text x="527" y="48" font-size="12" font-weight="bold" fill="#b45309">Rừng trồng</text>
+
+            <!-- Trục tọa độ: y đáy = 245, 1 triệu ha = 11px (max 16tr = 176px -> y=69) -->
+            <line x1="75" y1="245" x2="770" y2="245" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="75" y1="69" x2="75" y2="245" stroke="#94a3b8" stroke-width="1.5"/>
+
+            <!-- Vạch ngang tham chiếu -->
+            <line x1="75" y1="190" x2="770" y2="190" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+            <text x="66" y="194" text-anchor="end" font-size="11" fill="#64748b">5</text>
+            <line x1="75" y1="135" x2="770" y2="135" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+            <text x="66" y="139" text-anchor="end" font-size="11" fill="#64748b">10</text>
+            <line x1="75" y1="80" x2="770" y2="80" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+            <text x="66" y="84" text-anchor="end" font-size="11" fill="#64748b">15</text>
+            <text x="66" y="249" text-anchor="end" font-size="11" fill="#64748b">0</text>
+
+            <!-- Nhóm năm 1943 (x=140) -->
+            <rect x="125" y="87.7" width="46" height="157.3" rx="4" fill="#0f766e"/>
+            <text x="148" y="81" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f766e">14,3</text>
+            <rect x="177" y="87.7" width="46" height="157.3" rx="4" fill="#0284c7"/>
+            <text x="200" y="81" text-anchor="middle" font-size="12" font-weight="bold" fill="#0369a1">14,3</text>
+            <rect x="229" y="243" width="46" height="2" rx="1" fill="#d97706"/>
+            <text x="252" y="238" text-anchor="middle" font-size="12" font-weight="bold" fill="#b45309">0,0</text>
+            <text x="200" y="268" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">Năm 1943</text>
+
+            <!-- Nhóm năm 2010 (x=355) -->
+            <rect x="345" y="97.6" width="46" height="147.4" rx="4" fill="#0f766e"/>
+            <text x="368" y="91" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f766e">13,4</text>
+            <rect x="397" y="131.7" width="46" height="113.3" rx="4" fill="#0284c7"/>
+            <text x="420" y="125" text-anchor="middle" font-size="12" font-weight="bold" fill="#0369a1">10,3</text>
+            <rect x="449" y="210.9" width="46" height="34.1" rx="4" fill="#d97706"/>
+            <text x="472" y="204" text-anchor="middle" font-size="12" font-weight="bold" fill="#b45309">3,1</text>
+            <text x="420" y="268" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">Năm 2010</text>
+
+            <!-- Nhóm năm 2021 (x=575) -->
+            <rect x="565" y="83.3" width="46" height="161.7" rx="4" fill="#0f766e"/>
+            <text x="588" y="77" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f766e">14,7</text>
+            <rect x="617" y="133.9" width="46" height="111.1" rx="4" fill="#0284c7"/>
+            <text x="640" y="127" text-anchor="middle" font-size="12" font-weight="bold" fill="#0369a1">10,1</text>
+            <rect x="669" y="194.4" width="46" height="50.6" rx="4" fill="#d97706"/>
+            <text x="692" y="188" text-anchor="middle" font-size="12" font-weight="bold" fill="#b45309">4,6</text>
+            <text x="640" y="268" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">Năm 2021</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Biểu đồ so sánh diện tích rừng nước ta năm 1943, 2010 và 2021 (bấm vào biểu đồ để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-chart-rung', 'Biểu đồ diện tích rừng của nước ta giai đoạn 1943 – 2021 (triệu ha)')">🔍 Phóng to biểu đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc1"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 2: VẤN ĐỀ BẢO VỆ MÔI TRƯỜNG
+    ========================================================== -->
+    <section class="section-wrap" id="muc2">
+      <div class="section-banner blue">
+        <span>2. Vấn đề bảo vệ môi trường</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (Hiện trạng, Nguyên nhân &amp; 6 Giải pháp — SGK trang 31 – 32)</h3>
+          <ul class="theory-list">
+            <li><strong>1. Hiện trạng và nguyên nhân ô nhiễm môi trường:</strong>
+              <br/>• <em>Hiện trạng:</em> Bảo vệ môi trường là vấn đề cấp bách, mức độ ô nhiễm gia tăng ở một số khu vực; đáng chú ý nhất là <strong>ô nhiễm môi trường không khí</strong> (đặc biệt tại các đô thị) và <strong>ô nhiễm môi trường nước</strong>.
+              <br/>• <em>Nguyên nhân ô nhiễm không khí:</em> Ở đô thị chủ yếu do <strong>khói bụi từ phương tiện giao thông</strong>; tại khu công nghiệp, cơ sở sản xuất kinh doanh do <strong>khí thải</strong>; ở nông thôn do <strong>đốt phế phẩm nông nghiệp (đốt rơm, rạ)</strong>; ngoài ra còn do biến đổi khí hậu và thiên tai.
+              <br/>• <em>Nguyên nhân ô nhiễm nước (và đất):</em> Một số đoạn sông bị ô nhiễm do chất thải, nước thải từ đô thị, làng nghề; nước ngầm bị nhiễm mặn do khai thác quá mức; nước biển bị ô nhiễm do nước thải, rác thải nhựa từ thành phố ven biển và khu du lịch; nước ngầm và đất còn ô nhiễm do <strong>tồn lưu hoá chất bảo vệ thực vật</strong>; cùng tác động của biến đổi khí hậu và thiên tai.
+            </li>
+            <li><strong>2. Sáu nhóm giải pháp bảo vệ môi trường:</strong>
+              <br/>1) Thực hiện tốt <strong>Luật Bảo vệ môi trường</strong>.
+              <br/>2) Kiểm soát, phòng ngừa và xử lí ô nhiễm môi trường; bảo tồn đa dạng sinh học, phục hồi các hệ sinh thái tự nhiên bị suy thoái.
+              <br/>3) Tăng cường <strong>trồng và bảo vệ rừng</strong>.
+              <br/>4) Đẩy mạnh nghiên cứu khoa học, phát triển công nghệ xử lí ô nhiễm, tái chế chất thải, nước thải; lồng ghép, thúc đẩy mô hình <strong>kinh tế tuần hoàn, kinh tế xanh</strong>.
+              <br/>5) <strong>Phân loại chất thải rắn sinh hoạt</strong> từ hộ gia đình, cá nhân để tái chế.
+              <br/>6) Tăng cường <strong>tuyên truyền, giáo dục</strong> nâng cao nhận thức về bảo vệ môi trường.
+            </li>
+          </ul>
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 2:</strong> Ô nhiễm nổi bật: <strong>Không khí</strong> (giao thông, khí thải CN, đốt rơm rạ) &amp; <strong>Nước</strong> (nước thải đô thị/làng nghề, rác thải nhựa biển, hoá chất BVTV) • 6 giải pháp: <strong>Luật BVMT • Xử lí ô nhiễm • Trồng rừng • Kinh tế tuần hoàn, kinh tế xanh • Phân loại rác tại nhà • Tuyên truyền</strong>.
+          </div>
+        </div>
+
+        <!-- Sơ đồ SVG #4 (Mục 2) -->
+        <div class="diagram-box">
+          <svg id="svg-muc2" viewBox="0 0 820 270" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc2', 'Sơ đồ Mục 2: Ô nhiễm môi trường và 6 nhóm giải pháp bảo vệ môi trường')">
+            <rect x="0" y="0" width="820" height="270" rx="12" fill="#ffffff"/>
+            <rect x="165" y="14" width="490" height="44" rx="10" fill="#0369a1"/>
+            <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">2. Ô NHIỄM MÔI TRƯỜNG &amp; 6 GIẢI PHÁP BẢO VỆ MÔI TRƯỜNG</text>
+
+            <line x1="295" y1="58" x2="205" y2="90" stroke="#dc2626" stroke-width="2.5"/>
+            <line x1="525" y1="58" x2="600" y2="90" stroke="#15803d" stroke-width="2.5"/>
+
+            <!-- Khối trái: Ô nhiễm -->
+            <rect x="18" y="90" width="356" height="164" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+            <text x="196" y="114" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#b91c1c">HIỆN TRẠNG &amp; NGUYÊN NHÂN Ô NHIỄM</text>
+            <text x="30" y="138" font-size="11.5" font-weight="bold" fill="#b91c1c">• Ô nhiễm không khí (nhất là đô thị):</text>
+            <text x="38" y="156" font-size="11.2" fill="#1f2937">Khói bụi giao thông, khí thải KCN, đốt rơm rạ,</text>
+            <text x="38" y="172" font-size="11.2" fill="#1f2937">biến đổi khí hậu và thiên tai.</text>
+            <text x="30" y="196" font-size="11.5" font-weight="bold" fill="#0369a1">• Ô nhiễm nước (và đất):</text>
+            <text x="38" y="214" font-size="11.2" fill="#1f2937">Nước thải đô thị &amp; làng nghề, rác nhựa ven biển,</text>
+            <text x="38" y="230" font-size="11.2" fill="#1f2937">khai thác nước ngầm quá mức, hoá chất BVTV.</text>
+
+            <!-- Khối phải: 6 giải pháp -->
+            <rect x="392" y="90" width="410" height="164" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+            <text x="597" y="114" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#166534">6 NHÓM GIẢI PHÁP BẢO VỆ MÔI TRƯỜNG</text>
+            <text x="404" y="137" font-size="11.4" fill="#1f2937"><tspan font-weight="bold" fill="#0f766e">1.</tspan> Thực hiện tốt <tspan font-weight="bold">Luật Bảo vệ môi trường</tspan>.</text>
+            <text x="404" y="157" font-size="11.4" fill="#1f2937"><tspan font-weight="bold" fill="#0f766e">2.</tspan> Kiểm soát, xử lí ô nhiễm; bảo tồn ĐDSH, phục hồi HST.</text>
+            <text x="404" y="177" font-size="11.4" fill="#1f2937"><tspan font-weight="bold" fill="#0f766e">3.</tspan> Tăng cường <tspan font-weight="bold">trồng và bảo vệ rừng</tspan>.</text>
+            <text x="404" y="197" font-size="11.4" fill="#1f2937"><tspan font-weight="bold" fill="#0f766e">4.</tspan> Công nghệ tái chế; thúc đẩy <tspan font-weight="bold">kinh tế tuần hoàn, kinh tế xanh</tspan>.</text>
+            <text x="404" y="217" font-size="11.4" fill="#1f2937"><tspan font-weight="bold" fill="#0f766e">5.</tspan> <tspan font-weight="bold">Phân loại chất thải rắn</tspan> từ hộ gia đình để tái chế.</text>
+            <text x="404" y="237" font-size="11.4" fill="#1f2937"><tspan font-weight="bold" fill="#0f766e">6.</tspan> Tăng cường <tspan font-weight="bold">tuyên truyền, giáo dục</tspan> nâng cao nhận thức.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ tóm tắt Mục 2 (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc2', 'Sơ đồ Mục 2: Ô nhiễm môi trường và 6 nhóm giải pháp bảo vệ môi trường')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc2"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BẢNG TỔNG KẾT TOÀN BÀI & 4 CÔNG THỨC TÍNH NHANH (#tongket)
+    ========================================================== -->
+    <section class="card" id="tongket" style="scroll-margin-top: 68px;">
+      <h2 class="card-title">📊 Bảng hệ thống tổng kết toàn bộ Bài 5 &amp; Công thức tính nhanh</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">Nội dung</th>
+              <th style="width: 38%;">Hiện trạng &amp; Nguyên nhân chính</th>
+              <th style="width: 38%;">Giải pháp trọng tâm (SGK)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tài nguyên đất</strong></td>
+              <td>Thoái hoá, xói mòn, khô hạn, kết von, nhiễm mặn, phèn, sạt lở, ô nhiễm do phá rừng, lạm dụng hoá chất, chất thải, BĐKH.</td>
+              <td><strong>Luật Đất đai</strong>; đồi núi bảo vệ &amp; trồng rừng chống xói mòn; đồng bằng thau chua rửa mặn, bón hữu cơ, củng cố đê biển; tuyên truyền.</td>
+            </tr>
+            <tr>
+              <td><strong>Tài nguyên sinh vật</strong></td>
+              <td>Rừng tự nhiên giảm (14,3 → 10,1 tr ha); rừng trồng tăng (4,6 tr ha); suy giảm ĐDSH do khai thác quá mức, phá rừng, loài ngoại lai, BĐKH.</td>
+              <td><strong>Luật Đa dạng sinh học</strong> &amp; <strong>Luật BVMT</strong>; vườn quốc gia, khu bảo tồn; trồng rừng, cấm săn bắt trái phép; xử lí chất thải; tuyên truyền.</td>
+            </tr>
+            <tr>
+              <td><strong>Tài nguyên nước</strong></td>
+              <td>Ô nhiễm nước mặt, hạ thấp nước ngầm, thiếu nước mùa khô (nhất là ĐBSCL) do BĐKH, khai thác quá mức, nước thải, phá rừng đầu nguồn.</td>
+              <td>Luật tài nguyên nước; quản lí thống nhất <strong>theo lưu vực sông</strong> &amp; hợp tác quốc tế; khai thác tiết kiệm, an toàn; bảo vệ nguồn nước; tuyên truyền.</td>
+            </tr>
+            <tr>
+              <td><strong>Bảo vệ môi trường</strong></td>
+              <td>Nổi bật là <strong>ô nhiễm không khí</strong> (giao thông, khí thải CN, đốt rơm rạ) và <strong>ô nhiễm nước</strong> (nước thải, rác nhựa biển, hoá chất BVTV).</td>
+              <td><strong>Luật BVMT</strong>; kiểm soát ô nhiễm, phục hồi HST; trồng rừng; công nghệ tái chế, <strong>kinh tế tuần hoàn, kinh tế xanh</strong>; phân loại rác tại nhà; tuyên truyền.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 34%;">Dạng toán Trả lời ngắn (Phần III)</th>
+              <th style="width: 44%;">Công thức tính nhanh</th>
+              <th style="width: 22%;">Đơn vị thường gặp</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Tính mức tăng thêm / giảm đi</strong></td>
+              <td>Giá trị lớn − Giá trị nhỏ (cùng đơn vị đo)</td>
+              <td>triệu ha, %</td>
+            </tr>
+            <tr>
+              <td><strong>2. Tính tỉ trọng thành phần (%)</strong></td>
+              <td>(Giá trị bộ phận ÷ Tổng giá trị) × 100</td>
+              <td>%</td>
+            </tr>
+            <tr>
+              <td><strong>3. Tính tốc độ tăng trưởng (%)</strong></td>
+              <td>(Giá trị năm sau ÷ Giá trị năm gốc) × 100</td>
+              <td>%</td>
+            </tr>
+            <tr>
+              <td><strong>4. Tính số lần gấp</strong></td>
+              <td>Giá trị A ÷ Giá trị B</td>
+              <td>lần</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BÀI KIỂM TRA CHUNG CUỐI BÀI (#kiemtrachung)
+    ========================================================== -->
+    <section class="section-wrap" id="kiemtrachung">
+      <div class="section-banner exam">
+        <span>📝 BÀI KIỂM TRA CHUNG CUỐI BÀI 5 (CHUẨN ĐỀ THI TỐT NGHIỆP THPT)</span>
+        <span class="timer-badge" id="examTimerBadge">⏱️ 50:00</span>
+      </div>
+      <div class="section-body">
+        <div class="exam-intro">
+          <strong>📌 Cấu trúc chuẩn đề thi tốt nghiệp THPT môn Địa lí (28 câu = 10,0 điểm • Thời gian: 50 phút):</strong><br/>
+          • <strong>Phần I (18 câu Trắc nghiệm nhiều phương án – 4,5 điểm):</strong> Tự động rút ngẫu nhiên <strong>9 câu/mục × 2 mục = 18 câu</strong>, mỗi câu 0,25 điểm.<br/>
+          • <strong>Phần II (4 câu Trắc nghiệm Đúng/Sai – 4,0 điểm):</strong> Gồm <strong>2 câu/mục × 2 mục = 4 câu</strong>, chấm đúng quy tắc chuẩn của Bộ GD&amp;ĐT: đúng 1 ý = <strong>0,1đ</strong>; 2 ý = <strong>0,25đ</strong>; 3 ý = <strong>0,5đ</strong>; 4 ý = <strong>1,0đ</strong>.<br/>
+          • <strong>Phần III (6 câu Trắc nghiệm trả lời ngắn – 1,5 điểm):</strong> Gồm <strong>3 câu/mục × 2 mục = 6 câu</strong>, mỗi câu 0,25 điểm (nhập dấu phẩy <code>,</code> hay dấu chấm <code>.</code> đều được chấm đúng).
+        </div>
+
+        <div id="examStartScreen" class="exam-start-box">
+          <p style="margin: 0 0 14px; font-weight: 600; color: #334155;">
+            Em hãy nhập đầy đủ <strong>Họ và tên</strong> và <strong>Lớp</strong> ở đầu trang, sau đó bấm nút bên dưới để bắt đầu tính giờ 50 phút.
+          </p>
+          <button type="button" class="btn-navy" onclick="startExam()">🚀 Bắt đầu làm bài (50 phút)</button>
+        </div>
+
+        <div id="quiz-exam" class="hidden"></div>
+      </div>
+    </section>
+
+    <footer>
+      Trường Trung cấp Kỹ thuật Vân Phong • Bài 5 – Địa lí 12 (Kết nối tri thức) • Chuẩn đề thi tốt nghiệp THPT
+    </footer>
+  </main>
+
+  <!-- MODAL PHÓNG TO SƠ ĐỒ SVG -->
+  <div class="modal-backdrop" id="zoomModal" onclick="if(event.target===this) closeZoom()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="zoomTitle">Sơ đồ minh họa</strong>
+        <div class="font-controls">
+          <button type="button" class="btn-font" onclick="zoomDiagram(-0.2)">➖ Thu nhỏ</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0)">100%</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0.2)">➕ Phóng to</button>
+          <button type="button" class="btn-nav home" onclick="closeZoom()">✕ Đóng</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="zoomContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH GOOGLE APPS SCRIPT LƯU ĐIỂM
+    // =========================================================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxaPbm3T1Oo_lBM0-lbz_ess_wTcw6jXq2-sbiIOiGxSKzYg7s--xu485bi7j5f1GIwPA/exec";
+    const SHEET_NAME = "Địa 12 - Bài 5";
+    const LESSON_NAME = "Địa 12 - Bài 5: Vấn đề sử dụng hợp lí tài nguyên thiên nhiên và bảo vệ môi trường";
+
+    // =========================================================================
+    // NGÂN HÀNG 24 CÂU TN + 4 CÂU ĐÚNG/SAI + 6 CÂU TRẢ LỜI NGẮN (BÁM SÁT SGK)
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        id: "muc1",
+        num: 1,
+        sheetLabel: "Mục 1 (Sử dụng hợp lí TNTN)",
+        mcq: [
+          {
+            q: "Biểu hiện nào sau đây phản ánh đúng hiện trạng thoái hoá tài nguyên đất ở nước ta hiện nay?",
+            opts: [
+              "Suy giảm độ phì, xói mòn, khô hạn, kết von, nhiễm mặn, nhiễm phèn, sạt lở và bị ô nhiễm.",
+              "Diện tích đất phù sa màu mỡ tăng mạnh trên tất cả các vùng đồi núi cao.",
+              "Độ phì của đất canh tác ngày càng tăng tự nhiên mà không cần cải tạo.",
+              "Hoàn toàn không xảy ra tình trạng nhiễm mặn, nhiễm phèn ở đồng bằng ven biển."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 28: Đất canh tác bị thoái hoá ở nhiều nơi với các biểu hiện suy giảm độ phì, xói mòn, khô hạn, kết von, nhiễm mặn, phèn, sạt lở và ô nhiễm."
+          },
+          {
+            q: "Văn bản pháp lí nào sau đây tạo cơ chế, chính sách quan trọng nhằm sử dụng hợp lí tài nguyên đất ở nước ta?",
+            opts: ["Luật Đất đai.", "Luật Biển Việt Nam.", "Luật Doanh nghiệp.", "Luật Giáo dục."],
+            ans: 0,
+            exp: "[Nhận biết] Nhà nước thực hiện cơ chế, chính sách sử dụng hợp lí tài nguyên đất thông qua Luật Đất đai."
+          },
+          {
+            q: "Ở khu vực đồi núi nước ta, giải pháp kĩ thuật chủ yếu để bảo vệ và sử dụng hợp lí tài nguyên đất là",
+            opts: [
+              "bảo vệ rừng, trồng rừng để chống xói mòn, giữ độ phì và giữ ẩm, hạn chế hoang mạc hoá, kết von.",
+              "thau chua, rửa mặn và củng cố hệ thống đê chắn sóng ven biển.",
+              "đốt rừng làm nương rẫy và cày xới đất theo chiều xuôi dốc.",
+              "tăng cường bón phân hoá học liều lượng cao trên đất dốc."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Ở đồi núi cần bảo vệ rừng, trồng rừng chống xói mòn, giữ độ phì, giữ ẩm; còn thau chua rửa mặn, đê biển là giải pháp ở đồng bằng ven biển."
+          },
+          {
+            q: "Ở khu vực đồng bằng ven biển, biện pháp quan trọng để cải tạo và sử dụng hợp lí tài nguyên đất là",
+            opts: [
+              "canh tác hợp lí, thau chua, rửa mặn, bón phân hữu cơ, củng cố hệ thống đê ven biển và công trình thuỷ lợi.",
+              "đốt rừng làm nương rẫy để tăng độ tơi xốp cho đất.",
+              "khai thác nước ngầm tối đa không cần kiểm soát.",
+              "ngừng hoàn toàn việc xây dựng hệ thống kênh mương thuỷ lợi."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 29: Đồng bằng ven biển áp dụng canh tác hợp lí, thau chua rửa mặn, bón phân hữu cơ, củng cố đê biển và thuỷ lợi."
+          },
+          {
+            q: "Theo Bảng 5 SGK, diện tích rừng tự nhiên của nước ta giai đoạn 1943 – 2021 thay đổi như thế nào?",
+            opts: [
+              "Giảm từ 14,3 triệu ha xuống còn 10,1 triệu ha.",
+              "Tăng liên tục từ 10,1 triệu ha lên 14,3 triệu ha.",
+              "Tăng từ 3,1 triệu ha lên 4,6 triệu ha.",
+              "Giữ nguyên không đổi ở mức 14,7 triệu ha."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Theo Bảng 5 SGK, diện tích rừng tự nhiên giảm từ 14,3 triệu ha (1943) xuống 10,3 triệu ha (2010) và còn 10,1 triệu ha (2021)."
+          },
+          {
+            q: "Nhờ yếu tố nào mà tổng diện tích rừng nước ta năm 2021 đạt 14,7 triệu ha (cao hơn năm 1943) dù diện tích rừng tự nhiên giảm?",
+            opts: [
+              "Diện tích rừng trồng tăng mạnh (đạt 4,6 triệu ha năm 2021).",
+              "Diện tích rừng nguyên sinh tăng gấp đôi so với năm 1943.",
+              "Toàn bộ đất nông nghiệp được chuyển sang trồng rừng.",
+              "Không còn xảy ra tình trạng cháy rừng và phá rừng."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Rừng tự nhiên giảm từ 14,3 xuống 10,1 triệu ha, nhưng rừng trồng tăng từ 0 lên 4,6 triệu ha nên tổng diện tích rừng tăng lên 14,7 triệu ha."
+          },
+          {
+            q: "Hai bộ luật quan trọng được thực hiện nhằm bảo vệ tài nguyên sinh vật và đa dạng sinh học ở nước ta là",
+            opts: [
+              "Luật Đa dạng sinh học và Luật Bảo vệ môi trường.",
+              "Luật Giao thông đường bộ và Luật Thương mại.",
+              "Luật Đất đai và Luật Thuế thu nhập.",
+              "Luật Du lịch và Luật Hàng hải."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 30: Thực hiện Luật Đa dạng sinh học và Luật Bảo vệ môi trường là giải pháp pháp lí cốt lõi bảo vệ tài nguyên sinh vật."
+          },
+          {
+            q: "Hệ sinh thái rừng nào ở nước ta hiện nay còn rất ít (rừng hiện có chủ yếu là rừng thứ sinh)?",
+            opts: [
+              "Hệ sinh thái rừng nguyên sinh.",
+              "Hệ sinh thái rừng trồng sản xuất.",
+              "Hệ sinh thái đồng cỏ chăn nuôi.",
+              "Hệ sinh thái vườn cây ăn quả."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 29: Hệ sinh thái rừng nguyên sinh còn rất ít (chủ yếu là rừng thứ sinh); rừng ngập mặn và rạn san hô có nguy cơ suy giảm đáng kể."
+          },
+          {
+            q: "Vùng nào ở nước ta đặc biệt thường xuyên đối mặt với tình trạng thiếu nước ngọt cho sinh hoạt và sản xuất vào mùa khô?",
+            opts: [
+              "Đồng bằng sông Cửu Long.",
+              "Khu vực núi cao Hoàng Liên Sơn.",
+              "Vùng thượng nguồn sông Đà.",
+              "Khu vực biên giới Đông Bắc."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 30: Nhiều nơi, đặc biệt là Đồng bằng sông Cửu Long, thiếu nước ngọt cho sinh hoạt và sản xuất vào mùa khô."
+          },
+          {
+            q: "Nguyên nhân nào sau đây làm giảm khả năng điều tiết và cung cấp nước cho dòng chảy sông ngòi vào mùa khô?",
+            opts: [
+              "Phá rừng đầu nguồn.",
+              "Trồng mới rừng phòng hộ đầu nguồn.",
+              "Xây dựng các hồ chứa nước điều tiết dòng chảy.",
+              "Quản lí nguồn nước thống nhất theo lưu vực sông."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Phá rừng đầu nguồn làm giảm khả năng giữ nước của đất rừng, ảnh hưởng trực tiếp đến việc cung cấp nước cho dòng chảy."
+          },
+          {
+            q: "Nguyên tắc quản lí tài nguyên nước hiệu quả được nêu trong SGK Địa lí 12 là",
+            opts: [
+              "quản lí thống nhất theo lưu vực sông, theo nguồn nước kết hợp theo địa bàn hành chính và hợp tác quốc tế.",
+              "mỗi địa phương tự ý ngăn dòng và khai thác tối đa phần sông chảy qua tỉnh mình.",
+              "chỉ tập trung khai thác nước ngầm mà không cần bảo vệ nước mặt.",
+              "tách biệt hoàn toàn việc quản lí nguồn nước với các quốc gia cùng lưu vực sông."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] SGK trang 31: Quản lí thống nhất theo lưu vực sông, theo nguồn nước kết hợp địa bàn hành chính và hợp tác quốc tế."
+          },
+          {
+            q: "Vì sao việc lạm dụng hoá chất trong nông nghiệp lại tác động tiêu cực đồng thời đến cả tài nguyên đất, sinh vật và nước?",
+            opts: [
+              "Hoá chất tồn lưu làm ô nhiễm đất, ngấm xuống nước ngầm, rửa trôi ra sông hồ và gây hại cho môi trường sống của sinh vật.",
+              "Hoá chất giúp tăng độ phì tự nhiên của đất nhưng làm cạn kiệt nguồn nước biển.",
+              "Hoá chất chỉ gây ảnh hưởng đến vùng đồi núi cao mà không ảnh hưởng đồng bằng.",
+              "Hoá chất làm tăng nhanh diện tích rừng nguyên sinh và các loài thuỷ sản."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Hoá chất nông nghiệp tồn lưu trong đất, ngấm xuống nước ngầm, theo nước mưa chảy ra sông hồ gây ô nhiễm nước và suy giảm sinh vật."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc Bảng 5 (SGK Địa lí 12 — Kết nối tri thức) sau đây và chọn Đúng hoặc Sai cho mỗi nhận định:",
+            quote: "“Diện tích rừng của nước ta giai đoạn 1943 – 2021 (đơn vị: triệu ha): • Năm 1943: Tổng 14,3 (Rừng tự nhiên 14,3; Rừng trồng 0,0) • Năm 2010: Tổng 13,4 (Rừng tự nhiên 10,3; Rừng trồng 3,1) • Năm 2021: Tổng 14,7 (Rừng tự nhiên 10,1; Rừng trồng 4,6).”",
+            items: [
+              { text: "Giai đoạn 1943 – 2021, diện tích rừng tự nhiên của nước ta có xu hướng giảm.", ans: true, exp: "[Nhận biết] Đúng. Rừng tự nhiên giảm từ 14,3 triệu ha (1943) xuống 10,3 (2010) và 10,1 triệu ha (2021)." },
+              { text: "Năm 2021, diện tích rừng trồng đã lớn hơn diện tích rừng tự nhiên của nước ta.", ans: false, exp: "[Nhận biết] Sai. Năm 2021 rừng trồng là 4,6 triệu ha, vẫn nhỏ hơn nhiều so với rừng tự nhiên (10,1 triệu ha)." },
+              { text: "Tổng diện tích rừng nước ta năm 2021 cao hơn năm 1943 chủ yếu nhờ diện tích rừng trồng tăng mạnh.", ans: true, exp: "[Thông hiểu] Đúng. Dù rừng tự nhiên giảm 4,2 triệu ha nhưng rừng trồng tăng thêm 4,6 triệu ha nên tổng diện tích tăng thêm 0,4 triệu ha." },
+              { text: "Dù tổng diện tích rừng tăng lên 14,7 triệu ha nhưng chất lượng rừng vẫn chưa phục hồi hoàn toàn như năm 1943 do rừng nguyên sinh còn rất ít.", ans: true, exp: "[Vận dụng] Đúng. Năm 1943 toàn bộ là rừng tự nhiên, còn năm 2021 rừng tự nhiên giảm mạnh, chủ yếu là rừng thứ sinh và rừng trồng." }
+            ]
+          },
+          {
+            stem: "Đọc đoạn tư liệu về tài nguyên đất và tài nguyên nước sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Hiện nay, diện tích đất canh tác bị thoái hoá ở nhiều nơi; nguồn nước mặt suy giảm và ô nhiễm, nguồn nước ngầm hạ thấp, nhiều nơi (đặc biệt Đồng bằng sông Cửu Long) thiếu nước ngọt vào mùa khô. Giải pháp quan trọng là thực hiện Luật Đất đai, quản lí nước thống nhất theo lưu vực sông, khai thác tiết kiệm và tuyên truyền nâng cao ý thức cộng đồng.”",
+            items: [
+              { text: "Đồng bằng sông Cửu Long là khu vực điển hình thường thiếu nước ngọt cho sinh hoạt và sản xuất vào mùa khô.", ans: true, exp: "[Nhận biết] Đúng. Được nêu trực tiếp trong SGK trang 30." },
+              { text: "Để sử dụng hợp lí tài nguyên đất ở đồng bằng ven biển cần áp dụng biện pháp thau chua, rửa mặn và củng cố đê ven biển.", ans: true, exp: "[Nhận biết] Đúng. Đây là giải pháp kĩ thuật đặc thù cho vùng đồng bằng ven biển." },
+              { text: "Việc quản lí tài nguyên nước chỉ cần thực hiện riêng lẻ trong phạm vi từng xã, không cần phối hợp theo lưu vực sông.", ans: false, exp: "[Thông hiểu] Sai. Phải quản lí thống nhất theo lưu vực sông, theo nguồn nước kết hợp địa bàn hành chính và hợp tác quốc tế." },
+              { text: "Bảo vệ và trồng rừng đầu nguồn vừa giúp chống xói mòn đất ở đồi núi, vừa góp phần điều tiết nguồn nước cho vùng hạ lưu.", ans: true, exp: "[Vận dụng] Đúng. Rừng đầu nguồn giữ đất, giữ nước, tạo mối liên hệ chặt chẽ giữa bảo vệ tài nguyên đất, sinh vật và nước." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Theo Bảng 5 SGK, diện tích rừng tự nhiên nước ta năm 1943 là 14,3 triệu ha và năm 2021 là 10,1 triệu ha. Tính diện tích rừng tự nhiên năm 2021 đã giảm bao nhiêu triệu ha so với năm 1943 (làm tròn đến một chữ số thập phân).",
+            unit: "triệu ha",
+            ans: 4.2,
+            exp: "[Thông hiểu] Mức giảm = 14,3 − 10,1 = 4,2 (triệu ha)."
+          },
+          {
+            q: "Theo Bảng 5 SGK, năm 2021 diện tích rừng tự nhiên nước ta là 10,1 triệu ha và tổng diện tích rừng là 14,7 triệu ha. Tính tỉ trọng diện tích rừng tự nhiên trong tổng diện tích rừng nước ta năm 2021 (đơn vị: %, làm tròn đến một chữ số thập phân).",
+            unit: "%",
+            ans: 68.7,
+            exp: "[Thông hiểu] Tỉ trọng = (10,1 ÷ 14,7) × 100 ≈ 68,707 → làm tròn 1 chữ số thập phân là 68,7 (%)."
+          },
+          {
+            q: "Theo Bảng 5 SGK, diện tích rừng trồng nước ta năm 2010 là 3,1 triệu ha và năm 2021 là 4,6 triệu ha. Tính diện tích rừng trồng năm 2021 tăng thêm bao nhiêu triệu ha so với năm 2010 (làm tròn đến một chữ số thập phân).",
+            unit: "triệu ha",
+            ans: 1.5,
+            exp: "[Thông hiểu] Mức tăng thêm = 4,6 − 3,1 = 1,5 (triệu ha)."
+          }
+        ]
+      },
+      {
+        id: "muc2",
+        num: 2,
+        sheetLabel: "Mục 2 (Bảo vệ môi trường)",
+        mcq: [
+          {
+            q: "Hai vấn đề ô nhiễm môi trường đáng chú ý nhất ở nước ta hiện nay (theo SGK Địa lí 12) là",
+            opts: [
+              "ô nhiễm môi trường không khí và ô nhiễm môi trường nước.",
+              "ô nhiễm ánh sáng và ô nhiễm phóng xạ hạt nhân.",
+              "ô nhiễm băng tuyết và ô nhiễm tầng bình lưu.",
+              "chỉ có ô nhiễm tiếng ồn ở khu vực miền núi cao."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 31: Đáng chú ý nhất hiện nay là ô nhiễm môi trường không khí (đặc biệt ở đô thị) và ô nhiễm môi trường nước."
+          },
+          {
+            q: "Tại các đô thị nước ta, nguyên nhân chủ yếu gây ô nhiễm môi trường không khí là",
+            opts: [
+              "khói bụi từ các phương tiện giao thông.",
+              "hoạt động đốt rơm, rạ sau vụ thu hoạch lúa.",
+              "nước biển dâng và hiện tượng xâm nhập mặn.",
+              "khai thác quá mức nguồn nước ngầm."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 31: Ô nhiễm không khí ở đô thị chủ yếu do khói bụi từ phương tiện giao thông."
+          },
+          {
+            q: "Tại khu vực nông thôn nước ta, hoạt động nào sau đây là nguyên nhân trực tiếp gây ô nhiễm không khí?",
+            opts: [
+              "Đốt phế phẩm nông nghiệp (đốt rơm, rạ).",
+              "Bón phân hữu cơ vi sinh cho cây trồng.",
+              "Trồng cây xanh dọc các tuyến đường liên xã.",
+              "Phân loại rác thải sinh hoạt tại hộ gia đình."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 31: Ở nông thôn, ô nhiễm không khí chủ yếu do đốt phế phẩm nông nghiệp (đốt rơm, rạ)."
+          },
+          {
+            q: "Nguyên nhân chủ yếu gây ô nhiễm môi trường không khí tại các khu công nghiệp, cơ sở sản xuất kinh doanh là",
+            opts: [
+              "khí thải từ hoạt động sản xuất công nghiệp.",
+              "rác thải nhựa từ các khu du lịch ven biển.",
+              "hoạt động tưới tiêu tiết kiệm trong nông nghiệp.",
+              "việc trồng mới rừng phòng hộ ven biển."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Tại khu công nghiệp và cơ sở sản xuất kinh doanh, khí thải là nguyên nhân chính gây ô nhiễm không khí."
+          },
+          {
+            q: "Một số đoạn sông ở nước ta bị ô nhiễm môi trường nước chủ yếu do",
+            opts: [
+              "chất thải, nước thải từ các đô thị và làng nghề.",
+              "việc trồng rừng phòng hộ ở vùng đầu nguồn.",
+              "hiện tượng sương mù vào mùa đông ở miền Bắc.",
+              "sử dụng năng lượng gió và năng lượng mặt trời."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 31: Một số đoạn sông bị ô nhiễm do chất thải, nước thải từ đô thị, làng nghề."
+          },
+          {
+            q: "Nguyên nhân chủ yếu làm ô nhiễm môi trường nước biển ở một số khu vực ven biển nước ta là",
+            opts: [
+              "nước thải và rác thải nhựa từ các thành phố ven biển, khu du lịch.",
+              "hoạt động đốt rơm rạ ở các vùng đồng bằng nội địa.",
+              "việc xây dựng các khu bảo tồn biển và trồng rừng ngập mặn.",
+              "sự phát triển của mô hình kinh tế tuần hoàn, kinh tế xanh."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Nước biển bị ô nhiễm chủ yếu do nước thải và rác thải nhựa từ thành phố ven biển và khu du lịch."
+          },
+          {
+            q: "Nguyên nhân làm cho nguồn nước ngầm ở một số khu vực bị nhiễm mặn là",
+            opts: [
+              "khai thác nguồn nước ngầm quá mức.",
+              "trồng nhiều cây xanh trong khu dân cư.",
+              "thu gom và tái chế chất thải rắn sinh hoạt.",
+              "xử lí nước thải đạt chuẩn trước khi xả thải."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Khai thác nước ngầm quá mức làm hạ thấp mực nước ngầm, tạo điều kiện cho nước mặn xâm nhập sâu vào tầng chứa nước."
+          },
+          {
+            q: "Tồn lưu hoá chất bảo vệ thực vật từ sản xuất nông nghiệp gây ô nhiễm trực tiếp đến hai thành phần môi trường nào?",
+            opts: [
+              "Môi trường nước ngầm và môi trường đất.",
+              "Chỉ gây ô nhiễm môi trường không khí đô thị.",
+              "Chỉ gây ô nhiễm tiếng ồn tại khu công nghiệp.",
+              "Không gây ảnh hưởng đến bất kì thành phần môi trường nào."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] SGK trang 31: Nước ngầm và đất bị ô nhiễm do tồn lưu hoá chất bảo vệ thực vật."
+          },
+          {
+            q: "Hai mô hình phát triển kinh tế thân thiện với môi trường được nhấn mạnh trong giải pháp bảo vệ môi trường (SGK Địa lí 12) là",
+            opts: [
+              "kinh tế tuần hoàn và kinh tế xanh.",
+              "kinh tế tự cung tự túc và kinh tế du canh.",
+              "kinh tế khai thác tài nguyên thô và kinh tế bao cấp.",
+              "kinh tế tiêu dùng một lần và kinh tế độc canh."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 32: Lồng ghép, thúc đẩy mô hình kinh tế tuần hoàn, kinh tế xanh gắn với công nghệ xử lí ô nhiễm, tái chế chất thải."
+          },
+          {
+            q: "Giải pháp trực tiếp để mọi hộ gia đình và cá nhân tham gia giảm thiểu rác thải ra môi trường là",
+            opts: [
+              "phân loại chất thải rắn sinh hoạt từ hộ gia đình, cá nhân để tái chế.",
+              "đốt toàn bộ rác thải nhựa tại sân nhà để giảm khối lượng rác.",
+              "vứt chung tất cả rác sinh hoạt xuống ao hồ gần khu dân cư.",
+              "tăng cường sử dụng túi ni-lông và đồ nhựa dùng một lần."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] SGK trang 32: Phân loại chất thải rắn sinh hoạt từ hộ gia đình, cá nhân để tái chế là giải pháp thiết thực với mỗi người dân."
+          },
+          {
+            q: "Nội dung nào sau đây KHÔNG thuộc 6 nhóm giải pháp bảo vệ môi trường được nêu trong SGK Địa lí 12?",
+            opts: [
+              "Ngừng hoàn toàn mọi hoạt động sản xuất công nghiệp và du lịch trên cả nước.",
+              "Thực hiện tốt Luật Bảo vệ môi trường.",
+              "Tăng cường trồng và bảo vệ rừng.",
+              "Tăng cường tuyên truyền, giáo dục nâng cao nhận thức về bảo vệ môi trường."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Bảo vệ môi trường đi đôi với phát triển kinh tế bền vững (kinh tế xanh, kinh tế tuần hoàn), không phải ngừng sản xuất."
+          },
+          {
+            q: "Việc đẩy mạnh mô hình “kinh tế tuần hoàn” mang lại lợi ích cốt lõi nào cho cả tài nguyên thiên nhiên và môi trường?",
+            opts: [
+              "Giảm khai thác tài nguyên mới, tăng tái chế chất thải và hạn chế tối đa lượng chất thải xả ra môi trường.",
+              "Tăng tốc độ khai thác khoáng sản thô để xuất khẩu sang nước ngoài.",
+              "Khuyến khích thải bỏ sản phẩm ngay sau một lần sử dụng.",
+              "Thay thế hoàn toàn vai trò của Luật Bảo vệ môi trường."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Kinh tế tuần hoàn biến chất thải của ngành này thành nguyên liệu cho ngành khác, vừa tiết kiệm tài nguyên vừa giảm ô nhiễm."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu về hiện trạng và nguyên nhân ô nhiễm môi trường (SGK Địa lí 12) sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Ô nhiễm môi trường ở nước ta đang là vấn đề cấp bách, nổi bật là ô nhiễm không khí (đặc biệt ở đô thị do khói bụi giao thông; khu công nghiệp do khí thải; nông thôn do đốt rơm, rạ) và ô nhiễm nước (đoạn sông do nước thải đô thị, làng nghề; nước ngầm nhiễm mặn do khai thác quá mức; nước biển do rác thải nhựa từ thành phố ven biển và khu du lịch).”",
+            items: [
+              { text: "Ô nhiễm không khí và ô nhiễm nước là hai vấn đề ô nhiễm nổi bật ở nước ta hiện nay.", ans: true, exp: "[Nhận biết] Đúng. Thông tin nêu trực tiếp trong SGK trang 31." },
+              { text: "Ô nhiễm không khí ở nước ta chỉ xảy ra tại các khu công nghiệp, hoàn toàn không có ở nông thôn.", ans: false, exp: "[Nhận biết] Sai. Ở nông thôn vẫn xảy ra ô nhiễm không khí do đốt phế phẩm nông nghiệp (đốt rơm, rạ)." },
+              { text: "Rác thải nhựa và nước thải từ các thành phố ven biển, khu du lịch là nguyên nhân gây ô nhiễm môi trường nước biển.", ans: true, exp: "[Thông hiểu] Đúng. Được nêu rõ trong đoạn tư liệu." },
+              { text: "Hầu hết các nguồn gây ô nhiễm không khí và nước hiện nay đều bắt nguồn chủ yếu từ các hoạt động sản xuất và sinh hoạt thiếu kiểm soát của con người.", ans: true, exp: "[Vận dụng] Đúng. Giao thông, công nghiệp, đốt rơm rạ, nước thải, rác nhựa và hoá chất BVTV đều do con người tạo ra." }
+            ]
+          },
+          {
+            stem: "Đọc thông tin về các giải pháp bảo vệ môi trường (SGK Địa lí 12, trang 32) sau đây và chọn Đúng hoặc Sai:",
+            quote: "“Để bảo vệ môi trường, nước ta thực hiện đồng bộ các giải pháp: thực hiện tốt Luật Bảo vệ môi trường; kiểm soát, phòng ngừa và xử lí ô nhiễm; tăng cường trồng và bảo vệ rừng; phát triển công nghệ xử lí ô nhiễm, tái chế chất thải và thúc đẩy kinh tế tuần hoàn, kinh tế xanh; phân loại chất thải rắn sinh hoạt tại hộ gia đình; tăng cường tuyên truyền, giáo dục.”",
+            items: [
+              { text: "Thực hiện tốt Luật Bảo vệ môi trường và tăng cường trồng, bảo vệ rừng là những giải pháp trọng tâm.", ans: true, exp: "[Nhận biết] Đúng. Nằm trong 6 nhóm giải pháp bảo vệ môi trường của SGK." },
+              { text: "Phân loại chất thải rắn sinh hoạt chỉ là việc của các nhà máy xử lí rác, không cần hộ gia đình tham gia.", ans: false, exp: "[Nhận biết] Sai. Cần phân loại chất thải rắn sinh hoạt ngay từ hộ gia đình, cá nhân để tái chế." },
+              { text: "Ứng dụng khoa học – công nghệ giúp nâng cao hiệu quả xử lí ô nhiễm, tái chế chất thải và thúc đẩy kinh tế tuần hoàn.", ans: true, exp: "[Thông hiểu] Đúng. Khoa học công nghệ là công cụ then chốt của kinh tế tuần hoàn, kinh tế xanh." },
+              { text: "Tuyên truyền, giáo dục giúp thay đổi thói quen sinh hoạt của cộng đồng, tạo nền tảng lâu dài cho công tác bảo vệ môi trường.", ans: true, exp: "[Vận dụng] Đúng. Khi nhận thức người dân được nâng cao, mọi giải pháp pháp lí và kĩ thuật mới phát huy hiệu quả bền vững." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Theo Bảng 5 SGK, năm 2021 diện tích rừng trồng nước ta là 4,6 triệu ha và tổng diện tích rừng là 14,7 triệu ha. Tính tỉ trọng diện tích rừng trồng trong tổng diện tích rừng nước ta năm 2021 (đơn vị: %, làm tròn đến một chữ số thập phân).",
+            unit: "%",
+            ans: 31.3,
+            exp: "[Thông hiểu] Tỉ trọng = (4,6 ÷ 14,7) × 100 ≈ 31,2925 → làm tròn 1 chữ số thập phân là 31,3 (%)."
+          },
+          {
+            q: "Theo Bảng 5 SGK, tổng diện tích rừng nước ta năm 2010 là 13,4 triệu ha và năm 2021 là 14,7 triệu ha. Tính tổng diện tích rừng năm 2021 tăng thêm bao nhiêu triệu ha so với năm 2010 (làm tròn đến một chữ số thập phân).",
+            unit: "triệu ha",
+            ans: 1.3,
+            exp: "[Thông hiểu] Mức tăng thêm = 14,7 − 13,4 = 1,3 (triệu ha)."
+          },
+          {
+            q: "Theo Bảng 5 SGK, diện tích rừng trồng nước ta năm 2010 là 3,1 triệu ha và năm 2021 là 4,6 triệu ha. Coi diện tích rừng trồng năm 2010 = 100%, tính tốc độ tăng trưởng diện tích rừng trồng năm 2021 so với năm 2010 (đơn vị: %, làm tròn đến một chữ số thập phân).",
+            unit: "%",
+            ans: 148.4,
+            exp: "[Vận dụng] Tốc độ tăng trưởng = (4,6 ÷ 3,1) × 100 ≈ 148,387 → làm tròn 1 chữ số thập phân là 148,4 (%)."
+          }
+        ]
+      }
+    ];
+
+    const sectionState = {};
+    let examState = null;
+    let examTimerInterval = null;
+    let examRemainingSeconds = 50 * 60;
+
+    // ---------- THÔNG BÁO NỔI (TOAST) ----------
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toastBox");
+      el.textContent = msg;
+      el.className = "toast-box show" + (isError ? " error" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.className = "toast-box";
+      }, 3400);
+    }
+
+    // ---------- TIỆN ÍCH CỠ CHỮ ----------
+    let fontScale = 1;
+    try {
+      fontScale = parseFloat(localStorage.getItem("diali12_font_scale") || "1");
+    } catch (e) {}
+
+    function applyFont() {
+      fontScale = Math.min(1.4, Math.max(0.85, Math.round(fontScale * 10) / 10));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+      try {
+        localStorage.setItem("diali12_font_scale", fontScale);
+      } catch (e) {}
+    }
+    function changeFont(delta) { fontScale += delta; applyFont(); }
+    function resetFont() { fontScale = 1; applyFont(); }
+
+    // ---------- PHÓNG TO SƠ ĐỒ SVG ----------
+    let currentZoom = 1;
+    function openZoom(svgId, title) {
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl) return;
+      document.getElementById("zoomTitle").textContent = title;
+      const container = document.getElementById("zoomContainer");
+      container.innerHTML = "";
+      const clone = svgEl.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.removeAttribute("onclick");
+      clone.style.cursor = "default";
+      container.appendChild(clone);
+      currentZoom = 1;
+      container.style.transform = "scale(1)";
+      document.getElementById("zoomModal").classList.add("open");
+    }
+    function zoomDiagram(delta) {
+      if (delta === 0) currentZoom = 1;
+      else currentZoom = Math.min(2.2, Math.max(0.6, Math.round((currentZoom + delta) * 10) / 10));
+      document.getElementById("zoomContainer").style.transform = `scale(${currentZoom})`;
+    }
+    function closeZoom() {
+      document.getElementById("zoomModal").classList.remove("open");
+    }
+
+    // ---------- LƯU THÔNG TIN HỌC SINH (localStorage) ----------
+    function loadStudentInfo() {
+      let savedName = "";
+      let savedClass = "";
+      try {
+        savedName = localStorage.getItem("diali12_student_name") || localStorage.getItem("studentName") || "";
+        savedClass = localStorage.getItem("diali12_student_class") || localStorage.getItem("studentClass") || "";
+      } catch (e) {}
+      document.getElementById("studentName").value = savedName;
+      document.getElementById("studentClass").value = savedClass;
+      if (savedName && savedClass) {
+        document.getElementById("saveStatus").textContent = `✅ Đã tự động điền thông tin: ${savedName} – Lớp ${savedClass}`;
+      }
+      refreshProgressUI();
+    }
+
+    function saveStudentInfo(showFeedback) {
+      const name = document.getElementById("studentName").value.trim();
+      const cls = document.getElementById("studentClass").value.trim();
+      if (!name || !cls) {
+        if (showFeedback) {
+          document.getElementById("saveStatus").style.color = "#dc2626";
+          document.getElementById("saveStatus").textContent = "⚠️ Vui lòng nhập đầy đủ Họ tên và Lớp!";
+          showToast("Vui lòng nhập đầy đủ Họ tên và Lớp!", true);
+        }
+        return false;
+      }
+      try {
+        localStorage.setItem("diali12_student_name", name);
+        localStorage.setItem("diali12_student_class", cls);
+        localStorage.setItem("studentName", name);
+        localStorage.setItem("studentClass", cls);
+      } catch (e) {}
+      if (showFeedback) {
+        document.getElementById("saveStatus").style.color = "#15803d";
+        document.getElementById("saveStatus").textContent = `✅ Đã lưu: ${name} – Lớp ${cls}`;
+        showToast("Đã lưu thông tin học sinh!");
+      }
+      return true;
+    }
+
+    function refreshProgressUI() {
+      try {
+        QUIZ_DATA.forEach(sec => {
+          const saved = localStorage.getItem(`diali12_bai5_score_${sec.id}`);
+          const progEl = document.getElementById(`prog-${sec.id}`);
+          const scoreEl = document.getElementById(`score-${sec.id}`);
+          if (saved !== null) {
+            progEl.classList.add("done");
+            scoreEl.textContent = `${saved} / 10 đ`;
+          }
+        });
+        const savedExam = localStorage.getItem("diali12_bai5_score_exam");
+        if (savedExam !== null) {
+          document.getElementById("prog-exam").classList.add("done");
+          document.getElementById("score-exam").textContent = `${savedExam} / 10 đ`;
+        }
+      } catch (e) {}
+    }
+
+    // ---------- TIỆN ÍCH XÁO TRỘN & SỐ THẬP PHÂN ----------
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function cloneAndShuffleMcq(item) {
+      const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      return { q: item.q, opts: shuffleArray(indexed), exp: item.exp };
+    }
+
+    function cloneTf(item) {
+      return {
+        stem: item.stem,
+        quote: item.quote,
+        items: item.items.map(it => ({ ...it }))
+      };
+    }
+
+    function parseVNNumber(str) {
+      if (!str) return NaN;
+      const cleaned = str.trim().replace(/\s+/g, "").replace(",", ".");
+      if (!/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+      return parseFloat(cleaned);
+    }
+
+    // ---------- A. LUYỆN TẬP TỪNG MỤC (9 TN = 4,5đ + 2 Đ/S = 4,0đ + 3 TLN = 1,5đ) ----------
+    function prepareSectionState(sec, shuffleQuestions) {
+      let mcqSource = shuffleQuestions ? shuffleArray(sec.mcq) : sec.mcq.slice();
+      let mcqList = mcqSource.slice(0, 9).map(cloneAndShuffleMcq);
+
+      let tfList = sec.tf.map(cloneTf);
+      if (shuffleQuestions) tfList = shuffleArray(tfList);
+
+      let saList = sec.sa.map(item => ({ ...item }));
+      if (shuffleQuestions) saList = shuffleArray(saList);
+
+      sectionState[sec.id] = {
+        meta: sec,
+        mcq: mcqList,
+        tf: tfList,
+        sa: saList,
+        submitted: false
+      };
+    }
+
+    function renderSectionQuiz(secId) {
+      const st = sectionState[secId];
+      const container = document.getElementById(`quiz-${secId}`);
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider">
+          <span>PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (9 câu – 0,5 điểm/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      st.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="${secId}-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="${secId}_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="${secId}-mcq-exp-${idx}">
+              <strong>Giải thích:</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN II. Trắc nghiệm Đúng / Sai (2 câu – 1 ý: 0,2đ; 2 ý: 0,5đ; 3 ý: 1,0đ; 4 ý: 2,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      st.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            ${item.quote ? `<div class="quote-box">${item.quote}</div>` : ""}
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="${secId}-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice">
+                      <input type="radio" name="${secId}_tf_${idx}_${si}" value="true" /> Đúng
+                    </label>
+                    <label class="tf-choice">
+                      <input type="radio" name="${secId}_tf_${idx}_${si}" value="false" /> Sai
+                    </label>
+                  </div>
+                </div>
+                <div class="explain-box" id="${secId}-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN III. Trắc nghiệm trả lời ngắn (3 câu – 0,5 điểm/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập giá trị số (dùng dấu phẩy <strong>,</strong> hoặc dấu chấm <strong>.</strong> đều được chấm đúng), không ghi đơn vị.</div>
+      `;
+
+      st.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="${secId}-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="${secId}-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-primary" id="${secId}-btn-submit" onclick="submitSection('${secId}')">✅ Nộp bài Mục ${st.meta.num}</button>
+          <button type="button" class="btn-secondary" onclick="retrySection('${secId}')">🔄 Làm lại &amp; Trộn đề Mục ${st.meta.num}</button>
+        </div>
+        <div class="result-box" id="${secId}-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitSection(secId) {
+      const st = sectionState[secId];
+      if (!saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi nộp bài nhé!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      const studentName = document.getElementById("studentName").value.trim();
+      const studentClass = document.getElementById("studentClass").value.trim();
+
+      // Phần I: 9 câu * 0.5 = 4.5đ
+      let mcqRight = 0;
+      st.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="${secId}_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`${secId}-mcq-${idx}`);
+        const expEl = document.getElementById(`${secId}-mcq-exp-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+
+        document.querySelectorAll(`input[name="${secId}_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`${secId}-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) {
+            document.getElementById(`${secId}-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+          }
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.5 * 100) / 100;
+
+      // Phần II: 2 câu * max 2.0đ = 4.0đ (0, 0.2, 0.5, 1.0, 2.0)
+      const tfScaleSection = [0, 0.2, 0.5, 1.0, 2.0];
+      let scoreP2 = 0;
+      let tfSubRightTotal = 0;
+      st.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="${secId}_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`${secId}-tf-${idx}-sub-${si}`);
+          const expEl = document.getElementById(`${secId}-tf-exp-${idx}-${si}`);
+
+          document.querySelectorAll(`input[name="${secId}_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRightTotal++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          expEl.classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleSection[subRight]) * 100) / 100;
+
+        const card = document.getElementById(`${secId}-tf-${idx}`);
+        if (subRight === 4) card.classList.add("correct");
+        else if (subRight === 0) card.classList.add("wrong");
+        else card.classList.add("partial");
+      });
+
+      // Phần III: 3 câu * 0.5 = 1.5đ
+      let saRight = 0;
+      st.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`${secId}-sa-inp-${idx}`);
+        const card = document.getElementById(`${secId}-sa-${idx}`);
+        const expEl = document.getElementById(`${secId}-sa-exp-${idx}`);
+        inp.disabled = true;
+
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.011) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.5 * 100) / 100;
+
+      const totalScore = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+      st.submitted = true;
+      document.getElementById(`${secId}-btn-submit`).disabled = true;
+
+      try {
+        localStorage.setItem(`diali12_bai5_score_${secId}`, totalScore.toFixed(2).replace(/\.00$/, ""));
+      } catch (e) {}
+      refreshProgressUI();
+
+      let feedback = "Em hãy đọc lại phần tóm tắt lý thuyết và bấm 'Làm lại & Trộn đề' để củng cố kiến thức nhé!";
+      if (totalScore >= 8.5) feedback = "Xuất sắc! Em đã nắm rất vững kiến thức mục này theo chuẩn đề thi tốt nghiệp!";
+      else if (totalScore >= 6.5) feedback = "Khá tốt! Em xem kĩ phần giải thích các câu sai để đạt điểm tuyệt đối nhé.";
+      else if (totalScore >= 5) feedback = "Đạt yêu cầu! Em ôn lại các từ khóa, công thức và thử làm lại lần nữa nhé.";
+
+      const resBox = document.getElementById(`${secId}-result`);
+      resBox.innerHTML = `
+        <div class="result-score-big">🎯 Điểm Mục ${st.meta.num}: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div>${feedback}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/9 câu (${scoreP1.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRightTotal}/8 ý (${scoreP2.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/3 câu (${scoreP3.toFixed(2)} đ)</span>
+        </div>
+        <div class="sync-msg" id="${secId}-sync">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      sendScoreToSheet({
+        sheetName: SHEET_NAME,
+        hoTen: studentName,
+        name: studentName,
+        lop: studentClass,
+        className: studentClass,
+        baiHoc: LESSON_NAME,
+        lesson: SHEET_NAME,
+        muc: st.meta.sheetLabel,
+        section: st.meta.sheetLabel,
+        diemP1: scoreP1.toFixed(2),
+        diemP2: scoreP2.toFixed(2),
+        diemP3: scoreP3.toFixed(2),
+        diem: totalScore.toFixed(2),
+        score: totalScore.toFixed(2),
+        tongDiem: totalScore.toFixed(2),
+        chiTiet: `PI: ${mcqRight}/9 (${scoreP1.toFixed(2)}đ) | PII: ${tfSubRightTotal}/8 ý (${scoreP2.toFixed(2)}đ) | PIII: ${saRight}/3 (${scoreP3.toFixed(2)}đ)`,
+        thoiGian: new Date().toLocaleString("vi-VN")
+      }, `${secId}-sync`);
+    }
+
+    function retrySection(secId) {
+      const sec = QUIZ_DATA.find(s => s.id === secId);
+      if (!sec) return;
+      prepareSectionState(sec, true);
+      renderSectionQuiz(secId);
+      document.getElementById(`quiz-${secId}`).scrollIntoView({ behavior: "smooth" });
+      showToast(`Đã trộn lại đề Mục ${sec.num}!`);
+    }
+
+    // ---------- B. BÀI KIỂM TRA CHUNG CUỐI BÀI (50 PHÚT • 18 TN + 4 Đ/S + 6 TLN) ----------
+    function updateExamTimerUI() {
+      const mins = String(Math.floor(examRemainingSeconds / 60)).padStart(2, "0");
+      const secs = String(examRemainingSeconds % 60).padStart(2, "0");
+      const text = `⏱️ ${mins}:${secs}`;
+      const badge = document.getElementById("examTimerBadge");
+      const floatEl = document.getElementById("floatingTimer");
+      if (badge) {
+        badge.textContent = text;
+        badge.classList.toggle("urgent", examRemainingSeconds <= 300);
+      }
+      if (floatEl) {
+        floatEl.textContent = text;
+        floatEl.classList.toggle("urgent", examRemainingSeconds <= 300);
+      }
+    }
+
+    function startCountdown() {
+      clearInterval(examTimerInterval);
+      examRemainingSeconds = 50 * 60;
+      document.getElementById("floatingTimer").classList.add("show");
+      updateExamTimerUI();
+      examTimerInterval = setInterval(() => {
+        examRemainingSeconds--;
+        updateExamTimerUI();
+        if (examRemainingSeconds <= 0) {
+          clearInterval(examTimerInterval);
+          showToast("⏰ Đã hết 50 phút! Hệ thống tự động nộp bài Kiểm tra chung.", true);
+          if (examState && !examState.submitted) {
+            submitExam(true);
+          }
+        }
+      }, 1000);
+    }
+
+    function prepareExamState() {
+      // Rút ngẫu nhiên 9 câu TN từ mỗi mục × 2 mục = 18 câu TN
+      let pickedMcq = [];
+      QUIZ_DATA.forEach(sec => {
+        const shuffled = shuffleArray(sec.mcq);
+        pickedMcq = pickedMcq.concat(shuffled.slice(0, 9).map(cloneAndShuffleMcq));
+      });
+      pickedMcq = shuffleArray(pickedMcq);
+
+      // Lấy 2 câu Đúng/Sai từ mỗi mục × 2 mục = 4 câu Đ/S
+      let pickedTf = [];
+      QUIZ_DATA.forEach(sec => {
+        sec.tf.forEach(tfItem => pickedTf.push(cloneTf(tfItem)));
+      });
+      pickedTf = shuffleArray(pickedTf);
+
+      // Lấy 3 câu Trả lời ngắn từ mỗi mục × 2 mục = 6 câu TLN
+      let pickedSa = [];
+      QUIZ_DATA.forEach(sec => {
+        sec.sa.forEach(saItem => pickedSa.push({ ...saItem }));
+      });
+      pickedSa = shuffleArray(pickedSa);
+
+      examState = {
+        mcq: pickedMcq,
+        tf: pickedTf,
+        sa: pickedSa,
+        submitted: false
+      };
+    }
+
+    function startExam() {
+      if (!saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi bắt đầu!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+      prepareExamState();
+      document.getElementById("examStartScreen").classList.add("hidden");
+      const container = document.getElementById("quiz-exam");
+      container.classList.remove("hidden");
+      renderExamQuiz();
+      startCountdown();
+      showToast("Đã bắt đầu tính giờ 50 phút cho Bài kiểm tra chung!");
+    }
+
+    function renderExamQuiz() {
+      const container = document.getElementById("quiz-exam");
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider navy">
+          <span>PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (18 câu – 0,25 điểm/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      examState.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="exam-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="exam_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="exam-mcq-exp-${idx}">
+              <strong>Giải thích:</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN II. Trắc nghiệm Đúng / Sai (4 câu – 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      examState.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            ${item.quote ? `<div class="quote-box">${item.quote}</div>` : ""}
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="exam-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice">
+                      <input type="radio" name="exam_tf_${idx}_${si}" value="true" /> Đúng
+                    </label>
+                    <label class="tf-choice">
+                      <input type="radio" name="exam_tf_${idx}_${si}" value="false" /> Sai
+                    </label>
+                  </div>
+                </div>
+                <div class="explain-box" id="exam-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN III. Trắc nghiệm trả lời ngắn (6 câu – 0,25 điểm/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập giá trị số (dùng dấu phẩy <strong>,</strong> hoặc dấu chấm <strong>.</strong> đều được chấm đúng), không ghi đơn vị.</div>
+      `;
+
+      examState.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="exam-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="exam-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-navy" id="exam-btn-submit" onclick="submitExam(false)">✅ Nộp bài Kiểm tra chung</button>
+          <button type="button" class="btn-secondary" onclick="retryExam()">🔄 Làm lại &amp; Tạo đề mới</button>
+        </div>
+        <div class="result-box" id="exam-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitExam(isAuto) {
+      if (!isAuto && !saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi nộp bài nhé!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      clearInterval(examTimerInterval);
+      document.getElementById("floatingTimer").classList.remove("show");
+
+      const studentName = document.getElementById("studentName").value.trim() || "Chưa nhập tên";
+      const studentClass = document.getElementById("studentClass").value.trim() || "Chưa nhập lớp";
+
+      // Phần I: 18 câu * 0.25 = 4.5đ
+      let mcqRight = 0;
+      examState.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="exam_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`exam-mcq-${idx}`);
+        const expEl = document.getElementById(`exam-mcq-exp-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+
+        document.querySelectorAll(`input[name="exam_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`exam-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) {
+            document.getElementById(`exam-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+          }
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.25 * 100) / 100;
+
+      // Phần II: 4 câu * max 1.0đ = 4.0đ (chuẩn Bộ GD&ĐT: 0 - 0.1 - 0.25 - 0.5 - 1.0)
+      const tfScaleExam = [0, 0.1, 0.25, 0.5, 1.0];
+      let scoreP2 = 0;
+      let tfSubRightTotal = 0;
+      examState.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="exam_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`exam-tf-${idx}-sub-${si}`);
+          const expEl = document.getElementById(`exam-tf-exp-${idx}-${si}`);
+
+          document.querySelectorAll(`input[name="exam_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRightTotal++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          expEl.classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleExam[subRight]) * 100) / 100;
+
+        const card = document.getElementById(`exam-tf-${idx}`);
+        if (subRight === 4) card.classList.add("correct");
+        else if (subRight === 0) card.classList.add("wrong");
+        else card.classList.add("partial");
+      });
+
+      // Phần III: 6 câu * 0.25 = 1.5đ
+      let saRight = 0;
+      examState.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`exam-sa-inp-${idx}`);
+        const card = document.getElementById(`exam-sa-${idx}`);
+        const expEl = document.getElementById(`exam-sa-exp-${idx}`);
+        inp.disabled = true;
+
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.011) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.25 * 100) / 100;
+
+      const totalScore = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+      examState.submitted = true;
+      document.getElementById("exam-btn-submit").disabled = true;
+
+      const scoreText = totalScore.toFixed(2).replace(/\.00$/, "");
+      try {
+        localStorage.setItem("diali12_bai5_score_exam", scoreText);
+        // Đồng bộ điểm cao nhất cho trang chủ index.html
+        const prevHome = parseFloat((localStorage.getItem("diali12_score_bai5") || "").replace(",", "."));
+        if (isNaN(prevHome) || totalScore > prevHome) {
+          localStorage.setItem("diali12_score_bai5", scoreText.replace(".", ","));
+        }
+      } catch (e) {}
+      refreshProgressUI();
+
+      const elapsed = 50 * 60 - examRemainingSeconds;
+      const eMin = String(Math.floor(elapsed / 60)).padStart(2, "0");
+      const eSec = String(elapsed % 60).padStart(2, "0");
+
+      let feedback = "Em hãy xem kĩ phần giải thích từng câu và bấm 'Làm lại & Tạo đề mới' để rèn luyện thêm nhé!";
+      if (totalScore >= 8.5) feedback = "Xuất sắc! Em đã hoàn toàn làm chủ kiến thức Bài 5 theo chuẩn đề thi tốt nghiệp THPT!";
+      else if (totalScore >= 6.5) feedback = "Khá tốt! Em xem lại các câu vận dụng, Đúng/Sai và công thức tính để nâng điểm lên mức giỏi nhé.";
+      else if (totalScore >= 5) feedback = "Đạt yêu cầu! Em ôn lại các sơ đồ tư duy và công thức rồi thử làm đề mới nhé.";
+
+      const resBox = document.getElementById("exam-result");
+      resBox.innerHTML = `
+        <div class="result-score-big" style="color: #0f294a;">🏆 Điểm Kiểm tra chung Bài 5: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div>${feedback}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/18 câu (${scoreP1.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRightTotal}/16 ý (${scoreP2.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/6 câu (${scoreP3.toFixed(2)} đ)</span>
+          <span class="result-pill">Thời gian: ${eMin}:${eSec}</span>
+        </div>
+        <div class="sync-msg" id="exam-sync">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      sendScoreToSheet({
+        sheetName: SHEET_NAME,
+        hoTen: studentName,
+        name: studentName,
+        lop: studentClass,
+        className: studentClass,
+        baiHoc: LESSON_NAME,
+        lesson: SHEET_NAME,
+        muc: "Kiểm tra chung (18 TN + 4 Đ/S + 6 TLN)",
+        section: "Kiểm tra chung (18 TN + 4 Đ/S + 6 TLN)",
+        diemP1: scoreP1.toFixed(2),
+        diemP2: scoreP2.toFixed(2),
+        diemP3: scoreP3.toFixed(2),
+        diem: totalScore.toFixed(2),
+        score: totalScore.toFixed(2),
+        tongDiem: totalScore.toFixed(2),
+        chiTiet: `PI: ${mcqRight}/18 (${scoreP1.toFixed(2)}đ) | PII: ${tfSubRightTotal}/16 ý (${scoreP2.toFixed(2)}đ) | PIII: ${saRight}/6 (${scoreP3.toFixed(2)}đ)`,
+        thoiGian: new Date().toLocaleString("vi-VN")
+      }, "exam-sync");
+    }
+
+    function retryExam() {
+      prepareExamState();
+      renderExamQuiz();
+      startCountdown();
+      document.getElementById("kiemtrachung").scrollIntoView({ behavior: "smooth" });
+      showToast("Đã tạo bộ đề Kiểm tra chung mới (50 phút)!");
+    }
+
+    // ---------- GỬI ĐIỂM GOOGLE APPS SCRIPT ----------
+    function sendScoreToSheet(payload, statusElId) {
+      const statusEl = document.getElementById(statusElId);
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        if (statusEl) {
+          statusEl.style.color = "#15803d";
+          statusEl.textContent = "✅ Đã gửi kết quả thành công lên hệ thống theo dõi!";
+        }
+      })
+      .catch(() => {
+        if (statusEl) {
+          statusEl.style.color = "#d97706";
+          statusEl.textContent = "⚠️ Chưa gửi được trực tuyến (kiểm tra mạng), nhưng điểm đã được lưu trên máy của em.";
+        }
+      });
+    }
+
+    // ---------- KHỞI TẠO TRANG ----------
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFont();
+      loadStudentInfo();
+      QUIZ_DATA.forEach(sec => {
+        prepareSectionState(sec, false);
+        renderSectionQuiz(sec.id);
+      });
+    });
+  </script>
+</body>
+</html>
