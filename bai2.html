@@ -1,0 +1,2793 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Bài 2: Thiên nhiên nhiệt đới ẩm gió mùa – Địa lí 12</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #f0fdfa;
+      --accent: #d97706;
+      --accent-dark: #b45309;
+      --accent-soft: #fffbeb;
+      --blue: #0284c7;
+      --blue-dark: #0369a1;
+      --blue-soft: #f0f9ff;
+      --navy: #0f294a;
+      --green: #15803d;
+      --green-dark: #166534;
+      --green-soft: #f0fdf4;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY TOPBAR)
+    ========================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-nav:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-nav.home {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-nav.home:hover {
+      background: var(--primary-dark);
+      color: #fff;
+    }
+
+    .btn-nav.exam-nav {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .btn-nav.exam-nav:hover {
+      background: var(--blue-dark);
+      color: #fff;
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-font {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f3f4f6;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-font:hover {
+      background: #e5e7eb;
+    }
+
+    /* =========================================================
+       THÔNG BÁO NỔI (TOAST) - THAY THẾ ALERT
+    ========================================================== */
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1200;
+      max-width: 92%;
+      width: 400px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      color: #ffffff;
+      background: #15803d;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      display: none;
+    }
+
+    .toast-box.show {
+      display: block;
+    }
+
+    .toast-box.error {
+      background: #b91c1c;
+    }
+
+    /* =========================================================
+       CONTAINER & HERO BANNER
+    ========================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #115e59 0%, #0f766e 55%, #0284c7 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.24);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 1.42rem;
+      line-height: 1.35;
+    }
+
+    /* =========================================================
+       CARD & FORM HỌC SINH
+    ========================================================== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    @media (max-width: 640px) {
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.24rem;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-navy:hover {
+      background: var(--blue-dark);
+    }
+
+    .btn-navy:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-soft);
+    }
+
+    .save-status {
+      font-size: 0.86rem;
+      color: var(--green);
+      margin-top: 8px;
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+
+    /* Lưới tiến độ 4 ô */
+    .progress-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .progress-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .prog-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f9fafb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .prog-item.exam-prog {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      grid-column: 1 / -1;
+    }
+
+    .prog-item.done {
+      background: var(--green-soft);
+      border-color: #86efac;
+    }
+
+    .prog-score {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.9rem;
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+
+    .prog-item.exam-prog .prog-score {
+      color: var(--blue-dark);
+    }
+
+    .prog-item.done .prog-score {
+      color: var(--green);
+    }
+
+    /* =========================================================
+       CÁC MỤC NỘI DUNG CHÍNH
+    ========================================================== */
+    .section-wrap {
+      scroll-margin-top: 68px;
+      margin-bottom: 28px;
+    }
+
+    .section-banner {
+      background: linear-gradient(90deg, #0f766e, #0d9488);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 14px 14px 0 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-banner.blue {
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+    }
+
+    .section-banner.green {
+      background: linear-gradient(90deg, #166534, #15803d);
+    }
+
+    .section-banner.exam {
+      background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 55%, #0f766e 100%);
+    }
+
+    .section-body {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      padding: 18px 16px;
+    }
+
+    /* Đồng hồ đếm ngược cố định góc phải khi đang thi */
+    .floating-timer {
+      position: fixed;
+      top: 62px;
+      right: 14px;
+      z-index: 150;
+      background: var(--navy);
+      color: #fef08a;
+      border: 2px solid #f59e0b;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.28);
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .floating-timer.show {
+      display: inline-flex;
+    }
+
+    .floating-timer.urgent {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    .timer-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #fef08a;
+      white-space: nowrap;
+    }
+
+    .timer-badge.urgent {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    /* Hộp lý thuyết, tư liệu, từ khóa */
+    .theory-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .theory-box h3 {
+      margin: 0 0 8px;
+      color: var(--primary-dark);
+      font-size: 1.04rem;
+    }
+
+    .theory-list {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+
+    .theory-list li {
+      margin-bottom: 7px;
+    }
+
+    .quote-box {
+      background: var(--blue-soft);
+      border-left: 4px solid var(--blue);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-style: italic;
+      color: #0c4a6e;
+    }
+
+    .keyword-box {
+      background: #fffbeb;
+      border: 1px dashed #f59e0b;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 12px 0 0;
+      font-size: 0.94rem;
+    }
+
+    .keyword-box strong {
+      color: var(--accent-dark);
+    }
+
+    .exam-intro {
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-left: 5px solid var(--navy);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .exam-start-box {
+      text-align: center;
+      padding: 24px 16px;
+      border: 2px dashed #93c5fd;
+      border-radius: 14px;
+      background: #f8fafc;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================
+       SƠ ĐỒ SVG & BẢNG CUỘN NGANG
+    ========================================================== */
+    .diagram-box {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      max-width: 820px;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .btn-zoom {
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-zoom:hover {
+      background: #e0f2fe;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.92rem;
+    }
+
+    th {
+      background: #f0fdfa;
+      color: var(--primary-dark);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid #99f6e4;
+      border-right: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th.num-col, td.num-col {
+      text-align: center;
+    }
+
+    th:last-child, td:last-child {
+      border-right: none;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* =========================================================
+       GIAO DIỆN BÀI TẬP LUYỆN TẬP
+    ========================================================== */
+    .quiz-divider {
+      margin: 22px 0 14px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.95rem;
+    }
+
+    .quiz-divider.navy {
+      border-left-color: var(--navy);
+    }
+
+    .quiz-divider .pts-tag {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .quiz-divider.navy .pts-tag {
+      background: var(--navy);
+    }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .q-card.correct { border-color: #22c55e; background: #f0fdf4; }
+    .q-card.wrong { border-color: #ef4444; background: #fef2f2; }
+    .q-card.partial { border-color: #f59e0b; background: #fffbeb; }
+
+    .q-text {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #111827;
+    }
+
+    .q-num {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .opt-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .opt-label:hover {
+      border-color: #5eead4;
+      background: #f0fdfa;
+    }
+
+    .opt-label input[type="radio"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .opt-label.opt-correct {
+      border-color: #16a34a !important;
+      background: #dcfce7 !important;
+      font-weight: 600;
+    }
+
+    .opt-label.opt-wrong {
+      border-color: #dc2626 !important;
+      background: #fee2e2 !important;
+    }
+
+    /* Đúng / Sai */
+    .tf-item {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tf-text { flex: 1 1 250px; }
+    .tf-btns { display: flex; gap: 8px; flex-shrink: 0; }
+
+    .tf-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: #f9fafb;
+    }
+
+    .tf-choice input {
+      accent-color: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .tf-item.tf-right { border-color: #22c55e; background: #dcfce7; }
+    .tf-item.tf-wrong { border-color: #ef4444; background: #fee2e2; }
+
+    /* Trả lời ngắn (Phần III Địa lí) */
+    .sa-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .sa-input {
+      width: 190px;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .sa-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .sa-input.sa-right { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .sa-input.sa-wrong { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+
+    .sa-unit { font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+
+    .sa-hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .explain-box {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--blue);
+      font-size: 0.9rem;
+      color: #1e293b;
+    }
+
+    .explain-box.show { display: block; }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+      border: 2px solid #93c5fd;
+    }
+
+    .result-box.show { display: block; }
+
+    .result-score-big {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .result-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 8px 0;
+      font-size: 0.92rem;
+    }
+
+    .result-pill {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .sync-msg {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--blue-dark);
+    }
+
+    /* =========================================================
+       MODAL PHÓNG TO SƠ ĐỒ SVG
+    ========================================================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.85);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1000px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-body {
+      overflow: auto;
+      padding: 16px;
+      text-align: center;
+      background: #f8fafc;
+      flex: 1;
+    }
+
+    #zoomContainer {
+      display: inline-block;
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    #zoomContainer svg {
+      width: 820px;
+      max-width: none;
+      height: auto;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- THANH ĐIỀU HƯỚNG CỐ ĐỊNH -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-group">
+        <a href="index.html" class="btn-nav home">← Trang chủ</a>
+        <a href="#muc1" class="btn-nav">Mục 1</a>
+        <a href="#muc2" class="btn-nav">Mục 2</a>
+        <a href="#muc3" class="btn-nav">Mục 3</a>
+        <a href="#tongket" class="btn-nav">Bảng tổng kết</a>
+        <a href="#kiemtrachung" class="btn-nav exam-nav">📝 Kiểm tra chung</a>
+      </div>
+      <div class="font-controls" aria-label="Điều chỉnh cỡ chữ">
+        <button type="button" class="btn-font" onclick="changeFont(-0.1)" title="Giảm cỡ chữ">A-</button>
+        <button type="button" class="btn-font" onclick="resetFont()" title="Cỡ chữ mặc định">A</button>
+        <button type="button" class="btn-font" onclick="changeFont(0.1)" title="Tăng cỡ chữ">A+</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ĐỒNG HỒ ĐẾM NGƯỢC CỐ ĐỊNH KHI LÀM BÀI KIỂM TRA CHUNG -->
+  <div id="floatingTimer" class="floating-timer" aria-live="off">⏱️ 50:00</div>
+
+  <!-- THÔNG BÁO NỔI (THAY THẾ ALERT) -->
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <main class="container">
+    <!-- BANNER TIÊU ĐỀ (KHÔNG CÓ DÒNG <p> MÔ TẢ) -->
+    <header class="hero">
+      <div class="hero-badge">ĐỊA LÍ 12 • KẾT NỐI TRI THỨC • PHẦN 1: ĐỊA LÍ TỰ NHIÊN</div>
+      <h1 style="margin: 0;">BÀI 2: THIÊN NHIÊN NHIỆT ĐỚI ẨM GIÓ MÙA</h1>
+    </header>
+
+    <!-- THÔNG TIN HỌC SINH & TIẾN ĐỘ 4 Ô -->
+    <section class="card" id="studentCard" style="scroll-margin-top: 72px;">
+      <h2 class="card-title">👤 Thông tin học sinh &amp; Tiến độ làm bài</h2>
+      <div class="student-grid">
+        <div class="field">
+          <label for="studentName">Họ và tên học sinh (*)</label>
+          <input type="text" id="studentName" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="studentClass">Lớp (*)</label>
+          <input type="text" id="studentClass" placeholder="Ví dụ: 12A1" />
+        </div>
+        <button type="button" class="btn-primary" onclick="saveStudentInfo(true)">Lưu thông tin</button>
+      </div>
+      <div id="saveStatus" class="save-status"></div>
+
+      <div class="progress-grid">
+        <a href="#muc1" class="prog-item" id="prog-muc1">
+          <span><strong>Mục 1:</strong> Khí hậu NĐ ẩm gió mùa</span>
+          <span class="prog-score" id="score-muc1">Chưa làm</span>
+        </a>
+        <a href="#muc2" class="prog-item" id="prog-muc2">
+          <span><strong>Mục 2:</strong> 4 thành phần khác</span>
+          <span class="prog-score" id="score-muc2">Chưa làm</span>
+        </a>
+        <a href="#muc3" class="prog-item" id="prog-muc3">
+          <span><strong>Mục 3:</strong> Ảnh hưởng SX &amp; ĐS</span>
+          <span class="prog-score" id="score-muc3">Chưa làm</span>
+        </a>
+        <a href="#kiemtrachung" class="prog-item exam-prog" id="prog-exam">
+          <span><strong>📝 Kiểm tra chung cuối bài (18 TN + 4 Đ/S + 6 TLN • 50 phút)</strong></span>
+          <span class="prog-score" id="score-exam">Chưa làm</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SƠ ĐỒ TỔNG QUAN TOÀN BÀI (SVG #1) -->
+    <section class="card">
+      <h2 class="card-title">🗺️ Nhìn nhanh toàn bài: 3 trụ cột Bài 2 (SGK trang 10 – 16)</h2>
+      <div class="diagram-box">
+        <svg id="svg-overview" viewBox="0 0 820 270" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan Bài 2: Thiên nhiên nhiệt đới ẩm gió mùa')">
+          <rect x="0" y="0" width="820" height="270" rx="12" fill="#f0fdfa"/>
+          <rect x="135" y="14" width="550" height="44" rx="10" fill="#0f766e"/>
+          <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">BÀI 2: THIÊN NHIÊN NHIỆT ĐỚI ẨM GIÓ MÙA Ở VIỆT NAM</text>
+
+          <line x1="250" y1="58" x2="145" y2="90" stroke="#0f766e" stroke-width="2.5"/>
+          <line x1="410" y1="58" x2="410" y2="90" stroke="#0284c7" stroke-width="2.5"/>
+          <line x1="570" y1="58" x2="675" y2="90" stroke="#15803d" stroke-width="2.5"/>
+
+          <!-- Nhánh 1 -->
+          <rect x="18" y="90" width="254" height="166" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+          <text x="145" y="114" text-anchor="middle" font-size="13" font-weight="bold" fill="#115e59">1. KHÍ HẬU NĐ ẨM GIÓ MÙA</text>
+          <text x="28" y="138" font-size="11.3" fill="#1f2937">• <tspan font-weight="bold" fill="#b45309">Nhiệt đới:</tspan> &gt;20°C; 1.400–3.000 giờ</text>
+          <text x="36" y="155" font-size="11" fill="#1f2937">nắng; cán cân bức xạ dương.</text>
+          <text x="28" y="177" font-size="11.3" fill="#1f2937">• <tspan font-weight="bold" fill="#0284c7">Ẩm:</tspan> Mưa 1.500–2.000 mm;</text>
+          <text x="36" y="194" font-size="11" fill="#1f2937">độ ẩm 80–85%, cân bằng ẩm dương.</text>
+          <text x="28" y="216" font-size="11.3" fill="#1f2937">• <tspan font-weight="bold" fill="#0f766e">Gió mùa:</tspan> Đông (T11–T4) &amp; Hạ</text>
+          <text x="36" y="233" font-size="11" fill="#1f2937">(T5–T10) → phân mùa khí hậu.</text>
+
+          <!-- Nhánh 2 -->
+          <rect x="283" y="90" width="254" height="166" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+          <text x="410" y="114" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">2. 4 THÀNH PHẦN KHÁC</text>
+          <text x="293" y="138" font-size="11.3" fill="#1f2937">• <tspan font-weight="bold" fill="#b45309">Địa hình:</tspan> Xâm thực mạnh đồi núi,</text>
+          <text x="301" y="155" font-size="11" fill="#1f2937">bồi tụ nhanh đồng bằng; các-xtơ.</text>
+          <text x="293" y="177" font-size="11.3" fill="#1f2937">• <tspan font-weight="bold" fill="#0284c7">Sông ngòi:</tspan> 2.360 sông, nhiều nước,</text>
+          <text x="301" y="194" font-size="11" fill="#1f2937">giàu phù sa, lũ 70–80% lượng nước.</text>
+          <text x="293" y="216" font-size="11.3" fill="#1f2937">• <tspan font-weight="bold" fill="#dc2626">Đất:</tspan> Feralit đỏ vàng đặc trưng.</text>
+          <text x="293" y="238" font-size="11.3" fill="#1f2937">• <tspan font-weight="bold" fill="#15803d">Sinh vật:</tspan> Rừng NĐ ẩm thường xanh.</text>
+
+          <!-- Nhánh 3 -->
+          <rect x="548" y="90" width="254" height="166" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+          <text x="675" y="114" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d">3. ẢNH HƯỞNG SX &amp; ĐỜI SỐNG</text>
+          <text x="558" y="138" font-size="11.5" font-weight="bold" fill="#15803d">✓ Thuận lợi:</text>
+          <text x="566" y="156" font-size="11.2" fill="#1f2937">- Nông nghiệp quanh năm, tăng vụ</text>
+          <text x="566" y="174" font-size="11.2" fill="#1f2937">- Lâm, thuỷ sản, thuỷ điện, du lịch</text>
+          <text x="558" y="198" font-size="11.5" font-weight="bold" fill="#dc2626">✗ Khó khăn:</text>
+          <text x="566" y="216" font-size="11.2" fill="#1f2937">- Thiên tai (bão, lũ, hạn, rét hại)</text>
+          <text x="566" y="234" font-size="11.2" fill="#1f2937">- Độ ẩm cao hỏng máy, dịch bệnh</text>
+        </svg>
+        <div class="diagram-caption">
+          <span>💡 <strong>Mẹo nhớ nhanh:</strong> Khí hậu (Nhiệt – Ẩm – Gió mùa) → 4 thành phần (Đất, Nước, Địa hình, Sinh vật) → Thuận lợi &amp; Khó khăn.</span>
+          <button type="button" class="btn-zoom" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan Bài 2: Thiên nhiên nhiệt đới ẩm gió mùa')">🔍 Phóng to sơ đồ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 1: BIỂU HIỆN QUA KHÍ HẬU
+    ========================================================== -->
+    <section class="section-wrap" id="muc1">
+      <div class="section-banner">
+        <span>1. Biểu hiện của thiên nhiên nhiệt đới ẩm gió mùa qua khí hậu</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (Tính chất nhiệt đới • Tính chất ẩm • Gió mùa — SGK trang 10 – 13)</h3>
+          <ul class="theory-list">
+            <li><strong>Tính chất nhiệt đới:</strong> Nằm hoàn toàn trong vùng nội chí tuyến bán cầu Bắc, lượng bức xạ Mặt Trời lớn, cán cân bức xạ quanh năm dương; nhiệt độ trung bình năm <strong>trên 20°C</strong> (trừ vùng núi cao), tăng dần từ Bắc vào Nam; tổng số giờ nắng đạt <strong>1 400 – 3 000 giờ/năm</strong>.</li>
+            <li><strong>Tính chất ẩm:</strong> Tiếp giáp Biển Đông rộng lớn, lượng mưa trung bình năm cao <strong>1 500 – 2 000 mm</strong> (vùng núi cao và sườn đón gió đạt <strong>3 500 – 4 000 mm</strong>); độ ẩm không khí trung bình năm cao <strong>80 – 85%</strong>, cân bằng ẩm luôn dương.</li>
+            <li><strong>Tính chất gió mùa (2 mùa gió chính luân phiên hoạt động):</strong>
+              <br/>• <strong>Gió mùa đông</strong> <em>(từ tháng 11 đến tháng 4 năm sau, hướng Đông Bắc, nguồn gốc áp cao Xi-bia)</em>: Ở miền Bắc, nửa đầu mùa đông <em>lạnh khô</em>, nửa sau mùa đông <em>lạnh ẩm có mưa phùn</em> ở vùng ven biển và Đồng bằng sông Hồng. Từ dãy Bạch Mã (16°B) trở vào, <strong>Tín phong bán cầu Bắc</strong> chiếm ưu thế gây mưa cho ven biển Trung Bộ và tạo mùa khô cho Nam Bộ, Tây Nguyên.
+              <br/>• <strong>Gió mùa hạ</strong> <em>(từ tháng 5 đến tháng 10, hướng Tây Nam)</em>: <em>Đầu mùa hạ</em> (khối khí nhiệt đới ẩm từ Bắc Ấn Độ Dương) gây mưa lớn cho Nam Bộ và Tây Nguyên; vượt dãy Trường Sơn và các dãy núi dọc biên giới Việt – Lào gây <strong>hiệu ứng phơn khô nóng</strong> cho đồng bằng ven biển Trung Bộ và phần nam Tây Bắc. <em>Giữa và cuối mùa hạ</em> (gió mùa Tây Nam từ áp cao cận chí tuyến bán cầu Nam) kết hợp dải hội tụ nhiệt đới và bão gây mưa lớn kéo dài trên cả nước (ở Bắc Bộ chuyển hướng <strong>Đông Nam</strong>).
+              <br/>• <strong>Hệ quả phân mùa khí hậu:</strong> Miền Bắc có mùa đông lạnh ít mưa và mùa hạ nóng ẩm mưa nhiều; Miền Nam có 2 mùa mưa – khô rõ rệt; Tây Nguyên và đồng bằng ven biển Trung Trung Bộ đối lập nhau về mùa mưa và mùa khô.
+            </li>
+          </ul>
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 1:</strong> Nhiệt (&gt;20°C, 1.400–3.000 giờ) • Ẩm (1.500–2.000 mm, 80–85%) • Gió mùa đông (T11–T4, Xi-bia, mưa phùn ĐBSH, Tín phong từ Bạch Mã) • Gió mùa hạ (T5–T10, phơn khô nóng đầu mùa, mưa cả nước giữa/cuối mùa).
+          </div>
+        </div>
+
+        <!-- Bảng 2.1 SGK -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bảng 2.1 SGK – Nhiệt độ trung bình năm và tổng số giờ nắng</th>
+                <th class="num-col">Nhiệt độ TB năm (°C)</th>
+                <th class="num-col">Tổng số giờ nắng (giờ)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Lạng Sơn</strong></td><td class="num-col">21,3</td><td class="num-col">1 561</td></tr>
+              <tr><td><strong>Láng (Hà Nội)</strong></td><td class="num-col">23,9</td><td class="num-col">1 489</td></tr>
+              <tr><td><strong>Huế</strong></td><td class="num-col">25,1</td><td class="num-col">1 916</td></tr>
+              <tr><td><strong>Quy Nhơn</strong></td><td class="num-col">27,1</td><td class="num-col">2 445</td></tr>
+              <tr><td><strong>Cà Mau</strong></td><td class="num-col">27,1</td><td class="num-col">2 186</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bảng 2.2 SGK -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bảng 2.2 SGK – Lượng mưa và độ ẩm tương đối trung bình năm</th>
+                <th class="num-col">Lượng mưa TB năm (mm)</th>
+                <th class="num-col">Độ ẩm tương đối (%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Lạng Sơn</strong></td><td class="num-col">1 318</td><td class="num-col">83</td></tr>
+              <tr><td><strong>Láng (Hà Nội)</strong></td><td class="num-col">1 670</td><td class="num-col">81</td></tr>
+              <tr><td><strong>Huế</strong></td><td class="num-col">2 936</td><td class="num-col">84</td></tr>
+              <tr><td><strong>Cà Mau</strong></td><td class="num-col">2 394</td><td class="num-col">83</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Sơ đồ SVG #2 (Mục 1: So sánh Gió mùa đông vs Gió mùa hạ & Phân mùa) -->
+        <div class="diagram-box">
+          <svg id="svg-muc1" viewBox="0 0 820 270" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: So sánh Gió mùa đông – Gió mùa hạ và phân mùa khí hậu')">
+            <rect x="0" y="0" width="820" height="270" rx="12" fill="#ffffff"/>
+            <rect x="145" y="12" width="530" height="40" rx="10" fill="#0f766e"/>
+            <text x="410" y="37" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">HOẠT ĐỘNG GIÓ MÙA &amp; HỆ QUẢ PHÂN MÙA KHÍ HẬU VIỆT NAM</text>
+
+            <line x1="295" y1="52" x2="210" y2="78" stroke="#0284c7" stroke-width="2.5"/>
+            <line x1="525" y1="52" x2="610" y2="78" stroke="#d97706" stroke-width="2.5"/>
+
+            <!-- Khung trái: Gió mùa đông -->
+            <rect x="18" y="78" width="384" height="122" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+            <text x="210" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">GIÓ MÙA ĐÔNG (Tháng 11 – Tháng 4)</text>
+            <text x="30" y="120" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold">Hướng:</tspan> Đông Bắc • <tspan font-weight="bold">Nguồn gốc:</tspan> Áp cao Xi-bia.</text>
+            <text x="30" y="139" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold" fill="#0369a1">Miền Bắc:</tspan> Nửa đầu lạnh khô; nửa sau lạnh ẩm, mưa</text>
+            <text x="38" y="155" font-size="11.2" fill="#1f2937">phùn ở ven biển và Đồng bằng sông Hồng.</text>
+            <text x="30" y="175" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold" fill="#b45309">Từ 16°B vào Nam:</tspan> Tín phong bán cầu Bắc gây mưa</text>
+            <text x="38" y="191" font-size="11.2" fill="#1f2937">ven biển Trung Bộ, tạo mùa khô cho Nam Bộ &amp; Tây Nguyên.</text>
+
+            <!-- Khung phải: Gió mùa hạ -->
+            <rect x="418" y="78" width="384" height="122" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="610" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">GIÓ MÙA HẠ (Tháng 5 – Tháng 10)</text>
+            <text x="430" y="120" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold">Hướng:</tspan> Tây Nam (ở Bắc Bộ chuyển hướng Đông Nam).</text>
+            <text x="430" y="139" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold" fill="#dc2626">Đầu mùa (Bắc Ấn Độ Dương):</tspan> Mưa Nam Bộ, Tây Nguyên;</text>
+            <text x="438" y="155" font-size="11.2" fill="#1f2937">vượt Trường Sơn gây <tspan font-weight="bold">phơn khô nóng</tspan> Trung Bộ, nam Tây Bắc.</text>
+            <text x="430" y="175" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold" fill="#15803d">Giữa &amp; cuối mùa (cận chí tuyến BCN):</tspan> Kết hợp dải</text>
+            <text x="438" y="191" font-size="11.2" fill="#1f2937">hội tụ nhiệt đới và bão gây mưa lớn trên cả nước.</text>
+
+            <!-- Khung đáy: Hệ quả phân mùa -->
+            <rect x="18" y="210" width="784" height="48" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="1.8"/>
+            <text x="410" y="230" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">HỆ QUẢ PHÂN MÙA KHÍ HẬU</text>
+            <text x="410" y="248" text-anchor="middle" font-size="11.3" fill="#1f2937">Miền Bắc: Đông lạnh ít mưa – Hạ nóng ẩm mưa nhiều  |  Miền Nam: 2 mùa mưa – khô  |  Tây Nguyên &amp; Trung Trung Bộ: Đối lập mùa mưa – khô</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ so sánh 2 mùa gió và hệ quả phân mùa khí hậu (bấm vào sơ đồ để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: So sánh Gió mùa đông – Gió mùa hạ và phân mùa khí hậu')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc1"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 2: BIỂU HIỆN QUA CÁC THÀNH PHẦN TỰ NHIÊN KHÁC
+    ========================================================== -->
+    <section class="section-wrap" id="muc2">
+      <div class="section-banner blue">
+        <span>2. Biểu hiện qua các thành phần tự nhiên khác</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (Địa hình • Sông ngòi • Đất • Sinh vật — SGK trang 13 – 15)</h3>
+          <ul class="theory-list">
+            <li><strong>1. Địa hình:</strong> Quá trình <strong>xâm thực – bồi tụ</strong> là quá trình chính trong sự hình thành và biến đổi địa hình. <em>Xâm thực mạnh ở miền đồi núi</em> (mưa lớn trên sườn dốc làm địa hình bị cắt xẻ mạnh, dễ sạt lở đất; vùng đá vôi hình thành địa hình <strong>các-xtơ</strong> với hang động, thung khô). <em>Bồi tụ nhanh ở đồng bằng hạ lưu sông</em> (mở rộng đồng bằng châu thổ sông Hồng, sông Cửu Long ra biển hằng năm).</li>
+            <li><strong>2. Sông ngòi:</strong> Mạng lưới sông ngòi <strong>dày đặc</strong> (cả nước có <strong>2 360 con sông</strong> dài trên 10 km, phần lớn là sông nhỏ); <strong>nhiều nước</strong> (tổng lượng nước lớn); <strong>giàu phù sa</strong> (hệ quả của xâm thực mạnh ở miền núi); <strong>chế độ nước theo mùa</strong> rõ rệt (mùa lũ tương ứng mùa mưa chiếm <strong>70 – 80%</strong> lượng nước cả năm, mùa cạn tương ứng mùa khô).</li>
+            <li><strong>3. Đất:</strong> Quá trình <strong>feralit</strong> là quá trình hình thành đất đặc trưng ở vùng đồi núi thấp. Mưa nhiều rửa trôi các chất ba-dơ dễ tan làm <strong>đất chua</strong>, đồng thời tích tụ <strong>ô-xít sắt và ô-xít nhôm</strong> tạo màu <strong>đỏ vàng</strong>. Đất feralit là loại đất chính ở vùng đồi núi nước ta.</li>
+            <li><strong>4. Sinh vật:</strong> Hệ sinh thái <strong>rừng nhiệt đới ẩm gió mùa</strong> phát triển trên đất feralit là cảnh quan tiêu biểu (phổ biến là <em>rừng rậm nhiệt đới ẩm lá rộng thường xanh</em>); trong giới sinh vật, thành phần các loài thực vật, động vật <strong>nhiệt đới chiếm ưu thế tuyệt đối</strong>.</li>
+          </ul>
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 2:</strong> Địa hình (<strong>xâm thực đồi núi – bồi tụ đồng bằng</strong>, các-xtơ) • Sông ngòi (<strong>2.360 sông</strong>, nhiều nước, giàu phù sa, lũ <strong>70–80%</strong>) • Đất (<strong>feralit đỏ vàng</strong>, chua, tích tụ sắt – nhôm) • Sinh vật (<strong>rừng nhiệt đới ẩm lá rộng thường xanh</strong>).
+          </div>
+        </div>
+
+        <!-- Bảng tổng hợp 4 thành phần tự nhiên -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 22%;">Thành phần tự nhiên</th>
+                <th style="width: 44%;">Biểu hiện nhiệt đới ẩm gió mùa</th>
+                <th style="width: 34%;">Nguyên nhân chủ yếu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Địa hình</strong></td>
+                <td>Xâm thực mạnh ở đồi núi (cắt xẻ, sạt lở, các-xtơ hang động); bồi tụ nhanh ở đồng bằng châu thổ sông Hồng, sông Cửu Long.</td>
+                <td>Nhiệt ẩm cao, mưa nhiều tập trung theo mùa trên địa hình nhiều đồi núi dốc.</td>
+              </tr>
+              <tr>
+                <td><strong>Sông ngòi</strong></td>
+                <td>Mạng lưới dày đặc (2 360 sông &gt;10 km), nhiều nước, giàu phù sa; chế độ nước theo mùa (mùa lũ chiếm 70–80% lượng nước).</td>
+                <td>Mưa lớn phân hoá theo mùa; xâm thực mạnh ở miền núi cung cấp nhiều phù sa.</td>
+              </tr>
+              <tr>
+                <td><strong>Đất</strong></td>
+                <td>Quá trình feralit đặc trưng: đất chua, màu đỏ vàng, là loại đất chính ở đồi núi thấp.</td>
+                <td>Nhiệt ẩm cao, mưa nhiều rửa trôi ba-dơ dễ tan, tích tụ ô-xít sắt và ô-xít nhôm.</td>
+              </tr>
+              <tr>
+                <td><strong>Sinh vật</strong></td>
+                <td>Hệ sinh thái rừng nhiệt đới ẩm lá rộng thường xanh; loài nhiệt đới chiếm ưu thế tuyệt đối.</td>
+                <td>Nền khí hậu nhiệt đới ẩm gió mùa và đất feralit màu mỡ.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Sơ đồ SVG #3 (Mục 2: 4 thành phần tự nhiên khác) -->
+        <div class="diagram-box">
+          <svg id="svg-muc2" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc2', 'Sơ đồ Mục 2: Biểu hiện nhiệt đới ẩm gió mùa qua 4 thành phần tự nhiên khác')">
+            <rect x="0" y="0" width="820" height="265" rx="12" fill="#ffffff"/>
+            <rect x="160" y="14" width="500" height="42" rx="10" fill="#0369a1"/>
+            <text x="410" y="40" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">2. BIỂU HIỆN QUA 4 THÀNH PHẦN TỰ NHIÊN KHÁC</text>
+
+            <line x1="250" y1="56" x2="112" y2="88" stroke="#b45309" stroke-width="2.5"/>
+            <line x1="360" y1="56" x2="310" y2="88" stroke="#0284c7" stroke-width="2.5"/>
+            <line x1="460" y1="56" x2="510" y2="88" stroke="#dc2626" stroke-width="2.5"/>
+            <line x1="570" y1="56" x2="708" y2="88" stroke="#15803d" stroke-width="2.5"/>
+
+            <!-- Địa hình -->
+            <rect x="18" y="88" width="188" height="162" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="112" y="112" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">ĐỊA HÌNH</text>
+            <text x="28" y="136" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold">Xâm thực – bồi tụ</tspan></text>
+            <text x="36" y="153" font-size="11" fill="#1f2937">là quá trình chính.</text>
+            <text x="28" y="175" font-size="11.2" fill="#1f2937">• Đồi núi: cắt xẻ, sạt</text>
+            <text x="36" y="192" font-size="11" fill="#1f2937">lở, <tspan font-weight="bold">các-xtơ</tspan> hang động.</text>
+            <text x="28" y="214" font-size="11.2" fill="#1f2937">• Đồng bằng: bồi tụ</text>
+            <text x="36" y="231" font-size="11" fill="#1f2937">nhanh ra biển (ĐBSH,</text>
+            <text x="36" y="245" font-size="11" fill="#1f2937">ĐBSCL).</text>
+
+            <!-- Sông ngòi -->
+            <rect x="216" y="88" width="188" height="162" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+            <text x="310" y="112" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">SÔNG NGÒI</text>
+            <text x="226" y="136" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold">Dày đặc:</tspan> 2.360 sông</text>
+            <text x="234" y="153" font-size="11" fill="#1f2937">dài trên 10 km.</text>
+            <text x="226" y="175" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold">Nhiều nước</tspan> và</text>
+            <text x="234" y="192" font-size="11" fill="#1f2937"><tspan font-weight="bold">giàu phù sa</tspan>.</text>
+            <text x="226" y="214" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold">Theo mùa:</tspan> Mùa lũ</text>
+            <text x="234" y="231" font-size="11" fill="#1f2937">chiếm 70–80% lượng</text>
+            <text x="234" y="245" font-size="11" fill="#1f2937">nước cả năm.</text>
+
+            <!-- Đất -->
+            <rect x="416" y="88" width="188" height="162" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+            <text x="510" y="112" text-anchor="middle" font-size="13" font-weight="bold" fill="#b91c1c">ĐẤT</text>
+            <text x="426" y="136" font-size="11.2" fill="#1f2937">• Quá trình <tspan font-weight="bold">feralit</tspan></text>
+            <text x="434" y="153" font-size="11" fill="#1f2937">đặc trưng đồi núi thấp.</text>
+            <text x="426" y="175" font-size="11.2" fill="#1f2937">• Rửa trôi ba-dơ dễ</text>
+            <text x="434" y="192" font-size="11" fill="#1f2937">tan làm <tspan font-weight="bold">đất chua</tspan>.</text>
+            <text x="426" y="214" font-size="11.2" fill="#1f2937">• Tích tụ <tspan font-weight="bold">ô-xít sắt,</tspan></text>
+            <text x="434" y="231" font-size="11" fill="#1f2937"><tspan font-weight="bold">nhôm</tspan> → màu đỏ vàng.</text>
+
+            <!-- Sinh vật -->
+            <rect x="614" y="88" width="188" height="162" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+            <text x="708" y="112" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d">SINH VẬT</text>
+            <text x="624" y="136" font-size="11.2" fill="#1f2937">• Cảnh quan chính:</text>
+            <text x="632" y="153" font-size="11" font-weight="bold" fill="#15803d">Rừng rậm nhiệt đới ẩm</text>
+            <text x="632" y="169" font-size="11" font-weight="bold" fill="#15803d">lá rộng thường xanh.</text>
+            <text x="624" y="194" font-size="11.2" fill="#1f2937">• Phát triển trên đất</text>
+            <text x="632" y="210" font-size="11" fill="#1f2937">feralit.</text>
+            <text x="624" y="232" font-size="11.2" fill="#1f2937">• Loài <tspan font-weight="bold">nhiệt đới</tspan> chiếm</text>
+            <text x="632" y="246" font-size="11" fill="#1f2937">ưu thế tuyệt đối.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ 4 thành phần tự nhiên khác (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc2', 'Sơ đồ Mục 2: Biểu hiện nhiệt đới ẩm gió mùa qua 4 thành phần tự nhiên khác')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc2"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 3: ẢNH HƯỞNG ĐẾN SẢN XUẤT VÀ ĐỜI SỐNG
+    ========================================================== -->
+    <section class="section-wrap" id="muc3">
+      <div class="section-banner green">
+        <span>3. Ảnh hưởng của thiên nhiên nhiệt đới ẩm gió mùa đến sản xuất và đời sống</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (Nông nghiệp • Các ngành kinh tế khác • Đời sống — SGK trang 15 – 16)</h3>
+          <ul class="theory-list">
+            <li><strong>1. Đối với sản xuất nông nghiệp:</strong>
+              <br/>• <em>Thuận lợi:</em> Nền nhiệt ẩm dồi dào, đất phù sa – feralit, nguồn nước phong phú giúp phát triển nền nông nghiệp nhiệt đới quanh năm, tăng vụ, thâm canh, đa dạng cơ cấu cây trồng vật nuôi (cả cây nhiệt đới, cận nhiệt và ôn đới ở miền Bắc có mùa đông lạnh và vùng núi cao).
+              <br/>• <em>Khó khăn:</em> Thiên tai (bão, lũ lụt, hạn hán, rét đậm, rét hại, sương muối), sâu bệnh, dịch bệnh dễ phát sinh và tính bấp bênh theo mùa.
+            </li>
+            <li><strong>2. Đối với các ngành kinh tế khác (lâm nghiệp, thuỷ sản, công nghiệp, giao thông vận tải, du lịch):</strong>
+              <br/>• <em>Thuận lợi:</em> Phát triển lâm nghiệp (rừng sinh trưởng nhanh), thuỷ sản nước ngọt và biển, giao thông đường sông, thuỷ điện, du lịch quanh năm.
+              <br/>• <em>Khó khăn:</em> Thời tiết cực đoan (mưa bão, lũ lụt, sạt lở đất, sương mù) gây gián đoạn giao thông, hư hại hạ tầng; độ ẩm cao làm nhanh hỏng máy móc, thiết bị công nghiệp.
+            </li>
+            <li><strong>3. Đối với đời sống:</strong>
+              <br/>• <em>Thuận lợi:</em> Cung cấp nguồn nước sinh hoạt, đa dạng sản phẩm tiêu dùng, môi trường sống phong phú.
+              <br/>• <em>Khó khăn:</em> Thiên tai (bão, lũ quét, sạt lở đất, hạn hán, nắng nóng, rét hại) đe doạ tính mạng, tài sản; khí hậu nóng ẩm dễ phát sinh dịch bệnh nhiệt đới ảnh hưởng sức khoẻ con người.
+            </li>
+          </ul>
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 3:</strong> Nông nghiệp (tăng vụ, thâm canh vs thiên tai, sâu bệnh) • Ngành khác (lâm, thuỷ sản, thuỷ điện, du lịch vs sạt lở, độ ẩm cao hỏng máy) • Đời sống (nước sinh hoạt vs lũ quét, dịch bệnh nhiệt đới).
+          </div>
+        </div>
+
+        <!-- Sơ đồ SVG #4 (Mục 3: Thuận lợi vs Khó khăn) -->
+        <div class="diagram-box">
+          <svg id="svg-muc3" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc3', 'Sơ đồ Mục 3: Ảnh hưởng của thiên nhiên nhiệt đới ẩm gió mùa đến sản xuất và đời sống')">
+            <rect x="0" y="0" width="820" height="265" rx="12" fill="#ffffff"/>
+            <rect x="125" y="14" width="570" height="42" rx="10" fill="#15803d"/>
+            <text x="410" y="40" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">3. ẢNH HƯỞNG ĐẾN SẢN XUẤT VÀ ĐỜI SỐNG</text>
+
+            <line x1="295" y1="56" x2="210" y2="88" stroke="#15803d" stroke-width="2.5"/>
+            <line x1="525" y1="56" x2="610" y2="88" stroke="#dc2626" stroke-width="2.5"/>
+
+            <!-- Khối trái: Thuận lợi -->
+            <rect x="18" y="88" width="384" height="162" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+            <text x="210" y="112" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#166534">✓ THUẬN LỢI (TÍCH CỰC)</text>
+            <text x="30" y="136" font-size="11.3" fill="#1f2937">• <tspan font-weight="bold" fill="#0f766e">Nông nghiệp:</tspan> Sản xuất quanh năm, tăng vụ, thâm</text>
+            <text x="38" y="153" font-size="11.3" fill="#1f2937">canh; đa dạng cây con (nhiệt đới, cận nhiệt, ôn đới).</text>
+            <text x="30" y="177" font-size="11.3" fill="#1f2937">• <tspan font-weight="bold" fill="#0369a1">Ngành KT khác:</tspan> Lâm nghiệp sinh trưởng nhanh, thuỷ</text>
+            <text x="38" y="194" font-size="11.3" fill="#1f2937">sản, giao thông sông, thuỷ điện, du lịch quanh năm.</text>
+            <text x="30" y="218" font-size="11.3" fill="#1f2937">• <tspan font-weight="bold" fill="#15803d">Đời sống:</tspan> Nguồn nước sinh hoạt dồi dào, đa dạng</text>
+            <text x="38" y="235" font-size="11.3" fill="#1f2937">sản phẩm tiêu dùng, môi trường sống phong phú.</text>
+
+            <!-- Khối phải: Khó khăn -->
+            <rect x="418" y="88" width="384" height="162" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+            <text x="610" y="112" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#b91c1c">✗ KHÓ KHĂN (TIÊU CỰC)</text>
+            <text x="430" y="136" font-size="11.3" fill="#1f2937">• <tspan font-weight="bold" fill="#b91c1c">Nông nghiệp:</tspan> Thiên tai (bão, lũ, hạn, rét hại, sương</text>
+            <text x="438" y="153" font-size="11.3" fill="#1f2937">muối); sâu bệnh, dịch bệnh dễ phát sinh, bấp bênh.</text>
+            <text x="430" y="177" font-size="11.3" fill="#1f2937">• <tspan font-weight="bold" fill="#b45309">Ngành KT khác:</tspan> Mưa bão, sạt lở, sương mù gây gián</text>
+            <text x="438" y="194" font-size="11.3" fill="#1f2937">đoạn GTVT; độ ẩm cao làm nhanh hỏng máy móc CN.</text>
+            <text x="430" y="218" font-size="11.3" fill="#1f2937">• <tspan font-weight="bold" fill="#dc2626">Đời sống:</tspan> Lũ quét, sạt lở, bão đe doạ tính mạng,</text>
+            <text x="438" y="235" font-size="11.3" fill="#1f2937">tài sản; nóng ẩm dễ phát sinh dịch bệnh nhiệt đới.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ tóm tắt Mục 3 (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc3', 'Sơ đồ Mục 3: Ảnh hưởng của thiên nhiên nhiệt đới ẩm gió mùa đến sản xuất và đời sống')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc3"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BẢNG TỔNG KẾT TOÀN BÀI & 4 CÔNG THỨC TÍNH NHANH (#tongket)
+    ========================================================== -->
+    <section class="card" id="tongket" style="scroll-margin-top: 68px;">
+      <h2 class="card-title">📊 Bảng hệ thống tổng kết toàn bộ Bài 2 &amp; Công thức tính nhanh</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 26%;">Nội dung trọng tâm</th>
+              <th style="width: 74%;">Kiến thức cốt lõi bắt buộc nhớ (SGK Địa lí 12)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Khí hậu nhiệt đới ẩm gió mùa</strong></td>
+              <td>• <strong>Nhiệt đới:</strong> &gt;20°C (trừ núi cao), tăng từ Bắc vào Nam; 1 400–3 000 giờ nắng/năm; cán cân bức xạ dương.<br/>• <strong>Ẩm:</strong> Mưa 1 500–2 000 mm (sườn đón gió 3 500–4 000 mm); độ ẩm 80–85%, cân bằng ẩm dương.<br/>• <strong>Gió mùa:</strong> Gió mùa đông (T11–T4, Đông Bắc từ áp cao Xi-bia; mưa phùn ĐBSH; Tín phong từ 16°B); Gió mùa hạ (T5–T10, Tây Nam; phơn khô nóng đầu mùa; mưa cả nước giữa/cuối mùa).</td>
+            </tr>
+            <tr>
+              <td><strong>2. Các thành phần tự nhiên khác</strong></td>
+              <td>• <strong>Địa hình:</strong> Xâm thực mạnh đồi núi (cắt xẻ, sạt lở, các-xtơ), bồi tụ nhanh đồng bằng.<br/>• <strong>Sông ngòi:</strong> 2 360 sông &gt;10 km, nhiều nước, giàu phù sa, mùa lũ chiếm 70–80% lượng nước.<br/>• <strong>Đất:</strong> Feralit đỏ vàng đặc trưng (chua, tích tụ ô-xít sắt và nhôm).<br/>• <strong>Sinh vật:</strong> Rừng nhiệt đới ẩm lá rộng thường xanh; loài nhiệt đới chiếm ưu thế tuyệt đối.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Ảnh hưởng đến SX &amp; Đời sống</strong></td>
+              <td>• <strong>Thuận lợi:</strong> Nông nghiệp quanh năm, tăng vụ, thâm canh, đa dạng sản phẩm; phát triển lâm nghiệp, thuỷ sản, thuỷ điện, GTVT sông, du lịch; nguồn nước sinh hoạt phong phú.<br/>• <strong>Khó khăn:</strong> Thiên tai (bão, lũ, hạn, rét hại, lũ quét, sạt lở), sâu bệnh, dịch bệnh nhiệt đới; độ ẩm cao nhanh hỏng máy móc.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 34%;">Dạng toán Trả lời ngắn (Phần III)</th>
+              <th style="width: 44%;">Công thức tính nhanh</th>
+              <th style="width: 22%;">Đơn vị thường gặp</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Chênh lệch / Nhiều hơn</strong></td>
+              <td>Giá trị lớn − Giá trị nhỏ (cùng đơn vị đo)</td>
+              <td>°C, mm, giờ</td>
+            </tr>
+            <tr>
+              <td><strong>2. Gấp bao nhiêu lần</strong></td>
+              <td>Giá trị lớn ÷ Giá trị nhỏ</td>
+              <td>lần</td>
+            </tr>
+            <tr>
+              <td><strong>3. Trung bình cộng</strong></td>
+              <td>Tổng giá trị các trạm ÷ Số lượng trạm</td>
+              <td>°C, mm, %</td>
+            </tr>
+            <tr>
+              <td><strong>4. Cân bằng ẩm</strong></td>
+              <td>Lượng mưa (mm) − Lượng bốc hơi (mm)</td>
+              <td>mm</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BÀI KIỂM TRA CHUNG CUỐI BÀI (#kiemtrachung)
+    ========================================================== -->
+    <section class="section-wrap" id="kiemtrachung">
+      <div class="section-banner exam">
+        <span>📝 BÀI KIỂM TRA CHUNG CUỐI BÀI 2 (CHUẨN ĐỀ THI TỐT NGHIỆP THPT)</span>
+        <span class="timer-badge" id="examTimerBadge">⏱️ 50:00</span>
+      </div>
+      <div class="section-body">
+        <div class="exam-intro">
+          <strong>📌 Cấu trúc chuẩn đề thi tốt nghiệp THPT môn Địa lí (28 câu = 10,0 điểm • Thời gian: 50 phút):</strong><br/>
+          • <strong>Phần I (18 câu Trắc nghiệm nhiều phương án – 4,5 điểm):</strong> Tự động rút ngẫu nhiên <strong>6 câu/mục × 3 mục = 18 câu</strong>, mỗi câu 0,25 điểm.<br/>
+          • <strong>Phần II (4 câu Trắc nghiệm Đúng/Sai – 4,0 điểm):</strong> Tự động rút ngẫu nhiên <strong>1 câu/mục + 1 câu từ 3 câu còn lại = 4 câu</strong>, chấm đúng quy tắc chuẩn của Bộ GD&amp;ĐT: đúng 1 ý = <strong>0,1đ</strong>; 2 ý = <strong>0,25đ</strong>; 3 ý = <strong>0,5đ</strong>; 4 ý = <strong>1,0đ</strong>.<br/>
+          • <strong>Phần III (6 câu Trắc nghiệm trả lời ngắn – 1,5 điểm):</strong> Tự động rút ngẫu nhiên <strong>2 câu/mục × 3 mục = 6 câu</strong>, mỗi câu 0,25 điểm (nhập dấu phẩy <code>,</code> hay dấu chấm <code>.</code> đều được chấm đúng).
+        </div>
+
+        <div id="examStartScreen" class="exam-start-box">
+          <p style="margin: 0 0 14px; font-weight: 600; color: #334155;">
+            Em hãy nhập đầy đủ <strong>Họ và tên</strong> và <strong>Lớp</strong> ở đầu trang, sau đó bấm nút bên dưới để bắt đầu tính giờ 50 phút.
+          </p>
+          <button type="button" class="btn-navy" onclick="startExam()">🚀 Bắt đầu làm bài (50 phút)</button>
+        </div>
+
+        <div id="quiz-exam" class="hidden"></div>
+      </div>
+    </section>
+
+    <footer>
+      Trường Trung cấp Kỹ thuật Vân Phong • Bài 2 – Địa lí 12 (Kết nối tri thức) • Chuẩn đề thi tốt nghiệp THPT
+    </footer>
+  </main>
+
+  <!-- MODAL PHÓNG TO SƠ ĐỒ SVG -->
+  <div class="modal-backdrop" id="zoomModal" onclick="if(event.target===this) closeZoom()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="zoomTitle">Sơ đồ minh họa</strong>
+        <div class="font-controls">
+          <button type="button" class="btn-font" onclick="zoomDiagram(-0.2)">➖ Thu nhỏ</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0)">100%</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0.2)">➕ Phóng to</button>
+          <button type="button" class="btn-nav home" onclick="closeZoom()">✕ Đóng</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="zoomContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH GOOGLE APPS SCRIPT LƯU ĐIỂM
+    // =========================================================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxaPbm3T1Oo_lBM0-lbz_ess_wTcw6jXq2-sbiIOiGxSKzYg7s--xu485bi7j5f1GIwPA/exec";
+    const SHEET_NAME = "Địa 12 - Bài 2";
+    const LESSON_NAME = "Địa 12 - Bài 2: Thiên nhiên nhiệt đới ẩm gió mùa";
+
+    // =========================================================================
+    // NGÂN HÀNG 36 CÂU TN + 6 CÂU ĐÚNG/SAI + 9 CÂU TRẢ LỜI NGẮN (BÁM SÁT SGK)
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        id: "muc1",
+        num: 1,
+        sheetLabel: "Mục 1 (Khí hậu NĐ ẩm gió mùa)",
+        mcq: [
+          {
+            q: "Nguyên nhân chủ yếu làm cho khí hậu nước ta có tính chất nhiệt đới với cán cân bức xạ quanh năm dương là do",
+            opts: [
+              "nước ta nằm hoàn toàn trong vùng nội chí tuyến bán cầu Bắc.",
+              "nước ta nằm hoàn toàn ở khu vực ôn đới bán cầu Bắc.",
+              "ảnh hưởng duy nhất của các dòng biển lạnh ven bờ.",
+              "địa hình nước ta chủ yếu là đồng bằng thấp phẳng."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Vị trí nằm hoàn toàn trong vùng nội chí tuyến bán cầu Bắc giúp nước ta nhận lượng bức xạ Mặt Trời lớn, cán cân bức xạ quanh năm dương."
+          },
+          {
+            q: "Biểu hiện nào sau đây đúng với tính chất nhiệt đới của khí hậu nước ta?",
+            opts: [
+              "Nhiệt độ trung bình năm trên 20°C (trừ vùng núi cao), tổng số giờ nắng từ 1 400 – 3 000 giờ/năm.",
+              "Nhiệt độ trung bình năm dưới 15°C trên toàn bộ lãnh thổ.",
+              "Tổng số giờ nắng trung bình năm luôn dưới 1 000 giờ.",
+              "Nhiệt độ trung bình năm giảm dần từ Bắc vào Nam."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Nhiệt độ trung bình năm trên 20°C (trừ núi cao), tăng dần từ Bắc vào Nam; tổng số giờ nắng từ 1 400 – 3 000 giờ/năm."
+          },
+          {
+            q: "Lượng mưa trung bình năm và độ ẩm không khí trung bình năm của nước ta lần lượt là",
+            opts: [
+              "1 500 – 2 000 mm và 80 – 85%.",
+              "500 – 800 mm và 50 – 60%.",
+              "3 500 – 4 000 mm và 95 – 100%.",
+              "1 000 – 1 200 mm và 65 – 70%."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Tính chất ẩm thể hiện ở lượng mưa TB năm 1 500 – 2 000 mm (vùng núi cao và sườn đón gió 3 500 – 4 000 mm), độ ẩm 80 – 85%, cân bằng ẩm luôn dương."
+          },
+          {
+            q: "Thời gian hoạt động và nguồn gốc của gió mùa đông ở nước ta là",
+            opts: [
+              "từ tháng 11 đến tháng 4 năm sau, xuất phát từ áp cao Xi-bia.",
+              "từ tháng 5 đến tháng 10, xuất phát từ áp cao cận chí tuyến bán cầu Nam.",
+              "từ tháng 6 đến tháng 9, xuất phát từ Bắc Ấn Độ Dương.",
+              "hoạt động quanh năm, xuất phát từ xích đạo."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Gió mùa đông hoạt động từ tháng 11 đến tháng 4 năm sau, hướng Đông Bắc, có nguồn gốc từ khối khí lạnh áp cao Xi-bia."
+          },
+          {
+            q: "Ở miền Bắc nước ta, thời tiết nửa sau mùa đông có đặc điểm nổi bật là",
+            opts: [
+              "lạnh ẩm và có mưa phùn ở vùng ven biển, Đồng bằng sông Hồng.",
+              "lạnh khô kéo dài suốt nhiều tháng không có mưa.",
+              "nóng ẩm và mưa rào lớn trên diện rộng.",
+              "khô nóng gay gắt do hiệu ứng phơn."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Nửa đầu mùa đông gió đi qua lục địa nên lạnh khô; nửa sau mùa đông lệch qua biển mang hơi ẩm gây lạnh ẩm, mưa phùn ở ven biển và ĐBSH."
+          },
+          {
+            q: "Vào mùa đông, từ dãy Bạch Mã (16°B) trở vào Nam, loại gió nào chiếm ưu thế?",
+            opts: [
+              "Tín phong bán cầu Bắc.",
+              "Gió mùa Tây Nam từ Bắc Ấn Độ Dương.",
+              "Gió phơn Tây Nam khô nóng.",
+              "Gió mùa Đông Nam từ biển thổi vào."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Từ 16°B trở vào Nam, Tín phong bán cầu Bắc chiếm ưu thế gây mưa cho ven biển Trung Bộ và tạo mùa khô cho Nam Bộ, Tây Nguyên."
+          },
+          {
+            q: "Vào đầu mùa hạ, khối khí nhiệt đới ẩm từ Bắc Ấn Độ Dương di chuyển theo hướng Tây Nam vượt qua dãy Trường Sơn đã gây ra hiện tượng thời tiết nào cho đồng bằng ven biển Trung Bộ và phần nam Tây Bắc?",
+            opts: [
+              "Hiệu ứng phơn khô nóng.",
+              "Mưa phùn kéo dài và rét đậm.",
+              "Mưa lớn liên tục gây ngập lụt diện rộng.",
+              "Sương muối và băng giá."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Khối khí từ Bắc Ấn Độ Dương gây mưa cho Nam Bộ và Tây Nguyên, khi vượt Trường Sơn và dãy núi biên giới Việt – Lào gây hiệu ứng phơn khô nóng."
+          },
+          {
+            q: "Vào giữa và cuối mùa hạ, gió mùa Tây Nam (từ áp cao cận chí tuyến bán cầu Nam) khi thổi vào khu vực Bắc Bộ chuyển thành hướng nào?",
+            opts: ["Hướng Đông Nam.", "Hướng Đông Bắc.", "Hướng Tây Bắc.", "Hướng Bắc."],
+            ans: 0,
+            exp: "[Nhận biết] Do ảnh hưởng áp thấp Bắc Bộ, gió mùa Tây Nam vào giữa và cuối mùa hạ khi vào Bắc Bộ chuyển hướng Đông Nam."
+          },
+          {
+            q: "Hệ quả phân mùa khí hậu ở khu vực Tây Nguyên và đồng bằng ven biển Trung Trung Bộ có đặc điểm nổi bật là",
+            opts: [
+              "đối lập nhau về mùa mưa và mùa khô.",
+              "đều có mùa đông lạnh và mưa phùn kéo dài.",
+              "đều có mùa mưa tập trung duy nhất vào tháng 1 – 2.",
+              "hoàn toàn không có sự phân mùa khí hậu."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Khi Tây Nguyên mùa mưa (mùa hạ) thì Trung Trung Bộ khô nóng; khi Trung Trung Bộ mưa lớn (thu đông) thì Tây Nguyên bước vào mùa khô."
+          },
+          {
+            q: "Theo Bảng 2.1 SGK, trạm nào có tổng số giờ nắng trung bình năm CAO NHẤT trong 5 trạm?",
+            opts: ["Quy Nhơn (2 445 giờ).", "Cà Mau (2 186 giờ).", "Huế (1 916 giờ).", "Láng - Hà Nội (1 489 giờ)."],
+            ans: 0,
+            exp: "[Nhận biết] Theo Bảng 2.1 SGK, Quy Nhơn có tổng số giờ nắng cao nhất (2 445 giờ), thấp nhất là Láng - Hà Nội (1 489 giờ)."
+          },
+          {
+            q: "Theo Bảng 2.2 SGK, trạm nào có lượng mưa trung bình năm LỚN NHẤT trong 4 trạm?",
+            opts: ["Huế (2 936 mm).", "Cà Mau (2 394 mm).", "Láng - Hà Nội (1 670 mm).", "Lạng Sơn (1 318 mm)."],
+            ans: 0,
+            exp: "[Nhận biết] Theo Bảng 2.2 SGK, Huế có lượng mưa TB năm lớn nhất (2 936 mm) và độ ẩm cao nhất (84%)."
+          },
+          {
+            q: "Vì sao nước ta có khí hậu ẩm, mưa nhiều quanh năm với cân bằng ẩm luôn dương dù nằm cùng vĩ độ với nhiều hoang mạc ở Tây Á và Bắc Phi?",
+            opts: [
+              "Nhờ tiếp giáp Biển Đông rộng lớn kết hợp hoạt động của hoàn lưu gió mùa mang nhiều hơi ẩm từ biển vào.",
+              "Vì nước ta nằm ở vĩ độ cao gần vòng cực Bắc.",
+              "Vì toàn bộ lãnh thổ nước ta được bao phủ bởi băng tuyết.",
+              "Vì nước ta không chịu tác động của Tín phong bán cầu Bắc."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Biển Đông rộng lớn là nguồn dự trữ ẩm khổng lồ, kết hợp các khối khí gió mùa đi qua biển mang mưa lớn cho nước ta."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc Bảng 2.1 (SGK Địa lí 12 — Kết nối tri thức) sau đây và chọn Đúng hoặc Sai:",
+            quote: "“Nhiệt độ trung bình năm và tổng số giờ nắng tại một số trạm: • Lạng Sơn: 21,3°C | 1 561 giờ • Láng (Hà Nội): 23,9°C | 1 489 giờ • Huế: 25,1°C | 1 916 giờ • Quy Nhơn: 27,1°C | 2 445 giờ • Cà Mau: 27,1°C | 2 186 giờ.”",
+            items: [
+              { text: "Nhiệt độ trung bình năm của cả 5 trạm đều đạt trên 20°C.", ans: true, exp: "[Nhận biết] Đúng. Thấp nhất là Lạng Sơn cũng đạt 21,3°C (> 20°C)." },
+              { text: "Tổng số giờ nắng trung bình năm ở Láng (Hà Nội) cao hơn ở Quy Nhơn.", ans: false, exp: "[Nhận biết] Sai. Láng (1 489 giờ) thấp hơn nhiều so với Quy Nhơn (2 445 giờ)." },
+              { text: "Nhiệt độ trung bình năm có xu hướng tăng dần từ Bắc vào Nam.", ans: true, exp: "[Thông hiểu] Đúng. Tăng từ 21,3°C (Lạng Sơn) → 23,9°C (Hà Nội) → 25,1°C (Huế) → 27,1°C (Quy Nhơn, Cà Mau)." },
+              { text: "Lạng Sơn và Láng (Hà Nội) có số giờ nắng thấp hơn các trạm phía Nam chủ yếu do ảnh hưởng của gió mùa Đông Bắc và mưa phùn nhiều mây vào mùa đông.", ans: true, exp: "[Vận dụng] Đúng. Miền Bắc có mùa đông nhiều mây, mưa phùn làm giảm số giờ nắng." }
+            ]
+          },
+          {
+            stem: "Đọc đoạn tư liệu về hoạt động gió mùa ở Việt Nam sau đây và chọn Đúng hoặc Sai:",
+            quote: "“Gió mùa đông (tháng 11 – 4) có nguồn gốc từ áp cao Xi-bia, tạo mùa đông lạnh khô nửa đầu và lạnh ẩm có mưa phùn nửa sau ở miền Bắc; từ 16°B trở vào Tín phong bán cầu Bắc chiếm ưu thế. Gió mùa hạ (tháng 5 – 10) đầu mùa gây mưa Nam Bộ, Tây Nguyên và hiệu ứng phơn khô nóng ở Trung Bộ; giữa và cuối mùa kết hợp dải hội tụ nhiệt đới và bão gây mưa lớn cả nước.”",
+            items: [
+              { text: "Gió mùa đông ở nước ta hoạt động từ tháng 11 đến tháng 4 năm sau.", ans: true, exp: "[Nhận biết] Đúng. Thông tin nêu trực tiếp trong tư liệu." },
+              { text: "Hiệu ứng phơn khô nóng ở đồng bằng ven biển Trung Bộ xảy ra chủ yếu vào nửa sau mùa đông.", ans: false, exp: "[Nhận biết] Sai. Hiệu ứng phơn khô nóng xảy ra vào ĐẦU MÙA HẠ khi gió Tây Nam từ Bắc Ấn Độ Dương vượt dãy Trường Sơn." },
+              { text: "Tín phong bán cầu Bắc vào mùa đông gây mưa cho ven biển Trung Bộ nhưng lại tạo mùa khô cho Nam Bộ và Tây Nguyên.", ans: true, exp: "[Thông hiểu] Đúng. Gặp địa hình Trường Sơn đón gió nên gây mưa ở ven biển Trung Bộ, còn sườn khuất gió (Tây Nguyên, Nam Bộ) khô nóng." },
+              { text: "Sự luân phiên hoạt động của hai mùa gió chính là nguyên nhân trực tiếp tạo nên sự phân mùa khí hậu đa dạng giữa các vùng ở nước ta.", ans: true, exp: "[Vận dụng] Đúng. Tạo nên 2 mùa rõ rệt ở miền Bắc, miền Nam và sự đối lập mùa mưa – khô giữa Tây Nguyên và Trung Trung Bộ." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Theo Bảng 2.1 SGK, nhiệt độ trung bình năm tại Cà Mau là 27,1°C và tại Lạng Sơn là 21,3°C. Tính mức chênh lệch nhiệt độ trung bình năm giữa Cà Mau và Lạng Sơn (đơn vị: °C, làm tròn đến một chữ số thập phân).",
+            unit: "°C",
+            ans: 5.8,
+            exp: "[Thông hiểu] Mức chênh lệch = 27,1 − 21,3 = 5,8 (°C)."
+          },
+          {
+            q: "Theo Bảng 2.1 SGK, tổng số giờ nắng năm ở Quy Nhơn là 2 445 giờ và ở Láng (Hà Nội) là 1 489 giờ. Hỏi tổng số giờ nắng năm ở Quy Nhơn nhiều hơn ở Láng (Hà Nội) bao nhiêu giờ (đơn vị: giờ, làm tròn đến hàng đơn vị).",
+            unit: "giờ",
+            ans: 956,
+            exp: "[Thông hiểu] 2 445 − 1 489 = 956 (giờ)."
+          },
+          {
+            q: "Theo Bảng 2.2 SGK, lượng mưa trung bình năm ở Huế là 2 936 mm và ở Lạng Sơn là 1 318 mm. Cho biết lượng mưa trung bình năm ở Huế gấp bao nhiêu lần ở Lạng Sơn (đơn vị: lần, làm tròn đến một chữ số thập phân).",
+            unit: "lần",
+            ans: 2.2,
+            exp: "[Thông hiểu] 2 936 ÷ 1 318 ≈ 2,2276 → làm tròn 1 chữ số thập phân là 2,2 (lần)."
+          }
+        ]
+      },
+      {
+        id: "muc2",
+        num: 2,
+        sheetLabel: "Mục 2 (4 thành phần khác)",
+        mcq: [
+          {
+            q: "Quá trình ngoại lực chính trong sự hình thành và biến đổi địa hình hiện tại ở nước ta là",
+            opts: [
+              "quá trình xâm thực – bồi tụ.",
+              "quá trình băng hà bào mòn.",
+              "quá trình gió thổi mòn ở hoang mạc.",
+              "quá trình đóng băng và tan băng theo mùa."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Trong điều kiện khí hậu nhiệt đới ẩm gió mùa, quá trình xâm thực – bồi tụ là quá trình chính hình thành địa hình nước ta."
+          },
+          {
+            q: "Ở vùng núi đá vôi nước ta, quá trình xâm thực mạnh trong điều kiện nhiệt ẩm cao đã tạo nên dạng địa hình đặc trưng nào?",
+            opts: [
+              "Địa hình các-xtơ với nhiều hang động, thung khô.",
+              "Địa hình cồn cát và đầm phá ven biển.",
+              "Địa hình đồng bằng châu thổ rộng lớn.",
+              "Địa hình băng hà núi cao."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Quá trình hoà tan đá vôi mạnh tạo nên địa hình các-xtơ độc đáo với hang động, thung khô."
+          },
+          {
+            q: "Hệ quả trực tiếp của quá trình bồi tụ nhanh tại hạ lưu các con sông lớn ở nước ta là",
+            opts: [
+              "mở rộng đồng bằng châu thổ sông Hồng và sông Cửu Long ra biển hằng năm.",
+              "làm thu hẹp nhanh diện tích các đồng bằng ven biển.",
+              "hình thành các đỉnh núi cao trên 2 600 m ở miền Bắc.",
+              "làm cạn kiệt hoàn toàn phù sa trong nước sông."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Vật liệu xâm thực từ miền núi theo sông bồi tụ nhanh ở hạ lưu, mở rộng ĐB sông Hồng và ĐB sông Cửu Long ra biển hằng năm."
+          },
+          {
+            q: "Mạng lưới sông ngòi nước ta có đặc điểm dày đặc với tổng số bao nhiêu con sông dài trên 10 km?",
+            opts: ["2 360 con sông.", "1 500 con sông.", "500 con sông.", "4 000 con sông."],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 14: Cả nước có 2 360 con sông dài trên 10 km, phần lớn là sông nhỏ."
+          },
+          {
+            q: "Chế độ nước sông ngòi nước ta phân hoá theo mùa rõ rệt, trong đó mùa lũ thường chiếm khoảng bao nhiêu phần trăm tổng lượng nước cả năm?",
+            opts: ["70 – 80%.", "20 – 30%.", "40 – 50%.", "95 – 100%."],
+            ans: 0,
+            exp: "[Nhận biết] Mùa lũ tương ứng mùa mưa chiếm 70 – 80% tổng lượng nước cả năm, mùa cạn tương ứng mùa khô."
+          },
+          {
+            q: "Nguyên nhân chủ yếu làm cho sông ngòi nước ta có hàm lượng phù sa lớn là",
+            opts: [
+              "quá trình xâm thực, rửa trôi mạnh ở miền đồi núi.",
+              "lượng mưa phân bố đều quanh năm không có mùa khô.",
+              "toàn bộ lãnh thổ là đồng bằng thấp phẳng.",
+              "độ ẩm không khí luôn dưới 60%."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Mưa lớn trên địa hình đồi núi dốc gây xâm thực mạnh, cung cấp lượng vật liệu phù sa khổng lồ cho sông ngòi."
+          },
+          {
+            q: "Quá trình hình thành đất đặc trưng ở vùng đồi núi thấp nước ta là",
+            opts: ["quá trình feralit.", "quá trình mặn hoá.", "quá trình phèn hoá.", "quá trình pốt-dôn ôn đới."],
+            ans: 0,
+            exp: "[Nhận biết] Trong điều kiện nhiệt ẩm cao, quá trình feralit là quá trình hình thành đất đặc trưng ở đồi núi thấp nước ta."
+          },
+          {
+            q: "Trong quá trình feralit, mưa nhiều rửa trôi các chất ba-dơ dễ tan làm cho đất có tính chất nào sau đây?",
+            opts: ["Đất chua.", "Đất kiềm mạnh.", "Đất nhiễm mặn.", "Đất đen giàu mùn ôn đới."],
+            ans: 0,
+            exp: "[Nhận biết] Rửa trôi các chất ba-dơ dễ tan (Ca²⁺, Mg²⁺, K⁺) làm đất feralit có đặc tính chua."
+          },
+          {
+            q: "Màu đỏ vàng đặc trưng của đất feralit ở nước ta được tạo nên do sự tích tụ của hai loại ô-xít nào?",
+            opts: [
+              "Ô-xít sắt và ô-xít nhôm.",
+              "Ô-xít can-xi và ô-xít ma-giê.",
+              "Ô-xít lưu huỳnh và ô-xít các-bon.",
+              "Ô-xít na-tri và ô-xít ka-li."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Sự tích tụ ô-xít sắt (Fe₂O₃) và ô-xít nhôm (Al₂O₃) tạo nên màu đỏ vàng đặc trưng cho đất feralit."
+          },
+          {
+            q: "Hệ sinh thái cảnh quan tiêu biểu phát triển trên đất feralit ở nước ta là",
+            opts: [
+              "rừng rậm nhiệt đới ẩm lá rộng thường xanh.",
+              "rừng lá kim ôn đới (rừng taiga).",
+              "thảo nguyên khô hạn và bán hoang mạc.",
+              "đài nguyên rêu và địa y."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Hệ sinh thái rừng nhiệt đới ẩm gió mùa (phổ biến là rừng rậm nhiệt đới ẩm lá rộng thường xanh) là cảnh quan chủ yếu."
+          },
+          {
+            q: "Trong giới sinh vật tự nhiên nước ta, thành phần loài nào chiếm ưu thế tuyệt đối?",
+            opts: [
+              "Các loài thực vật, động vật nhiệt đới.",
+              "Các loài thực vật, động vật ôn đới lạnh.",
+              "Các loài sinh vật vùng cực.",
+              "Các loài thực vật hoang mạc chịu hạn."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Thành phần các loài thực vật, động vật nhiệt đới chiếm ưu thế tuyệt đối trong giới sinh vật nước ta."
+          },
+          {
+            q: "Mối quan hệ chặt chẽ giữa khí hậu nhiệt đới ẩm gió mùa với địa hình và sông ngòi nước ta được thể hiện rõ nhất ở điểm nào?",
+            opts: [
+              "Mưa lớn theo mùa gây xâm thực mạnh ở đồi núi, làm sông ngòi giàu phù sa, nhiều nước theo mùa và bồi tụ nhanh đồng bằng.",
+              "Khí hậu khô hạn làm sông ngòi cạn nước quanh năm và không có phù sa.",
+              "Mưa đều quanh năm giúp sông ngòi không bao giờ xảy ra lũ lụt.",
+              "Địa hình hoàn toàn không chịu tác động của lượng mưa và dòng chảy sông ngòi."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Khí hậu nhiệt đới ẩm gió mùa chi phối trực tiếp quá trình xâm thực – bồi tụ của địa hình và chế độ nước, hàm lượng phù sa của sông ngòi."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu về địa hình và sông ngòi Việt Nam (SGK Địa lí 12) sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Quá trình xâm thực – bồi tụ là quá trình chính hình thành địa hình nước ta: xâm thực mạnh ở miền đồi núi (cắt xẻ, sạt lở, địa hình các-xtơ) và bồi tụ nhanh ở đồng bằng hạ lưu sông. Mạng lưới sông ngòi dày đặc với 2 360 con sông dài trên 10 km, nhiều nước, giàu phù sa, mùa lũ chiếm 70 – 80% lượng nước cả năm.”",
+            items: [
+              { text: "Quá trình xâm thực – bồi tụ là quá trình chính trong sự hình thành địa hình hiện tại ở nước ta.", ans: true, exp: "[Nhận biết] Đúng. Nêu trực tiếp trong tư liệu." },
+              { text: "Sông ngòi nước ta có chế độ nước điều hoà quanh năm, không có sự chênh lệch giữa mùa lũ và mùa cạn.", ans: false, exp: "[Nhận biết] Sai. Chế độ nước phân hoá theo mùa rất rõ, mùa lũ chiếm tới 70 – 80% lượng nước cả năm." },
+              { text: "Hiện tượng sạt lở đất ở miền đồi núi vào mùa mưa là biểu hiện của quá trình xâm thực mạnh.", ans: true, exp: "[Thông hiểu] Đúng. Mưa lớn trên sườn dốc gây xói mòn, cắt xẻ và sạt lở đất." },
+              { text: "Phù sa dồi dào do sông ngòi mang về đã góp phần mở rộng ĐB sông Hồng và ĐB sông Cửu Long ra biển hằng năm.", ans: true, exp: "[Vận dụng] Đúng. Quá trình bồi tụ phù sa ở hạ lưu tạo nên sự mở rộng của hai đồng bằng châu thổ lớn." }
+            ]
+          },
+          {
+            stem: "Đọc đoạn tư liệu về đất và sinh vật nước ta (SGK Địa lí 12) sau đây và chọn Đúng hoặc Sai:",
+            quote: "“Ở vùng đồi núi thấp nước ta, quá trình feralit diễn ra mạnh: mưa nhiều rửa trôi các chất ba-dơ dễ tan làm đất chua, tích tụ ô-xít sắt và ô-xít nhôm tạo màu đỏ vàng. Hệ sinh thái rừng nhiệt đới ẩm gió mùa (phổ biến là rừng rậm nhiệt đới ẩm lá rộng thường xanh) phát triển trên đất feralit là cảnh quan chủ yếu.”",
+            items: [
+              { text: "Đất feralit là loại đất chính ở vùng đồi núi thấp nước ta.", ans: true, exp: "[Nhận biết] Đúng. Thông tin nêu trực tiếp trong SGK." },
+              { text: "Đất feralit có màu đỏ vàng là do rửa trôi hoàn toàn ô-xít sắt và ô-xít nhôm.", ans: false, exp: "[Nhận biết] Sai. Màu đỏ vàng là do TÍCH TỤ ô-xít sắt và ô-xít nhôm (còn bị rửa trôi là các chất ba-dơ dễ tan)." },
+              { text: "Hệ sinh thái rừng rậm nhiệt đới ẩm lá rộng thường xanh là cảnh quan tiêu biểu của thiên nhiên nước ta.", ans: true, exp: "[Thông hiểu] Đúng. Phát triển mạnh trên nền khí hậu nhiệt đới ẩm gió mùa và đất feralit." },
+              { text: "Vì đất feralit có đặc tính chua và dễ bị rửa trôi nên khi canh tác trên đất dốc cần kết hợp bón vôi khử chua, bón phân hữu cơ và trồng cây chống xói mòn.", ans: true, exp: "[Vận dụng] Đúng. Đây là biện pháp cải tạo đất feralit khoa học và bền vững." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Theo Bảng 2.2 SGK, lượng mưa trung bình năm ở Cà Mau là 2 394 mm và ở Láng (Hà Nội) là 1 670 mm. Hỏi lượng mưa trung bình năm ở Cà Mau nhiều hơn ở Láng (Hà Nội) bao nhiêu mm (đơn vị: mm, làm tròn đến hàng đơn vị).",
+            unit: "mm",
+            ans: 724,
+            exp: "[Thông hiểu] 2 394 − 1 670 = 724 (mm)."
+          },
+          {
+            q: "Dựa vào Bảng 2.2 SGK, tính độ ẩm không khí trung bình cộng của 4 trạm: Lạng Sơn (83%), Láng - Hà Nội (81%), Huế (84%) và Cà Mau (83%) (đơn vị: %, làm tròn kết quả đến một chữ số thập phân).",
+            unit: "%",
+            ans: 82.8,
+            exp: "[Thông hiểu] Trung bình cộng = (83 + 81 + 84 + 83) ÷ 4 = 331 ÷ 4 = 82,75 → làm tròn là 82,8 (%)."
+          },
+          {
+            q: "Dựa vào Bảng 2.2 SGK, tính lượng mưa trung bình cộng của 4 trạm: Lạng Sơn (1 318 mm), Láng - Hà Nội (1 670 mm), Huế (2 936 mm) và Cà Mau (2 394 mm) (đơn vị: mm, làm tròn kết quả đến hàng đơn vị).",
+            unit: "mm",
+            ans: 2080,
+            exp: "[Vận dụng] Trung bình cộng = (1 318 + 1 670 + 2 936 + 2 394) ÷ 4 = 8 318 ÷ 4 = 2 079,5 → làm tròn hàng đơn vị là 2 080 (mm)."
+          }
+        ]
+      },
+      {
+        id: "muc3",
+        num: 3,
+        sheetLabel: "Mục 3 (Ảnh hưởng SX & ĐS)",
+        mcq: [
+          {
+            q: "Thuận lợi lớn nhất của thiên nhiên nhiệt đới ẩm gió mùa đối với sản xuất nông nghiệp nước ta là",
+            opts: [
+              "phát triển nền nông nghiệp nhiệt đới quanh năm, tăng vụ, thâm canh và đa dạng cơ cấu cây trồng, vật nuôi.",
+              "hoàn toàn không xuất hiện sâu bệnh và thiên tai trên đồng ruộng.",
+              "chỉ trồng được một vụ lúa duy nhất trong năm.",
+              "không cần xây dựng hệ thống công trình thuỷ lợi."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Nền nhiệt ẩm dồi dào, đất phù sa – feralit và nguồn nước phong phú giúp sản xuất nông nghiệp quanh năm, tăng vụ, thâm canh, đa dạng sản phẩm."
+          },
+          {
+            q: "Nhờ đặc điểm khí hậu nào mà miền Bắc và vùng núi cao nước ta trồng được thêm nhiều loại cây có nguồn gốc cận nhiệt và ôn đới?",
+            opts: [
+              "Miền Bắc có mùa đông lạnh và vùng núi cao có khí hậu mát mẻ.",
+              "Miền Bắc có khí hậu cận xích đạo nóng quanh năm.",
+              "Miền Bắc có lượng mưa thấp nhất cả nước.",
+              "Vùng núi cao có độ ẩm không khí dưới 50%."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Gió mùa Đông Bắc tạo mùa đông lạnh ở miền Bắc và quy luật giảm nhiệt theo độ cao ở núi cao giúp đa dạng thêm cây cận nhiệt, ôn đới."
+          },
+          {
+            q: "Khó khăn nổi bật của thiên nhiên nhiệt đới ẩm gió mùa đối với sản xuất nông nghiệp là",
+            opts: [
+              "thiên tai (bão, lũ lụt, hạn hán, rét đậm, rét hại, sương muối), sâu bệnh, dịch bệnh dễ phát sinh và tính bấp bênh theo mùa.",
+              "thiếu ánh sáng Mặt Trời quanh năm nên cây trồng không thể quang hợp.",
+              "không có nguồn nước ngọt để tưới tiêu vào mùa mưa.",
+              "đất đai hoàn toàn đóng băng trong suốt mùa đông."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Thiên tai, sâu bệnh, dịch bệnh và tính bấp bênh theo mùa là những trở ngại lớn nhất đối với nông nghiệp nhiệt đới ẩm gió mùa."
+          },
+          {
+            q: "Thiên nhiên nhiệt đới ẩm gió mùa tạo thuận lợi nào sau đây cho ngành lâm nghiệp nước ta?",
+            opts: [
+              "Nhiệt ẩm cao giúp cây rừng sinh trưởng nhanh, thuận lợi phục hồi và trồng rừng.",
+              "Rừng chỉ sinh trưởng được vào 3 tháng mùa đông.",
+              "Không bao giờ xảy ra nguy cơ cháy rừng vào mùa khô.",
+              "Chỉ có thể trồng được các loài cây ôn đới."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Nền nhiệt ẩm dồi dào giúp rừng sinh trưởng nhanh, tạo thuận lợi lớn cho phát triển lâm nghiệp."
+          },
+          {
+            q: "Mạng lưới sông ngòi dày đặc, nhiều nước và có độ dốc lớn ở miền núi tạo thuận lợi trực tiếp cho hai ngành kinh tế nào?",
+            opts: [
+              "Giao thông vận tải đường sông và phát triển thuỷ điện.",
+              "Khai thác dầu khí và sản xuất muối biển.",
+              "Chăn nuôi gia súc trên thảo nguyên khô.",
+              "Phát triển công nghiệp điện tử công nghệ cao."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Sông nhiều nước, dày đặc thuận lợi cho GTVT đường sông, nuôi trồng thuỷ sản nước ngọt và phát triển thuỷ điện."
+          },
+          {
+            q: "Độ ẩm không khí cao (80 – 85%) của khí hậu nhiệt đới ẩm gió mùa gây ra khó khăn trực tiếp nào cho ngành công nghiệp?",
+            opts: [
+              "Làm nhanh hỏng, gỉ sét máy móc, thiết bị và tăng chi phí bảo quản sản phẩm.",
+              "Làm giảm hoàn toàn nhu cầu sử dụng điện năng trong nhà máy.",
+              "Giúp máy móc kim loại không bao giờ bị ăn mòn.",
+              "Ngăn cản việc phát triển ngành thuỷ điện."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Độ ẩm cao làm máy móc, thiết bị công nghiệp nhanh bị ô-xi hoá, hư hỏng, đòi hỏi chi phí bảo quản lớn."
+          },
+          {
+            q: "Các hiện tượng thời tiết cực đoan như mưa bão, lũ lụt, sạt lở đất và sương mù gây khó khăn trực tiếp nào cho ngành giao thông vận tải?",
+            opts: [
+              "Gây gián đoạn hoạt động vận tải và làm hư hại cơ sở hạ tầng giao thông.",
+              "Giúp tăng tốc độ di chuyển của các phương tiện đường bộ.",
+              "Làm giảm chi phí duy tu, bảo dưỡng đường sá hằng năm.",
+              "Chỉ ảnh hưởng đến giao thông đường ống mà không ảnh hưởng đường bộ."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Mưa bão, lũ lụt, sạt lở đất ở miền núi và sương mù làm gián đoạn giao thông và hư hỏng cầu đường."
+          },
+          {
+            q: "Thiên nhiên nhiệt đới ẩm gió mùa mang lại thuận lợi nào cho hoạt động du lịch nước ta?",
+            opts: [
+              "Có thể tổ chức các hoạt động du lịch biển, du lịch sinh thái quanh năm.",
+              "Chỉ tổ chức được du lịch trượt tuyết vào mùa hạ.",
+              "Mùa mưa bão kéo dài suốt 12 tháng trên cả nước.",
+              "Không có sự khác biệt cảnh quan giữa các vùng miền."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Khí hậu ấm áp, cảnh quan phong phú giúp khai thác du lịch biển, du lịch sinh thái quanh năm."
+          },
+          {
+            q: "Đối với đời sống con người, thuận lợi cơ bản của thiên nhiên nhiệt đới ẩm gió mùa là",
+            opts: [
+              "cung cấp nguồn nước sinh hoạt, đa dạng sản phẩm tiêu dùng và môi trường sống phong phú.",
+              "hoàn toàn không xảy ra dịch bệnh nhiệt đới.",
+              "không cần xây dựng nhà ở kiên cố chống bão.",
+              "nhiệt độ quanh năm luôn mát mẻ dưới 15°C."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Thiên nhiên nhiệt đới ẩm gió mùa cung cấp nguồn nước sinh hoạt dồi dào, nông sản tiêu dùng đa dạng và môi trường sống phong phú."
+          },
+          {
+            q: "Khí hậu nóng ẩm quanh năm gây ra hạn chế đáng lo ngại nào đối với sức khoẻ con người?",
+            opts: [
+              "Dễ phát sinh và lây lan các dịch bệnh nhiệt đới.",
+              "Gây ra tình trạng thiếu nước mưa trên toàn bộ lãnh thổ.",
+              "Làm đóng băng nguồn nước sinh hoạt vào mùa đông.",
+              "Không gây bất kì ảnh hưởng nào đến sức khoẻ."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Điều kiện nóng ẩm là môi trường thuận lợi để vi khuẩn, muỗi truyền bệnh phát triển, dễ gây dịch bệnh nhiệt đới."
+          },
+          {
+            q: "Những thiên tai nào thường đe doạ trực tiếp đến tính mạng và tài sản của người dân ở khu vực miền núi vào mùa mưa bão?",
+            opts: [
+              "Lũ quét và sạt lở đất.",
+              "Xâm nhập mặn và triều cường.",
+              "Sóng thần và băng trôi.",
+              "Cát bay và cát chảy ven biển."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Mưa lớn tập trung trên địa hình đồi núi dốc dễ gây ra lũ quét và sạt lở đất rất nguy hiểm."
+          },
+          {
+            q: "Biện pháp chủ động quan trọng nhất để hạn chế tính bấp bênh của khí hậu nhiệt đới ẩm gió mùa trong sản xuất nông nghiệp là",
+            opts: [
+              "xây dựng hệ thống thuỷ lợi, chuyển đổi cơ cấu mùa vụ – giống cây trồng chịu hạn/rét và tăng cường dự báo thời tiết.",
+              "bỏ hoang toàn bộ diện tích đất canh tác vào mùa mưa bão.",
+              "chỉ trồng một loại cây duy nhất không cần phòng trừ sâu bệnh.",
+              "phá rừng đầu nguồn để lấy đất mở rộng diện tích trồng lúa."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Thuỷ lợi, cơ cấu giống phù hợp mùa vụ và dự báo sớm giúp giảm thiểu thiệt hại thiên tai và nâng cao tính ổn định cho nông nghiệp."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu về ảnh hưởng của thiên nhiên nhiệt đới ẩm gió mùa đến nông nghiệp sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Nền nhiệt ẩm dồi dào, đất phù sa – feralit và nguồn nước phong phú giúp nước ta phát triển nền nông nghiệp nhiệt đới quanh năm, tăng vụ, thâm canh và đa dạng cơ cấu cây trồng, vật nuôi. Tuy nhiên, thiên tai (bão, lũ lụt, hạn hán, rét đậm, rét hại, sương muối) cùng sâu bệnh, dịch bệnh dễ phát sinh làm sản xuất mang tính bấp bênh.”",
+            items: [
+              { text: "Thiên nhiên nhiệt đới ẩm gió mùa cho phép nước ta sản xuất nông nghiệp quanh năm, tăng vụ và thâm canh.", ans: true, exp: "[Nhận biết] Đúng. Nêu trực tiếp trong tư liệu." },
+              { text: "Khí hậu nóng ẩm giúp tiêu diệt hoàn toàn sâu bệnh hại cây trồng trên đồng ruộng.", ans: false, exp: "[Nhận biết] Sai. Khí hậu nóng ẩm lại là điều kiện để sâu bệnh, dịch bệnh dễ phát sinh và lây lan." },
+              { text: "Nhờ có mùa đông lạnh ở miền Bắc và khí hậu mát mẻ ở vùng núi cao, nước ta có thể trồng thêm cây cận nhiệt và ôn đới.", ans: true, exp: "[Thông hiểu] Đúng. Giúp đa dạng hoá mạnh mẽ cơ cấu sản phẩm nông nghiệp." },
+              { text: "Phát triển hệ thống thuỷ lợi và áp dụng khoa học kĩ thuật là giải pháp then chốt để khắc phục tính bấp bênh theo mùa trong nông nghiệp.", ans: true, exp: "[Vận dụng] Đúng. Giúp chủ động tưới tiêu mùa khô, tiêu úng mùa mưa và phòng chống thiên tai." }
+            ]
+          },
+          {
+            stem: "Đọc đoạn tư liệu về ảnh hưởng đến các ngành kinh tế khác và đời sống sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Thiên nhiên nhiệt đới ẩm gió mùa thuận lợi cho phát triển lâm nghiệp, thuỷ sản, giao thông đường sông, thuỷ điện, du lịch quanh năm và cung cấp nguồn nước sinh hoạt. Tuy nhiên, mưa bão, lũ quét, sạt lở đất, sương mù gây gián đoạn giao thông, đe doạ tính mạng – tài sản; độ ẩm cao làm nhanh hỏng máy móc công nghiệp và dễ phát sinh dịch bệnh nhiệt đới.”",
+            items: [
+              { text: "Mạng lưới sông ngòi dày đặc, nhiều nước tạo thuận lợi cho giao thông đường sông, thuỷ sản và thuỷ điện.", ans: true, exp: "[Nhận biết] Đúng. Thông tin nêu trực tiếp trong tư liệu." },
+              { text: "Độ ẩm không khí cao giúp máy móc, thiết bị công nghiệp bền hơn và không cần bảo quản.", ans: false, exp: "[Nhận biết] Sai. Độ ẩm cao làm máy móc, thiết bị công nghiệp nhanh bị gỉ sét, hư hỏng." },
+              { text: "Lũ quét, sạt lở đất và bão là những thiên tai đe doạ trực tiếp đến tính mạng, tài sản và cơ sở hạ tầng.", ans: true, exp: "[Thông hiểu] Đúng. Thường gây thiệt hại nặng nề về người và của vào mùa mưa bão." },
+              { text: "Trong xây dựng công trình và bảo quản thiết bị công nghiệp ở nước ta cần chú ý vật liệu chống ẩm, chống ăn mòn và giải pháp chống bão lũ.", ans: true, exp: "[Vận dụng] Đúng. Thích ứng trực tiếp với đặc điểm độ ẩm cao và thiên tai của khí hậu nhiệt đới ẩm gió mùa." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Theo Bảng 2.2 SGK, lượng mưa trung bình năm tại trạm mưa nhiều nhất (Huế: 2 936 mm) và trạm mưa ít nhất (Lạng Sơn: 1 318 mm) chênh lệch nhau bao nhiêu mm (đơn vị: mm, làm tròn đến hàng đơn vị).",
+            unit: "mm",
+            ans: 1618,
+            exp: "[Thông hiểu] Mức chênh lệch = 2 936 − 1 318 = 1 618 (mm)."
+          },
+          {
+            q: "Dựa vào Bảng 2.1 SGK, tính nhiệt độ trung bình cộng của 5 trạm: Lạng Sơn (21,3°C), Láng - Hà Nội (23,9°C), Huế (25,1°C), Quy Nhơn (27,1°C) và Cà Mau (27,1°C) (đơn vị: °C, làm tròn đến một chữ số thập phân).",
+            unit: "°C",
+            ans: 24.9,
+            exp: "[Thông hiểu] Trung bình cộng = (21,3 + 23,9 + 25,1 + 27,1 + 27,1) ÷ 5 = 124,5 ÷ 5 = 24,9 (°C)."
+          },
+          {
+            q: "Theo Bảng 2.1 SGK, tổng số giờ nắng năm ở Cà Mau là 2 186 giờ và ở Huế là 1 916 giờ. Hỏi tổng số giờ nắng năm ở Cà Mau nhiều hơn ở Huế bao nhiêu giờ (đơn vị: giờ, làm tròn đến hàng đơn vị).",
+            unit: "giờ",
+            ans: 270,
+            exp: "[Thông hiểu] 2 186 − 1 916 = 270 (giờ)."
+          }
+        ]
+      }
+    ];
+
+    const sectionState = {};
+    let examState = null;
+    let examTimerInterval = null;
+    let examRemainingSeconds = 50 * 60;
+
+    // ---------- THÔNG BÁO NỔI (TOAST) ----------
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toastBox");
+      el.textContent = msg;
+      el.className = "toast-box show" + (isError ? " error" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.className = "toast-box";
+      }, 3400);
+    }
+
+    // ---------- TIỆN ÍCH CỠ CHỮ ----------
+    let fontScale = 1;
+    try {
+      fontScale = parseFloat(localStorage.getItem("diali12_font_scale") || "1");
+    } catch (e) {}
+
+    function applyFont() {
+      fontScale = Math.min(1.4, Math.max(0.85, Math.round(fontScale * 10) / 10));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+      try {
+        localStorage.setItem("diali12_font_scale", fontScale);
+      } catch (e) {}
+    }
+    function changeFont(delta) { fontScale += delta; applyFont(); }
+    function resetFont() { fontScale = 1; applyFont(); }
+
+    // ---------- PHÓNG TO SƠ ĐỒ SVG ----------
+    let currentZoom = 1;
+    function openZoom(svgId, title) {
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl) return;
+      document.getElementById("zoomTitle").textContent = title;
+      const container = document.getElementById("zoomContainer");
+      container.innerHTML = "";
+      const clone = svgEl.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.removeAttribute("onclick");
+      clone.style.cursor = "default";
+      container.appendChild(clone);
+      currentZoom = 1;
+      container.style.transform = "scale(1)";
+      document.getElementById("zoomModal").classList.add("open");
+    }
+    function zoomDiagram(delta) {
+      if (delta === 0) currentZoom = 1;
+      else currentZoom = Math.min(2.2, Math.max(0.6, Math.round((currentZoom + delta) * 10) / 10));
+      document.getElementById("zoomContainer").style.transform = `scale(${currentZoom})`;
+    }
+    function closeZoom() {
+      document.getElementById("zoomModal").classList.remove("open");
+    }
+
+    // ---------- LƯU THÔNG TIN HỌC SINH (localStorage) ----------
+    function loadStudentInfo() {
+      let savedName = "";
+      let savedClass = "";
+      try {
+        savedName = localStorage.getItem("diali12_student_name") || localStorage.getItem("studentName") || "";
+        savedClass = localStorage.getItem("diali12_student_class") || localStorage.getItem("studentClass") || "";
+      } catch (e) {}
+      document.getElementById("studentName").value = savedName;
+      document.getElementById("studentClass").value = savedClass;
+      if (savedName && savedClass) {
+        document.getElementById("saveStatus").textContent = `✅ Đã tự động điền thông tin: ${savedName} – Lớp ${savedClass}`;
+      }
+      refreshProgressUI();
+    }
+
+    function saveStudentInfo(showFeedback) {
+      const name = document.getElementById("studentName").value.trim();
+      const cls = document.getElementById("studentClass").value.trim();
+      if (!name || !cls) {
+        if (showFeedback) {
+          document.getElementById("saveStatus").style.color = "#dc2626";
+          document.getElementById("saveStatus").textContent = "⚠️ Vui lòng nhập đầy đủ Họ tên và Lớp!";
+          showToast("Vui lòng nhập đầy đủ Họ tên và Lớp!", true);
+        }
+        return false;
+      }
+      try {
+        localStorage.setItem("diali12_student_name", name);
+        localStorage.setItem("diali12_student_class", cls);
+        localStorage.setItem("studentName", name);
+        localStorage.setItem("studentClass", cls);
+      } catch (e) {}
+      if (showFeedback) {
+        document.getElementById("saveStatus").style.color = "#15803d";
+        document.getElementById("saveStatus").textContent = `✅ Đã lưu: ${name} – Lớp ${cls}`;
+        showToast("Đã lưu thông tin học sinh!");
+      }
+      return true;
+    }
+
+    function refreshProgressUI() {
+      try {
+        QUIZ_DATA.forEach(sec => {
+          const saved = localStorage.getItem(`diali12_bai2_score_${sec.id}`);
+          const progEl = document.getElementById(`prog-${sec.id}`);
+          const scoreEl = document.getElementById(`score-${sec.id}`);
+          if (saved !== null) {
+            progEl.classList.add("done");
+            scoreEl.textContent = `${saved} / 10 đ`;
+          }
+        });
+        const savedExam = localStorage.getItem("diali12_bai2_score_exam");
+        if (savedExam !== null) {
+          document.getElementById("prog-exam").classList.add("done");
+          document.getElementById("score-exam").textContent = `${savedExam} / 10 đ`;
+        }
+      } catch (e) {}
+    }
+
+    // ---------- TIỆN ÍCH XÁO TRỘN & SỐ THẬP PHÂN ----------
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function cloneAndShuffleMcq(item) {
+      const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      return { q: item.q, opts: shuffleArray(indexed), exp: item.exp };
+    }
+
+    function cloneTf(item) {
+      return {
+        stem: item.stem,
+        quote: item.quote,
+        items: item.items.map(it => ({ ...it }))
+      };
+    }
+
+    function parseVNNumber(str) {
+      if (!str) return NaN;
+      const cleaned = str.trim().replace(/\s+/g, "").replace(",", ".");
+      if (!/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+      return parseFloat(cleaned);
+    }
+
+    // ---------- A. LUYỆN TẬP TỪNG MỤC (9 TN = 4,5đ + 2 Đ/S = 4,0đ + 3 TLN = 1,5đ) ----------
+    function prepareSectionState(sec, shuffleQuestions) {
+      let mcqSource = shuffleQuestions ? shuffleArray(sec.mcq) : sec.mcq.slice();
+      let mcqList = mcqSource.slice(0, 9).map(cloneAndShuffleMcq);
+
+      let tfList = sec.tf.map(cloneTf);
+      if (shuffleQuestions) tfList = shuffleArray(tfList);
+
+      let saList = sec.sa.map(item => ({ ...item }));
+      if (shuffleQuestions) saList = shuffleArray(saList);
+
+      sectionState[sec.id] = {
+        meta: sec,
+        mcq: mcqList,
+        tf: tfList,
+        sa: saList,
+        submitted: false
+      };
+    }
+
+    function renderSectionQuiz(secId) {
+      const st = sectionState[secId];
+      const container = document.getElementById(`quiz-${secId}`);
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider">
+          <span>PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (9 câu – 0,5 điểm/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      st.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="${secId}-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="${secId}_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="${secId}-mcq-exp-${idx}">
+              <strong>Giải thích:</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN II. Trắc nghiệm Đúng / Sai (2 câu – 1 ý: 0,2đ; 2 ý: 0,5đ; 3 ý: 1,0đ; 4 ý: 2,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      st.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            ${item.quote ? `<div class="quote-box">${item.quote}</div>` : ""}
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="${secId}-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice">
+                      <input type="radio" name="${secId}_tf_${idx}_${si}" value="true" /> Đúng
+                    </label>
+                    <label class="tf-choice">
+                      <input type="radio" name="${secId}_tf_${idx}_${si}" value="false" /> Sai
+                    </label>
+                  </div>
+                </div>
+                <div class="explain-box" id="${secId}-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN III. Trắc nghiệm trả lời ngắn (3 câu – 0,5 điểm/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập giá trị số (dùng dấu phẩy <strong>,</strong> hoặc dấu chấm <strong>.</strong> đều được chấm đúng), không ghi đơn vị.</div>
+      `;
+
+      st.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="${secId}-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="${secId}-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-primary" id="${secId}-btn-submit" onclick="submitSection('${secId}')">✅ Nộp bài Mục ${st.meta.num}</button>
+          <button type="button" class="btn-secondary" onclick="retrySection('${secId}')">🔄 Làm lại &amp; Trộn đề Mục ${st.meta.num}</button>
+        </div>
+        <div class="result-box" id="${secId}-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitSection(secId) {
+      const st = sectionState[secId];
+      if (!saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi nộp bài nhé!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      const studentName = document.getElementById("studentName").value.trim();
+      const studentClass = document.getElementById("studentClass").value.trim();
+
+      // Phần I: 9 câu * 0.5 = 4.5đ
+      let mcqRight = 0;
+      st.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="${secId}_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`${secId}-mcq-${idx}`);
+        const expEl = document.getElementById(`${secId}-mcq-exp-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+
+        document.querySelectorAll(`input[name="${secId}_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`${secId}-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) {
+            document.getElementById(`${secId}-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+          }
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.5 * 100) / 100;
+
+      // Phần II: 2 câu * max 2.0đ = 4.0đ (0, 0.2, 0.5, 1.0, 2.0)
+      const tfScaleSection = [0, 0.2, 0.5, 1.0, 2.0];
+      let scoreP2 = 0;
+      let tfSubRightTotal = 0;
+      st.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="${secId}_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`${secId}-tf-${idx}-sub-${si}`);
+          const expEl = document.getElementById(`${secId}-tf-exp-${idx}-${si}`);
+
+          document.querySelectorAll(`input[name="${secId}_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRightTotal++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          expEl.classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleSection[subRight]) * 100) / 100;
+
+        const card = document.getElementById(`${secId}-tf-${idx}`);
+        if (subRight === 4) card.classList.add("correct");
+        else if (subRight === 0) card.classList.add("wrong");
+        else card.classList.add("partial");
+      });
+
+      // Phần III: 3 câu * 0.5 = 1.5đ
+      let saRight = 0;
+      st.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`${secId}-sa-inp-${idx}`);
+        const card = document.getElementById(`${secId}-sa-${idx}`);
+        const expEl = document.getElementById(`${secId}-sa-exp-${idx}`);
+        inp.disabled = true;
+
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.011) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.5 * 100) / 100;
+
+      const totalScore = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+      st.submitted = true;
+      document.getElementById(`${secId}-btn-submit`).disabled = true;
+
+      try {
+        localStorage.setItem(`diali12_bai2_score_${secId}`, totalScore.toFixed(2).replace(/\.00$/, ""));
+      } catch (e) {}
+      refreshProgressUI();
+
+      let feedback = "Em hãy đọc lại phần tóm tắt lý thuyết và bấm 'Làm lại & Trộn đề' để củng cố kiến thức nhé!";
+      if (totalScore >= 8.5) feedback = "Xuất sắc! Em đã nắm rất vững kiến thức mục này theo chuẩn đề thi tốt nghiệp!";
+      else if (totalScore >= 6.5) feedback = "Khá tốt! Em xem kĩ phần giải thích các câu sai để đạt điểm tuyệt đối nhé.";
+      else if (totalScore >= 5) feedback = "Đạt yêu cầu! Em ôn lại các từ khóa, công thức và thử làm lại lần nữa nhé.";
+
+      const resBox = document.getElementById(`${secId}-result`);
+      resBox.innerHTML = `
+        <div class="result-score-big">🎯 Điểm Mục ${st.meta.num}: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div>${feedback}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/9 câu (${scoreP1.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRightTotal}/8 ý (${scoreP2.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/3 câu (${scoreP3.toFixed(2)} đ)</span>
+        </div>
+        <div class="sync-msg" id="${secId}-sync">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      sendScoreToSheet({
+        sheetName: SHEET_NAME,
+        hoTen: studentName,
+        name: studentName,
+        lop: studentClass,
+        className: studentClass,
+        baiHoc: LESSON_NAME,
+        lesson: SHEET_NAME,
+        muc: st.meta.sheetLabel,
+        section: st.meta.sheetLabel,
+        diemP1: scoreP1.toFixed(2),
+        diemP2: scoreP2.toFixed(2),
+        diemP3: scoreP3.toFixed(2),
+        diem: totalScore.toFixed(2),
+        score: totalScore.toFixed(2),
+        tongDiem: totalScore.toFixed(2),
+        chiTiet: `PI: ${mcqRight}/9 (${scoreP1.toFixed(2)}đ) | PII: ${tfSubRightTotal}/8 ý (${scoreP2.toFixed(2)}đ) | PIII: ${saRight}/3 (${scoreP3.toFixed(2)}đ)`,
+        thoiGian: new Date().toLocaleString("vi-VN")
+      }, `${secId}-sync`);
+    }
+
+    function retrySection(secId) {
+      const sec = QUIZ_DATA.find(s => s.id === secId);
+      if (!sec) return;
+      prepareSectionState(sec, true);
+      renderSectionQuiz(secId);
+      document.getElementById(`quiz-${secId}`).scrollIntoView({ behavior: "smooth" });
+      showToast(`Đã trộn lại đề Mục ${sec.num}!`);
+    }
+
+    // ---------- B. BÀI KIỂM TRA CHUNG CUỐI BÀI (50 PHÚT • 18 TN + 4 Đ/S + 6 TLN) ----------
+    function updateExamTimerUI() {
+      const mins = String(Math.floor(examRemainingSeconds / 60)).padStart(2, "0");
+      const secs = String(examRemainingSeconds % 60).padStart(2, "0");
+      const text = `⏱️ ${mins}:${secs}`;
+      const badge = document.getElementById("examTimerBadge");
+      const floatEl = document.getElementById("floatingTimer");
+      if (badge) {
+        badge.textContent = text;
+        badge.classList.toggle("urgent", examRemainingSeconds <= 300);
+      }
+      if (floatEl) {
+        floatEl.textContent = text;
+        floatEl.classList.toggle("urgent", examRemainingSeconds <= 300);
+      }
+    }
+
+    function startCountdown() {
+      clearInterval(examTimerInterval);
+      examRemainingSeconds = 50 * 60;
+      document.getElementById("floatingTimer").classList.add("show");
+      updateExamTimerUI();
+      examTimerInterval = setInterval(() => {
+        examRemainingSeconds--;
+        updateExamTimerUI();
+        if (examRemainingSeconds <= 0) {
+          clearInterval(examTimerInterval);
+          showToast("⏰ Đã hết 50 phút! Hệ thống tự động nộp bài Kiểm tra chung.", true);
+          if (examState && !examState.submitted) {
+            submitExam(true);
+          }
+        }
+      }, 1000);
+    }
+
+    function prepareExamState() {
+      // Phần I: Rút ngẫu nhiên 6 câu TN/mục × 3 mục = 18 câu TN
+      let pickedMcq = [];
+      QUIZ_DATA.forEach(sec => {
+        const shuffled = shuffleArray(sec.mcq);
+        pickedMcq = pickedMcq.concat(shuffled.slice(0, 6).map(cloneAndShuffleMcq));
+      });
+      pickedMcq = shuffleArray(pickedMcq);
+
+      // Phần II: Rút 1 câu Đ/S từ mỗi mục (= 3 câu) + 1 câu ngẫu nhiên từ 3 câu Đ/S còn lại (= 4 câu)
+      let pickedTf = [];
+      let remainingTf = [];
+      QUIZ_DATA.forEach(sec => {
+        const shufTf = shuffleArray(sec.tf);
+        pickedTf.push(cloneTf(shufTf[0]));
+        remainingTf.push(cloneTf(shufTf[1]));
+      });
+      pickedTf.push(shuffleArray(remainingTf)[0]);
+      pickedTf = shuffleArray(pickedTf);
+
+      // Phần III: Rút ngẫu nhiên 2 câu TLN/mục × 3 mục = 6 câu TLN
+      let pickedSa = [];
+      QUIZ_DATA.forEach(sec => {
+        const shufSa = shuffleArray(sec.sa);
+        pickedSa = pickedSa.concat(shufSa.slice(0, 2).map(item => ({ ...item })));
+      });
+      pickedSa = shuffleArray(pickedSa);
+
+      examState = {
+        mcq: pickedMcq,
+        tf: pickedTf,
+        sa: pickedSa,
+        submitted: false
+      };
+    }
+
+    function startExam() {
+      if (!saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi bắt đầu!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+      prepareExamState();
+      document.getElementById("examStartScreen").classList.add("hidden");
+      const container = document.getElementById("quiz-exam");
+      container.classList.remove("hidden");
+      renderExamQuiz();
+      startCountdown();
+      showToast("Đã bắt đầu tính giờ 50 phút cho Bài kiểm tra chung!");
+    }
+
+    function renderExamQuiz() {
+      const container = document.getElementById("quiz-exam");
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider navy">
+          <span>PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (18 câu – 0,25 điểm/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      examState.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="exam-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="exam_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="exam-mcq-exp-${idx}">
+              <strong>Giải thích:</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN II. Trắc nghiệm Đúng / Sai (4 câu – 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      examState.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            ${item.quote ? `<div class="quote-box">${item.quote}</div>` : ""}
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="exam-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice">
+                      <input type="radio" name="exam_tf_${idx}_${si}" value="true" /> Đúng
+                    </label>
+                    <label class="tf-choice">
+                      <input type="radio" name="exam_tf_${idx}_${si}" value="false" /> Sai
+                    </label>
+                  </div>
+                </div>
+                <div class="explain-box" id="exam-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN III. Trắc nghiệm trả lời ngắn (6 câu – 0,25 điểm/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập giá trị số (dùng dấu phẩy <strong>,</strong> hoặc dấu chấm <strong>.</strong> đều được chấm đúng), không ghi đơn vị.</div>
+      `;
+
+      examState.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="exam-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="exam-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-navy" id="exam-btn-submit" onclick="submitExam(false)">✅ Nộp bài Kiểm tra chung</button>
+          <button type="button" class="btn-secondary" onclick="retryExam()">🔄 Làm lại &amp; Tạo đề mới</button>
+        </div>
+        <div class="result-box" id="exam-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitExam(isAuto) {
+      if (!isAuto && !saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi nộp bài nhé!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      clearInterval(examTimerInterval);
+      document.getElementById("floatingTimer").classList.remove("show");
+
+      const studentName = document.getElementById("studentName").value.trim() || "Chưa nhập tên";
+      const studentClass = document.getElementById("studentClass").value.trim() || "Chưa nhập lớp";
+
+      // Phần I: 18 câu * 0.25 = 4.5đ
+      let mcqRight = 0;
+      examState.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="exam_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`exam-mcq-${idx}`);
+        const expEl = document.getElementById(`exam-mcq-exp-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+
+        document.querySelectorAll(`input[name="exam_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`exam-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) {
+            document.getElementById(`exam-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+          }
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.25 * 100) / 100;
+
+      // Phần II: 4 câu * max 1.0đ = 4.0đ (chuẩn Bộ GD&ĐT: 0 - 0.1 - 0.25 - 0.5 - 1.0)
+      const tfScaleExam = [0, 0.1, 0.25, 0.5, 1.0];
+      let scoreP2 = 0;
+      let tfSubRightTotal = 0;
+      examState.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="exam_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`exam-tf-${idx}-sub-${si}`);
+          const expEl = document.getElementById(`exam-tf-exp-${idx}-${si}`);
+
+          document.querySelectorAll(`input[name="exam_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRightTotal++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          expEl.classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleExam[subRight]) * 100) / 100;
+
+        const card = document.getElementById(`exam-tf-${idx}`);
+        if (subRight === 4) card.classList.add("correct");
+        else if (subRight === 0) card.classList.add("wrong");
+        else card.classList.add("partial");
+      });
+
+      // Phần III: 6 câu * 0.25 = 1.5đ
+      let saRight = 0;
+      examState.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`exam-sa-inp-${idx}`);
+        const card = document.getElementById(`exam-sa-${idx}`);
+        const expEl = document.getElementById(`exam-sa-exp-${idx}`);
+        inp.disabled = true;
+
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.011) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.25 * 100) / 100;
+
+      const totalScore = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+      examState.submitted = true;
+      document.getElementById("exam-btn-submit").disabled = true;
+
+      const scoreText = totalScore.toFixed(2).replace(/\.00$/, "");
+      try {
+        localStorage.setItem("diali12_bai2_score_exam", scoreText);
+        // Đồng bộ điểm cao nhất cho trang chủ index.html
+        const prevHome = parseFloat((localStorage.getItem("diali12_score_bai2") || "").replace(",", "."));
+        if (isNaN(prevHome) || totalScore > prevHome) {
+          localStorage.setItem("diali12_score_bai2", scoreText.replace(".", ","));
+        }
+      } catch (e) {}
+      refreshProgressUI();
+
+      const elapsed = 50 * 60 - examRemainingSeconds;
+      const eMin = String(Math.floor(elapsed / 60)).padStart(2, "0");
+      const eSec = String(elapsed % 60).padStart(2, "0");
+
+      let feedback = "Em hãy xem kĩ phần giải thích từng câu và bấm 'Làm lại & Tạo đề mới' để rèn luyện thêm nhé!";
+      if (totalScore >= 8.5) feedback = "Xuất sắc! Em đã hoàn toàn làm chủ kiến thức Bài 2 theo chuẩn đề thi tốt nghiệp THPT!";
+      else if (totalScore >= 6.5) feedback = "Khá tốt! Em xem lại các câu vận dụng, Đúng/Sai và công thức tính để nâng điểm lên mức giỏi nhé.";
+      else if (totalScore >= 5) feedback = "Đạt yêu cầu! Em ôn lại các sơ đồ tư duy và công thức rồi thử làm đề mới nhé.";
+
+      const resBox = document.getElementById("exam-result");
+      resBox.innerHTML = `
+        <div class="result-score-big" style="color: #0f294a;">🏆 Điểm Kiểm tra chung Bài 2: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div>${feedback}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/18 câu (${scoreP1.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRightTotal}/16 ý (${scoreP2.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/6 câu (${scoreP3.toFixed(2)} đ)</span>
+          <span class="result-pill">Thời gian: ${eMin}:${eSec}</span>
+        </div>
+        <div class="sync-msg" id="exam-sync">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      sendScoreToSheet({
+        sheetName: SHEET_NAME,
+        hoTen: studentName,
+        name: studentName,
+        lop: studentClass,
+        className: studentClass,
+        baiHoc: LESSON_NAME,
+        lesson: SHEET_NAME,
+        muc: "Kiểm tra chung (18 TN + 4 Đ/S + 6 TLN)",
+        section: "Kiểm tra chung (18 TN + 4 Đ/S + 6 TLN)",
+        diemP1: scoreP1.toFixed(2),
+        diemP2: scoreP2.toFixed(2),
+        diemP3: scoreP3.toFixed(2),
+        diem: totalScore.toFixed(2),
+        score: totalScore.toFixed(2),
+        tongDiem: totalScore.toFixed(2),
+        chiTiet: `PI: ${mcqRight}/18 (${scoreP1.toFixed(2)}đ) | PII: ${tfSubRightTotal}/16 ý (${scoreP2.toFixed(2)}đ) | PIII: ${saRight}/6 (${scoreP3.toFixed(2)}đ)`,
+        thoiGian: new Date().toLocaleString("vi-VN")
+      }, "exam-sync");
+    }
+
+    function retryExam() {
+      prepareExamState();
+      renderExamQuiz();
+      startCountdown();
+      document.getElementById("kiemtrachung").scrollIntoView({ behavior: "smooth" });
+      showToast("Đã tạo bộ đề Kiểm tra chung mới (50 phút)!");
+    }
+
+    // ---------- GỬI ĐIỂM GOOGLE APPS SCRIPT ----------
+    function sendScoreToSheet(payload, statusElId) {
+      const statusEl = document.getElementById(statusElId);
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        if (statusEl) {
+          statusEl.style.color = "#15803d";
+          statusEl.textContent = "✅ Đã gửi kết quả thành công lên hệ thống theo dõi!";
+        }
+      })
+      .catch(() => {
+        if (statusEl) {
+          statusEl.style.color = "#d97706";
+          statusEl.textContent = "⚠️ Chưa gửi được trực tuyến (kiểm tra mạng), nhưng điểm đã được lưu trên máy của em.";
+        }
+      });
+    }
+
+    // ---------- KHỞI TẠO TRANG ----------
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFont();
+      loadStudentInfo();
+      QUIZ_DATA.forEach(sec => {
+        prepareSectionState(sec, false);
+        renderSectionQuiz(sec.id);
+      });
+    });
+  </script>
+</body>
+</html>

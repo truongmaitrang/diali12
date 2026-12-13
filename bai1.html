@@ -1,0 +1,2636 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Bài 1: Vị trí địa lí và phạm vi lãnh thổ – Địa lí 12</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #f0fdfa;
+      --accent: #d97706;
+      --accent-dark: #b45309;
+      --accent-soft: #fffbeb;
+      --blue: #0284c7;
+      --blue-dark: #0369a1;
+      --blue-soft: #f0f9ff;
+      --navy: #0f294a;
+      --green: #15803d;
+      --green-dark: #166534;
+      --green-soft: #f0fdf4;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY TOPBAR)
+    ========================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-nav:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-nav.home {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-nav.home:hover {
+      background: var(--primary-dark);
+      color: #fff;
+    }
+
+    .btn-nav.exam-nav {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .btn-nav.exam-nav:hover {
+      background: var(--blue-dark);
+      color: #fff;
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-font {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f3f4f6;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-font:hover {
+      background: #e5e7eb;
+    }
+
+    /* =========================================================
+       THÔNG BÁO NỔI (TOAST) - THAY THẾ ALERT
+    ========================================================== */
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1200;
+      max-width: 92%;
+      width: 400px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      color: #ffffff;
+      background: #15803d;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      display: none;
+    }
+
+    .toast-box.show {
+      display: block;
+    }
+
+    .toast-box.error {
+      background: #b91c1c;
+    }
+
+    /* =========================================================
+       CONTAINER & HERO BANNER
+    ========================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #115e59 0%, #0f766e 55%, #0284c7 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.24);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 1.42rem;
+      line-height: 1.35;
+    }
+
+    /* =========================================================
+       CARD & FORM HỌC SINH
+    ========================================================== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    @media (max-width: 640px) {
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.24rem;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-navy:hover {
+      background: var(--blue-dark);
+    }
+
+    .btn-navy:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-soft);
+    }
+
+    .save-status {
+      font-size: 0.86rem;
+      color: var(--green);
+      margin-top: 8px;
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+
+    /* Lưới tiến độ 3 ô (2 mục + Kiểm tra chung) */
+    .progress-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .progress-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .prog-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f9fafb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .prog-item.exam-prog {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      grid-column: 1 / -1;
+    }
+
+    .prog-item.done {
+      background: var(--green-soft);
+      border-color: #86efac;
+    }
+
+    .prog-score {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.92rem;
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+
+    .prog-item.exam-prog .prog-score {
+      color: var(--blue-dark);
+    }
+
+    .prog-item.done .prog-score {
+      color: var(--green);
+    }
+
+    /* =========================================================
+       CÁC MỤC NỘI DUNG CHÍNH
+    ========================================================== */
+    .section-wrap {
+      scroll-margin-top: 68px;
+      margin-bottom: 28px;
+    }
+
+    .section-banner {
+      background: linear-gradient(90deg, #0f766e, #0d9488);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 14px 14px 0 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-banner.blue {
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+    }
+
+    .section-banner.exam {
+      background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 55%, #0f766e 100%);
+    }
+
+    .section-body {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      padding: 18px 16px;
+    }
+
+    /* Đồng hồ đếm ngược cố định góc phải khi đang thi */
+    .floating-timer {
+      position: fixed;
+      top: 62px;
+      right: 14px;
+      z-index: 150;
+      background: var(--navy);
+      color: #fef08a;
+      border: 2px solid #f59e0b;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.28);
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .floating-timer.show {
+      display: inline-flex;
+    }
+
+    .floating-timer.urgent {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    .timer-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #fef08a;
+      white-space: nowrap;
+    }
+
+    .timer-badge.urgent {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    /* Hộp lý thuyết, tư liệu, từ khóa */
+    .theory-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .theory-box h3 {
+      margin: 0 0 8px;
+      color: var(--primary-dark);
+      font-size: 1.04rem;
+    }
+
+    .theory-list {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+
+    .theory-list li {
+      margin-bottom: 7px;
+    }
+
+    .quote-box {
+      background: var(--blue-soft);
+      border-left: 4px solid var(--blue);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-style: italic;
+      color: #0c4a6e;
+    }
+
+    .keyword-box {
+      background: #fffbeb;
+      border: 1px dashed #f59e0b;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 12px 0 0;
+      font-size: 0.94rem;
+    }
+
+    .keyword-box strong {
+      color: var(--accent-dark);
+    }
+
+    .exam-intro {
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-left: 5px solid var(--navy);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .exam-start-box {
+      text-align: center;
+      padding: 24px 16px;
+      border: 2px dashed #93c5fd;
+      border-radius: 14px;
+      background: #f8fafc;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================
+       SƠ ĐỒ SVG & BẢNG CUỘN NGANG
+    ========================================================== */
+    .diagram-box {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      max-width: 820px;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .btn-zoom {
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-zoom:hover {
+      background: #e0f2fe;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.92rem;
+    }
+
+    th {
+      background: #f0fdfa;
+      color: var(--primary-dark);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid #99f6e4;
+      border-right: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th.num-col, td.num-col {
+      text-align: center;
+    }
+
+    th:last-child, td:last-child {
+      border-right: none;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* =========================================================
+       GIAO DIỆN BÀI TẬP LUYỆN TẬP
+    ========================================================== */
+    .quiz-divider {
+      margin: 22px 0 14px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.95rem;
+    }
+
+    .quiz-divider.navy {
+      border-left-color: var(--navy);
+    }
+
+    .quiz-divider .pts-tag {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .quiz-divider.navy .pts-tag {
+      background: var(--navy);
+    }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .q-card.correct { border-color: #22c55e; background: #f0fdf4; }
+    .q-card.wrong { border-color: #ef4444; background: #fef2f2; }
+    .q-card.partial { border-color: #f59e0b; background: #fffbeb; }
+
+    .q-text {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #111827;
+    }
+
+    .q-num {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .opt-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .opt-label:hover {
+      border-color: #5eead4;
+      background: #f0fdfa;
+    }
+
+    .opt-label input[type="radio"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .opt-label.opt-correct {
+      border-color: #16a34a !important;
+      background: #dcfce7 !important;
+      font-weight: 600;
+    }
+
+    .opt-label.opt-wrong {
+      border-color: #dc2626 !important;
+      background: #fee2e2 !important;
+    }
+
+    /* Đúng / Sai */
+    .tf-item {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tf-text { flex: 1 1 250px; }
+    .tf-btns { display: flex; gap: 8px; flex-shrink: 0; }
+
+    .tf-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: #f9fafb;
+    }
+
+    .tf-choice input {
+      accent-color: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .tf-item.tf-right { border-color: #22c55e; background: #dcfce7; }
+    .tf-item.tf-wrong { border-color: #ef4444; background: #fee2e2; }
+
+    /* Trả lời ngắn (Phần III Địa lí) */
+    .sa-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .sa-input {
+      width: 190px;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .sa-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .sa-input.sa-right { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .sa-input.sa-wrong { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+
+    .sa-unit { font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+
+    .sa-hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .explain-box {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--blue);
+      font-size: 0.9rem;
+      color: #1e293b;
+    }
+
+    .explain-box.show { display: block; }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+      border: 2px solid #93c5fd;
+    }
+
+    .result-box.show { display: block; }
+
+    .result-score-big {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .result-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 8px 0;
+      font-size: 0.92rem;
+    }
+
+    .result-pill {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .sync-msg {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--blue-dark);
+    }
+
+    /* =========================================================
+       MODAL PHÓNG TO SƠ ĐỒ SVG
+    ========================================================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.85);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1000px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-body {
+      overflow: auto;
+      padding: 16px;
+      text-align: center;
+      background: #f8fafc;
+      flex: 1;
+    }
+
+    #zoomContainer {
+      display: inline-block;
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    #zoomContainer svg {
+      width: 820px;
+      max-width: none;
+      height: auto;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- THANH ĐIỀU HƯỚNG CỐ ĐỊNH -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-group">
+        <a href="index.html" class="btn-nav home">← Trang chủ</a>
+        <a href="#muc1" class="btn-nav">Mục 1</a>
+        <a href="#muc2" class="btn-nav">Mục 2</a>
+        <a href="#tongket" class="btn-nav">Bảng tổng kết</a>
+        <a href="#kiemtrachung" class="btn-nav exam-nav">📝 Kiểm tra chung</a>
+      </div>
+      <div class="font-controls" aria-label="Điều chỉnh cỡ chữ">
+        <button type="button" class="btn-font" onclick="changeFont(-0.1)" title="Giảm cỡ chữ">A-</button>
+        <button type="button" class="btn-font" onclick="resetFont()" title="Cỡ chữ mặc định">A</button>
+        <button type="button" class="btn-font" onclick="changeFont(0.1)" title="Tăng cỡ chữ">A+</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ĐỒNG HỒ ĐẾM NGƯỢC CỐ ĐỊNH KHI LÀM BÀI KIỂM TRA CHUNG -->
+  <div id="floatingTimer" class="floating-timer" aria-live="off">⏱️ 50:00</div>
+
+  <!-- THÔNG BÁO NỔI (THAY THẾ ALERT) -->
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <main class="container">
+    <!-- BANNER TIÊU ĐỀ (KHÔNG CÓ DÒNG <p> MÔ TẢ) -->
+    <header class="hero">
+      <div class="hero-badge">ĐỊA LÍ 12 • KẾT NỐI TRI THỨC • PHẦN 1: ĐỊA LÍ TỰ NHIÊN</div>
+      <h1 style="margin: 0;">BÀI 1: VỊ TRÍ ĐỊA LÍ VÀ PHẠM VI LÃNH THỔ</h1>
+    </header>
+
+    <!-- THÔNG TIN HỌC SINH & TIẾN ĐỘ 3 Ô -->
+    <section class="card" id="studentCard" style="scroll-margin-top: 72px;">
+      <h2 class="card-title">👤 Thông tin học sinh &amp; Tiến độ làm bài</h2>
+      <div class="student-grid">
+        <div class="field">
+          <label for="studentName">Họ và tên học sinh (*)</label>
+          <input type="text" id="studentName" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="studentClass">Lớp (*)</label>
+          <input type="text" id="studentClass" placeholder="Ví dụ: 12A1" />
+        </div>
+        <button type="button" class="btn-primary" onclick="saveStudentInfo(true)">Lưu thông tin</button>
+      </div>
+      <div id="saveStatus" class="save-status"></div>
+
+      <div class="progress-grid">
+        <a href="#muc1" class="prog-item" id="prog-muc1">
+          <span><strong>Mục 1:</strong> Vị trí &amp; Phạm vi lãnh thổ</span>
+          <span class="prog-score" id="score-muc1">Chưa làm</span>
+        </a>
+        <a href="#muc2" class="prog-item" id="prog-muc2">
+          <span><strong>Mục 2:</strong> Ảnh hưởng TN, KT–XH, AN–QP</span>
+          <span class="prog-score" id="score-muc2">Chưa làm</span>
+        </a>
+        <a href="#kiemtrachung" class="prog-item exam-prog" id="prog-exam">
+          <span><strong>📝 Kiểm tra chung cuối bài (18 TN + 4 Đ/S + 6 TLN • 50 phút)</strong></span>
+          <span class="prog-score" id="score-exam">Chưa làm</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SƠ ĐỒ TỔNG QUAN TOÀN BÀI (SVG #1) -->
+    <section class="card">
+      <h2 class="card-title">🗺️ Nhìn nhanh toàn bài: 4 nội dung trọng tâm Bài 1 (SGK trang 5 – 9)</h2>
+      <div class="diagram-box">
+        <svg id="svg-overview" viewBox="0 0 820 270" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan Bài 1: Vị trí địa lí và phạm vi lãnh thổ')">
+          <rect x="0" y="0" width="820" height="270" rx="12" fill="#f0fdfa"/>
+          <rect x="135" y="14" width="550" height="44" rx="10" fill="#0f766e"/>
+          <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">BÀI 1: VỊ TRÍ ĐỊA LÍ VÀ PHẠM VI LÃNH THỔ VIỆT NAM</text>
+
+          <line x1="250" y1="58" x2="112" y2="90" stroke="#0f766e" stroke-width="2.5"/>
+          <line x1="360" y1="58" x2="310" y2="90" stroke="#0284c7" stroke-width="2.5"/>
+          <line x1="460" y1="58" x2="510" y2="90" stroke="#15803d" stroke-width="2.5"/>
+          <line x1="570" y1="58" x2="708" y2="90" stroke="#d97706" stroke-width="2.5"/>
+
+          <!-- Nhánh 1 -->
+          <rect x="18" y="90" width="188" height="164" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+          <text x="112" y="114" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#115e59">1. VỊ TRÍ ĐỊA LÍ</text>
+          <text x="28" y="138" font-size="11.2" fill="#1f2937">• Rìa đông Đông Dương,</text>
+          <text x="36" y="154" font-size="11" fill="#1f2937">gần trung tâm ĐNÁ.</text>
+          <text x="28" y="176" font-size="11.2" fill="#1f2937">• Giáp TQ, Lào, CPC &amp;</text>
+          <text x="36" y="192" font-size="11" fill="#1f2937">chung Biển Đông.</text>
+          <text x="28" y="214" font-size="11.2" fill="#1f2937">• Nội chí tuyến BCB,</text>
+          <text x="36" y="230" font-size="11" fill="#1f2937"><tspan font-weight="bold" fill="#0f766e">múi giờ số 7</tspan>, 4 điểm cực.</text>
+
+          <!-- Nhánh 2 -->
+          <rect x="216" y="90" width="188" height="164" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+          <text x="310" y="114" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0369a1">2. PHẠM VI LÃNH THỔ</text>
+          <text x="226" y="138" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold" fill="#0369a1">Vùng đất:</tspan> &gt;331 nghìn km²,</text>
+          <text x="234" y="154" font-size="11" fill="#1f2937">bờ biển 3.260 km, HS–TS.</text>
+          <text x="226" y="178" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold" fill="#0369a1">Vùng biển:</tspan> ~1 triệu km²,</text>
+          <text x="234" y="194" font-size="11" fill="#1f2937">5 bộ phận (Luật Biển 2012).</text>
+          <text x="226" y="218" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold" fill="#0369a1">Vùng trời:</tspan> Không gian</text>
+          <text x="234" y="234" font-size="11" fill="#1f2937">bao trùm lãnh thổ VN.</text>
+
+          <!-- Nhánh 3 -->
+          <rect x="416" y="90" width="188" height="164" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+          <text x="510" y="114" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#15803d">3. ẢNH HƯỞNG TỰ NHIÊN</text>
+          <text x="426" y="138" font-size="11.2" fill="#1f2937">• Nhiệt đới ẩm gió mùa,</text>
+          <text x="434" y="154" font-size="11" fill="#1f2937">rừng thường xanh ưu thế.</text>
+          <text x="426" y="176" font-size="11.2" fill="#1f2937">• Khoáng sản &amp; sinh vật</text>
+          <text x="434" y="192" font-size="11" fill="#1f2937">phong phú, đa dạng.</text>
+          <text x="426" y="214" font-size="11.2" fill="#1f2937">• Phân hoá đa dạng &amp;</text>
+          <text x="434" y="230" font-size="11" fill="#dc2626">nhiều thiên tai (bão, lũ).</text>
+
+          <!-- Nhánh 4 -->
+          <rect x="614" y="90" width="188" height="164" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+          <text x="708" y="114" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b45309">4. KT–XH &amp; AN–QP</text>
+          <text x="624" y="138" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold">Kinh tế:</tspan> Ngã tư quốc tế,</text>
+          <text x="632" y="154" font-size="11" fill="#1f2937">hội nhập, KT biển, cửa khẩu.</text>
+          <text x="624" y="178" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold">VH–XH:</tspan> Tương đồng ĐNÁ,</text>
+          <text x="632" y="194" font-size="11" fill="#1f2937">hợp tác hữu nghị.</text>
+          <text x="624" y="218" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold" fill="#b91c1c">AN–QP:</tspan> Biển Đông là</text>
+          <text x="632" y="234" font-size="11" fill="#1f2937">hướng chiến lược bảo vệ.</text>
+        </svg>
+        <div class="diagram-caption">
+          <span>💡 <strong>Mẹo nhớ nhanh:</strong> 4 điểm cực • 3 bộ phận lãnh thổ • 5 bộ phận vùng biển • 3 mặt ảnh hưởng (Tự nhiên – KT–XH – AN–QP).</span>
+          <button type="button" class="btn-zoom" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan Bài 1: Vị trí địa lí và phạm vi lãnh thổ')">🔍 Phóng to sơ đồ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 1: VỊ TRÍ ĐỊA LÍ VÀ PHẠM VI LÃNH THỔ
+    ========================================================== -->
+    <section class="section-wrap" id="muc1">
+      <div class="section-banner">
+        <span>1. Vị trí địa lí và phạm vi lãnh thổ</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (Vị trí địa lí • 3 bộ phận lãnh thổ — SGK trang 5 – 7)</h3>
+          <ul class="theory-list">
+            <li><strong>1. Vị trí địa lí:</strong>
+              <br/>• Nằm ở <strong>rìa phía đông bán đảo Đông Dương</strong>, gần trung tâm khu vực Đông Nam Á. Trên đất liền giáp Trung Quốc (phía Bắc), Lào và Cam-pu-chia (phía Tây); chung Biển Đông với nhiều quốc gia.
+              <br/>• Nằm hoàn toàn trong <strong>vùng nội chí tuyến bán cầu Bắc</strong>, khu vực khí hậu nhiệt đới gió mùa châu Á, thuộc <strong>múi giờ số 7</strong> (UTC+7).
+              <br/>• Liền kề hai vành đai sinh khoáng lớn (<strong>Thái Bình Dương</strong> và <strong>Địa Trung Hải</strong>), nằm trên đường di cư, di lưu của nhiều loài sinh vật.
+              <br/>• Nằm trên <strong>ngã tư đường hàng hải và hàng không quốc tế</strong> nối châu Á – châu Đại Dương, Thái Bình Dương – Ấn Độ Dương; nằm trong khu vực có nền kinh tế phát triển năng động bậc nhất thế giới.
+            </li>
+            <li><strong>2. Phạm vi lãnh thổ (khối thống nhất, toàn vẹn gồm 3 bộ phận):</strong>
+              <br/>• <strong>Vùng đất:</strong> Gồm toàn bộ phần đất liền nằm trong đường biên giới và phần đất nổi của hàng nghìn hòn đảo trên Biển Đông. Tổng diện tích các đơn vị hành chính <strong>hơn 331 nghìn km²</strong>, đường bờ biển dài <strong>3 260 km</strong>; có 2 quần đảo xa bờ là <strong>Hoàng Sa</strong> (TP. Đà Nẵng) và <strong>Trường Sa</strong> (tỉnh Khánh Hoà).
+              <br/>• <strong>Vùng biển:</strong> Diện tích khoảng <strong>1 triệu km²</strong>. Theo <em>Luật Biển Việt Nam (2012)</em>, vùng biển nước ta gồm <strong>5 bộ phận</strong>: nội thuỷ, lãnh hải (rộng 12 hải lí tính từ đường cơ sở), vùng tiếp giáp lãnh hải (rộng 12 hải lí), vùng đặc quyền kinh tế (hợp với lãnh hải thành vùng rộng 200 hải lí tính từ đường cơ sở) và thềm lục địa.
+              <br/>• <strong>Vùng trời:</strong> Là khoảng không gian bao trùm lên lãnh thổ nước ta; trên đất liền xác định bằng đường biên giới, trên biển là ranh giới bên ngoài của lãnh hải và không gian các đảo.
+            </li>
+          </ul>
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 1:</strong> Rìa đông Đông Dương • Múi giờ số 7 • 2 vành đai sinh khoáng (TBD &amp; ĐTH) • Vùng đất &gt;<strong>331 nghìn km²</strong>, bờ biển <strong>3 260 km</strong> • Vùng biển ~<strong>1 triệu km²</strong> (5 bộ phận: Lãnh hải 12 hl, ĐQKT + Lãnh hải = 200 hl).
+          </div>
+        </div>
+
+        <!-- Bảng 4 điểm cực phần đất liền -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 18%;">Điểm cực</th>
+                <th class="num-col" style="width: 22%;">Toạ độ địa lí</th>
+                <th style="width: 60%;">Địa danh hành chính (SGK Địa lí 12)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cực Bắc</strong></td>
+                <td class="num-col"><strong>23°23'B</strong></td>
+                <td>Xã Lũng Cú, huyện Đồng Văn, tỉnh Hà Giang</td>
+              </tr>
+              <tr>
+                <td><strong>Cực Nam</strong></td>
+                <td class="num-col"><strong>8°34'B</strong></td>
+                <td>Xã Đất Mũi, huyện Ngọc Hiển, tỉnh Cà Mau</td>
+              </tr>
+              <tr>
+                <td><strong>Cực Tây</strong></td>
+                <td class="num-col"><strong>102°09'Đ</strong></td>
+                <td>Xã Sín Thầu, huyện Mường Nhé, tỉnh Điện Biên</td>
+              </tr>
+              <tr>
+                <td><strong>Cực Đông</strong></td>
+                <td class="num-col"><strong>109°28'Đ</strong></td>
+                <td>Xã Vạn Thạnh, huyện Vạn Ninh, tỉnh Khánh Hoà</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bảng 5 bộ phận vùng biển Việt Nam -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 28%;">Bộ phận vùng biển (Luật Biển 2012)</th>
+                <th style="width: 72%;">Phạm vi &amp; Đặc điểm chính</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Nội thuỷ</strong></td>
+                <td>Vùng nước tiếp giáp với bờ biển, ở phía trong đường cơ sở; được xem như bộ phận lãnh thổ trên đất liền.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Lãnh hải</strong></td>
+                <td>Vùng biển có chiều rộng <strong>12 hải lí</strong> tính từ đường cơ sở ra phía biển; ranh giới ngoài là biên giới quốc gia trên biển.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Vùng tiếp giáp lãnh hải</strong></td>
+                <td>Vùng biển tiếp liền và nằm ngoài lãnh hải, có chiều rộng <strong>12 hải lí</strong> tính từ ranh giới ngoài của lãnh hải.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Vùng đặc quyền kinh tế</strong></td>
+                <td>Tiếp liền và nằm ngoài lãnh hải, hợp với lãnh hải thành vùng biển rộng <strong>200 hải lí</strong> tính từ đường cơ sở (tức rộng 188 hải lí ngoài lãnh hải).</td>
+              </tr>
+              <tr>
+                <td><strong>5. Thềm lục địa</strong></td>
+                <td>Phần ngầm dưới biển và lòng đất dưới đáy biển thuộc phần kéo dài tự nhiên của lục địa Việt Nam.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Sơ đồ SVG #2 (Mục 1: Hệ toạ độ & 3 bộ phận lãnh thổ) -->
+        <div class="diagram-box">
+          <svg id="svg-muc1" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: Hệ toạ độ 4 điểm cực & 3 bộ phận lãnh thổ Việt Nam')">
+            <rect x="0" y="0" width="820" height="265" rx="12" fill="#ffffff"/>
+            <rect x="155" y="12" width="510" height="40" rx="10" fill="#0f766e"/>
+            <text x="410" y="37" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">1. HỆ TOẠ ĐỘ 4 ĐIỂM CỰC &amp; 3 BỘ PHẬN LÃNH THỔ VIỆT NAM</text>
+
+            <line x1="295" y1="52" x2="210" y2="82" stroke="#0f766e" stroke-width="2.5"/>
+            <line x1="525" y1="52" x2="610" y2="82" stroke="#0284c7" stroke-width="2.5"/>
+
+            <!-- Khung trái: 4 điểm cực -->
+            <rect x="18" y="82" width="384" height="168" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+            <text x="210" y="106" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#115e59">4 ĐIỂM CỰC PHẦN ĐẤT LIỀN (MÚI GIỜ SỐ 7)</text>
+            <text x="30" y="132" font-size="11.5" fill="#1f2937">• <tspan font-weight="bold" fill="#0f766e">Cực Bắc (23°23'B):</tspan> Lũng Cú, Đồng Văn, Hà Giang</text>
+            <text x="30" y="156" font-size="11.5" fill="#1f2937">• <tspan font-weight="bold" fill="#0f766e">Cực Nam (8°34'B):</tspan> Đất Mũi, Ngọc Hiển, Cà Mau</text>
+            <text x="30" y="180" font-size="11.5" fill="#1f2937">• <tspan font-weight="bold" fill="#0369a1">Cực Tây (102°09'Đ):</tspan> Sín Thầu, Mường Nhé, Điện Biên</text>
+            <text x="30" y="204" font-size="11.5" fill="#1f2937">• <tspan font-weight="bold" fill="#0369a1">Cực Đông (109°28'Đ):</tspan> Vạn Thạnh, Vạn Ninh, Khánh Hoà</text>
+            <text x="30" y="232" font-size="11.2" font-weight="bold" fill="#b45309">→ Trải dài ~14,8° vĩ độ (B–N) và ~7,3° kinh độ (T–Đ)</text>
+
+            <!-- Khung phải: 3 bộ phận lãnh thổ -->
+            <rect x="418" y="82" width="384" height="168" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+            <text x="610" y="106" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0369a1">3 BỘ PHẬN LÃNH THỔ THỐNG NHẤT, TOÀN VẸN</text>
+            <text x="430" y="132" font-size="11.5" fill="#1f2937">• <tspan font-weight="bold" fill="#15803d">Vùng đất:</tspan> Đất liền + hàng nghìn đảo (&gt;331 nghìn km²),</text>
+            <text x="438" y="150" font-size="11.2" fill="#1f2937">bờ biển 3 260 km; 2 quần đảo Hoàng Sa &amp; Trường Sa.</text>
+            <text x="430" y="176" font-size="11.5" fill="#1f2937">• <tspan font-weight="bold" fill="#0284c7">Vùng biển:</tspan> ~1 triệu km², gồm 5 bộ phận theo Luật</text>
+            <text x="438" y="194" font-size="11.2" fill="#1f2937">Biển Việt Nam 2012 (gấp ~3 lần diện tích vùng đất).</text>
+            <text x="430" y="220" font-size="11.5" fill="#1f2937">• <tspan font-weight="bold" fill="#b45309">Vùng trời:</tspan> Không gian bao trùm đất liền, ranh giới</text>
+            <text x="438" y="238" font-size="11.2" fill="#1f2937">ngoài lãnh hải và không gian trên các đảo.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ hệ toạ độ và 3 bộ phận lãnh thổ (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: Hệ toạ độ 4 điểm cực & 3 bộ phận lãnh thổ Việt Nam')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <!-- Sơ đồ SVG #3 (Mặt cắt minh hoạ 5 bộ phận vùng biển Việt Nam) -->
+        <div class="diagram-box">
+          <svg id="svg-vungbien" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-vungbien', 'Mặt cắt minh hoạ 5 bộ phận vùng biển Việt Nam theo Luật Biển 2012')">
+            <rect x="0" y="0" width="820" height="265" rx="12" fill="#ffffff"/>
+            <rect x="130" y="10" width="560" height="38" rx="10" fill="#0369a1"/>
+            <text x="410" y="34" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#ffffff">MẶT CẮT 5 BỘ PHẬN VÙNG BIỂN VIỆT NAM (LUẬT BIỂN 2012)</text>
+
+            <!-- Mực nước biển -->
+            <rect x="135" y="128" width="665" height="62" fill="#e0f2fe"/>
+            <!-- Đất liền & Đáy biển (Thềm lục địa) -->
+            <polygon points="20,96 135,96 155,148 310,164 560,180 720,210 800,235 800,250 20,250" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+            <text x="76" y="138" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#92400e">ĐẤT LIỀN</text>
+
+            <!-- Đường cơ sở -->
+            <line x1="230" y1="64" x2="230" y2="210" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3"/>
+            <text x="230" y="59" text-anchor="middle" font-size="11" font-weight="bold" fill="#dc2626">Đường cơ sở</text>
+
+            <!-- Ranh giới ngoài Lãnh hải (12 hải lí) -->
+            <line x1="350" y1="80" x2="350" y2="195" stroke="#0f766e" stroke-width="2" stroke-dasharray="4,3"/>
+            <!-- Ranh giới ngoài Tiếp giáp lãnh hải (+12 hải lí) -->
+            <line x1="470" y1="100" x2="470" y2="195" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="4,3"/>
+            <!-- Ranh giới ngoài Đặc quyền kinh tế (200 hải lí từ ĐCS) -->
+            <line x1="765" y1="64" x2="765" y2="225" stroke="#0f294a" stroke-width="2" stroke-dasharray="5,3"/>
+
+            <!-- Nhãn 1. Nội thuỷ -->
+            <rect x="142" y="134" width="82" height="24" rx="5" fill="#0f766e"/>
+            <text x="183" y="150" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">1. Nội thuỷ</text>
+
+            <!-- Nhãn 2. Lãnh hải -->
+            <rect x="238" y="134" width="104" height="24" rx="5" fill="#0284c7"/>
+            <text x="290" y="150" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">2. Lãnh hải</text>
+            <text x="290" y="96" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">← 12 hải lí →</text>
+
+            <!-- Nhãn 3. Tiếp giáp lãnh hải -->
+            <rect x="358" y="134" width="104" height="24" rx="5" fill="#0ea5e9"/>
+            <text x="410" y="150" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#ffffff">3. Tiếp giáp LH</text>
+            <text x="410" y="114" text-anchor="middle" font-size="11" font-weight="bold" fill="#0284c7">← 12 hải lí →</text>
+
+            <!-- Nhãn 4. Vùng đặc quyền kinh tế -->
+            <rect x="520" y="134" width="195" height="24" rx="5" fill="#0f294a"/>
+            <text x="617" y="150" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">4. Vùng đặc quyền kinh tế</text>
+            <!-- Mũi tên 200 hải lí từ Đường cơ sở -->
+            <line x1="234" y1="74" x2="760" y2="74" stroke="#0f294a" stroke-width="1.8"/>
+            <text x="515" y="69" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#0f294a">← 200 hải lí tính từ đường cơ sở (Lãnh hải 12 hl + ĐQKT 188 hl) →</text>
+
+            <!-- Nhãn 5. Thềm lục địa -->
+            <text x="470" y="226" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#92400e">5. THỀM LỤC ĐỊA (Đáy biển và lòng đất dưới đáy biển)</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Mặt cắt 5 bộ phận vùng biển Việt Nam theo Luật Biển 2012 (bấm vào hình để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-vungbien', 'Mặt cắt minh hoạ 5 bộ phận vùng biển Việt Nam theo Luật Biển 2012')">🔍 Phóng to hình</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc1"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 2: ẢNH HƯỞNG ĐẾN TỰ NHIÊN, KT–XH VÀ AN NINH QUỐC PHÒNG
+    ========================================================== -->
+    <section class="section-wrap" id="muc2">
+      <div class="section-banner blue">
+        <span>2. Ảnh hưởng của vị trí địa lí và phạm vi lãnh thổ đến tự nhiên, KT – XH và AN – QP</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (Tự nhiên • Kinh tế – Xã hội • An ninh quốc phòng — SGK trang 8 – 9)</h3>
+          <ul class="theory-list">
+            <li><strong>1. Ảnh hưởng đến tự nhiên:</strong>
+              <br/>• Quy định sắc thái chung của thiên nhiên nước ta mang tính chất <strong>nhiệt đới ẩm gió mùa</strong>.
+              <br/>• Tiếp giáp Biển Đông rộng lớn nên thiên nhiên chịu ảnh hưởng sâu sắc của biển, hệ sinh thái <strong>rừng thường xanh</strong> chiếm ưu thế.
+              <br/>• Nằm liền kề hai vành đai sinh khoáng lớn nên <strong>tài nguyên khoáng sản phong phú, đa dạng</strong>.
+              <br/>• Nằm trên đường di cư, di lưu sinh vật nên <strong>tài nguyên sinh vật phong phú về thành phần loài</strong> (hội tụ các luồng sinh vật <em>Hoa Nam</em>, <em>Ấn Độ – Mi-an-ma</em> và <em>Ma-lai-xi-a – In-đô-nê-xi-a</em>).
+              <br/>• Lãnh thổ kéo dài theo chiều kinh tuyến, hẹp ngang và tiếp giáp biển làm <strong>thiên nhiên phân hoá đa dạng</strong> (Bắc – Nam, Đông – Tây, núi – đồng bằng).
+              <br/>• Nằm trong vùng có <strong>nhiều thiên tai</strong>: bão, áp thấp nhiệt đới, lũ, ngập lụt, hạn hán...
+            </li>
+            <li><strong>2. Ảnh hưởng đến kinh tế – xã hội và an ninh quốc phòng:</strong>
+              <br/>• <strong>Kinh tế:</strong> Nằm trên ngã tư đường hàng hải và hàng không quốc tế thuận lợi để <strong>hội nhập, mở cửa, thu hút vốn đầu tư nước ngoài</strong>, phát triển kinh tế biển và kinh tế cửa khẩu.
+              <br/>• <strong>Văn hoá – xã hội:</strong> Có nhiều nét tương đồng về lịch sử – văn hoá với các nước Đông Nam Á, tạo điều kiện <strong>chung sống hoà bình, hợp tác hữu nghị</strong> và cùng phát triển.
+              <br/>• <strong>An ninh – quốc phòng:</strong> Có vị trí đặc biệt quan trọng trong khu vực Đông Nam Á — khu vực có nền kinh tế năng động và nhạy cảm về chính trị. <strong>Biển Đông</strong> là hướng chiến lược quan trọng trong công cuộc xây dựng, phát triển kinh tế và bảo vệ Tổ quốc.
+            </li>
+          </ul>
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 2:</strong> Tự nhiên (<strong>nhiệt đới ẩm gió mùa • rừng thường xanh • 2 vành đai khoáng sản • 3 luồng sinh vật • phân hoá đa dạng • nhiều thiên tai</strong>) | KT–XH &amp; AN–QP (<strong>ngã tư quốc tế, mở cửa • tương đồng văn hoá ĐNÁ • Biển Đông là hướng chiến lược</strong>).
+          </div>
+        </div>
+
+        <!-- Bảng tóm tắt Ảnh hưởng -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 50%;">🌿 Ảnh hưởng đến Tự nhiên</th>
+                <th style="width: 50%;">🌐 Ảnh hưởng đến KT – XH &amp; An ninh quốc phòng</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  • Quy định thiên nhiên <strong>nhiệt đới ẩm gió mùa</strong>.<br/>
+                  • Chịu ảnh hưởng sâu sắc của biển, <strong>rừng thường xanh</strong> chiếm ưu thế.<br/>
+                  • <strong>Khoáng sản phong phú</strong> (2 vành đai sinh khoáng).<br/>
+                  • <strong>Sinh vật đa dạng</strong> (hội tụ 3 luồng Hoa Nam, Ấn Độ – Mi-an-ma, Ma-lai-xi-a – In-đô-nê-xi-a).<br/>
+                  • Thiên nhiên <strong>phân hoá đa dạng</strong> (Bắc–Nam, Đông–Tây, núi–đồng bằng) và <strong>nhiều thiên tai</strong>.
+                </td>
+                <td>
+                  • <strong>Kinh tế:</strong> Ngã tư hàng hải – hàng không quốc tế → hội nhập, mở cửa, thu hút đầu tư, phát triển kinh tế biển và cửa khẩu.<br/>
+                  • <strong>Văn hoá – xã hội:</strong> Tương đồng lịch sử – văn hoá với Đông Nam Á → chung sống hoà bình, hợp tác hữu nghị.<br/>
+                  • <strong>An ninh – quốc phòng:</strong> Vị trí đặc biệt quan trọng ở khu vực nhạy cảm chính trị; <strong>Biển Đông</strong> là hướng chiến lược xây dựng và bảo vệ Tổ quốc.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Sơ đồ SVG #4 (Mục 2: Ảnh hưởng đến Tự nhiên và KT–XH, AN–QP) -->
+        <div class="diagram-box">
+          <svg id="svg-muc2" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc2', 'Sơ đồ Mục 2: Ảnh hưởng của vị trí địa lí và phạm vi lãnh thổ')">
+            <rect x="0" y="0" width="820" height="265" rx="12" fill="#ffffff"/>
+            <rect x="125" y="14" width="570" height="42" rx="10" fill="#0369a1"/>
+            <text x="410" y="40" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">2. ẢNH HƯỞNG ĐẾN TỰ NHIÊN, KINH TẾ – XÃ HỘI &amp; AN NINH QUỐC PHÒNG</text>
+
+            <line x1="295" y1="56" x2="210" y2="88" stroke="#15803d" stroke-width="2.5"/>
+            <line x1="525" y1="56" x2="610" y2="88" stroke="#d97706" stroke-width="2.5"/>
+
+            <!-- Khối trái: Tự nhiên -->
+            <rect x="18" y="88" width="384" height="162" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+            <text x="210" y="112" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#166534">🌿 ẢNH HƯỞNG ĐẾN TỰ NHIÊN</text>
+            <text x="30" y="136" font-size="11.3" fill="#1f2937">• Sắc thái chung: <tspan font-weight="bold" fill="#0f766e">nhiệt đới ẩm gió mùa</tspan>, rừng thường xanh.</text>
+            <text x="30" y="158" font-size="11.3" fill="#1f2937">• <tspan font-weight="bold">Khoáng sản phong phú</tspan> (liền kề 2 vành đai sinh khoáng).</text>
+            <text x="30" y="180" font-size="11.3" fill="#1f2937">• <tspan font-weight="bold">Sinh vật đa dạng</tspan> (hội tụ luồng Hoa Nam, Ấn Độ –</text>
+            <text x="38" y="196" font-size="11.3" fill="#1f2937">Mi-an-ma, Ma-lai-xi-a – In-đô-nê-xi-a).</text>
+            <text x="30" y="218" font-size="11.3" fill="#1f2937">• Thiên nhiên <tspan font-weight="bold">phân hoá đa dạng</tspan> (B–N, Đ–T, núi–ĐB).</text>
+            <text x="30" y="238" font-size="11.3" fill="#dc2626">• Nhiều thiên tai: bão, áp thấp nhiệt đới, lũ, hạn hán.</text>
+
+            <!-- Khối phải: KT-XH & AN-QP -->
+            <rect x="418" y="88" width="384" height="162" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="610" y="112" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#b45309">🌐 ẢNH HƯỞNG KT – XH &amp; AN NINH QUỐC PHÒNG</text>
+            <text x="430" y="138" font-size="11.4" fill="#1f2937">• <tspan font-weight="bold" fill="#0369a1">Kinh tế:</tspan> Ngã tư hàng hải – hàng không quốc tế →</text>
+            <text x="438" y="155" font-size="11.3" fill="#1f2937">hội nhập, mở cửa, hút FDI, KT biển &amp; cửa khẩu.</text>
+            <text x="430" y="180" font-size="11.4" fill="#1f2937">• <tspan font-weight="bold" fill="#15803d">Văn hoá – xã hội:</tspan> Tương đồng lịch sử – văn hoá</text>
+            <text x="438" y="197" font-size="11.3" fill="#1f2937">Đông Nam Á → chung sống hoà bình, hợp tác hữu nghị.</text>
+            <text x="430" y="222" font-size="11.4" fill="#1f2937">• <tspan font-weight="bold" fill="#b91c1c">An ninh – quốc phòng:</tspan> Khu vực nhạy cảm chính trị;</text>
+            <text x="438" y="239" font-size="11.3" fill="#1f2937"><tspan font-weight="bold" fill="#b91c1c">Biển Đông</tspan> là hướng chiến lược xây dựng &amp; bảo vệ TQ.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ tóm tắt Mục 2 (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc2', 'Sơ đồ Mục 2: Ảnh hưởng của vị trí địa lí và phạm vi lãnh thổ')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc2"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BẢNG TỔNG KẾT TOÀN BÀI & 4 CÔNG THỨC TÍNH NHANH (#tongket)
+    ========================================================== -->
+    <section class="card" id="tongket" style="scroll-margin-top: 68px;">
+      <h2 class="card-title">📊 Bảng hệ thống tổng kết toàn bộ Bài 1 &amp; Công thức tính nhanh</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 26%;">Nội dung trọng tâm</th>
+              <th style="width: 74%;">Kiến thức cốt lõi bắt buộc nhớ (SGK Địa lí 12)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Vị trí địa lí</strong></td>
+              <td>Rìa phía đông bán đảo Đông Dương, gần trung tâm ĐNÁ; đất liền giáp Trung Quốc, Lào, Cam-pu-chia; chung Biển Đông; 4 điểm cực (Bắc <strong>23°23'B</strong> Hà Giang, Nam <strong>8°34'B</strong> Cà Mau, Tây <strong>102°09'Đ</strong> Điện Biên, Đông <strong>109°28'Đ</strong> Khánh Hoà); nội chí tuyến BCB, <strong>múi giờ số 7</strong>; liền kề 2 vành đai sinh khoáng; ngã tư hàng hải – hàng không quốc tế.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Phạm vi lãnh thổ</strong></td>
+              <td>• <strong>Vùng đất:</strong> &gt;331 nghìn km², bờ biển <strong>3 260 km</strong>, 2 quần đảo Hoàng Sa (Đà Nẵng) &amp; Trường Sa (Khánh Hoà).<br/>• <strong>Vùng biển:</strong> ~1 triệu km², 5 bộ phận theo Luật Biển 2012 (nội thuỷ, lãnh hải 12 hải lí, tiếp giáp 12 hải lí, ĐQKT hợp lãnh hải 200 hải lí, thềm lục địa).<br/>• <strong>Vùng trời:</strong> Bao trùm đất liền, ranh giới ngoài lãnh hải và không gian các đảo.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Ảnh hưởng TN, KT–XH &amp; AN–QP</strong></td>
+              <td>• <strong>Tự nhiên:</strong> Nhiệt đới ẩm gió mùa, rừng thường xanh, khoáng sản &amp; sinh vật phong phú (3 luồng di cư), phân hoá đa dạng, nhiều thiên tai.<br/>• <strong>KT–XH &amp; AN–QP:</strong> Hội nhập, mở cửa, KT biển &amp; cửa khẩu; tương đồng văn hoá ĐNÁ; vị trí đặc biệt quan trọng, Biển Đông là hướng chiến lược bảo vệ Tổ quốc.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 34%;">Dạng toán Trả lời ngắn (Phần III)</th>
+              <th style="width: 44%;">Công thức tính nhanh</th>
+              <th style="width: 22%;">Đơn vị thường gặp</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Đổi độ, phút sang độ thập phân</strong></td>
+              <td>Độ thập phân = Độ + (Phút ÷ 60)<br/><em>(VD: 23°23' = 23 + 23/60 ≈ 23,383°)</em></td>
+              <td>độ (°)</td>
+            </tr>
+            <tr>
+              <td><strong>2. Chiều rộng vùng biển &amp; đổi km</strong></td>
+              <td>• ĐQKT (ngoài lãnh hải) = 200 − 12 = 188 hải lí<br/>• Đổi ra km = Số hải lí × <strong>1,852</strong></td>
+              <td>hải lí, km</td>
+            </tr>
+            <tr>
+              <td><strong>3. So sánh gấp bao nhiêu lần</strong></td>
+              <td>Giá trị lớn ÷ Giá trị nhỏ</td>
+              <td>lần</td>
+            </tr>
+            <tr>
+              <td><strong>4. Tính giờ theo múi giờ UTC+7</strong></td>
+              <td>Giờ Việt Nam = Giờ tại kinh tuyến gốc (UTC+0) + <strong>7 giờ</strong></td>
+              <td>giờ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BÀI KIỂM TRA CHUNG CUỐI BÀI (#kiemtrachung)
+    ========================================================== -->
+    <section class="section-wrap" id="kiemtrachung">
+      <div class="section-banner exam">
+        <span>📝 BÀI KIỂM TRA CHUNG CUỐI BÀI 1 (CHUẨN ĐỀ THI TỐT NGHIỆP THPT)</span>
+        <span class="timer-badge" id="examTimerBadge">⏱️ 50:00</span>
+      </div>
+      <div class="section-body">
+        <div class="exam-intro">
+          <strong>📌 Cấu trúc chuẩn đề thi tốt nghiệp THPT môn Địa lí (28 câu = 10,0 điểm • Thời gian: 50 phút):</strong><br/>
+          • <strong>Phần I (18 câu Trắc nghiệm nhiều phương án – 4,5 điểm):</strong> Tự động rút ngẫu nhiên <strong>9 câu/mục × 2 mục = 18 câu</strong>, mỗi câu 0,25 điểm.<br/>
+          • <strong>Phần II (4 câu Trắc nghiệm Đúng/Sai – 4,0 điểm):</strong> Gồm <strong>2 câu/mục × 2 mục = 4 câu</strong>, chấm đúng quy tắc chuẩn của Bộ GD&amp;ĐT: đúng 1 ý = <strong>0,1đ</strong>; 2 ý = <strong>0,25đ</strong>; 3 ý = <strong>0,5đ</strong>; 4 ý = <strong>1,0đ</strong>.<br/>
+          • <strong>Phần III (6 câu Trắc nghiệm trả lời ngắn – 1,5 điểm):</strong> Gồm <strong>3 câu/mục × 2 mục = 6 câu</strong>, mỗi câu 0,25 điểm (nhập dấu phẩy <code>,</code> hay dấu chấm <code>.</code> đều được chấm đúng).
+        </div>
+
+        <div id="examStartScreen" class="exam-start-box">
+          <p style="margin: 0 0 14px; font-weight: 600; color: #334155;">
+            Em hãy nhập đầy đủ <strong>Họ và tên</strong> và <strong>Lớp</strong> ở đầu trang, sau đó bấm nút bên dưới để bắt đầu tính giờ 50 phút.
+          </p>
+          <button type="button" class="btn-navy" onclick="startExam()">🚀 Bắt đầu làm bài (50 phút)</button>
+        </div>
+
+        <div id="quiz-exam" class="hidden"></div>
+      </div>
+    </section>
+
+    <footer>
+      Trường Trung cấp Kỹ thuật Vân Phong • Bài 1 – Địa lí 12 (Kết nối tri thức) • Chuẩn đề thi tốt nghiệp THPT
+    </footer>
+  </main>
+
+  <!-- MODAL PHÓNG TO SƠ ĐỒ SVG -->
+  <div class="modal-backdrop" id="zoomModal" onclick="if(event.target===this) closeZoom()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="zoomTitle">Sơ đồ minh họa</strong>
+        <div class="font-controls">
+          <button type="button" class="btn-font" onclick="zoomDiagram(-0.2)">➖ Thu nhỏ</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0)">100%</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0.2)">➕ Phóng to</button>
+          <button type="button" class="btn-nav home" onclick="closeZoom()">✕ Đóng</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="zoomContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH GOOGLE APPS SCRIPT LƯU ĐIỂM
+    // =========================================================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxaPbm3T1Oo_lBM0-lbz_ess_wTcw6jXq2-sbiIOiGxSKzYg7s--xu485bi7j5f1GIwPA/exec";
+    const SHEET_NAME = "Địa 12 - Bài 1";
+    const LESSON_NAME = "Địa 12 - Bài 1: Vị trí địa lí và phạm vi lãnh thổ";
+
+    // =========================================================================
+    // NGÂN HÀNG 24 CÂU TN + 4 CÂU ĐÚNG/SAI + 6 CÂU TRẢ LỜI NGẮN (BÁM SÁT SGK)
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        id: "muc1",
+        num: 1,
+        sheetLabel: "Mục 1 (Vị trí & Phạm vi lãnh thổ)",
+        mcq: [
+          {
+            q: "Nước ta nằm ở vị trí nào trên bán đảo Đông Dương và khu vực Đông Nam Á?",
+            opts: [
+              "Rìa phía đông bán đảo Đông Dương, gần trung tâm khu vực Đông Nam Á.",
+              "Rìa phía tây bán đảo Đông Dương, xa trung tâm Đông Nam Á.",
+              "Phía nam bán đảo Mã Lai, giáp Ấn Độ Dương.",
+              "Khu vực nội địa sâu trong lục địa châu Á, không giáp biển."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Việt Nam nằm ở rìa phía đông của bán đảo Đông Dương, gần trung tâm khu vực Đông Nam Á."
+          },
+          {
+            q: "Trên đất liền, nước ta có chung đường biên giới với ba quốc gia nào sau đây?",
+            opts: [
+              "Trung Quốc (phía Bắc), Lào và Cam-pu-chia (phía Tây).",
+              "Trung Quốc, Thái Lan và Mi-an-ma.",
+              "Lào, Cam-pu-chia và Ma-lai-xi-a.",
+              "Trung Quốc, Phi-líp-pin và In-đô-nê-xi-a."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Trên đất liền, Việt Nam giáp Trung Quốc ở phía Bắc, giáp Lào và Cam-pu-chia ở phía Tây."
+          },
+          {
+            q: "Điểm cực Bắc và điểm cực Đông trên đất liền nước ta lần lượt thuộc hai tỉnh nào sau đây?",
+            opts: [
+              "Hà Giang (23°23'B) và Khánh Hoà (109°28'Đ).",
+              "Điện Biên và Cà Mau.",
+              "Lào Cai và Quảng Ninh.",
+              "Cao Bằng và Phú Yên."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Cực Bắc tại xã Lũng Cú, huyện Đồng Văn, tỉnh Hà Giang (23°23'B); Cực Đông tại xã Vạn Thạnh, huyện Vạn Ninh, tỉnh Khánh Hoà (109°28'Đ)."
+          },
+          {
+            q: "Điểm cực Nam (8°34'B) và điểm cực Tây (102°09'Đ) trên đất liền nước ta lần lượt thuộc hai tỉnh nào?",
+            opts: [
+              "Cà Mau và Điện Biên.",
+              "Kiên Giang và Lai Châu.",
+              "Hà Giang và Khánh Hoà.",
+              "Bạc Liêu và Sơn La."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Cực Nam tại xã Đất Mũi, huyện Ngọc Hiển, tỉnh Cà Mau (8°34'B); Cực Tây tại xã Sín Thầu, huyện Mường Nhé, tỉnh Điện Biên (102°09'Đ)."
+          },
+          {
+            q: "Phạm vi lãnh thổ Việt Nam là một khối thống nhất và toàn vẹn, bao gồm ba bộ phận nào?",
+            opts: [
+              "Vùng đất, vùng biển và vùng trời.",
+              "Đất liền, đồng bằng và đồi núi.",
+              "Nội thuỷ, lãnh hải và thềm lục địa.",
+              "Miền Bắc, miền Trung và miền Nam."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Lãnh thổ Việt Nam là một khối thống nhất và toàn vẹn, gồm 3 bộ phận: vùng đất, vùng biển và vùng trời."
+          },
+          {
+            q: "Theo Luật Biển Việt Nam (năm 2012), vùng biển nước ta bao gồm 5 bộ phận theo thứ tự từ đất liền ra khơi là",
+            opts: [
+              "nội thuỷ, lãnh hải, vùng tiếp giáp lãnh hải, vùng đặc quyền kinh tế và thềm lục địa.",
+              "lãnh hải, nội thuỷ, thềm lục địa, vùng tiếp giáp lãnh hải và vùng đặc quyền kinh tế.",
+              "thềm lục địa, nội thuỷ, vùng đặc quyền kinh tế, lãnh hải và vùng tiếp giáp lãnh hải.",
+              "nội thuỷ, vùng đặc quyền kinh tế, lãnh hải, vùng tiếp giáp lãnh hải và thềm lục địa."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Theo Luật Biển Việt Nam 2012, 5 bộ phận vùng biển gồm: nội thuỷ, lãnh hải, vùng tiếp giáp lãnh hải, vùng đặc quyền kinh tế và thềm lục địa."
+          },
+          {
+            q: "Hai quần đảo xa bờ quan trọng của nước ta trên Biển Đông là Hoàng Sa và Trường Sa lần lượt thuộc hai tỉnh/thành phố nào?",
+            opts: [
+              "Thành phố Đà Nẵng và tỉnh Khánh Hoà.",
+              "Tỉnh Quảng Ngãi và tỉnh Bà Rịa – Vũng Tàu.",
+              "Tỉnh Quảng Ninh và thành phố Hải Phòng.",
+              "Tỉnh Kiên Giang và tỉnh Cà Mau."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Quần đảo Hoàng Sa thuộc TP. Đà Nẵng và quần đảo Trường Sa thuộc tỉnh Khánh Hoà."
+          },
+          {
+            q: "Vùng nước tiếp giáp với bờ biển, nằm ở phía trong đường cơ sở và được xem như bộ phận lãnh thổ trên đất liền là",
+            opts: [
+              "vùng nội thuỷ.",
+              "vùng lãnh hải.",
+              "vùng tiếp giáp lãnh hải.",
+              "vùng đặc quyền kinh tế."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Nội thuỷ là vùng nước tiếp giáp với bờ biển, nằm ở phía trong đường cơ sở, có chế độ pháp lí như đất liền."
+          },
+          {
+            q: "Đường biên giới quốc gia trên biển của nước ta được xác định là",
+            opts: [
+              "ranh giới phía ngoài của lãnh hải (cách đường cơ sở 12 hải lí).",
+              "đường cơ sở nối liền các điểm nhô ra nhất của bờ biển và các đảo ven bờ.",
+              "ranh giới phía ngoài của vùng đặc quyền kinh tế (cách đường cơ sở 200 hải lí).",
+              "ranh giới phía ngoài của vùng tiếp giáp lãnh hải."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Lãnh hải rộng 12 hải lí tính từ đường cơ sở; ranh giới phía ngoài của lãnh hải chính là biên giới quốc gia trên biển."
+          },
+          {
+            q: "Vùng trời Việt Nam trên biển được xác định giới hạn bởi",
+            opts: [
+              "ranh giới bên ngoài của lãnh hải và không gian của các đảo.",
+              "ranh giới bên ngoài của vùng đặc quyền kinh tế (200 hải lí).",
+              "đường bờ biển dài 3 260 km trên đất liền.",
+              "ranh giới phía ngoài của thềm lục địa."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Vùng trời trên đất liền xác định bằng đường biên giới; trên biển là ranh giới bên ngoài của lãnh hải và không gian của các đảo."
+          },
+          {
+            q: "Việc Việt Nam nằm hoàn toàn trong vùng nội chí tuyến bán cầu Bắc và thuộc múi giờ số 7 mang lại đặc điểm nào sau đây?",
+            opts: [
+              "Mọi nơi trên lãnh thổ đều có hai lần Mặt Trời lên thiên đỉnh trong năm và đi trước giờ kinh tuyến gốc (UTC+0) 7 tiếng.",
+              "Chỉ có miền Nam nằm trong vùng nội chí tuyến, còn miền Bắc thuộc vùng ôn đới.",
+              "Lãnh thổ trải dài qua 3 múi giờ khác nhau từ Đông sang Tây.",
+              "Có hiện tượng ngày hoặc đêm kéo dài 24 giờ vào mùa hạ."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Nằm từ 8°34'B đến 23°23'B (trong vùng nội chí tuyến) nên mọi nơi đều có 2 lần Mặt Trời lên thiên đỉnh/năm; thuộc múi giờ số 7 nên sớm hơn UTC+0 đúng 7 giờ."
+          },
+          {
+            q: "Vùng biển Việt Nam có diện tích khoảng 1 triệu km² (gấp ~3 lần diện tích vùng đất) cùng đường bờ biển dài 3 260 km phản ánh đặc điểm gì?",
+            opts: [
+              "Nước ta là quốc gia có không gian biển rộng lớn, giàu tiềm năng phát triển tổng hợp kinh tế biển.",
+              "Vùng đất liền nước ta có diện tích lớn gấp 3 lần diện tích vùng biển.",
+              "Nước ta chỉ có thể phát triển kinh tế trên đất liền, ít chịu ảnh hưởng của biển.",
+              "Toàn bộ đường biên giới nước ta đều nằm trên Biển Đông."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Không gian biển rộng lớn gấp khoảng 3 lần diện tích vùng đất tạo lợi thế đặc biệt cho phát triển kinh tế biển và bảo vệ chủ quyền."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu về vị trí địa lí Việt Nam (SGK Địa lí 12 — Kết nối tri thức) sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Việt Nam nằm ở rìa phía đông bán đảo Đông Dương, gần trung tâm khu vực Đông Nam Á. Phần đất liền trải dài từ 23°23'B (Lũng Cú, Hà Giang) đến 8°34'B (Đất Mũi, Cà Mau) và từ 102°09'Đ (Sín Thầu, Điện Biên) đến 109°28'Đ (Vạn Thạnh, Khánh Hoà), nằm hoàn toàn trong vùng nội chí tuyến bán cầu Bắc và thuộc múi giờ số 7.”",
+            items: [
+              { text: "Việt Nam nằm ở rìa phía đông bán đảo Đông Dương, gần trung tâm khu vực Đông Nam Á.", ans: true, exp: "[Nhận biết] Đúng. Nêu trực tiếp trong đoạn tư liệu." },
+              { text: "Điểm cực Đông trên đất liền nước ta thuộc xã Vạn Thạnh, huyện Vạn Ninh, tỉnh Khánh Hoà.", ans: true, exp: "[Nhận biết] Đúng. Toạ độ 109°28'Đ." },
+              { text: "Phần đất liền nước ta kéo dài theo chiều kinh tuyến (Bắc – Nam) ít hơn theo chiều vĩ tuyến (Tây – Đông).", ans: false, exp: "[Thông hiểu] Sai. Bắc – Nam dài gần 15° vĩ độ (~14,8°), lớn gấp đôi chiều Tây – Đông (~7,3° kinh độ)." },
+              { text: "Nhờ nằm ở múi giờ số 7, khi Luân Đôn (múi giờ 0) là 10 giờ sáng thì ở Việt Nam là 17 giờ cùng ngày.", ans: true, exp: "[Vận dụng] Đúng. 10 + 7 = 17 giờ cùng ngày." }
+            ]
+          },
+          {
+            stem: "Đọc đoạn tư liệu về phạm vi lãnh thổ và vùng biển Việt Nam (Luật Biển 2012) sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Vùng đất nước ta có tổng diện tích các đơn vị hành chính hơn 331 nghìn km², đường bờ biển dài 3 260 km với hai quần đảo xa bờ Hoàng Sa (Đà Nẵng) và Trường Sa (Khánh Hoà). Vùng biển rộng khoảng 1 triệu km², gồm 5 bộ phận: nội thuỷ, lãnh hải (rộng 12 hải lí từ đường cơ sở), vùng tiếp giáp lãnh hải (12 hải lí), vùng đặc quyền kinh tế (hợp với lãnh hải rộng 200 hải lí từ đường cơ sở) và thềm lục địa.”",
+            items: [
+              { text: "Tổng diện tích các đơn vị hành chính vùng đất nước ta là hơn 331 nghìn km².", ans: true, exp: "[Nhận biết] Đúng. Đường bờ biển dài 3 260 km." },
+              { text: "Theo Luật Biển Việt Nam 2012, vùng đặc quyền kinh tế có chiều rộng 200 hải lí tính từ ranh giới ngoài của lãnh hải.", ans: false, exp: "[Nhận biết] Sai. Vùng đặc quyền kinh tế hợp với lãnh hải rộng 200 hải lí tính từ ĐƯỜNG CƠ SỞ (tức rộng 188 hải lí từ ranh giới ngoài lãnh hải)." },
+              { text: "Ranh giới bên ngoài của lãnh hải cách đường cơ sở 12 hải lí và là biên giới quốc gia trên biển của nước ta.", ans: true, exp: "[Thông hiểu] Đúng. Lãnh hải rộng 12 hải lí từ đường cơ sở." },
+              { text: "Hai quần đảo Hoàng Sa và Trường Sa có vị trí chiến lược đặc biệt quan trọng về cả kinh tế biển lẫn an ninh, quốc phòng.", ans: true, exp: "[Vận dụng] Đúng. Là tiền tiêu bảo vệ chủ quyền và mở rộng không gian kinh tế biển của Tổ quốc." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Tính khoảng cách vĩ độ từ điểm cực Bắc (23°23'B) đến điểm cực Nam (8°34'B) trên đất liền nước ta theo đơn vị độ (làm tròn kết quả đến một chữ số thập phân).",
+            unit: "độ",
+            ans: 14.8,
+            exp: "[Thông hiểu] 23°23' − 8°34' = 14°49' = 14 + 49/60 ≈ 14,816° → làm tròn 1 chữ số thập phân là 14,8 (độ)."
+          },
+          {
+            q: "Theo Luật Biển Việt Nam (2012), vùng đặc quyền kinh tế hợp với lãnh hải thành một vùng rộng 200 hải lí tính từ đường cơ sở, trong đó lãnh hải rộng 12 hải lí. Tính chiều rộng của vùng đặc quyền kinh tế kể từ ranh giới ngoài của lãnh hải (đơn vị: hải lí).",
+            unit: "hải lí",
+            ans: 188,
+            exp: "[Thông hiểu] Chiều rộng vùng đặc quyền kinh tế ngoài lãnh hải = 200 − 12 = 188 (hải lí)."
+          },
+          {
+            q: "Lãnh hải Việt Nam có chiều rộng 12 hải lí tính từ đường cơ sở. Biết 1 hải lí = 1,852 km, tính chiều rộng lãnh hải nước ta theo đơn vị km (làm tròn kết quả đến một chữ số thập phân).",
+            unit: "km",
+            ans: 22.2,
+            exp: "[Vận dụng] 12 × 1,852 = 22,224 → làm tròn 1 chữ số thập phân là 22,2 (km)."
+          }
+        ]
+      },
+      {
+        id: "muc2",
+        num: 2,
+        sheetLabel: "Mục 2 (Ảnh hưởng TN, KT–XH, AN–QP)",
+        mcq: [
+          {
+            q: "Vị trí địa lí và phạm vi lãnh thổ quy định đặc điểm cơ bản, bao trùm nhất của thiên nhiên nước ta là",
+            opts: [
+              "tính chất nhiệt đới ẩm gió mùa.",
+              "tính chất ôn đới lục địa khô hạn.",
+              "tính chất cận cực lạnh giá quanh năm.",
+              "tính chất hoang mạc và bán hoang mạc."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Vị trí nội chí tuyến, khu vực gió mùa châu Á và giáp Biển Đông quy định sắc thái chung của thiên nhiên nước ta là nhiệt đới ẩm gió mùa."
+          },
+          {
+            q: "Nhờ tiếp giáp Biển Đông rộng lớn, hệ sinh thái nào sau đây chiếm ưu thế ở nước ta (khác với các nước có hoang mạc cùng vĩ độ)?",
+            opts: [
+              "Hệ sinh thái rừng thường xanh.",
+              "Hệ sinh thái hoang mạc cát.",
+              "Hệ sinh thái thảo nguyên khô.",
+              "Hệ sinh thái đài nguyên vùng cực."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Thiên nhiên chịu ảnh hưởng sâu sắc của Biển Đông nên hệ sinh thái rừng thường xanh chiếm ưu thế."
+          },
+          {
+            q: "Tài nguyên khoáng sản nước ta phong phú, đa dạng chủ yếu là do vị trí địa lí nằm liền kề",
+            opts: [
+              "hai vành đai sinh khoáng lớn Thái Bình Dương và Địa Trung Hải.",
+              "vùng cực Bắc và vùng ôn đới lạnh.",
+              "đường kinh tuyến gốc 0°.",
+              "khu vực hoang mạc lớn ở Tây Á và Bắc Phi."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Nằm nơi giao thoa, liền kề hai vành đai sinh khoáng lớn (Thái Bình Dương và Địa Trung Hải) tạo nên nguồn khoáng sản phong phú."
+          },
+          {
+            q: "Nước ta có tài nguyên sinh vật phong phú về thành phần loài do nằm trên đường di cư, di lưu của ba luồng sinh vật lớn nào?",
+            opts: [
+              "Hoa Nam, Ấn Độ – Mi-an-ma và Ma-lai-xi-a – In-đô-nê-xi-a.",
+              "Bắc Mỹ, Nam Mỹ và châu Âu.",
+              "Châu Phi, Ô-xtrây-li-a và Nam Cực.",
+              "Xi-bia, Trung Á và Tây Âu."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 8: Sinh vật nước ta hội tụ từ 3 luồng chính là Hoa Nam (phía Bắc), Ấn Độ – Mi-an-ma (phía Tây) và Ma-lai-xi-a – In-đô-nê-xi-a (phía Nam)."
+          },
+          {
+            q: "Vị trí nằm trên ngã tư đường hàng hải và hàng không quốc tế mang lại thuận lợi trực tiếp nào về mặt kinh tế cho nước ta?",
+            opts: [
+              "Thuận lợi để hội nhập, mở cửa, thu hút vốn đầu tư nước ngoài, phát triển kinh tế biển và kinh tế cửa khẩu.",
+              "Làm hạn chế khả năng giao thương với các nước ngoài khu vực Đông Nam Á.",
+              "Khiến nước ta chỉ phát triển được kinh tế tự cung tự túc.",
+              "Làm giảm vai trò của hệ thống cảng biển nước sâu."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Ngã tư giao thông quốc tế nối châu Á – châu Đại Dương, Thái Bình Dương – Ấn Độ Dương tạo lợi thế lớn về hội nhập, thu hút đầu tư và kinh tế biển."
+          },
+          {
+            q: "Về mặt an ninh – quốc phòng, bộ phận lãnh thổ nào được xác định là hướng chiến lược quan trọng trong công cuộc xây dựng, phát triển kinh tế và bảo vệ Tổ quốc?",
+            opts: [
+              "Biển Đông.",
+              "Chỉ riêng khu vực đồng bằng châu thổ.",
+              "Chỉ riêng các thung lũng miền núi.",
+              "Các khu đô thị nội địa."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 9: Biển Đông là hướng chiến lược quan trọng trong công cuộc xây dựng, phát triển kinh tế và bảo vệ Tổ quốc."
+          },
+          {
+            q: "Nhờ có nhiều nét tương đồng về lịch sử – văn hoá với các nước trong khu vực Đông Nam Á, nước ta có thuận lợi nào về mặt văn hoá – xã hội?",
+            opts: [
+              "Tạo điều kiện chung sống hoà bình, hợp tác hữu nghị và cùng phát triển.",
+              "Làm xoá bỏ hoàn toàn bản sắc văn hoá riêng của từng dân tộc.",
+              "Gây trở ngại cho việc giao lưu văn hoá và phát triển du lịch.",
+              "Hạn chế khả năng mở rộng quan hệ ngoại giao với các nước láng giềng."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Tương đồng lịch sử – văn hoá với các nước Đông Nam Á là nền tảng thuận lợi để chung sống hoà bình, hợp tác hữu nghị."
+          },
+          {
+            q: "Lãnh thổ nước ta kéo dài theo chiều kinh tuyến, hẹp ngang và tiếp giáp Biển Đông đã tạo ra hệ quả tự nhiên nổi bật nào?",
+            opts: [
+              "Thiên nhiên có sự phân hoá đa dạng theo chiều Bắc – Nam, Đông – Tây và giữa vùng núi với đồng bằng.",
+              "Khí hậu trên toàn bộ lãnh thổ hoàn toàn đồng nhất từ Bắc vào Nam.",
+              "Chỉ tồn tại một kiểu cảnh quan rừng duy nhất trên cả nước.",
+              "Loại bỏ hoàn toàn ảnh hưởng của gió mùa Đông Bắc ở miền Bắc."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Hình dáng lãnh thổ kéo dài, hẹp ngang kết hợp giáp biển tạo nên sự phân hoá thiên nhiên rất đa dạng."
+          },
+          {
+            q: "Hạn chế tự nhiên lớn nhất do vị trí địa lí nước ta nằm trong vùng nhiệt đới gió mùa và giáp Biển Đông mang lại là",
+            opts: [
+              "chịu ảnh hưởng của nhiều thiên tai như bão, áp thấp nhiệt đới, lũ, ngập lụt, hạn hán...",
+              "thiếu ánh sáng Mặt Trời và nhiệt độ quá thấp quanh năm.",
+              "không có nguồn nước ngọt từ mưa và sông ngòi.",
+              "biển bị đóng băng vào mùa đông gây cản trở giao thông."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Vị trí giáp Biển Đông trong vùng nhiệt đới gió mùa khiến nước ta thường xuyên chịu bão, áp thấp nhiệt đới, lũ lụt, hạn hán..."
+          },
+          {
+            q: "Vì sao nước ta có vị trí đặc biệt quan trọng về an ninh – quốc phòng trong khu vực Đông Nam Á?",
+            opts: [
+              "Vì Đông Nam Á là khu vực có nền kinh tế phát triển năng động nhưng cũng nhạy cảm về chính trị, lại án ngữ tuyến hàng hải huyết mạch qua Biển Đông.",
+              "Vì nước ta nằm hoàn toàn tách biệt khỏi các tuyến giao thông quốc tế.",
+              "Vì nước ta không có chung đường biên giới trên đất liền và trên biển với quốc gia nào.",
+              "Vì nước ta có diện tích đất liền lớn nhất châu Á."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Vị trí cầu nối đất liền – biển đảo ở khu vực năng động và nhạy cảm về chính trị làm nổi bật tầm quan trọng về an ninh – quốc phòng."
+          },
+          {
+            q: "Sự phát triển của hệ thống các khu kinh tế cửa khẩu (với Trung Quốc, Lào, Cam-pu-chia) và các cảng biển nước sâu là biểu hiện trực tiếp của việc khai thác thế mạnh nào?",
+            opts: [
+              "Thế mạnh vị trí địa lí nằm ở ngã tư giao thông quốc tế, vừa giáp đất liền nhiều nước vừa giáp Biển Đông rộng lớn.",
+              "Thế mạnh của việc nằm liền kề hai vành đai sinh khoáng lớn.",
+              "Thế mạnh của việc nằm trên đường di cư của các loài sinh vật.",
+              "Thế mạnh của vị trí nằm hoàn toàn trong vùng nội chí tuyến."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Cửa khẩu biên giới đất liền kết nối lục địa và cảng biển kết nối tuyến hàng hải quốc tế là cách khai thác trực tiếp lợi thế vị trí địa lí kinh tế."
+          },
+          {
+            q: "Nhận định nào sau đây khái quát đầy đủ và chính xác nhất về ý nghĩa của vị trí địa lí đối với sự phát triển đất nước ta?",
+            opts: [
+              "Vừa tạo nhiều thuận lợi to lớn về tự nhiên, kinh tế, văn hoá – xã hội, vừa đặt ra thách thức về thiên tai và nhiệm vụ bảo vệ chủ quyền, an ninh quốc phòng.",
+              "Chỉ mang lại những thuận lợi tuyệt đối mà không có bất kì thách thức nào.",
+              "Chỉ có ý nghĩa về mặt tự nhiên, ít tác động đến kinh tế và quốc phòng.",
+              "Gây cản trở hoàn toàn quá trình hội nhập kinh tế quốc tế của nước ta."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Vị trí địa lí mang lại nhiều thế mạnh toàn diện nhưng cũng đòi hỏi chủ động phòng chống thiên tai và kiên quyết bảo vệ chủ quyền lãnh thổ, biển đảo."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu về ảnh hưởng của vị trí địa lí đến tự nhiên (SGK Địa lí 12) sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Vị trí địa lí quy định sắc thái chung của thiên nhiên nước ta là nhiệt đới ẩm gió mùa. Giáp Biển Đông rộng lớn nên thiên nhiên chịu ảnh hưởng sâu sắc của biển, hệ sinh thái rừng thường xanh chiếm ưu thế. Nằm liền kề hai vành đai sinh khoáng lớn và trên đường di cư sinh vật nên khoáng sản và sinh vật rất phong phú. Tuy nhiên, nước ta cũng nằm trong vùng có nhiều thiên tai.”",
+            items: [
+              { text: "Vị trí địa lí quy định tính chất nhiệt đới ẩm gió mùa của thiên nhiên Việt Nam.", ans: true, exp: "[Nhận biết] Đúng. Thông tin nêu trực tiếp trong tư liệu." },
+              { text: "Nhờ giáp Biển Đông rộng lớn nên hệ sinh thái hoang mạc cát chiếm ưu thế ở nước ta.", ans: false, exp: "[Nhận biết] Sai. Hệ sinh thái rừng thường xanh chiếm ưu thế nhờ nguồn ẩm dồi dào từ Biển Đông." },
+              { text: "Tài nguyên sinh vật nước ta phong phú thành phần loài nhờ sự hội tụ của ba luồng sinh vật lớn (Hoa Nam, Ấn Độ – Mi-an-ma, Ma-lai-xi-a – In-đô-nê-xi-a).", ans: true, exp: "[Thông hiểu] Đúng. Đây là nguyên nhân chính tạo nên tính đa dạng sinh học cao." },
+              { text: "Để phát triển bền vững, nước ta cần khai thác hợp lí thế mạnh tài nguyên đồng thời chủ động phòng chống bão, lũ lụt và hạn hán.", ans: true, exp: "[Vận dụng] Đúng. Vừa tận dụng lợi thế tự nhiên vừa thích ứng, giảm nhẹ thiệt hại thiên tai." }
+            ]
+          },
+          {
+            stem: "Đọc đoạn tư liệu về ảnh hưởng đến kinh tế – xã hội và an ninh quốc phòng (SGK Địa lí 12) sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Nằm trên ngã tư đường hàng hải và hàng không quốc tế, trong khu vực kinh tế phát triển năng động bậc nhất thế giới, Việt Nam có điều kiện thuận lợi để hội nhập, mở cửa, thu hút đầu tư, phát triển kinh tế biển và cửa khẩu. Đồng thời, nước ta có vị trí đặc biệt quan trọng về an ninh – quốc phòng, trong đó Biển Đông là hướng chiến lược quan trọng.”",
+            items: [
+              { text: "Vị trí nằm trên ngã tư đường hàng hải và hàng không quốc tế giúp nước ta thuận lợi mở cửa, hội nhập và thu hút đầu tư.", ans: true, exp: "[Nhận biết] Đúng. Nêu trực tiếp trong tư liệu." },
+              { text: "Biển Đông chỉ có ý nghĩa về mặt giao thông vận tải, không có vai trò chiến lược về an ninh – quốc phòng.", ans: false, exp: "[Nhận biết] Sai. Biển Đông là hướng chiến lược quan trọng trong cả xây dựng, phát triển kinh tế lẫn bảo vệ Tổ quốc." },
+              { text: "Những nét tương đồng về lịch sử – văn hoá với các nước Đông Nam Á giúp nước ta thuận lợi chung sống hoà bình, hợp tác hữu nghị.", ans: true, exp: "[Thông hiểu] Đúng. Tạo nền tảng vững chắc cho hợp tác khu vực ASEAN." },
+              { text: "Trong phát triển kinh tế đối ngoại, nước ta có thể kết hợp đồng thời thế mạnh cảng biển quốc tế và hệ thống cửa khẩu biên giới đất liền.", ans: true, exp: "[Vận dụng] Đúng. Khai thác trọn vẹn lợi thế vị trí cầu nối giữa đất liền và biển đảo." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Tính khoảng cách kinh độ từ điểm cực Tây (102°09'Đ) đến điểm cực Đông (109°28'Đ) trên đất liền nước ta theo đơn vị độ (làm tròn kết quả đến một chữ số thập phân).",
+            unit: "độ",
+            ans: 7.3,
+            exp: "[Thông hiểu] 109°28' − 102°09' = 7°19' = 7 + 19/60 ≈ 7,316° → làm tròn 1 chữ số thập phân là 7,3 (độ)."
+          },
+          {
+            q: "Diện tích vùng biển Việt Nam khoảng 1 000 nghìn km² và diện tích vùng đất khoảng 331,3 nghìn km². Cho biết diện tích vùng biển nước ta gấp khoảng bao nhiêu lần diện tích vùng đất (làm tròn kết quả đến một chữ số thập phân).",
+            unit: "lần",
+            ans: 3.0,
+            exp: "[Thông hiểu] 1 000 ÷ 331,3 ≈ 3,018 → làm tròn 1 chữ số thập phân là 3,0 (lần)."
+          },
+          {
+            q: "Nước ta nằm ở múi giờ số 7 (UTC+7). Khi tại kinh tuyến gốc 0° (Luân Đôn, múi giờ 0) đang là 8 giờ sáng cùng ngày, thì ở Việt Nam lúc đó là mấy giờ?",
+            unit: "giờ",
+            ans: 15,
+            exp: "[Vận dụng] Giờ Việt Nam = 8 + 7 = 15 (giờ)."
+          }
+        ]
+      }
+    ];
+
+    const sectionState = {};
+    let examState = null;
+    let examTimerInterval = null;
+    let examRemainingSeconds = 50 * 60;
+
+    // ---------- THÔNG BÁO NỔI (TOAST) ----------
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toastBox");
+      el.textContent = msg;
+      el.className = "toast-box show" + (isError ? " error" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.className = "toast-box";
+      }, 3400);
+    }
+
+    // ---------- TIỆN ÍCH CỠ CHỮ ----------
+    let fontScale = 1;
+    try {
+      fontScale = parseFloat(localStorage.getItem("diali12_font_scale") || "1");
+    } catch (e) {}
+
+    function applyFont() {
+      fontScale = Math.min(1.4, Math.max(0.85, Math.round(fontScale * 10) / 10));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+      try {
+        localStorage.setItem("diali12_font_scale", fontScale);
+      } catch (e) {}
+    }
+    function changeFont(delta) { fontScale += delta; applyFont(); }
+    function resetFont() { fontScale = 1; applyFont(); }
+
+    // ---------- PHÓNG TO SƠ ĐỒ SVG ----------
+    let currentZoom = 1;
+    function openZoom(svgId, title) {
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl) return;
+      document.getElementById("zoomTitle").textContent = title;
+      const container = document.getElementById("zoomContainer");
+      container.innerHTML = "";
+      const clone = svgEl.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.removeAttribute("onclick");
+      clone.style.cursor = "default";
+      container.appendChild(clone);
+      currentZoom = 1;
+      container.style.transform = "scale(1)";
+      document.getElementById("zoomModal").classList.add("open");
+    }
+    function zoomDiagram(delta) {
+      if (delta === 0) currentZoom = 1;
+      else currentZoom = Math.min(2.2, Math.max(0.6, Math.round((currentZoom + delta) * 10) / 10));
+      document.getElementById("zoomContainer").style.transform = `scale(${currentZoom})`;
+    }
+    function closeZoom() {
+      document.getElementById("zoomModal").classList.remove("open");
+    }
+
+    // ---------- LƯU THÔNG TIN HỌC SINH (localStorage) ----------
+    function loadStudentInfo() {
+      let savedName = "";
+      let savedClass = "";
+      try {
+        savedName = localStorage.getItem("diali12_student_name") || localStorage.getItem("studentName") || "";
+        savedClass = localStorage.getItem("diali12_student_class") || localStorage.getItem("studentClass") || "";
+      } catch (e) {}
+      document.getElementById("studentName").value = savedName;
+      document.getElementById("studentClass").value = savedClass;
+      if (savedName && savedClass) {
+        document.getElementById("saveStatus").textContent = `✅ Đã tự động điền thông tin: ${savedName} – Lớp ${savedClass}`;
+      }
+      refreshProgressUI();
+    }
+
+    function saveStudentInfo(showFeedback) {
+      const name = document.getElementById("studentName").value.trim();
+      const cls = document.getElementById("studentClass").value.trim();
+      if (!name || !cls) {
+        if (showFeedback) {
+          document.getElementById("saveStatus").style.color = "#dc2626";
+          document.getElementById("saveStatus").textContent = "⚠️ Vui lòng nhập đầy đủ Họ tên và Lớp!";
+          showToast("Vui lòng nhập đầy đủ Họ tên và Lớp!", true);
+        }
+        return false;
+      }
+      try {
+        localStorage.setItem("diali12_student_name", name);
+        localStorage.setItem("diali12_student_class", cls);
+        localStorage.setItem("studentName", name);
+        localStorage.setItem("studentClass", cls);
+      } catch (e) {}
+      if (showFeedback) {
+        document.getElementById("saveStatus").style.color = "#15803d";
+        document.getElementById("saveStatus").textContent = `✅ Đã lưu: ${name} – Lớp ${cls}`;
+        showToast("Đã lưu thông tin học sinh!");
+      }
+      return true;
+    }
+
+    function refreshProgressUI() {
+      try {
+        QUIZ_DATA.forEach(sec => {
+          const saved = localStorage.getItem(`diali12_bai1_score_${sec.id}`);
+          const progEl = document.getElementById(`prog-${sec.id}`);
+          const scoreEl = document.getElementById(`score-${sec.id}`);
+          if (saved !== null) {
+            progEl.classList.add("done");
+            scoreEl.textContent = `${saved} / 10 đ`;
+          }
+        });
+        const savedExam = localStorage.getItem("diali12_bai1_score_exam");
+        if (savedExam !== null) {
+          document.getElementById("prog-exam").classList.add("done");
+          document.getElementById("score-exam").textContent = `${savedExam} / 10 đ`;
+        }
+      } catch (e) {}
+    }
+
+    // ---------- TIỆN ÍCH XÁO TRỘN & SỐ THẬP PHÂN ----------
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function cloneAndShuffleMcq(item) {
+      const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      return { q: item.q, opts: shuffleArray(indexed), exp: item.exp };
+    }
+
+    function cloneTf(item) {
+      return {
+        stem: item.stem,
+        quote: item.quote,
+        items: item.items.map(it => ({ ...it }))
+      };
+    }
+
+    function parseVNNumber(str) {
+      if (!str) return NaN;
+      const cleaned = str.trim().replace(/\s+/g, "").replace(",", ".");
+      if (!/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+      return parseFloat(cleaned);
+    }
+
+    // ---------- A. LUYỆN TẬP TỪNG MỤC (9 TN = 4,5đ + 2 Đ/S = 4,0đ + 3 TLN = 1,5đ) ----------
+    function prepareSectionState(sec, shuffleQuestions) {
+      let mcqSource = shuffleQuestions ? shuffleArray(sec.mcq) : sec.mcq.slice();
+      let mcqList = mcqSource.slice(0, 9).map(cloneAndShuffleMcq);
+
+      let tfList = sec.tf.map(cloneTf);
+      if (shuffleQuestions) tfList = shuffleArray(tfList);
+
+      let saList = sec.sa.map(item => ({ ...item }));
+      if (shuffleQuestions) saList = shuffleArray(saList);
+
+      sectionState[sec.id] = {
+        meta: sec,
+        mcq: mcqList,
+        tf: tfList,
+        sa: saList,
+        submitted: false
+      };
+    }
+
+    function renderSectionQuiz(secId) {
+      const st = sectionState[secId];
+      const container = document.getElementById(`quiz-${secId}`);
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider">
+          <span>PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (9 câu – 0,5 điểm/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      st.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="${secId}-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="${secId}_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="${secId}-mcq-exp-${idx}">
+              <strong>Giải thích:</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN II. Trắc nghiệm Đúng / Sai (2 câu – 1 ý: 0,2đ; 2 ý: 0,5đ; 3 ý: 1,0đ; 4 ý: 2,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      st.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            ${item.quote ? `<div class="quote-box">${item.quote}</div>` : ""}
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="${secId}-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice">
+                      <input type="radio" name="${secId}_tf_${idx}_${si}" value="true" /> Đúng
+                    </label>
+                    <label class="tf-choice">
+                      <input type="radio" name="${secId}_tf_${idx}_${si}" value="false" /> Sai
+                    </label>
+                  </div>
+                </div>
+                <div class="explain-box" id="${secId}-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN III. Trắc nghiệm trả lời ngắn (3 câu – 0,5 điểm/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập giá trị số (dùng dấu phẩy <strong>,</strong> hoặc dấu chấm <strong>.</strong> đều được chấm đúng), không ghi đơn vị.</div>
+      `;
+
+      st.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="${secId}-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="${secId}-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-primary" id="${secId}-btn-submit" onclick="submitSection('${secId}')">✅ Nộp bài Mục ${st.meta.num}</button>
+          <button type="button" class="btn-secondary" onclick="retrySection('${secId}')">🔄 Làm lại &amp; Trộn đề Mục ${st.meta.num}</button>
+        </div>
+        <div class="result-box" id="${secId}-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitSection(secId) {
+      const st = sectionState[secId];
+      if (!saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi nộp bài nhé!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      const studentName = document.getElementById("studentName").value.trim();
+      const studentClass = document.getElementById("studentClass").value.trim();
+
+      // Phần I: 9 câu * 0.5 = 4.5đ
+      let mcqRight = 0;
+      st.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="${secId}_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`${secId}-mcq-${idx}`);
+        const expEl = document.getElementById(`${secId}-mcq-exp-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+
+        document.querySelectorAll(`input[name="${secId}_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`${secId}-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) {
+            document.getElementById(`${secId}-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+          }
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.5 * 100) / 100;
+
+      // Phần II: 2 câu * max 2.0đ = 4.0đ (0, 0.2, 0.5, 1.0, 2.0)
+      const tfScaleSection = [0, 0.2, 0.5, 1.0, 2.0];
+      let scoreP2 = 0;
+      let tfSubRightTotal = 0;
+      st.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="${secId}_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`${secId}-tf-${idx}-sub-${si}`);
+          const expEl = document.getElementById(`${secId}-tf-exp-${idx}-${si}`);
+
+          document.querySelectorAll(`input[name="${secId}_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRightTotal++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          expEl.classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleSection[subRight]) * 100) / 100;
+
+        const card = document.getElementById(`${secId}-tf-${idx}`);
+        if (subRight === 4) card.classList.add("correct");
+        else if (subRight === 0) card.classList.add("wrong");
+        else card.classList.add("partial");
+      });
+
+      // Phần III: 3 câu * 0.5 = 1.5đ
+      let saRight = 0;
+      st.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`${secId}-sa-inp-${idx}`);
+        const card = document.getElementById(`${secId}-sa-${idx}`);
+        const expEl = document.getElementById(`${secId}-sa-exp-${idx}`);
+        inp.disabled = true;
+
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.011) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.5 * 100) / 100;
+
+      const totalScore = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+      st.submitted = true;
+      document.getElementById(`${secId}-btn-submit`).disabled = true;
+
+      try {
+        localStorage.setItem(`diali12_bai1_score_${secId}`, totalScore.toFixed(2).replace(/\.00$/, ""));
+      } catch (e) {}
+      refreshProgressUI();
+
+      let feedback = "Em hãy đọc lại phần tóm tắt lý thuyết và bấm 'Làm lại & Trộn đề' để củng cố kiến thức nhé!";
+      if (totalScore >= 8.5) feedback = "Xuất sắc! Em đã nắm rất vững kiến thức mục này theo chuẩn đề thi tốt nghiệp!";
+      else if (totalScore >= 6.5) feedback = "Khá tốt! Em xem kĩ phần giải thích các câu sai để đạt điểm tuyệt đối nhé.";
+      else if (totalScore >= 5) feedback = "Đạt yêu cầu! Em ôn lại các từ khóa, công thức và thử làm lại lần nữa nhé.";
+
+      const resBox = document.getElementById(`${secId}-result`);
+      resBox.innerHTML = `
+        <div class="result-score-big">🎯 Điểm Mục ${st.meta.num}: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div>${feedback}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/9 câu (${scoreP1.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRightTotal}/8 ý (${scoreP2.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/3 câu (${scoreP3.toFixed(2)} đ)</span>
+        </div>
+        <div class="sync-msg" id="${secId}-sync">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      sendScoreToSheet({
+        sheetName: SHEET_NAME,
+        hoTen: studentName,
+        name: studentName,
+        lop: studentClass,
+        className: studentClass,
+        baiHoc: LESSON_NAME,
+        lesson: SHEET_NAME,
+        muc: st.meta.sheetLabel,
+        section: st.meta.sheetLabel,
+        diemP1: scoreP1.toFixed(2),
+        diemP2: scoreP2.toFixed(2),
+        diemP3: scoreP3.toFixed(2),
+        diem: totalScore.toFixed(2),
+        score: totalScore.toFixed(2),
+        tongDiem: totalScore.toFixed(2),
+        chiTiet: `PI: ${mcqRight}/9 (${scoreP1.toFixed(2)}đ) | PII: ${tfSubRightTotal}/8 ý (${scoreP2.toFixed(2)}đ) | PIII: ${saRight}/3 (${scoreP3.toFixed(2)}đ)`,
+        thoiGian: new Date().toLocaleString("vi-VN")
+      }, `${secId}-sync`);
+    }
+
+    function retrySection(secId) {
+      const sec = QUIZ_DATA.find(s => s.id === secId);
+      if (!sec) return;
+      prepareSectionState(sec, true);
+      renderSectionQuiz(secId);
+      document.getElementById(`quiz-${secId}`).scrollIntoView({ behavior: "smooth" });
+      showToast(`Đã trộn lại đề Mục ${sec.num}!`);
+    }
+
+    // ---------- B. BÀI KIỂM TRA CHUNG CUỐI BÀI (50 PHÚT • 18 TN + 4 Đ/S + 6 TLN) ----------
+    function updateExamTimerUI() {
+      const mins = String(Math.floor(examRemainingSeconds / 60)).padStart(2, "0");
+      const secs = String(examRemainingSeconds % 60).padStart(2, "0");
+      const text = `⏱️ ${mins}:${secs}`;
+      const badge = document.getElementById("examTimerBadge");
+      const floatEl = document.getElementById("floatingTimer");
+      if (badge) {
+        badge.textContent = text;
+        badge.classList.toggle("urgent", examRemainingSeconds <= 300);
+      }
+      if (floatEl) {
+        floatEl.textContent = text;
+        floatEl.classList.toggle("urgent", examRemainingSeconds <= 300);
+      }
+    }
+
+    function startCountdown() {
+      clearInterval(examTimerInterval);
+      examRemainingSeconds = 50 * 60;
+      document.getElementById("floatingTimer").classList.add("show");
+      updateExamTimerUI();
+      examTimerInterval = setInterval(() => {
+        examRemainingSeconds--;
+        updateExamTimerUI();
+        if (examRemainingSeconds <= 0) {
+          clearInterval(examTimerInterval);
+          showToast("⏰ Đã hết 50 phút! Hệ thống tự động nộp bài Kiểm tra chung.", true);
+          if (examState && !examState.submitted) {
+            submitExam(true);
+          }
+        }
+      }, 1000);
+    }
+
+    function prepareExamState() {
+      // Rút ngẫu nhiên 9 câu TN từ mỗi mục × 2 mục = 18 câu TN
+      let pickedMcq = [];
+      QUIZ_DATA.forEach(sec => {
+        const shuffled = shuffleArray(sec.mcq);
+        pickedMcq = pickedMcq.concat(shuffled.slice(0, 9).map(cloneAndShuffleMcq));
+      });
+      pickedMcq = shuffleArray(pickedMcq);
+
+      // Lấy 2 câu Đúng/Sai từ mỗi mục × 2 mục = 4 câu Đ/S
+      let pickedTf = [];
+      QUIZ_DATA.forEach(sec => {
+        sec.tf.forEach(tfItem => pickedTf.push(cloneTf(tfItem)));
+      });
+      pickedTf = shuffleArray(pickedTf);
+
+      // Lấy 3 câu Trả lời ngắn từ mỗi mục × 2 mục = 6 câu TLN
+      let pickedSa = [];
+      QUIZ_DATA.forEach(sec => {
+        sec.sa.forEach(saItem => pickedSa.push({ ...saItem }));
+      });
+      pickedSa = shuffleArray(pickedSa);
+
+      examState = {
+        mcq: pickedMcq,
+        tf: pickedTf,
+        sa: pickedSa,
+        submitted: false
+      };
+    }
+
+    function startExam() {
+      if (!saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi bắt đầu!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+      prepareExamState();
+      document.getElementById("examStartScreen").classList.add("hidden");
+      const container = document.getElementById("quiz-exam");
+      container.classList.remove("hidden");
+      renderExamQuiz();
+      startCountdown();
+      showToast("Đã bắt đầu tính giờ 50 phút cho Bài kiểm tra chung!");
+    }
+
+    function renderExamQuiz() {
+      const container = document.getElementById("quiz-exam");
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider navy">
+          <span>PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (18 câu – 0,25 điểm/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      examState.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="exam-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="exam_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="exam-mcq-exp-${idx}">
+              <strong>Giải thích:</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN II. Trắc nghiệm Đúng / Sai (4 câu – 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      examState.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            ${item.quote ? `<div class="quote-box">${item.quote}</div>` : ""}
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="exam-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice">
+                      <input type="radio" name="exam_tf_${idx}_${si}" value="true" /> Đúng
+                    </label>
+                    <label class="tf-choice">
+                      <input type="radio" name="exam_tf_${idx}_${si}" value="false" /> Sai
+                    </label>
+                  </div>
+                </div>
+                <div class="explain-box" id="exam-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN III. Trắc nghiệm trả lời ngắn (6 câu – 0,25 điểm/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập giá trị số (dùng dấu phẩy <strong>,</strong> hoặc dấu chấm <strong>.</strong> đều được chấm đúng), không ghi đơn vị.</div>
+      `;
+
+      examState.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="exam-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="exam-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-navy" id="exam-btn-submit" onclick="submitExam(false)">✅ Nộp bài Kiểm tra chung</button>
+          <button type="button" class="btn-secondary" onclick="retryExam()">🔄 Làm lại &amp; Tạo đề mới</button>
+        </div>
+        <div class="result-box" id="exam-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitExam(isAuto) {
+      if (!isAuto && !saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi nộp bài nhé!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      clearInterval(examTimerInterval);
+      document.getElementById("floatingTimer").classList.remove("show");
+
+      const studentName = document.getElementById("studentName").value.trim() || "Chưa nhập tên";
+      const studentClass = document.getElementById("studentClass").value.trim() || "Chưa nhập lớp";
+
+      // Phần I: 18 câu * 0.25 = 4.5đ
+      let mcqRight = 0;
+      examState.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="exam_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`exam-mcq-${idx}`);
+        const expEl = document.getElementById(`exam-mcq-exp-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+
+        document.querySelectorAll(`input[name="exam_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`exam-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) {
+            document.getElementById(`exam-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+          }
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.25 * 100) / 100;
+
+      // Phần II: 4 câu * max 1.0đ = 4.0đ (chuẩn Bộ GD&ĐT: 0 - 0.1 - 0.25 - 0.5 - 1.0)
+      const tfScaleExam = [0, 0.1, 0.25, 0.5, 1.0];
+      let scoreP2 = 0;
+      let tfSubRightTotal = 0;
+      examState.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="exam_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`exam-tf-${idx}-sub-${si}`);
+          const expEl = document.getElementById(`exam-tf-exp-${idx}-${si}`);
+
+          document.querySelectorAll(`input[name="exam_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRightTotal++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          expEl.classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleExam[subRight]) * 100) / 100;
+
+        const card = document.getElementById(`exam-tf-${idx}`);
+        if (subRight === 4) card.classList.add("correct");
+        else if (subRight === 0) card.classList.add("wrong");
+        else card.classList.add("partial");
+      });
+
+      // Phần III: 6 câu * 0.25 = 1.5đ
+      let saRight = 0;
+      examState.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`exam-sa-inp-${idx}`);
+        const card = document.getElementById(`exam-sa-${idx}`);
+        const expEl = document.getElementById(`exam-sa-exp-${idx}`);
+        inp.disabled = true;
+
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.011) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.25 * 100) / 100;
+
+      const totalScore = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+      examState.submitted = true;
+      document.getElementById("exam-btn-submit").disabled = true;
+
+      const scoreText = totalScore.toFixed(2).replace(/\.00$/, "");
+      try {
+        localStorage.setItem("diali12_bai1_score_exam", scoreText);
+        // Đồng bộ điểm cao nhất cho trang chủ index.html
+        const prevHome = parseFloat((localStorage.getItem("diali12_score_bai1") || "").replace(",", "."));
+        if (isNaN(prevHome) || totalScore > prevHome) {
+          localStorage.setItem("diali12_score_bai1", scoreText.replace(".", ","));
+        }
+      } catch (e) {}
+      refreshProgressUI();
+
+      const elapsed = 50 * 60 - examRemainingSeconds;
+      const eMin = String(Math.floor(elapsed / 60)).padStart(2, "0");
+      const eSec = String(elapsed % 60).padStart(2, "0");
+
+      let feedback = "Em hãy xem kĩ phần giải thích từng câu và bấm 'Làm lại & Tạo đề mới' để rèn luyện thêm nhé!";
+      if (totalScore >= 8.5) feedback = "Xuất sắc! Em đã hoàn toàn làm chủ kiến thức Bài 1 theo chuẩn đề thi tốt nghiệp THPT!";
+      else if (totalScore >= 6.5) feedback = "Khá tốt! Em xem lại các câu vận dụng, Đúng/Sai và công thức tính để nâng điểm lên mức giỏi nhé.";
+      else if (totalScore >= 5) feedback = "Đạt yêu cầu! Em ôn lại các sơ đồ tư duy và công thức rồi thử làm đề mới nhé.";
+
+      const resBox = document.getElementById("exam-result");
+      resBox.innerHTML = `
+        <div class="result-score-big" style="color: #0f294a;">🏆 Điểm Kiểm tra chung Bài 1: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div>${feedback}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/18 câu (${scoreP1.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRightTotal}/16 ý (${scoreP2.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/6 câu (${scoreP3.toFixed(2)} đ)</span>
+          <span class="result-pill">Thời gian: ${eMin}:${eSec}</span>
+        </div>
+        <div class="sync-msg" id="exam-sync">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      sendScoreToSheet({
+        sheetName: SHEET_NAME,
+        hoTen: studentName,
+        name: studentName,
+        lop: studentClass,
+        className: studentClass,
+        baiHoc: LESSON_NAME,
+        lesson: SHEET_NAME,
+        muc: "Kiểm tra chung (18 TN + 4 Đ/S + 6 TLN)",
+        section: "Kiểm tra chung (18 TN + 4 Đ/S + 6 TLN)",
+        diemP1: scoreP1.toFixed(2),
+        diemP2: scoreP2.toFixed(2),
+        diemP3: scoreP3.toFixed(2),
+        diem: totalScore.toFixed(2),
+        score: totalScore.toFixed(2),
+        tongDiem: totalScore.toFixed(2),
+        chiTiet: `PI: ${mcqRight}/18 (${scoreP1.toFixed(2)}đ) | PII: ${tfSubRightTotal}/16 ý (${scoreP2.toFixed(2)}đ) | PIII: ${saRight}/6 (${scoreP3.toFixed(2)}đ)`,
+        thoiGian: new Date().toLocaleString("vi-VN")
+      }, "exam-sync");
+    }
+
+    function retryExam() {
+      prepareExamState();
+      renderExamQuiz();
+      startCountdown();
+      document.getElementById("kiemtrachung").scrollIntoView({ behavior: "smooth" });
+      showToast("Đã tạo bộ đề Kiểm tra chung mới (50 phút)!");
+    }
+
+    // ---------- GỬI ĐIỂM GOOGLE APPS SCRIPT ----------
+    function sendScoreToSheet(payload, statusElId) {
+      const statusEl = document.getElementById(statusElId);
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        if (statusEl) {
+          statusEl.style.color = "#15803d";
+          statusEl.textContent = "✅ Đã gửi kết quả thành công lên hệ thống theo dõi!";
+        }
+      })
+      .catch(() => {
+        if (statusEl) {
+          statusEl.style.color = "#d97706";
+          statusEl.textContent = "⚠️ Chưa gửi được trực tuyến (kiểm tra mạng), nhưng điểm đã được lưu trên máy của em.";
+        }
+      });
+    }
+
+    // ---------- KHỞI TẠO TRANG ----------
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFont();
+      loadStudentInfo();
+      QUIZ_DATA.forEach(sec => {
+        prepareSectionState(sec, false);
+        renderSectionQuiz(sec.id);
+      });
+    });
+  </script>
+</body>
+</html>
