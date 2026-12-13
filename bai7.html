@@ -1,0 +1,2858 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Bài 7: Dân số Việt Nam – Địa lí 12</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #f0fdfa;
+      --accent: #d97706;
+      --accent-dark: #b45309;
+      --accent-soft: #fffbeb;
+      --blue: #0284c7;
+      --blue-dark: #0369a1;
+      --blue-soft: #f0f9ff;
+      --navy: #0f294a;
+      --green: #15803d;
+      --green-dark: #166534;
+      --green-soft: #f0fdf4;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY TOPBAR)
+    ========================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-nav:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-nav.home {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-nav.home:hover {
+      background: var(--primary-dark);
+      color: #fff;
+    }
+
+    .btn-nav.exam-nav {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .btn-nav.exam-nav:hover {
+      background: var(--blue-dark);
+      color: #fff;
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-font {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f3f4f6;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-font:hover {
+      background: #e5e7eb;
+    }
+
+    /* =========================================================
+       THÔNG BÁO NỔI (TOAST) - THAY THẾ ALERT
+    ========================================================== */
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1200;
+      max-width: 92%;
+      width: 400px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      color: #ffffff;
+      background: #15803d;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      display: none;
+    }
+
+    .toast-box.show {
+      display: block;
+    }
+
+    .toast-box.error {
+      background: #b91c1c;
+    }
+
+    /* =========================================================
+       CONTAINER & HERO BANNER
+    ========================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #115e59 0%, #0f766e 55%, #0284c7 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.24);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 1.42rem;
+      line-height: 1.35;
+    }
+
+    /* =========================================================
+       CARD & FORM HỌC SINH
+    ========================================================== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    @media (max-width: 640px) {
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.24rem;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-navy:hover {
+      background: var(--blue-dark);
+    }
+
+    .btn-navy:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-soft);
+    }
+
+    .save-status {
+      font-size: 0.86rem;
+      color: var(--green);
+      margin-top: 8px;
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+
+    /* Lưới tiến độ 4 ô (3 cột trên màn hình lớn, 1 cột trên điện thoại) */
+    .progress-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .progress-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .prog-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f9fafb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .prog-item.exam-prog {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      grid-column: 1 / -1;
+    }
+
+    .prog-item.done {
+      background: var(--green-soft);
+      border-color: #86efac;
+    }
+
+    .prog-score {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.9rem;
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+
+    .prog-item.exam-prog .prog-score {
+      color: var(--blue-dark);
+    }
+
+    .prog-item.done .prog-score {
+      color: var(--green);
+    }
+
+    /* =========================================================
+       CÁC MỤC NỘI DUNG CHÍNH
+    ========================================================== */
+    .section-wrap {
+      scroll-margin-top: 68px;
+      margin-bottom: 28px;
+    }
+
+    .section-banner {
+      background: linear-gradient(90deg, #0f766e, #0d9488);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 14px 14px 0 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-banner.blue {
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+    }
+
+    .section-banner.green {
+      background: linear-gradient(90deg, #166534, #15803d);
+    }
+
+    .section-banner.exam {
+      background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 55%, #0f766e 100%);
+    }
+
+    .section-body {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      padding: 18px 16px;
+    }
+
+    /* Đồng hồ đếm ngược cố định góc phải khi đang thi */
+    .floating-timer {
+      position: fixed;
+      top: 62px;
+      right: 14px;
+      z-index: 150;
+      background: var(--navy);
+      color: #fef08a;
+      border: 2px solid #f59e0b;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.28);
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .floating-timer.show {
+      display: inline-flex;
+    }
+
+    .floating-timer.urgent {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    .timer-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #fef08a;
+      white-space: nowrap;
+    }
+
+    .timer-badge.urgent {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    /* Hộp lý thuyết, tư liệu, từ khóa */
+    .theory-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .theory-box h3 {
+      margin: 0 0 8px;
+      color: var(--primary-dark);
+      font-size: 1.04rem;
+    }
+
+    .theory-list {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+
+    .theory-list li {
+      margin-bottom: 6px;
+    }
+
+    .quote-box {
+      background: var(--blue-soft);
+      border-left: 4px solid var(--blue);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-style: italic;
+      color: #0c4a6e;
+    }
+
+    .keyword-box {
+      background: #fffbeb;
+      border: 1px dashed #f59e0b;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 12px 0 0;
+      font-size: 0.94rem;
+    }
+
+    .keyword-box strong {
+      color: var(--accent-dark);
+    }
+
+    .exam-intro {
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-left: 5px solid var(--navy);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .exam-start-box {
+      text-align: center;
+      padding: 24px 16px;
+      border: 2px dashed #93c5fd;
+      border-radius: 14px;
+      background: #f8fafc;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================
+       SƠ ĐỒ SVG & BẢNG CUỘN NGANG
+    ========================================================== */
+    .diagram-box {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      max-width: 820px;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .btn-zoom {
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-zoom:hover {
+      background: #e0f2fe;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.93rem;
+    }
+
+    th {
+      background: #f0fdfa;
+      color: var(--primary-dark);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid #99f6e4;
+      border-right: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th.num-col, td.num-col {
+      text-align: center;
+    }
+
+    th:last-child, td:last-child {
+      border-right: none;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* =========================================================
+       GIAO DIỆN BÀI TẬP LUYỆN TẬP
+    ========================================================== */
+    .quiz-divider {
+      margin: 22px 0 14px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.95rem;
+    }
+
+    .quiz-divider.navy {
+      border-left-color: var(--navy);
+    }
+
+    .quiz-divider .pts-tag {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .quiz-divider.navy .pts-tag {
+      background: var(--navy);
+    }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .q-card.correct {
+      border-color: #22c55e;
+      background: #f0fdf4;
+    }
+
+    .q-card.wrong {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .q-card.partial {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .q-text {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #111827;
+    }
+
+    .q-num {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .opt-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .opt-label:hover {
+      border-color: #5eead4;
+      background: #f0fdfa;
+    }
+
+    .opt-label input[type="radio"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .opt-label.opt-correct {
+      border-color: #16a34a !important;
+      background: #dcfce7 !important;
+      font-weight: 600;
+    }
+
+    .opt-label.opt-wrong {
+      border-color: #dc2626 !important;
+      background: #fee2e2 !important;
+    }
+
+    /* Đúng / Sai */
+    .tf-item {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tf-text {
+      flex: 1 1 250px;
+    }
+
+    .tf-btns {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tf-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: #f9fafb;
+    }
+
+    .tf-choice input {
+      accent-color: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .tf-item.tf-right {
+      border-color: #22c55e;
+      background: #dcfce7;
+    }
+
+    .tf-item.tf-wrong {
+      border-color: #ef4444;
+      background: #fee2e2;
+    }
+
+    /* Trả lời ngắn (Phần III Địa lí) */
+    .sa-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .sa-input {
+      width: 190px;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .sa-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .sa-input.sa-right {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .sa-input.sa-wrong {
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #7f1d1d;
+    }
+
+    .sa-unit {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .sa-hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .explain-box {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--blue);
+      font-size: 0.9rem;
+      color: #1e293b;
+    }
+
+    .explain-box.show {
+      display: block;
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+      border: 2px solid #93c5fd;
+    }
+
+    .result-box.show {
+      display: block;
+    }
+
+    .result-score-big {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .result-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 8px 0;
+      font-size: 0.92rem;
+    }
+
+    .result-pill {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .sync-msg {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--blue-dark);
+    }
+
+    /* =========================================================
+       MODAL PHÓNG TO SƠ ĐỒ SVG
+    ========================================================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.85);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1000px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-body {
+      overflow: auto;
+      padding: 16px;
+      text-align: center;
+      background: #f8fafc;
+      flex: 1;
+    }
+
+    #zoomContainer {
+      display: inline-block;
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    #zoomContainer svg {
+      width: 820px;
+      max-width: none;
+      height: auto;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- THANH ĐIỀU HƯỚNG CỐ ĐỊNH -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-group">
+        <a href="index.html" class="btn-nav home">← Trang chủ</a>
+        <a href="#muc1" class="btn-nav">Mục 1</a>
+        <a href="#muc2" class="btn-nav">Mục 2</a>
+        <a href="#muc3" class="btn-nav">Mục 3</a>
+        <a href="#tongket" class="btn-nav">Bảng tổng kết</a>
+        <a href="#kiemtrachung" class="btn-nav exam-nav">📝 Kiểm tra chung</a>
+      </div>
+      <div class="font-controls" aria-label="Điều chỉnh cỡ chữ">
+        <button type="button" class="btn-font" onclick="changeFont(-0.1)" title="Giảm cỡ chữ">A-</button>
+        <button type="button" class="btn-font" onclick="resetFont()" title="Cỡ chữ mặc định">A</button>
+        <button type="button" class="btn-font" onclick="changeFont(0.1)" title="Tăng cỡ chữ">A+</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ĐỒNG HỒ ĐẾM NGƯỢC CỐ ĐỊNH KHI LÀM BÀI KIỂM TRA CHUNG -->
+  <div id="floatingTimer" class="floating-timer" aria-live="off">⏱️ 50:00</div>
+
+  <!-- THÔNG BÁO NỔI (THAY THẾ ALERT) -->
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <main class="container">
+    <!-- BANNER TIÊU ĐỀ (KHÔNG CÓ DÒNG MÔ TẢ <p>) -->
+    <header class="hero">
+      <div class="hero-badge">ĐỊA LÍ 12 • KẾT NỐI TRI THỨC • PHẦN 2: ĐỊA LÍ DÂN CƯ</div>
+      <h1 style="margin: 0;">BÀI 7: DÂN SỐ VIỆT NAM</h1>
+    </header>
+
+    <!-- THÔNG TIN HỌC SINH & TIẾN ĐỘ 4 Ô -->
+    <section class="card" id="studentCard" style="scroll-margin-top: 72px;">
+      <h2 class="card-title">👤 Thông tin học sinh &amp; Tiến độ làm bài</h2>
+      <div class="student-grid">
+        <div class="field">
+          <label for="studentName">Họ và tên học sinh (*)</label>
+          <input type="text" id="studentName" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="studentClass">Lớp (*)</label>
+          <input type="text" id="studentClass" placeholder="Ví dụ: 12A1" />
+        </div>
+        <button type="button" class="btn-primary" onclick="saveStudentInfo(true)">Lưu thông tin</button>
+      </div>
+      <div id="saveStatus" class="save-status"></div>
+
+      <div class="progress-grid">
+        <a href="#muc1" class="prog-item" id="prog-muc1">
+          <span><strong>Mục 1:</strong> Đặc điểm dân số</span>
+          <span class="prog-score" id="score-muc1">Chưa làm</span>
+        </a>
+        <a href="#muc2" class="prog-item" id="prog-muc2">
+          <span><strong>Mục 2:</strong> Thế mạnh &amp; Hạn chế</span>
+          <span class="prog-score" id="score-muc2">Chưa làm</span>
+        </a>
+        <a href="#muc3" class="prog-item" id="prog-muc3">
+          <span><strong>Mục 3:</strong> Chiến lược &amp; Giải pháp</span>
+          <span class="prog-score" id="score-muc3">Chưa làm</span>
+        </a>
+        <a href="#kiemtrachung" class="prog-item exam-prog" id="prog-exam">
+          <span><strong>📝 Kiểm tra chung cuối bài (18 TN + 4 Đ/S + 6 TLN • 50 phút)</strong></span>
+          <span class="prog-score" id="score-exam">Chưa làm</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SƠ ĐỒ TỔNG QUAN TOÀN BÀI (SVG #1) -->
+    <section class="card">
+      <h2 class="card-title">🗺️ Nhìn nhanh toàn bài: 3 nội dung trọng tâm Bài 7 – Dân số Việt Nam</h2>
+      <div class="diagram-box">
+        <svg id="svg-overview" viewBox="0 0 820 280" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan Bài 7: Dân số Việt Nam (cập nhật số liệu 2024)')">
+          <rect x="0" y="0" width="820" height="280" rx="12" fill="#f0fdfa"/>
+          <rect x="140" y="14" width="540" height="44" rx="10" fill="#0f766e"/>
+          <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">BÀI 7: DÂN SỐ VIỆT NAM (CẬP NHẬT SỐ LIỆU 2024)</text>
+
+          <line x1="250" y1="58" x2="145" y2="92" stroke="#0f766e" stroke-width="2.5"/>
+          <line x1="410" y1="58" x2="410" y2="92" stroke="#0284c7" stroke-width="2.5"/>
+          <line x1="570" y1="58" x2="675" y2="92" stroke="#15803d" stroke-width="2.5"/>
+
+          <!-- Nhánh 1 -->
+          <rect x="18" y="92" width="254" height="172" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+          <text x="145" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#115e59">1. ĐẶC ĐIỂM DÂN SỐ</text>
+          <text x="30" y="140" font-size="11.5" font-weight="bold" fill="#0f766e">• Quy mô: 101,3 triệu (2024)</text>
+          <text x="30" y="158" font-size="11.5" fill="#1f2937">  Thứ 3 ĐNÁ, thứ 16 thế giới</text>
+          <text x="30" y="180" font-size="11.5" font-weight="bold" fill="#0369a1">• Cơ cấu: Vàng → Già hoá</text>
+          <text x="30" y="198" font-size="11.5" fill="#1f2937">  54 dân tộc • Biết chữ: 96,6%</text>
+          <text x="30" y="218" font-size="11.5" fill="#dc2626">  Khi sinh: 111,4 trai / 100 gái</text>
+          <text x="30" y="240" font-size="11.5" font-weight="bold" fill="#b45309">• Mật độ: 306 người/km²</text>
+          <text x="30" y="256" font-size="11.5" fill="#1f2937">  ĐBSH 1.034 | Tây Nguyên 136</text>
+
+          <!-- Nhánh 2 -->
+          <rect x="283" y="92" width="254" height="172" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+          <text x="410" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">2. THẾ MẠNH &amp; HẠN CHẾ</text>
+          <text x="295" y="140" font-size="11.5" font-weight="bold" fill="#15803d">✓ Thế mạnh:</text>
+          <text x="303" y="158" font-size="11.2" fill="#1f2937">- Thị trường rộng, LĐ dồi dào</text>
+          <text x="303" y="176" font-size="11.2" fill="#1f2937">- Văn hoá 54 dân tộc, học vấn cao</text>
+          <text x="295" y="200" font-size="11.5" font-weight="bold" fill="#dc2626">✗ Hạn chế:</text>
+          <text x="303" y="218" font-size="11.2" fill="#1f2937">- Sức ép việc làm, y tế, môi trường</text>
+          <text x="303" y="236" font-size="11.2" fill="#1f2937">- Già hoá, mất cân bằng giới tính</text>
+          <text x="303" y="254" font-size="11.2" fill="#1f2937">- Phân bố không đều (quá tải ĐB)</text>
+
+          <!-- Nhánh 3 -->
+          <rect x="548" y="92" width="254" height="172" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+          <text x="675" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d">3. CHIẾN LƯỢC &amp; GIẢI PHÁP</text>
+          <text x="560" y="140" font-size="11.5" font-weight="bold" fill="#166534">• 6 Mục tiêu đến 2030:</text>
+          <text x="568" y="158" font-size="11.2" fill="#1f2937">- Giữ mức sinh thay thế</text>
+          <text x="568" y="176" font-size="11.2" fill="#1f2937">- Bảo vệ DTTS &lt; 10 nghìn người</text>
+          <text x="568" y="194" font-size="11.2" fill="#1f2937">- Cân bằng giới tính, CSDL quốc gia</text>
+          <text x="560" y="218" font-size="11.5" font-weight="bold" fill="#0f766e">• 5 Nhóm giải pháp:</text>
+          <text x="568" y="236" font-size="11.2" fill="#1f2937">Chính sách • Truyền thông • Dịch vụ</text>
+          <text x="568" y="254" font-size="11.2" fill="#1f2937">Nguồn lực • Hợp tác quốc tế</text>
+        </svg>
+        <div class="diagram-caption">
+          <span>💡 <strong>Mẹo nhớ nhanh:</strong> 101,3 triệu dân (306 người/km²) → Cơ cấu vàng đang già hoá → 6 mục tiêu &amp; 5 giải pháp đến 2030.</span>
+          <button type="button" class="btn-zoom" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan Bài 7: Dân số Việt Nam (cập nhật số liệu 2024)')">🔍 Phóng to sơ đồ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 1: ĐẶC ĐIỂM DÂN SỐ VIỆT NAM
+    ========================================================== -->
+    <section class="section-wrap" id="muc1">
+      <div class="section-banner">
+        <span>1. Đặc điểm dân số Việt Nam</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (Quy mô • 4 loại Cơ cấu • Phân bố dân cư)</h3>
+          <ul class="theory-list">
+            <li><strong>Quy mô và gia tăng dân số:</strong> Nước ta có quy mô dân số đông, năm 2024 đạt <strong>101,3 triệu người</strong> (đứng <strong>thứ 3 Đông Nam Á</strong>, <strong>thứ 16 thế giới</strong>; tăng thêm <strong>48,6 triệu người</strong> so với năm 1979 là 52,7 triệu). Dân số tiếp tục tăng nhưng có xu hướng tăng chậm lại, tỉ lệ tăng dân số giảm dần.</li>
+            <li><strong>Cơ cấu dân số (4 khía cạnh):</strong>
+              <br/>• <em>Giới tính:</em> Khá cân bằng (năm 2024: nam <strong>49,91%</strong>, nữ <strong>50,09%</strong>), tuy nhiên đang xảy ra tình trạng <strong>mất cân bằng giới tính khi sinh</strong> (<strong>111,4 bé trai / 100 bé gái</strong>).
+              <br/>• <em>Tuổi:</em> Giai đoạn 1999 – 2024, nhóm 0–14 tuổi giảm từ <strong>33,1%</strong> xuống <strong>23,3%</strong>; nhóm 15–64 tuổi tăng từ <strong>61,1%</strong> lên <strong>67,7%</strong>; nhóm từ 65 tuổi trở lên tăng từ <strong>5,8%</strong> lên <strong>9,0%</strong> → nước ta đang trong thời kì <strong>cơ cấu dân số vàng</strong> nhưng đã bước vào thời kì <strong>già hoá dân số</strong>.
+              <br/>• <em>Dân tộc:</em> Gồm <strong>54 dân tộc</strong> anh em (dân tộc Kinh chiếm ~<strong>85%</strong>, các dân tộc thiểu số ~<strong>15%</strong>), sinh sống đan xen và đoàn kết.
+              <br/>• <em>Trình độ học vấn:</em> Ngày càng nâng cao — năm 2024, tỉ lệ dân số từ 15 tuổi trở lên biết chữ đạt <strong>96,6%</strong>; số năm đi học trung bình từ 25 tuổi trở lên là <strong>9,6 năm</strong> (vẫn còn chênh lệch giữa thành thị – nông thôn và giữa các vùng).
+            </li>
+            <li><strong>Phân bố dân cư:</strong> Mật độ dân số cao — năm 2024 đạt <strong>306 người/km²</strong> (diện tích ~331,3 nghìn km², cao gấp ~5 lần trung bình thế giới). Phân bố không đều giữa các vùng (cao nhất <strong>Đồng bằng sông Hồng: 1.034 người/km²</strong>; thấp nhất <strong>Tây Nguyên: 136 người/km²</strong>; nhiều tỉnh miền núi dưới 100 người/km² như Lai Châu, Điện Biên, Sơn La, Cao Bằng, Lạng Sơn) và giữa <strong>nông thôn (61,5%)</strong> với <strong>thành thị (38,5%)</strong>.</li>
+          </ul>
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 1:</strong> 2024: <strong>101,3 triệu dân</strong> (thứ 3 ĐNÁ, thứ 16 TG) • Khi sinh: <strong>111,4 trai/100 gái</strong> • Cơ cấu vàng (15–64t: <strong>67,7%</strong>) + già hoá (≥65t: <strong>9,0%</strong>) • 54 dân tộc • Biết chữ: <strong>96,6%</strong> • Mật độ: <strong>306 người/km²</strong> (ĐBSH <strong>1.034</strong> vs Tây Nguyên <strong>136</strong>).
+          </div>
+        </div>
+
+        <!-- Bảng 7: Cơ cấu dân số theo nhóm tuổi -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bảng 7 – Cơ cấu dân số theo nhóm tuổi ở nước ta (%)</th>
+                <th class="num-col">Năm 1999</th>
+                <th class="num-col">Năm 2024</th>
+                <th class="num-col">Thay đổi (1999 – 2024)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Nhóm 0 – 14 tuổi</strong> (dưới tuổi lao động)</td>
+                <td class="num-col">33,1</td>
+                <td class="num-col"><strong>23,3</strong></td>
+                <td class="num-col" style="color:#dc2626; font-weight:700;">−9,8%</td>
+              </tr>
+              <tr>
+                <td><strong>Nhóm 15 – 64 tuổi</strong> (trong tuổi lao động)</td>
+                <td class="num-col">61,1</td>
+                <td class="num-col"><strong>67,7</strong></td>
+                <td class="num-col" style="color:#15803d; font-weight:700;">+6,6%</td>
+              </tr>
+              <tr>
+                <td><strong>Nhóm từ 65 tuổi trở lên</strong> (người cao tuổi)</td>
+                <td class="num-col">5,8</td>
+                <td class="num-col"><strong>9,0</strong></td>
+                <td class="num-col" style="color:#0284c7; font-weight:700;">+3,2%</td>
+              </tr>
+              <tr style="background:#f8fafc;">
+                <td><strong>Tổng số</strong></td>
+                <td class="num-col"><strong>100,0</strong></td>
+                <td class="num-col"><strong>100,0</strong></td>
+                <td class="num-col">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Sơ đồ SVG #2 (Mục 1) -->
+        <div class="diagram-box">
+          <svg id="svg-muc1" viewBox="0 0 820 270" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: 3 đặc điểm dân số Việt Nam (năm 2024)')">
+            <rect x="0" y="0" width="820" height="270" rx="12" fill="#ffffff"/>
+            <rect x="185" y="14" width="450" height="44" rx="10" fill="#0f766e"/>
+            <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">1. ĐẶC ĐIỂM DÂN SỐ VIỆT NAM (NĂM 2024)</text>
+
+            <line x1="270" y1="58" x2="142" y2="88" stroke="#0f766e" stroke-width="2.5"/>
+            <line x1="410" y1="58" x2="410" y2="88" stroke="#0284c7" stroke-width="2.5"/>
+            <line x1="550" y1="58" x2="678" y2="88" stroke="#b45309" stroke-width="2.5"/>
+
+            <!-- Khung trái: Quy mô & Gia tăng -->
+            <rect x="14" y="88" width="256" height="168" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+            <text x="142" y="112" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#115e59">QUY MÔ &amp; GIA TĂNG</text>
+            <text x="26" y="138" font-size="11.5" font-weight="bold" fill="#0f766e">• 101,3 triệu người (2024)</text>
+            <text x="26" y="162" font-size="11.5" fill="#1f2937">• Thứ 3 ĐNÁ, thứ 16 thế giới</text>
+            <text x="26" y="186" font-size="11.5" fill="#1f2937">• Tăng +48,6 tr so với 1979</text>
+            <text x="26" y="210" font-size="11.5" fill="#1f2937">• Quy mô lớn, vẫn tăng nhưng</text>
+            <text x="34" y="230" font-size="11.5" font-weight="bold" fill="#0369a1">tỉ lệ tăng có xu hướng giảm</text>
+
+            <!-- Khung giữa: 4 loại cơ cấu dân số -->
+            <rect x="282" y="88" width="256" height="168" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+            <text x="410" y="112" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0369a1">4 LOẠI CƠ CẤU DÂN SỐ</text>
+            <text x="292" y="138" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold">Giới tính:</tspan> 49,91% nam | 50,09% nữ</text>
+            <text x="300" y="156" font-size="11" fill="#dc2626">(Khi sinh: 111,4 bé trai/100 gái)</text>
+            <text x="292" y="180" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold">Tuổi:</tspan> Vàng (67,7%) → Già hoá (9,0%)</text>
+            <text x="292" y="204" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold">Dân tộc:</tspan> 54 dân tộc (Kinh ~85%)</text>
+            <text x="292" y="228" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold">Học vấn:</tspan> Biết chữ 96,6%; TB 9,6 năm</text>
+
+            <!-- Khung phải: Phân bố không đều -->
+            <rect x="550" y="88" width="256" height="168" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+            <text x="678" y="112" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#b45309">PHÂN BỐ KHÔNG ĐỀU</text>
+            <text x="560" y="138" font-size="11.3" fill="#b45309">• <tspan font-weight="bold">Mật độ:</tspan> 306 người/km²</text>
+            <text x="568" y="156" font-size="11" fill="#1f2937">(cao gấp ~5 lần TB thế giới)</text>
+            <text x="560" y="180" font-size="11.3" fill="#15803d">• <tspan font-weight="bold">Cao nhất:</tspan> ĐBSH (1.034 ng/km²)</text>
+            <text x="560" y="204" font-size="11.3" fill="#b91c1c">• <tspan font-weight="bold">Thấp nhất:</tspan> Tây Nguyên (136 ng/km²)</text>
+            <text x="560" y="228" font-size="11.3" fill="#1f2937">• Nông thôn 61,5% | Thành thị 38,5%</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ tóm tắt Mục 1 (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: 3 đặc điểm dân số Việt Nam (năm 2024)')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <!-- Biểu đồ SVG #3 (Cơ cấu dân số theo nhóm tuổi 1999 vs 2024) -->
+        <div class="diagram-box">
+          <svg id="svg-chart-tuoi" viewBox="0 0 820 270" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-chart-tuoi', 'Biểu đồ cơ cấu dân số theo nhóm tuổi năm 1999 và năm 2024 (%)')">
+            <rect x="0" y="0" width="820" height="270" rx="12" fill="#ffffff"/>
+            <text x="410" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#115e59">CƠ CẤU DÂN SỐ THEO NHÓM TUỔI NĂM 1999 VÀ NĂM 2024 (%)</text>
+
+            <!-- Chú giải -->
+            <rect x="295" y="36" width="16" height="12" rx="3" fill="#94a3b8"/>
+            <text x="317" y="46" font-size="12" font-weight="bold" fill="#475569">Năm 1999</text>
+            <rect x="425" y="36" width="16" height="12" rx="3" fill="#0f766e"/>
+            <text x="447" y="46" font-size="12" font-weight="bold" fill="#0f766e">Năm 2024</text>
+
+            <!-- Scale: start x=215, 1% = 6.5px => 70% = 455px -->
+            <!-- 1. Nhóm 0 - 14 tuổi -->
+            <text x="205" y="92" text-anchor="end" font-size="12.5" font-weight="bold" fill="#1f2937">Nhóm 0 – 14 tuổi</text>
+            <rect x="215" y="68" width="215.15" height="20" rx="4" fill="#94a3b8"/>
+            <text x="438" y="83" font-size="12" font-weight="bold" fill="#475569">33,1%</text>
+            <rect x="215" y="92" width="151.45" height="20" rx="4" fill="#0284c7"/>
+            <text x="374" y="107" font-size="12" font-weight="bold" fill="#dc2626">23,3% (−9,8%)</text>
+
+            <!-- 2. Nhóm 15 - 64 tuổi -->
+            <text x="205" y="158" text-anchor="end" font-size="12.5" font-weight="bold" fill="#1f2937">Nhóm 15 – 64 tuổi</text>
+            <rect x="215" y="134" width="397.15" height="20" rx="4" fill="#94a3b8"/>
+            <text x="620" y="149" font-size="12" font-weight="bold" fill="#475569">61,1%</text>
+            <rect x="215" y="158" width="440.05" height="20" rx="4" fill="#0f766e"/>
+            <text x="663" y="173" font-size="12" font-weight="bold" fill="#15803d">67,7% (+6,6% • Dân số vàng)</text>
+
+            <!-- 3. Nhóm từ 65 tuổi trở lên -->
+            <text x="205" y="224" text-anchor="end" font-size="12.5" font-weight="bold" fill="#1f2937">Từ 65 tuổi trở lên</text>
+            <rect x="215" y="200" width="37.7" height="20" rx="4" fill="#94a3b8"/>
+            <text x="261" y="215" font-size="12" font-weight="bold" fill="#475569">5,8%</text>
+            <rect x="215" y="224" width="58.5" height="20" rx="4" fill="#d97706"/>
+            <text x="282" y="239" font-size="12" font-weight="bold" fill="#b45309">9,0% (+3,2% • Già hoá dân số)</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Biểu đồ so sánh cơ cấu dân số theo nhóm tuổi năm 1999 và 2024 (bấm để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-chart-tuoi', 'Biểu đồ cơ cấu dân số theo nhóm tuổi năm 1999 và năm 2024 (%)')">🔍 Phóng to biểu đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc1"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 2: THẾ MẠNH VÀ HẠN CHẾ VỀ DÂN SỐ ĐỐI VỚI PHÁT TRIỂN KT – XH
+    ========================================================== -->
+    <section class="section-wrap" id="muc2">
+      <div class="section-banner blue">
+        <span>2. Thế mạnh và hạn chế về dân số đối với phát triển kinh tế – xã hội</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (Đối chiếu Thế mạnh &amp; Hạn chế)</h3>
+          <ul class="theory-list">
+            <li><strong>Thế mạnh:</strong>
+              <br/>• Quy mô dân số đông tạo ra <strong>thị trường tiêu thụ rộng lớn</strong>, thúc đẩy sản xuất và dịch vụ phát triển.
+              <br/>• <strong>Cơ cấu dân số vàng</strong> cung cấp nguồn lao động dồi dào, năng động, tạo sức hút lớn đối với vốn đầu tư trong và ngoài nước.
+              <br/>• <strong>54 dân tộc</strong> tạo nên bản sắc văn hoá đa dạng, phong phú — lợi thế đặc biệt để phát triển ngành du lịch.
+              <br/>• Trình độ học vấn ngày càng nâng cao giúp người lao động <strong>tiếp thu nhanh khoa học – công nghệ</strong> hiện đại.
+            </li>
+            <li><strong>Hạn chế:</strong>
+              <br/>• Quy mô dân số lớn gây <strong>sức ép nặng nề</strong> lên vấn đề việc làm, giáo dục, y tế, nhà ở, an ninh lương thực – năng lượng và bảo vệ môi trường.
+              <br/>• <strong>Già hoá dân số</strong> làm tăng chi phí an sinh xã hội, chăm sóc người cao tuổi và tiềm ẩn nguy cơ thiếu hụt lao động trong tương lai.
+              <br/>• <strong>Mất cân bằng giới tính khi sinh</strong> (111,4 bé trai/100 bé gái) gây ra nhiều hệ luỵ xã hội lâu dài (thừa nam thiếu nữ trong độ tuổi kết hôn, mất ổn định xã hội).
+              <br/>• <strong>Phân bố dân cư không đều</strong> gây quá tải hạ tầng ở đồng bằng, đô thị và thiếu hụt nguồn lao động ở miền núi, hải đảo.
+            </li>
+          </ul>
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 2:</strong> Thế mạnh: <strong>Thị trường rộng • Lao động vàng • Văn hoá 54 dân tộc • Tiếp thu nhanh KH–CN</strong> | Hạn chế: <strong>Sức ép hạ tầng/việc làm • Già hoá (tăng an sinh) • Mất cân bằng giới tính • Phân bố không đều</strong>.
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 50%;">✅ Thế mạnh của dân số</th>
+                <th style="width: 50%;">⚠️ Hạn chế của dân số</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  • Quy mô đông → <strong>thị trường tiêu thụ rộng lớn</strong>.<br/>
+                  • Cơ cấu dân số vàng → <strong>nguồn lao động dồi dào, năng động</strong>, thu hút đầu tư.<br/>
+                  • 54 dân tộc → <strong>bản sắc văn hoá đa dạng</strong>, giàu tiềm năng du lịch.<br/>
+                  • Trình độ học vấn nâng cao → <strong>tiếp thu nhanh KH–CN</strong>.
+                </td>
+                <td>
+                  • Quy mô lớn → sức ép <strong>việc làm, giáo dục, y tế, nhà ở, an ninh lương thực – năng lượng, môi trường</strong>.<br/>
+                  • Già hoá dân số → <strong>tăng chi phí an sinh xã hội</strong>, nguy cơ thiếu lao động tương lai.<br/>
+                  • Mất cân bằng giới tính khi sinh → <strong>hệ luỵ xã hội lâu dài</strong>.<br/>
+                  • Phân bố không đều → <strong>quá tải đồng bằng/đô thị</strong>, thiếu lao động miền núi.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="quiz-muc2"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 3: CHIẾN LƯỢC VÀ GIẢI PHÁP PHÁT TRIỂN DÂN SỐ
+    ========================================================== -->
+    <section class="section-wrap" id="muc3">
+      <div class="section-banner green">
+        <span>3. Chiến lược và giải pháp phát triển dân số</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (6 Mục tiêu chiến lược đến 2030 &amp; 5 Nhóm giải pháp)</h3>
+          <ul class="theory-list">
+            <li><strong>6 Mục tiêu chiến lược dân số Việt Nam đến năm 2030:</strong>
+              <br/>1) Duy trì vững chắc <strong>mức sinh thay thế</strong>.
+              <br/>2) Bảo vệ và phát triển dân số các <strong>dân tộc thiểu số có dưới 10 nghìn người</strong>.
+              <br/>3) Đưa <strong>tỉ số giới tính khi sinh về mức cân bằng tự nhiên</strong>, duy trì cơ cấu tuổi hợp lí.
+              <br/>4) Nâng cao <strong>chất lượng dân số</strong> (thể lực, trí lực, tuổi thọ).
+              <br/>5) Thúc đẩy <strong>phân bố dân số hợp lí</strong> gắn với bảo đảm quốc phòng – an ninh.
+              <br/>6) Hoàn thành xây dựng, vận hành <strong>cơ sở dữ liệu quốc gia về dân cư</strong>.
+            </li>
+            <li><strong>5 Nhóm giải pháp trọng tâm:</strong>
+              <br/>1) Hoàn thiện <strong>chính sách, pháp luật</strong> về dân số.
+              <br/>2) Đẩy mạnh <strong>giáo dục, truyền thông</strong> về dân số và phát triển.
+              <br/>3) Phát triển <strong>mạng lưới dịch vụ</strong> nâng cao chất lượng dân số.
+              <br/>4) Bảo đảm đủ <strong>nguồn lực</strong> cho công tác dân số.
+              <br/>5) Tăng cường <strong>hợp tác khu vực, quốc tế</strong> trong lĩnh vực dân số.
+            </li>
+          </ul>
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 3:</strong> 6 mục tiêu: <strong>Mức sinh thay thế • DTTS &lt; 10 nghìn • Cân bằng giới tính • Chất lượng dân số • Phân bố gắn QP–AN • CSDL quốc gia</strong> | 5 giải pháp: <strong>Chính sách • Truyền thông • Dịch vụ • Nguồn lực • Hợp tác quốc tế</strong>.
+          </div>
+        </div>
+
+        <!-- Sơ đồ SVG #4 (Mục 2 & 3) -->
+        <div class="diagram-box">
+          <svg id="svg-muc23" viewBox="0 0 820 275" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc23', 'Sơ đồ Mục 2 & 3: Đối chiếu Thế mạnh – Hạn chế và Chiến lược dân số đến 2030')">
+            <rect x="0" y="0" width="820" height="275" rx="12" fill="#ffffff"/>
+            <rect x="125" y="14" width="570" height="44" rx="10" fill="#15803d"/>
+            <text x="410" y="41" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">THẾ MẠNH – HẠN CHẾ &amp; CHIẾN LƯỢC PHÁT TRIỂN DÂN SỐ ĐẾN 2030</text>
+
+            <line x1="280" y1="58" x2="195" y2="90" stroke="#0284c7" stroke-width="2.5"/>
+            <line x1="540" y1="58" x2="605" y2="90" stroke="#15803d" stroke-width="2.5"/>
+
+            <!-- Khối trái: Thế mạnh & Hạn chế -->
+            <rect x="18" y="90" width="360" height="170" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+            <text x="198" y="114" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0369a1">ĐỐI CHIẾU THẾ MẠNH – HẠN CHẾ</text>
+            <text x="32" y="138" font-size="12" font-weight="bold" fill="#15803d">✓ Thế mạnh:</text>
+            <text x="40" y="156" font-size="11.5" fill="#1f2937">• Thị trường rộng; lao động vàng thu hút đầu tư.</text>
+            <text x="40" y="174" font-size="11.5" fill="#1f2937">• 54 dân tộc đa văn hoá; tiếp thu nhanh KH–CN.</text>
+            <text x="32" y="198" font-size="12" font-weight="bold" fill="#dc2626">✗ Hạn chế:</text>
+            <text x="40" y="216" font-size="11.5" fill="#1f2937">• Sức ép việc làm, y tế, giáo dục, môi trường.</text>
+            <text x="40" y="234" font-size="11.5" fill="#1f2937">• Già hoá dân số &amp; mất cân bằng giới tính.</text>
+            <text x="40" y="252" font-size="11.5" fill="#1f2937">• Phân bố không đều (quá tải ĐB, thiếu ở miền núi).</text>
+
+            <!-- Khối phải: Chiến lược & Giải pháp -->
+            <rect x="396" y="90" width="406" height="170" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+            <text x="599" y="114" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#166534">CHIẾN LƯỢC ĐẾN 2030 &amp; 5 GIẢI PHÁP</text>
+            <text x="410" y="138" font-size="11.8" font-weight="bold" fill="#0f766e">6 Mục tiêu:</text>
+            <text x="418" y="156" font-size="11.4" fill="#1f2937">1. Mức sinh thay thế • 2. Bảo vệ DTTS &lt; 10 nghìn người</text>
+            <text x="418" y="174" font-size="11.4" fill="#1f2937">3. Cân bằng giới tính khi sinh • 4. Nâng chất lượng DS</text>
+            <text x="418" y="192" font-size="11.4" fill="#1f2937">5. Phân bố hợp lí gắn QP–AN • 6. CSDL quốc gia về DC</text>
+            <text x="410" y="216" font-size="11.8" font-weight="bold" fill="#0369a1">5 Giải pháp:</text>
+            <text x="418" y="234" font-size="11.4" fill="#1f2937">Chính sách pháp luật • Giáo dục truyền thông • Dịch vụ</text>
+            <text x="418" y="252" font-size="11.4" fill="#1f2937">Bảo đảm đủ nguồn lực • Hợp tác khu vực và quốc tế</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ tóm tắt Mục 2 &amp; Mục 3 (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc23', 'Sơ đồ Mục 2 & 3: Đối chiếu Thế mạnh – Hạn chế và Chiến lược dân số đến 2030')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc3"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BẢNG TỔNG KẾT TOÀN BÀI & 4 CÔNG THỨC TÍNH NHANH (#tongket)
+    ========================================================== -->
+    <section class="card" id="tongket" style="scroll-margin-top: 68px;">
+      <h2 class="card-title">📊 Bảng hệ thống tổng kết toàn bộ Bài 7 &amp; Công thức tính nhanh</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 26%;">Nội dung trọng tâm</th>
+              <th style="width: 74%;">Kiến thức cốt lõi &amp; Số liệu bắt buộc nhớ (năm 2024)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Đặc điểm dân số</strong></td>
+              <td>Quy mô: <strong>101,3 triệu người</strong> (thứ 3 ĐNÁ, thứ 16 TG; tăng +48,6 triệu so với 1979). Giới tính: nam 49,91%, nữ 50,09% nhưng khi sinh <strong>111,4 bé trai/100 bé gái</strong>. Tuổi (1999→2024): 0–14t (33,1%→<strong>23,3%</strong>), 15–64t (61,1%→<strong>67,7%</strong>), ≥65t (5,8%→<strong>9,0%</strong>). 54 dân tộc (Kinh ~85%). Biết chữ: <strong>96,6%</strong>; học TB: <strong>9,6 năm</strong>. Mật độ: <strong>306 người/km²</strong> (ĐBSH <strong>1.034</strong>, Tây Nguyên <strong>136</strong>; nông thôn 61,5%, thành thị 38,5%).</td>
+            </tr>
+            <tr>
+              <td><strong>2. Thế mạnh &amp; Hạn chế</strong></td>
+              <td><strong>Thế mạnh:</strong> Thị trường rộng, nguồn lao động vàng dồi dào, văn hoá 54 dân tộc phát triển du lịch, học vấn cao tiếp thu nhanh KH–CN.<br/><strong>Hạn chế:</strong> Sức ép việc làm – y tế – giáo dục – môi trường, già hoá dân số, mất cân bằng giới tính khi sinh, phân bố không đều.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Chiến lược &amp; Giải pháp</strong></td>
+              <td><strong>6 mục tiêu đến 2030:</strong> Mức sinh thay thế; bảo vệ DTTS &lt; 10 nghìn người; cân bằng giới tính khi sinh; nâng cao chất lượng dân số; phân bố hợp lí gắn QP–AN; vận hành CSDL quốc gia về dân cư.<br/><strong>5 giải pháp:</strong> Chính sách pháp luật; giáo dục – truyền thông; mạng lưới dịch vụ; nguồn lực; hợp tác khu vực và quốc tế.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 34%;">Dạng toán Trả lời ngắn (Phần III)</th>
+              <th style="width: 44%;">Công thức tính nhanh</th>
+              <th style="width: 22%;">Đơn vị thường gặp</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Tính mật độ dân số</strong></td>
+              <td>Dân số (người) ÷ Diện tích (km²)</td>
+              <td>người/km²</td>
+            </tr>
+            <tr>
+              <td><strong>2. Tính số dân bộ phận</strong></td>
+              <td>(Tổng số dân × Tỉ lệ %) ÷ 100</td>
+              <td>triệu người</td>
+            </tr>
+            <tr>
+              <td><strong>3. Tăng thêm / Chênh lệch</strong></td>
+              <td>Giá trị lớn − Giá trị nhỏ (cùng đơn vị đo)</td>
+              <td>triệu người, %</td>
+            </tr>
+            <tr>
+              <td><strong>4. Gấp mấy lần / Tỉ lệ còn lại</strong></td>
+              <td>• Gấp mấy lần = Giá trị A ÷ Giá trị B<br/>• Tỉ lệ phần còn lại = 100% − Tỉ lệ đã biết (%)</td>
+              <td>lần, %</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BÀI KIỂM TRA CHUNG CUỐI BÀI (#kiemtrachung)
+    ========================================================== -->
+    <section class="section-wrap" id="kiemtrachung">
+      <div class="section-banner exam">
+        <span>📝 BÀI KIỂM TRA CHUNG CUỐI BÀI 7 (CHUẨN ĐỀ THI TỐT NGHIỆP THPT)</span>
+        <span class="timer-badge" id="examTimerBadge">⏱️ 50:00</span>
+      </div>
+      <div class="section-body">
+        <div class="exam-intro">
+          <strong>📌 Cấu trúc chuẩn đề thi tốt nghiệp THPT môn Địa lí (28 câu = 10,0 điểm • Thời gian: 50 phút):</strong><br/>
+          • <strong>Phần I (18 câu Trắc nghiệm nhiều phương án – 4,5 điểm):</strong> Tự động rút ngẫu nhiên <strong>6 câu/mục × 3 mục = 18 câu</strong>, mỗi câu 0,25 điểm.<br/>
+          • <strong>Phần II (4 câu Trắc nghiệm Đúng/Sai – 4,0 điểm):</strong> Tự động rút ngẫu nhiên <strong>1 câu/mục + 1 câu từ 3 câu còn lại = 4 câu</strong>, chấm đúng quy tắc chuẩn của Bộ GD&amp;ĐT: đúng 1 ý = <strong>0,1đ</strong>; 2 ý = <strong>0,25đ</strong>; 3 ý = <strong>0,5đ</strong>; 4 ý = <strong>1,0đ</strong>.<br/>
+          • <strong>Phần III (6 câu Trắc nghiệm trả lời ngắn – 1,5 điểm):</strong> Tự động rút ngẫu nhiên <strong>2 câu/mục × 3 mục = 6 câu</strong>, mỗi câu 0,25 điểm (nhập dấu phẩy <code>,</code> hay dấu chấm <code>.</code> đều được chấm đúng).
+        </div>
+
+        <div id="examStartScreen" class="exam-start-box">
+          <p style="margin: 0 0 14px; font-weight: 600; color: #334155;">
+            Em hãy nhập đầy đủ <strong>Họ và tên</strong> và <strong>Lớp</strong> ở đầu trang, sau đó bấm nút bên dưới để bắt đầu tính giờ 50 phút.
+          </p>
+          <button type="button" class="btn-navy" onclick="startExam()">🚀 Bắt đầu làm bài (50 phút)</button>
+        </div>
+
+        <div id="quiz-exam" class="hidden"></div>
+      </div>
+    </section>
+
+    <footer>
+      Trường Trung cấp Kỹ thuật Vân Phong • Bài 7 – Địa lí 12 (Kết nối tri thức) • Chuẩn đề thi tốt nghiệp THPT
+    </footer>
+  </main>
+
+  <!-- MODAL PHÓNG TO SƠ ĐỒ SVG -->
+  <div class="modal-backdrop" id="zoomModal" onclick="if(event.target===this) closeZoom()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="zoomTitle">Sơ đồ minh họa</strong>
+        <div class="font-controls">
+          <button type="button" class="btn-font" onclick="zoomDiagram(-0.2)">➖ Thu nhỏ</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0)">100%</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0.2)">➕ Phóng to</button>
+          <button type="button" class="btn-nav home" onclick="closeZoom()">✕ Đóng</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="zoomContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH GOOGLE APPS SCRIPT LƯU ĐIỂM
+    // =========================================================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxaPbm3T1Oo_lBM0-lbz_ess_wTcw6jXq2-sbiIOiGxSKzYg7s--xu485bi7j5f1GIwPA/exec";
+    const SHEET_NAME = "Địa 12 - Bài 7";
+    const LESSON_NAME = "Địa 12 - Bài 7: Dân số Việt Nam";
+
+    // =========================================================================
+    // NGÂN HÀNG 36 CÂU TN + 6 CÂU ĐÚNG/SAI + 9 CÂU TRẢ LỜI NGẮN
+    // (Đáp án đúng ở vị trí 0 trong mảng opts; hệ thống tự xáo trộn khi hiển thị)
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        id: "muc1",
+        num: 1,
+        sheetLabel: "Mục 1 (Đặc điểm dân số)",
+        mcq: [
+          {
+            q: "Năm 2024, quy mô dân số nước ta đạt khoảng bao nhiêu triệu người?",
+            opts: ["101,3 triệu người.", "52,7 triệu người.", "85,0 triệu người.", "111,4 triệu người."],
+            ans: 0,
+            exp: "[Nhận biết] Năm 2024, dân số Việt Nam đạt 101,3 triệu người."
+          },
+          {
+            q: "Về quy mô dân số năm 2024, Việt Nam đứng thứ mấy trong khu vực Đông Nam Á và trên thế giới?",
+            opts: [
+              "Thứ 3 Đông Nam Á và thứ 16 thế giới.",
+              "Thứ 2 Đông Nam Á và thứ 10 thế giới.",
+              "Thứ 4 Đông Nam Á và thứ 20 thế giới.",
+              "Thứ 1 Đông Nam Á và thứ 15 thế giới."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Với 101,3 triệu dân năm 2024, Việt Nam đứng thứ 3 Đông Nam Á và thứ 16 thế giới."
+          },
+          {
+            q: "Hiện nay, tỉ lệ gia tăng dân số của nước ta có xu hướng nào sau đây?",
+            opts: [
+              "Giảm dần, dân số vẫn tiếp tục tăng nhưng tăng chậm lại.",
+              "Tăng rất nhanh và bùng nổ mạnh mẽ.",
+              "Âm liên tục khiến quy mô dân số suy giảm.",
+              "Không thay đổi trong suốt hơn 40 năm qua."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Quy mô dân số nước ta vẫn lớn và tiếp tục tăng, nhưng tốc độ tăng chậm lại, tỉ lệ tăng dân số giảm dần."
+          },
+          {
+            q: "Năm 2024, tỉ số giới tính khi sinh ở nước ta đạt mức nào sau đây?",
+            opts: [
+              "111,4 bé trai / 100 bé gái.",
+              "100 bé trai / 100 bé gái.",
+              "96,6 bé trai / 100 bé gái.",
+              "105,0 bé trai / 100 bé gái."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Dù tổng thể giới tính khá cân bằng (nam 49,91%, nữ 50,09%) nhưng tỉ số giới tính khi sinh năm 2024 là 111,4 bé trai / 100 bé gái."
+          },
+          {
+            q: "Theo Bảng 7, giai đoạn 1999 – 2024, tỉ trọng nhóm tuổi 0 – 14 tuổi ở nước ta thay đổi như thế nào?",
+            opts: [
+              "Giảm từ 33,1% xuống 23,3%.",
+              "Tăng từ 23,3% lên 33,1%.",
+              "Tăng từ 5,8% lên 9,0%.",
+              "Tăng từ 61,1% lên 67,7%."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Theo Bảng 7, tỉ trọng nhóm 0 – 14 tuổi giảm mạnh từ 33,1% (1999) xuống 23,3% (2024)."
+          },
+          {
+            q: "Nước ta có bao nhiêu dân tộc anh em cùng sinh sống đan xen, đoàn kết?",
+            opts: ["54 dân tộc.", "50 dân tộc.", "63 dân tộc.", "48 dân tộc."],
+            ans: 0,
+            exp: "[Nhận biết] Việt Nam có 54 dân tộc anh em, trong đó dân tộc Kinh chiếm khoảng 85%, các dân tộc thiểu số chiếm khoảng 15%."
+          },
+          {
+            q: "Năm 2024, tỉ lệ dân số từ 15 tuổi trở lên biết chữ và số năm đi học trung bình từ 25 tuổi trở lên của nước ta lần lượt là",
+            opts: [
+              "96,6% và 9,6 năm.",
+              "85,0% và 8,0 năm.",
+              "90,0% và 12,0 năm.",
+              "67,7% và 9,0 năm."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Trình độ học vấn ngày càng nâng cao: năm 2024 tỉ lệ biết chữ đạt 96,6%, số năm đi học trung bình là 9,6 năm."
+          },
+          {
+            q: "Năm 2024, mật độ dân số trung bình của nước ta đạt khoảng",
+            opts: ["306 người/km².", "136 người/km².", "1.034 người/km².", "100 người/km²."],
+            ans: 0,
+            exp: "[Nhận biết] Năm 2024, mật độ dân số nước ta đạt 306 người/km², cao gấp khoảng 5 lần mức trung bình thế giới."
+          },
+          {
+            q: "Năm 2024, hai vùng có mật độ dân số CAO NHẤT và THẤP NHẤT cả nước lần lượt là",
+            opts: [
+              "Đồng bằng sông Hồng (1.034 người/km²) và Tây Nguyên (136 người/km²).",
+              "Đông Nam Bộ và Trung du và miền núi phía Bắc.",
+              "Đồng bằng sông Cửu Long và Bắc Trung Bộ.",
+              "Đồng bằng sông Hồng và Duyên hải Nam Trung Bộ."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Đồng bằng sông Hồng có mật độ cao nhất (1.034 người/km²), Tây Nguyên có mật độ thấp nhất (136 người/km²)."
+          },
+          {
+            q: "Xu hướng giảm tỉ trọng nhóm 0 – 14 tuổi (còn 23,3%) và tăng nhóm từ 65 tuổi trở lên (lên 9,0%) năm 2024 phản ánh đặc điểm nào của cơ cấu dân số nước ta?",
+            opts: [
+              "Đang trong thời kì cơ cấu dân số vàng nhưng đã bước vào thời kì già hoá dân số.",
+              "Cơ cấu dân số rất trẻ và đang trẻ hoá nhanh chóng.",
+              "Đã kết thúc hoàn toàn thời kì cơ cấu dân số vàng từ năm 1999.",
+              "Tỉ trọng nhóm tuổi trong độ tuổi lao động đang giảm xuống dưới 50%."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Nhóm 15 – 64 tuổi chiếm 67,7% (cơ cấu dân số vàng), đồng thời nhóm ≥ 65 tuổi đạt 9,0% cho thấy nước ta đã bước vào giai đoạn già hoá dân số."
+          },
+          {
+            q: "Nhận xét nào sau đây đúng về sự phân bố dân cư giữa thành thị và nông thôn nước ta năm 2024?",
+            opts: [
+              "Dân cư vẫn tập trung chủ yếu ở nông thôn (61,5%), cao hơn thành thị (38,5%).",
+              "Dân cư thành thị đã vượt xa dân cư nông thôn.",
+              "Tỉ lệ dân nông thôn và thành thị hoàn toàn bằng nhau (50% – 50%).",
+              "Chỉ có dưới 20% dân số sinh sống ở khu vực thành thị."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Năm 2024, dân nông thôn chiếm 61,5% và dân thành thị chiếm 38,5% tổng số dân cả nước."
+          },
+          {
+            q: "Nguyên nhân chủ yếu làm cho Đồng bằng sông Hồng có mật độ dân số cao nhất cả nước (1.034 người/km²) là",
+            opts: [
+              "điều kiện tự nhiên thuận lợi, lịch sử khai thác lãnh thổ lâu đời, kinh tế và công nghiệp – dịch vụ phát triển.",
+              "có diện tích tự nhiên rộng lớn nhất trong tất cả các vùng kinh tế.",
+              "tập trung chủ yếu địa hình đồi núi cao và rừng tự nhiên.",
+              "tỉ suất sinh tự nhiên cao nhất cả nước trong nhiều thập kỉ."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Đồng bằng châu thổ màu mỡ, lịch sử định cư lâu đời cùng sự phát triển mạnh của công nghiệp, dịch vụ tạo nên mật độ dân số cao nhất cả nước."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc Bảng 7 sau đây và chọn Đúng hoặc Sai cho mỗi nhận định:",
+            quote: "“Cơ cấu dân số theo nhóm tuổi ở nước ta năm 1999 và năm 2024 (%): • Nhóm 0 – 14 tuổi: 33,1% (1999) → 23,3% (2024) • Nhóm 15 – 64 tuổi: 61,1% (1999) → 67,7% (2024) • Nhóm từ 65 tuổi trở lên: 5,8% (1999) → 9,0% (2024).”",
+            items: [
+              { text: "Giai đoạn 1999 – 2024, tỉ trọng nhóm tuổi 0 – 14 tuổi giảm mạnh.", ans: true, exp: "[Nhận biết] Đúng. Giảm từ 33,1% xuống còn 23,3% (giảm 9,8%)." },
+              { text: "Giai đoạn 1999 – 2024, tỉ trọng nhóm từ 65 tuổi trở lên có xu hướng giảm.", ans: false, exp: "[Nhận biết] Sai. Nhóm từ 65 tuổi trở lên tăng từ 5,8% lên 9,0%." },
+              { text: "Năm 2024, nhóm dân số trong độ tuổi lao động (15 – 64 tuổi) chiếm hơn 2/3 tổng số dân cả nước.", ans: true, exp: "[Thông hiểu] Đúng. 67,7% > 66,7% (2/3 tổng số dân)." },
+              { text: "Sự chuyển dịch cơ cấu tuổi giai đoạn 1999 – 2024 cho thấy nước ta đang hưởng lợi từ cơ cấu dân số vàng nhưng cần sớm chuẩn bị thích ứng với già hoá dân số.", ans: true, exp: "[Vận dụng] Đúng. Tỉ trọng người cao tuổi tăng nhanh (5,8% → 9,0%) đặt ra yêu cầu chủ động thích ứng." }
+            ]
+          },
+          {
+            stem: "Đọc đoạn tư liệu về phân bố dân cư năm 2024 sau đây và chọn Đúng hoặc Sai:",
+            quote: "“Năm 2024, mật độ dân số trung bình nước ta là 306 người/km² (cao gấp khoảng 5 lần trung bình thế giới). Mật độ dân số phân hoá mạnh giữa các vùng: Đồng bằng sông Hồng đạt 1.034 người/km², trong khi Tây Nguyên chỉ đạt 136 người/km²; nhiều tỉnh miền núi như Lai Châu, Điện Biên, Sơn La, Cao Bằng, Lạng Sơn có mật độ dưới 100 người/km².”",
+            items: [
+              { text: "Mật độ dân số nước ta thuộc loại cao so với mức trung bình của thế giới.", ans: true, exp: "[Nhận biết] Đúng. Đạt 306 người/km², cao gấp khoảng 5 lần trung bình thế giới." },
+              { text: "Dân cư nước ta phân bố khá đồng đều giữa vùng đồng bằng và vùng miền núi.", ans: false, exp: "[Nhận biết] Sai. Phân bố rất không đều (đồng bằng rất đông, miền núi thưa thớt)." },
+              { text: "Lai Châu, Điện Biên, Sơn La, Cao Bằng, Lạng Sơn là những tỉnh miền núi có mật độ dân số dưới 100 người/km².", ans: true, exp: "[Thông hiểu] Đúng. Thông tin được nêu trực tiếp trong đoạn tư liệu." },
+              { text: "Sự phân bố dân cư không đều này là hệ quả tổng hợp của các nhân tố tự nhiên, lịch sử khai thác lãnh thổ và trình độ phát triển kinh tế – xã hội.", ans: true, exp: "[Vận dụng] Đúng. Vùng đồng bằng thuận lợi tự nhiên, kinh tế phát triển nên dân cư tập trung đông hơn nhiều so với miền núi." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Theo Bảng 7, tỉ trọng nhóm tuổi 0 – 14 tuổi của nước ta giảm từ 33,1% (năm 1999) xuống còn 23,3% (năm 2024). Hỏi tỉ lệ nhóm tuổi 0 – 14 tuổi năm 2024 giảm bao nhiêu phần trăm so với năm 1999 (làm tròn đến một chữ số thập phân).",
+            unit: "%",
+            ans: 9.8,
+            exp: "[Thông hiểu] Mức giảm = 33,1 − 23,3 = 9,8 (%)."
+          },
+          {
+            q: "Theo Bảng 7, tỉ trọng nhóm từ 65 tuổi trở lên tăng từ 5,8% (năm 1999) lên 9,0% (năm 2024). Tính mức tăng thêm của nhóm tuổi này trong giai đoạn 1999 – 2024 (đơn vị: %, làm tròn đến một chữ số thập phân).",
+            unit: "%",
+            ans: 3.2,
+            exp: "[Thông hiểu] Mức tăng thêm = 9,0 − 5,8 = 3,2 (%)."
+          },
+          {
+            q: "Năm 2024, dân số nước ta là 101,3 triệu người và diện tích là 331,3 nghìn km². Hãy tính mật độ dân số trung bình của nước ta năm 2024 (đơn vị: người/km², làm tròn kết quả đến hàng đơn vị).",
+            unit: "người/km²",
+            ans: 306,
+            exp: "[Vận dụng] Mật độ = (101,3 × 1.000.000) ÷ (331,3 × 1.000) ≈ 305,76 → làm tròn hàng đơn vị là 306 (người/km²)."
+          }
+        ]
+      },
+      {
+        id: "muc2",
+        num: 2,
+        sheetLabel: "Mục 2 (Thế mạnh & Hạn chế)",
+        mcq: [
+          {
+            q: "Quy mô dân số đông (101,3 triệu người năm 2024) mang lại thế mạnh trực tiếp nào cho nền kinh tế nước ta?",
+            opts: [
+              "Tạo ra thị trường tiêu thụ hàng hoá và dịch vụ rộng lớn.",
+              "Làm giảm hoàn toàn sức ép lên cơ sở hạ tầng giao thông.",
+              "Giúp mật độ dân số ở tất cả các vùng trở nên đồng đều.",
+              "Xóa bỏ tình trạng thiếu việc làm ở khu vực nông thôn."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Dân số đông tạo thị trường tiêu thụ nội địa rộng lớn, kích thích sản xuất và dịch vụ phát triển."
+          },
+          {
+            q: "Cơ cấu dân số vàng (nhóm 15 – 64 tuổi chiếm 67,7% năm 2024) đem lại lợi thế quan trọng nhất nào cho nước ta?",
+            opts: [
+              "Cung cấp nguồn lao động dồi dào, năng động, thu hút mạnh vốn đầu tư.",
+              "Làm tăng nhanh chi phí chăm sóc y tế cho người cao tuổi.",
+              "Giảm nhu cầu đào tạo nghề và giáo dục đại học.",
+              "Hạn chế khả năng hội nhập kinh tế quốc tế."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Cơ cấu dân số vàng cung cấp nguồn lao động đông đảo, năng động, là lợi thế lớn để thu hút đầu tư."
+          },
+          {
+            q: "Sự đa dạng của 54 dân tộc anh em tạo ra thế mạnh nổi bật nào đối với phát triển kinh tế – xã hội?",
+            opts: [
+              "Tạo nên bản sắc văn hoá đa dạng, phong phú, thuận lợi phát triển du lịch.",
+              "Làm tăng mật độ dân số ở các tỉnh miền núi vượt mức đồng bằng.",
+              "Giúp xoá bỏ hoàn toàn sự chênh lệch trình độ học vấn giữa các vùng.",
+              "Làm giảm tốc độ già hoá dân số trên cả nước."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] 54 dân tộc với văn hoá, lễ hội, ẩm thực đặc sắc tạo lợi thế lớn để phát triển du lịch văn hoá – cộng đồng."
+          },
+          {
+            q: "Trình độ học vấn của người dân ngày càng nâng cao (biết chữ 96,6%) tạo thuận lợi chủ yếu nào cho phát triển kinh tế?",
+            opts: [
+              "Giúp người lao động tiếp thu nhanh khoa học – công nghệ hiện đại.",
+              "Làm tăng tỉ trọng lao động phổ thông trong ngành nông nghiệp.",
+              "Làm giảm nhu cầu sử dụng máy móc, thiết bị hiện đại.",
+              "Khiến tỉ lệ dân thành thị giảm mạnh qua các năm."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Học vấn nâng cao giúp người lao động dễ dàng tiếp cận, làm chủ khoa học – công nghệ và chuyển đổi số."
+          },
+          {
+            q: "Quy mô dân số lớn và tiếp tục tăng gây ra sức ép trực tiếp nào đối với phát triển kinh tế – xã hội?",
+            opts: [
+              "Sức ép về việc làm, giáo dục, y tế, nhà ở, an ninh lương thực – năng lượng và môi trường.",
+              "Thiếu hụt nghiêm trọng người tiêu dùng cho thị trường trong nước.",
+              "Dư thừa quá nhiều trường học và bệnh viện ở các đô thị lớn.",
+              "Làm giảm nhu cầu sử dụng năng lượng điện và nước sạch."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Dân số đông gây sức ép đồng thời lên việc làm, hạ tầng xã hội (y tế, giáo dục, nhà ở), an ninh lương thực – năng lượng và môi trường."
+          },
+          {
+            q: "Quá trình già hoá dân số nhanh ở nước ta gây ra hạn chế chủ yếu nào sau đây?",
+            opts: [
+              "Làm tăng chi phí an sinh xã hội, chăm sóc người cao tuổi và nguy cơ thiếu hụt lao động trong tương lai.",
+              "Làm tăng vọt tỉ lệ trẻ em trong độ tuổi mầm non và tiểu học.",
+              "Gây ra tình trạng dư thừa lao động trẻ trong mọi ngành kinh tế.",
+              "Làm giảm tuổi thọ trung bình của người dân."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Già hoá dân số làm gia tăng gánh nặng an sinh xã hội, y tế và tiềm ẩn nguy cơ thiếu hụt lực lượng lao động về lâu dài."
+          },
+          {
+            q: "Tình trạng mất cân bằng giới tính khi sinh (111,4 bé trai / 100 bé gái năm 2024) dẫn đến hệ luỵ nào trong tương lai?",
+            opts: [
+              "Gây ra nhiều hệ luỵ xã hội lâu dài như thừa nam thiếu nữ trong độ tuổi kết hôn, ảnh hưởng ổn định xã hội.",
+              "Giúp cân bằng tự nhiên cơ cấu dân số theo nhóm tuổi.",
+              "Làm giảm áp lực giải quyết việc làm ở các đô thị lớn.",
+              "Thúc đẩy nhanh quá trình phân bố lại dân cư giữa các vùng."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Mất cân bằng giới tính khi sinh kéo dài sẽ gây thừa nam thiếu nữ khi đến tuổi trưởng thành, kéo theo nhiều hệ luỵ xã hội."
+          },
+          {
+            q: "Sự phân bố dân cư không đều giữa đồng bằng và miền núi gây ra khó khăn nào đối với phát triển kinh tế – xã hội?",
+            opts: [
+              "Gây quá tải hạ tầng ở đồng bằng, đô thị và thiếu hụt nguồn lao động khai thác tài nguyên ở miền núi.",
+              "Giúp tất cả các vùng miền đều khai thác tối đa tài nguyên thiên nhiên.",
+              "Làm giảm tình trạng ùn tắc giao thông tại các thành phố lớn.",
+              "Khiến mật độ dân số ở Tây Nguyên cao hơn Đồng bằng sông Hồng."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Đồng bằng/đô thị bị quá tải hạ tầng, môi trường trong khi miền núi giàu tài nguyên lại thiếu lao động có trình độ."
+          },
+          {
+            q: "Phát biểu nào sau đây KHÔNG phải là thế mạnh về dân số của nước ta?",
+            opts: [
+              "Tình trạng mất cân bằng giới tính khi sinh ngày càng rõ rệt.",
+              "Thị trường tiêu thụ rộng lớn với hơn 101 triệu người.",
+              "Đang ở trong thời kì cơ cấu dân số vàng.",
+              "Trình độ học vấn của người dân ngày càng được nâng cao."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Mất cân bằng giới tính khi sinh là HẠN CHẾ, không phải thế mạnh."
+          },
+          {
+            q: "Chênh lệch trình độ học vấn giữa thành thị và nông thôn, giữa đồng bằng và miền núi tác động như thế nào đến phát triển kinh tế – xã hội?",
+            opts: [
+              "Tạo ra sự chênh lệch về năng suất lao động, thu nhập và mức sống giữa các vùng.",
+              "Giúp miền núi thu hút nhiều vốn đầu tư công nghệ cao hơn đô thị.",
+              "Làm giảm tốc độ đô thị hoá ở vùng Đông Nam Bộ.",
+              "Không ảnh hưởng gì đến cơ cấu lao động theo ngành."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Nơi có trình độ học vấn và đào tạo cao sẽ có năng suất lao động, thu nhập và mức sống cao hơn."
+          },
+          {
+            q: "Để tận dụng tối đa “thời kì cơ cấu dân số vàng” trước khi bước sâu vào giai đoạn dân số già, nước ta cần ưu tiên làm gì?",
+            opts: [
+              "Đẩy mạnh đào tạo nghề, nâng cao chất lượng nhân lực và tạo nhiều việc làm có năng suất cao.",
+              "Hạn chế ứng dụng khoa học – công nghệ để giữ nhiều việc làm thủ công.",
+              "Tăng mạnh tỉ lệ sinh để kéo dài nhóm 0 – 14 tuổi lên trên 40%.",
+              "Ngừng đầu tư cho hệ thống y tế và bảo hiểm xã hội."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Cơ cấu dân số vàng chỉ thực sự phát huy hiệu quả khi nguồn lao động được đào tạo tốt và có việc làm năng suất cao."
+          },
+          {
+            q: "Việc Đồng bằng sông Hồng có mật độ dân số cao gấp hơn 7 lần Tây Nguyên đặt ra yêu cầu chiến lược nào?",
+            opts: [
+              "Phân bố lại dân cư và lao động hợp lí gắn với phát triển kinh tế vùng và bảo đảm quốc phòng – an ninh.",
+              "Di chuyển toàn bộ dân số Đồng bằng sông Hồng lên Tây Nguyên sinh sống.",
+              "Ngừng phát triển công nghiệp và dịch vụ ở vùng Đồng bằng sông Hồng.",
+              "Hạn chế đầu tư cơ sở hạ tầng giao thông ở khu vực miền núi."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Phân bố lại dân cư hợp lí giữa các vùng vừa giảm tải cho đồng bằng vừa khai thác thế mạnh tài nguyên và giữ vững quốc phòng – an ninh."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu sau đây và chọn Đúng hoặc Sai cho mỗi nhận định:",
+            quote: "“Quy mô dân số đông (101,3 triệu người) cùng cơ cấu dân số vàng (nhóm 15 – 64 tuổi chiếm 67,7%) tạo cho Việt Nam thị trường tiêu thụ rộng lớn và nguồn lao động dồi dào, năng động. Tuy nhiên, dân số đông cũng gây sức ép lớn về việc làm, giáo dục, y tế, nhà ở, an ninh lương thực – năng lượng và môi trường.”",
+            items: [
+              { text: "Dân số đông tạo cho nước ta một thị trường tiêu thụ nội địa rộng lớn.", ans: true, exp: "[Nhận biết] Đúng. Hơn 101 triệu người là thị trường tiêu thụ rất lớn." },
+              { text: "Cơ cấu dân số vàng chỉ mang lại khó khăn mà không đem lại lợi thế nào cho phát triển kinh tế.", ans: false, exp: "[Nhận biết] Sai. Cơ cấu dân số vàng cung cấp nguồn lao động dồi dào, năng động, thu hút đầu tư." },
+              { text: "Quy mô dân số lớn là một trong những nguyên nhân gây sức ép lên hệ thống y tế, giáo dục và môi trường.", ans: true, exp: "[Thông hiểu] Đúng. Nhu cầu khám chữa bệnh, học tập, nhà ở và chất thải tăng theo quy mô dân số." },
+              { text: "Phát triển kinh tế xanh gắn với nâng cao chất lượng nguồn nhân lực là cách hiệu quả để phát huy thế mạnh và giảm sức ép dân số.", ans: true, exp: "[Vận dụng] Đúng. Giúp tăng năng suất, bảo vệ môi trường và tận dụng tốt dân số vàng." }
+            ]
+          },
+          {
+            stem: "Đọc thông tin về thách thức già hoá dân số và mất cân bằng giới tính sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Năm 2024, nhóm dân số từ 65 tuổi trở lên ở nước ta đã đạt 9,0% (tăng từ 5,8% năm 1999) và tỉ số giới tính khi sinh ở mức 111,4 bé trai / 100 bé gái. Cả hai xu hướng này đều đặt ra nhiều thách thức lâu dài cho sự phát triển bền vững của đất nước.”",
+            items: [
+              { text: "Nước ta đã bước vào thời kì già hoá dân số với tỉ trọng người từ 65 tuổi trở lên đạt 9,0% năm 2024.", ans: true, exp: "[Nhận biết] Đúng. Tỉ trọng người từ 65 tuổi trở lên tăng từ 5,8% lên 9,0%." },
+              { text: "Tỉ số giới tính khi sinh năm 2024 của nước ta đã hoàn toàn đạt mức cân bằng tự nhiên.", ans: false, exp: "[Nhận biết] Sai. Mức 111,4 bé trai/100 bé gái cao hơn mức cân bằng tự nhiên (~105 bé trai/100 bé gái)." },
+              { text: "Già hoá dân số làm gia tăng chi phí an sinh xã hội và tiềm ẩn nguy cơ thiếu hụt lao động trong tương lai.", ans: true, exp: "[Thông hiểu] Đúng. Số người cao tuổi tăng đòi hỏi mở rộng dịch vụ y tế, lương hưu và an sinh." },
+              { text: "Kiểm soát hiệu quả mất cân bằng giới tính khi sinh và chuẩn bị hệ thống an sinh cho người cao tuổi là nhiệm vụ cấp bách hiện nay.", ans: true, exp: "[Vận dụng] Đúng. Cần hành động sớm để hạn chế hệ luỵ xã hội về lâu dài." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Năm 2024, mật độ dân số của Đồng bằng sông Hồng là 1.034 người/km² và của Tây Nguyên là 136 người/km². Cho biết mật độ dân số Đồng bằng sông Hồng gấp bao nhiêu lần Tây Nguyên (làm tròn kết quả đến một chữ số thập phân).",
+            unit: "lần",
+            ans: 7.6,
+            exp: "[Thông hiểu] 1.034 ÷ 136 ≈ 7,6029 → làm tròn 1 chữ số thập phân là 7,6 (lần)."
+          },
+          {
+            q: "Năm 2024, tổng số dân nước ta là 101,3 triệu người và tỉ lệ dân nông thôn chiếm 61,5%. Hãy tính số dân nông thôn của nước ta năm 2024 (đơn vị: triệu người, làm tròn đến một chữ số thập phân).",
+            unit: "triệu người",
+            ans: 62.3,
+            exp: "[Thông hiểu] Số dân nông thôn = (101,3 × 61,5) ÷ 100 = 62,2995 → làm tròn là 62,3 (triệu người)."
+          },
+          {
+            q: "Năm 2024, nhóm dân số từ 15 – 64 tuổi chiếm 67,7% trong tổng số 101,3 triệu dân của nước ta. Tính số dân thuộc nhóm 15 – 64 tuổi năm 2024 (đơn vị: triệu người, làm tròn đến một chữ số thập phân).",
+            unit: "triệu người",
+            ans: 68.6,
+            exp: "[Vận dụng] Số dân nhóm 15 – 64 tuổi = (101,3 × 67,7) ÷ 100 = 68,5801 → làm tròn là 68,6 (triệu người)."
+          }
+        ]
+      },
+      {
+        id: "muc3",
+        num: 3,
+        sheetLabel: "Mục 3 (Chiến lược & Giải pháp)",
+        mcq: [
+          {
+            q: "Một trong những mục tiêu quan trọng hàng đầu của Chiến lược dân số Việt Nam đến năm 2030 là",
+            opts: [
+              "duy trì vững chắc mức sinh thay thế.",
+              "giảm tỉ lệ sinh xuống mức thấp nhất thế giới.",
+              "tăng nhanh tỉ lệ sinh ở mọi vùng miền trên cả nước.",
+              "ngừng hoàn toàn việc di cư giữa các tỉnh, thành phố."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Mục tiêu đầu tiên trong Chiến lược dân số đến 2030 là duy trì vững chắc mức sinh thay thế."
+          },
+          {
+            q: "Chiến lược dân số Việt Nam đến năm 2030 đặc biệt chú trọng bảo vệ và phát triển dân số của nhóm đối tượng nào sau đây?",
+            opts: [
+              "Các dân tộc thiểu số có số dân dưới 10 nghìn người.",
+              "Các thành phố có quy mô trên 10 triệu dân.",
+              "Các vùng đồng bằng có mật độ dân số trên 1.000 người/km².",
+              "Chỉ riêng dân số khu vực nội thành các đô thị lớn."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Chiến lược đặt mục tiêu bảo vệ và phát triển dân số các dân tộc thiểu số có dưới 10 nghìn người."
+          },
+          {
+            q: "Về cơ cấu giới tính và tuổi, Chiến lược dân số Việt Nam đến năm 2030 hướng tới mục tiêu nào?",
+            opts: [
+              "Đưa tỉ số giới tính khi sinh về mức cân bằng tự nhiên và duy trì cơ cấu tuổi hợp lí.",
+              "Duy trì tỉ số giới tính khi sinh ở mức trên 115 bé trai / 100 bé gái.",
+              "Tăng nhanh tỉ trọng người cao tuổi lên trên 40% vào năm 2030.",
+              "Chỉ tập trung tăng số lượng dân số mà không cần quan tâm cơ cấu tuổi."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Đưa tỉ số giới tính khi sinh về mức cân bằng tự nhiên, duy trì cơ cấu tuổi hợp lí và thích ứng với già hoá dân số."
+          },
+          {
+            q: "Mục tiêu phân bố dân số hợp lí trong Chiến lược dân số đến năm 2030 phải gắn liền với yêu cầu nào?",
+            opts: [
+              "Gắn với bảo đảm quốc phòng – an ninh và phát triển kinh tế – xã hội bền vững.",
+              "Tập trung toàn bộ dân cư vào hai thành phố lớn là Hà Nội và TP. Hồ Chí Minh.",
+              "Thu hẹp diện tích đất ở tại các vùng biển đảo và biên giới.",
+              "Tách biệt hoàn toàn khu vực thành thị với khu vực nông thôn."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Thúc đẩy phân bố dân số hợp lí gắn với phát triển kinh tế – xã hội và bảo đảm quốc phòng – an ninh."
+          },
+          {
+            q: "Mục tiêu hiện đại hoá quản lí dân cư trong Chiến lược dân số đến năm 2030 là",
+            opts: [
+              "hoàn thành xây dựng và vận hành cơ sở dữ liệu quốc gia về dân cư.",
+              "quay trở lại quản lí dân cư hoàn toàn bằng sổ giấy thủ công.",
+              "chỉ thống kê dân số 20 năm một lần.",
+              "xoá bỏ hệ thống đăng kí hộ tịch ở cấp địa phương."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Hoàn thành xây dựng, vận hành đồng bộ cơ sở dữ liệu quốc gia về dân cư phục vụ quản lí và hoạch định chính sách."
+          },
+          {
+            q: "Giải pháp nào sau đây thuộc nhóm giải pháp về thể chế nhằm thực hiện Chiến lược dân số?",
+            opts: [
+              "Hoàn thiện chính sách, pháp luật về dân số.",
+              "Tăng cường hợp tác quốc tế về xuất khẩu nông sản.",
+              "Xây dựng thêm các nhà máy nhiệt điện than.",
+              "Mở rộng diện tích trồng cây công nghiệp lâu năm."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Nhóm giải pháp đầu tiên là hoàn thiện chính sách, pháp luật về dân số phù hợp với tình hình mới."
+          },
+          {
+            q: "Để nâng cao nhận thức của người dân về bình đẳng giới, không lựa chọn giới tính thai nhi, giải pháp nào có vai trò trực tiếp nhất?",
+            opts: [
+              "Đẩy mạnh giáo dục, truyền thông về dân số và phát triển.",
+              "Hạn chế phát triển mạng lưới dịch vụ y tế cơ sở.",
+              "Giảm ngân sách đầu tư cho công tác dân số.",
+              "Thu hẹp hợp tác quốc tế trong lĩnh vực dân số."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Giáo dục, truyền thông giúp thay đổi nhận thức, xoá bỏ định kiến trọng nam khinh nữ và nâng cao hiểu biết về dân số."
+          },
+          {
+            q: "Giải pháp “phát triển mạng lưới dịch vụ nâng cao chất lượng dân số” bao gồm hoạt động tiêu biểu nào?",
+            opts: [
+              "Mở rộng tư vấn sức khoẻ tiền hôn nhân, sàng lọc trước sinh – sơ sinh và chăm sóc sức khoẻ người cao tuổi.",
+              "Cắt giảm hệ thống trạm y tế xã, phường ở vùng sâu, vùng xa.",
+              "Chỉ cung cấp dịch vụ y tế chất lượng cao ở khu vực nội đô.",
+              "Ngừng triển khai các chương trình tiêm chủng mở rộng."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Mạng lưới dịch vụ dân số giúp nâng cao thể lực, trí lực ngay từ khi mới sinh và chăm sóc tốt người cao tuổi."
+          },
+          {
+            q: "Vì sao cần thực hiện giải pháp “bảo đảm đủ nguồn lực cho công tác dân số”?",
+            opts: [
+              "Để có đủ kinh phí, cơ sở vật chất và đội ngũ cán bộ triển khai đồng bộ các chương trình dân số trên cả nước.",
+              "Để thay thế hoàn toàn vai trò của pháp luật và chính sách dân số.",
+              "Vì công tác dân số chỉ cần thực hiện trong một năm duy nhất.",
+              "Nhằm giảm bớt sự phối hợp giữa các bộ, ngành và địa phương."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Đủ nguồn lực (tài chính, nhân lực, cơ sở vật chất) là điều kiện đảm bảo các mục tiêu chiến lược đi vào thực tiễn."
+          },
+          {
+            q: "Giải pháp “tăng cường hợp tác khu vực, quốc tế trong lĩnh vực dân số” mang lại lợi ích nào sau đây?",
+            opts: [
+              "Tranh thủ kinh nghiệm, kĩ thuật, nguồn lực quốc tế để giải quyết bài toán già hoá dân số và nâng cao chất lượng dân số.",
+              "Làm mất tính chủ động trong hoạch định chính sách dân số quốc gia.",
+              "Buộc Việt Nam phải áp dụng nguyên mẫu chính sách dân số của nước khác.",
+              "Làm giảm vai trò của cơ sở dữ liệu quốc gia về dân cư."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Hợp tác quốc tế giúp học hỏi kinh nghiệm ứng phó già hoá dân số, tiếp nhận công nghệ y tế và nguồn lực hỗ trợ."
+          },
+          {
+            q: "Nội dung nào sau đây KHÔNG thuộc 5 nhóm giải pháp phát triển dân số ở nước ta?",
+            opts: [
+              "Áp dụng biện pháp hành chính cấm hoàn toàn người dân di chuyển nơi cư trú.",
+              "Hoàn thiện chính sách, pháp luật về dân số.",
+              "Đẩy mạnh giáo dục, truyền thông về dân số và phát triển.",
+              "Phát triển mạng lưới dịch vụ nâng cao chất lượng dân số."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Phân bố dân cư hợp lí được thực hiện bằng quy hoạch, đầu tư phát triển kinh tế vùng chứ không cấm quyền tự do cư trú."
+          },
+          {
+            q: "Việc hoàn thành vận hành cơ sở dữ liệu quốc gia về dân cư có ý nghĩa thực tiễn quan trọng nhất nào đối với quản lí đất nước?",
+            opts: [
+              "Cung cấp thông tin chính xác, kịp thời phục vụ chuyển đổi số, cải cách thủ tục hành chính và hoạch định chính sách phát triển.",
+              "Thay thế hoàn toàn nhu cầu xây dựng trường học và bệnh viện.",
+              "Tự động làm tăng tỉ lệ sinh ở các đô thị lớn.",
+              "Xóa bỏ ngay lập tức tình trạng chênh lệch mật độ dân số giữa các vùng."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Cơ sở dữ liệu quốc gia về dân cư là nền tảng của Chính phủ số, giúp quản lí chính xác, tinh gọn thủ tục và hoạch định chính sách sát thực tế."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu về Chiến lược dân số Việt Nam đến năm 2030 sau đây và chọn Đúng hoặc Sai:",
+            quote: "“Chiến lược dân số Việt Nam đến năm 2030 đề ra 6 mục tiêu trọng tâm: duy trì vững chắc mức sinh thay thế; bảo vệ và phát triển dân số các dân tộc thiểu số dưới 10 nghìn người; đưa tỉ số giới tính khi sinh về mức cân bằng tự nhiên, duy trì cơ cấu tuổi hợp lí; nâng cao chất lượng dân số; thúc đẩy phân bố dân số hợp lí gắn với quốc phòng – an ninh; hoàn thành vận hành cơ sở dữ liệu quốc gia về dân cư.”",
+            items: [
+              { text: "Duy trì vững chắc mức sinh thay thế là một mục tiêu của Chiến lược dân số đến năm 2030.", ans: true, exp: "[Nhận biết] Đúng. Đây là mục tiêu hàng đầu nhằm giữ quy mô dân số ổn định." },
+              { text: "Chiến lược dân số đến năm 2030 chỉ quan tâm đến dân tộc Kinh, không đề cập đến các dân tộc thiểu số rất ít người.", ans: false, exp: "[Nhận biết] Sai. Chiến lược nêu rõ mục tiêu bảo vệ và phát triển dân số các dân tộc thiểu số dưới 10 nghìn người." },
+              { text: "Thúc đẩy phân bố dân số hợp lí cần gắn liền với yêu cầu bảo đảm quốc phòng – an ninh.", ans: true, exp: "[Thông hiểu] Đúng. Đặc biệt quan trọng ở các vùng biên giới, hải đảo và Tây Nguyên." },
+              { text: "Các mục tiêu trên thể hiện sự chuyển trọng tâm từ kế hoạch hoá gia đình sang dân số và phát triển toàn diện.", ans: true, exp: "[Vận dụng] Đúng. Không chỉ kiểm soát quy mô mà chú trọng đồng bộ cơ cấu, chất lượng, phân bố và dữ liệu dân cư." }
+            ]
+          },
+          {
+            stem: "Đọc thông tin về 5 nhóm giải pháp phát triển dân số sau đây và chọn Đúng hoặc Sai:",
+            quote: "“Để thực hiện thắng lợi các mục tiêu dân số, nước ta triển khai đồng bộ 5 nhóm giải pháp: hoàn thiện chính sách, pháp luật về dân số; đẩy mạnh giáo dục, truyền thông; phát triển mạng lưới dịch vụ nâng cao chất lượng dân số; bảo đảm đủ nguồn lực; tăng cường hợp tác khu vực và quốc tế.”",
+            items: [
+              { text: "Hoàn thiện chính sách, pháp luật và đẩy mạnh giáo dục, truyền thông là hai trong số năm nhóm giải pháp trọng tâm.", ans: true, exp: "[Nhận biết] Đúng. Được nêu trực tiếp trong 5 nhóm giải pháp." },
+              { text: "Công tác dân số là vấn đề nội bộ nên không cần tăng cường hợp tác khu vực và quốc tế.", ans: false, exp: "[Nhận biết] Sai. Hợp tác khu vực, quốc tế là một trong 5 nhóm giải pháp quan trọng để học hỏi kinh nghiệm và huy động nguồn lực." },
+              { text: "Phát triển mạng lưới dịch vụ dân số giúp nâng cao trực tiếp thể lực, trí lực và chăm sóc sức khoẻ người cao tuổi.", ans: true, exp: "[Thông hiểu] Đúng. Mạng lưới dịch vụ chất lượng cao quyết định trực tiếp đến chất lượng dân số." },
+              { text: "Thực hiện đồng bộ cả 5 nhóm giải pháp sẽ giúp nước ta tận dụng tốt cơ cấu dân số vàng và thích ứng hiệu quả với già hoá dân số.", ans: true, exp: "[Vận dụng] Đúng. Các giải pháp bổ trợ lẫn nhau tạo hiệu quả bền vững." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Giai đoạn 1979 – 2024, quy mô dân số nước ta tăng từ 52,7 triệu người lên 101,3 triệu người. Tính số dân nước ta tăng thêm trong giai đoạn này (đơn vị: triệu người, làm tròn đến một chữ số thập phân).",
+            unit: "triệu người",
+            ans: 48.6,
+            exp: "[Thông hiểu] Số dân tăng thêm = 101,3 − 52,7 = 48,6 (triệu người)."
+          },
+          {
+            q: "Năm 2024, tỉ lệ dân số từ 15 tuổi trở lên biết chữ của nước ta đạt 96,6%. Hãy tính tỉ lệ dân số từ 15 tuổi trở lên chưa biết chữ năm 2024 (đơn vị: %, làm tròn đến một chữ số thập phân).",
+            unit: "%",
+            ans: 3.4,
+            exp: "[Thông hiểu] Tỉ lệ chưa biết chữ = 100 − 96,6 = 3,4 (%)."
+          },
+          {
+            q: "Năm 2024, tỉ số giới tính khi sinh của nước ta là 111,4 bé trai/100 bé gái. Cho biết mức này cao hơn mức 105 bé trai/100 bé gái bao nhiêu (đơn vị: bé trai/100 bé gái, làm tròn đến một chữ số thập phân).",
+            unit: "bé trai/100 bé gái",
+            ans: 6.4,
+            exp: "[Thông hiểu] Mức cao hơn = 111,4 − 105 = 6,4 (bé trai/100 bé gái)."
+          }
+        ]
+      }
+    ];
+
+    const sectionState = {};
+    let examState = null;
+    let examTimerInterval = null;
+    let examRemainingSeconds = 50 * 60;
+
+    // ---------- THÔNG BÁO NỔI (TOAST) ----------
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toastBox");
+      el.textContent = msg;
+      el.className = "toast-box show" + (isError ? " error" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.className = "toast-box";
+      }, 3400);
+    }
+
+    // ---------- TIỆN ÍCH CỠ CHỮ ----------
+    let fontScale = 1;
+    try {
+      fontScale = parseFloat(localStorage.getItem("diali12_font_scale") || "1");
+    } catch (e) {}
+
+    function applyFont() {
+      fontScale = Math.min(1.4, Math.max(0.85, Math.round(fontScale * 10) / 10));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+      try {
+        localStorage.setItem("diali12_font_scale", fontScale);
+      } catch (e) {}
+    }
+    function changeFont(delta) {
+      fontScale += delta;
+      applyFont();
+    }
+    function resetFont() {
+      fontScale = 1;
+      applyFont();
+    }
+
+    // ---------- PHÓNG TO SƠ ĐỒ SVG ----------
+    let currentZoom = 1;
+    function openZoom(svgId, title) {
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl) return;
+      document.getElementById("zoomTitle").textContent = title;
+      const container = document.getElementById("zoomContainer");
+      container.innerHTML = "";
+      const clone = svgEl.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.removeAttribute("onclick");
+      clone.style.cursor = "default";
+      container.appendChild(clone);
+      currentZoom = 1;
+      container.style.transform = "scale(1)";
+      document.getElementById("zoomModal").classList.add("open");
+    }
+    function zoomDiagram(delta) {
+      if (delta === 0) currentZoom = 1;
+      else currentZoom = Math.min(2.2, Math.max(0.6, Math.round((currentZoom + delta) * 10) / 10));
+      document.getElementById("zoomContainer").style.transform = `scale(${currentZoom})`;
+    }
+    function closeZoom() {
+      document.getElementById("zoomModal").classList.remove("open");
+    }
+
+    // ---------- LƯU THÔNG TIN HỌC SINH (localStorage) ----------
+    function loadStudentInfo() {
+      let savedName = "";
+      let savedClass = "";
+      try {
+        savedName = localStorage.getItem("diali12_student_name") || localStorage.getItem("studentName") || "";
+        savedClass = localStorage.getItem("diali12_student_class") || localStorage.getItem("studentClass") || "";
+      } catch (e) {}
+      document.getElementById("studentName").value = savedName;
+      document.getElementById("studentClass").value = savedClass;
+      if (savedName && savedClass) {
+        document.getElementById("saveStatus").textContent = `✅ Đã tự động điền thông tin: ${savedName} – Lớp ${savedClass}`;
+      }
+      refreshProgressUI();
+    }
+
+    function saveStudentInfo(showFeedback) {
+      const name = document.getElementById("studentName").value.trim();
+      const cls = document.getElementById("studentClass").value.trim();
+      if (!name || !cls) {
+        if (showFeedback) {
+          document.getElementById("saveStatus").style.color = "#dc2626";
+          document.getElementById("saveStatus").textContent = "⚠️ Vui lòng nhập đầy đủ Họ tên và Lớp!";
+          showToast("Vui lòng nhập đầy đủ Họ tên và Lớp!", true);
+        }
+        return false;
+      }
+      try {
+        localStorage.setItem("diali12_student_name", name);
+        localStorage.setItem("diali12_student_class", cls);
+        localStorage.setItem("studentName", name);
+        localStorage.setItem("studentClass", cls);
+      } catch (e) {}
+      if (showFeedback) {
+        document.getElementById("saveStatus").style.color = "#15803d";
+        document.getElementById("saveStatus").textContent = `✅ Đã lưu: ${name} – Lớp ${cls}`;
+        showToast("Đã lưu thông tin học sinh!");
+      }
+      return true;
+    }
+
+    function refreshProgressUI() {
+      try {
+        QUIZ_DATA.forEach(sec => {
+          const saved = localStorage.getItem(`diali12_bai7_score_${sec.id}`);
+          const progEl = document.getElementById(`prog-${sec.id}`);
+          const scoreEl = document.getElementById(`score-${sec.id}`);
+          if (saved !== null) {
+            progEl.classList.add("done");
+            scoreEl.textContent = `${saved} / 10 đ`;
+          }
+        });
+        const savedExam = localStorage.getItem("diali12_bai7_score_exam");
+        if (savedExam !== null) {
+          document.getElementById("prog-exam").classList.add("done");
+          document.getElementById("score-exam").textContent = `${savedExam} / 10 đ`;
+        }
+      } catch (e) {}
+    }
+
+    // ---------- TIỆN ÍCH XÁO TRỘN & SỐ THẬP PHÂN ----------
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function cloneAndShuffleMcq(item) {
+      const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      return { q: item.q, opts: shuffleArray(indexed), exp: item.exp };
+    }
+
+    function cloneTf(item) {
+      return {
+        stem: item.stem,
+        quote: item.quote,
+        items: item.items.map(it => ({ ...it }))
+      };
+    }
+
+    function parseVNNumber(str) {
+      if (!str) return NaN;
+      const cleaned = str.trim().replace(/\s+/g, "").replace(",", ".");
+      if (!/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+      return parseFloat(cleaned);
+    }
+
+    // ---------- A. LUYỆN TẬP TỪNG MỤC (9 TN = 4,5đ + 2 Đ/S = 4,0đ + 3 TLN = 1,5đ) ----------
+    function prepareSectionState(sec, shuffleQuestions) {
+      let mcqSource = shuffleQuestions ? shuffleArray(sec.mcq) : sec.mcq.slice();
+      let mcqList = mcqSource.slice(0, 9).map(cloneAndShuffleMcq);
+
+      let tfList = sec.tf.map(cloneTf);
+      if (shuffleQuestions) tfList = shuffleArray(tfList);
+
+      let saList = sec.sa.map(item => ({ ...item }));
+      if (shuffleQuestions) saList = shuffleArray(saList);
+
+      sectionState[sec.id] = {
+        meta: sec,
+        mcq: mcqList,
+        tf: tfList,
+        sa: saList,
+        submitted: false
+      };
+    }
+
+    function renderSectionQuiz(secId) {
+      const st = sectionState[secId];
+      const container = document.getElementById(`quiz-${secId}`);
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider">
+          <span>PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (9 câu – 0,5 điểm/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      st.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="${secId}-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="${secId}_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="${secId}-mcq-exp-${idx}">
+              <strong>Giải thích:</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN II. Trắc nghiệm Đúng / Sai (2 câu – 1 ý: 0,2đ; 2 ý: 0,5đ; 3 ý: 1,0đ; 4 ý: 2,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      st.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            ${item.quote ? `<div class="quote-box">${item.quote}</div>` : ""}
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="${secId}-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice">
+                      <input type="radio" name="${secId}_tf_${idx}_${si}" value="true" /> Đúng
+                    </label>
+                    <label class="tf-choice">
+                      <input type="radio" name="${secId}_tf_${idx}_${si}" value="false" /> Sai
+                    </label>
+                  </div>
+                </div>
+                <div class="explain-box" id="${secId}-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN III. Trắc nghiệm trả lời ngắn (3 câu – 0,5 điểm/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập giá trị số (dùng dấu phẩy <strong>,</strong> hoặc dấu chấm <strong>.</strong> đều được chấm đúng), không ghi đơn vị.</div>
+      `;
+
+      st.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="${secId}-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="${secId}-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-primary" id="${secId}-btn-submit" onclick="submitSection('${secId}')">✅ Nộp bài Mục ${st.meta.num}</button>
+          <button type="button" class="btn-secondary" onclick="retrySection('${secId}')">🔄 Làm lại &amp; Trộn đề Mục ${st.meta.num}</button>
+        </div>
+        <div class="result-box" id="${secId}-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitSection(secId) {
+      const st = sectionState[secId];
+      if (!saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi nộp bài nhé!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      const studentName = document.getElementById("studentName").value.trim();
+      const studentClass = document.getElementById("studentClass").value.trim();
+
+      // Phần I: 9 câu * 0.5 = 4.5đ
+      let mcqRight = 0;
+      st.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="${secId}_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`${secId}-mcq-${idx}`);
+        const expEl = document.getElementById(`${secId}-mcq-exp-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+
+        document.querySelectorAll(`input[name="${secId}_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`${secId}-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) {
+            document.getElementById(`${secId}-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+          }
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.5 * 100) / 100;
+
+      // Phần II: 2 câu * max 2.0đ = 4.0đ (0, 0.2, 0.5, 1.0, 2.0)
+      const tfScaleSection = [0, 0.2, 0.5, 1.0, 2.0];
+      let scoreP2 = 0;
+      let tfSubRightTotal = 0;
+      st.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="${secId}_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`${secId}-tf-${idx}-sub-${si}`);
+          const expEl = document.getElementById(`${secId}-tf-exp-${idx}-${si}`);
+
+          document.querySelectorAll(`input[name="${secId}_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRightTotal++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          expEl.classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleSection[subRight]) * 100) / 100;
+
+        const card = document.getElementById(`${secId}-tf-${idx}`);
+        if (subRight === 4) card.classList.add("correct");
+        else if (subRight === 0) card.classList.add("wrong");
+        else card.classList.add("partial");
+      });
+
+      // Phần III: 3 câu * 0.5 = 1.5đ
+      let saRight = 0;
+      st.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`${secId}-sa-inp-${idx}`);
+        const card = document.getElementById(`${secId}-sa-${idx}`);
+        const expEl = document.getElementById(`${secId}-sa-exp-${idx}`);
+        inp.disabled = true;
+
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.011) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.5 * 100) / 100;
+
+      const totalScore = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+      st.submitted = true;
+      document.getElementById(`${secId}-btn-submit`).disabled = true;
+
+      try {
+        localStorage.setItem(`diali12_bai7_score_${secId}`, totalScore.toFixed(2).replace(/\.00$/, ""));
+      } catch (e) {}
+      refreshProgressUI();
+
+      let feedback = "Em hãy đọc lại phần tóm tắt lý thuyết và bấm 'Làm lại & Trộn đề' để củng cố kiến thức nhé!";
+      if (totalScore >= 8.5) feedback = "Xuất sắc! Em đã nắm rất vững kiến thức mục này theo chuẩn đề thi tốt nghiệp!";
+      else if (totalScore >= 6.5) feedback = "Khá tốt! Em xem kĩ phần giải thích các câu sai để đạt điểm tuyệt đối nhé.";
+      else if (totalScore >= 5) feedback = "Đạt yêu cầu! Em ôn lại các từ khóa, công thức và thử làm lại lần nữa nhé.";
+
+      const resBox = document.getElementById(`${secId}-result`);
+      resBox.innerHTML = `
+        <div class="result-score-big">🎯 Điểm Mục ${st.meta.num}: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div>${feedback}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/9 câu (${scoreP1.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRightTotal}/8 ý (${scoreP2.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/3 câu (${scoreP3.toFixed(2)} đ)</span>
+        </div>
+        <div class="sync-msg" id="${secId}-sync">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      sendScoreToSheet({
+        sheetName: SHEET_NAME,
+        hoTen: studentName,
+        name: studentName,
+        lop: studentClass,
+        className: studentClass,
+        baiHoc: LESSON_NAME,
+        lesson: SHEET_NAME,
+        muc: st.meta.sheetLabel,
+        section: st.meta.sheetLabel,
+        diemP1: scoreP1.toFixed(2),
+        diemP2: scoreP2.toFixed(2),
+        diemP3: scoreP3.toFixed(2),
+        diem: totalScore.toFixed(2),
+        score: totalScore.toFixed(2),
+        tongDiem: totalScore.toFixed(2),
+        chiTiet: `PI: ${mcqRight}/9 (${scoreP1.toFixed(2)}đ) | PII: ${tfSubRightTotal}/8 ý (${scoreP2.toFixed(2)}đ) | PIII: ${saRight}/3 (${scoreP3.toFixed(2)}đ)`,
+        thoiGian: new Date().toLocaleString("vi-VN")
+      }, `${secId}-sync`);
+    }
+
+    function retrySection(secId) {
+      const sec = QUIZ_DATA.find(s => s.id === secId);
+      if (!sec) return;
+      prepareSectionState(sec, true);
+      renderSectionQuiz(secId);
+      document.getElementById(`quiz-${secId}`).scrollIntoView({ behavior: "smooth" });
+      showToast(`Đã trộn lại đề Mục ${sec.num}!`);
+    }
+
+    // ---------- B. BÀI KIỂM TRA CHUNG CUỐI BÀI (50 PHÚT • 18 TN + 4 Đ/S + 6 TLN) ----------
+    function updateExamTimerUI() {
+      const mins = String(Math.floor(examRemainingSeconds / 60)).padStart(2, "0");
+      const secs = String(examRemainingSeconds % 60).padStart(2, "0");
+      const text = `⏱️ ${mins}:${secs}`;
+      const badge = document.getElementById("examTimerBadge");
+      const floatEl = document.getElementById("floatingTimer");
+      if (badge) {
+        badge.textContent = text;
+        badge.classList.toggle("urgent", examRemainingSeconds <= 300);
+      }
+      if (floatEl) {
+        floatEl.textContent = text;
+        floatEl.classList.toggle("urgent", examRemainingSeconds <= 300);
+      }
+    }
+
+    function startCountdown() {
+      clearInterval(examTimerInterval);
+      examRemainingSeconds = 50 * 60;
+      document.getElementById("floatingTimer").classList.add("show");
+      updateExamTimerUI();
+      examTimerInterval = setInterval(() => {
+        examRemainingSeconds--;
+        updateExamTimerUI();
+        if (examRemainingSeconds <= 0) {
+          clearInterval(examTimerInterval);
+          showToast("⏰ Đã hết 50 phút! Hệ thống tự động nộp bài Kiểm tra chung.", true);
+          if (examState && !examState.submitted) {
+            submitExam(true);
+          }
+        }
+      }, 1000);
+    }
+
+    function prepareExamState() {
+      // Phần I: Rút ngẫu nhiên 6 câu TN/mục × 3 mục = 18 câu TN
+      let pickedMcq = [];
+      QUIZ_DATA.forEach(sec => {
+        const shuffled = shuffleArray(sec.mcq);
+        pickedMcq = pickedMcq.concat(shuffled.slice(0, 6).map(cloneAndShuffleMcq));
+      });
+      pickedMcq = shuffleArray(pickedMcq);
+
+      // Phần II: Rút 1 câu Đ/S từ mỗi mục (= 3 câu) + 1 câu ngẫu nhiên từ 3 câu Đ/S còn lại (= 4 câu)
+      let pickedTf = [];
+      let remainingTf = [];
+      QUIZ_DATA.forEach(sec => {
+        const shufTf = shuffleArray(sec.tf);
+        pickedTf.push(cloneTf(shufTf[0]));
+        remainingTf.push(cloneTf(shufTf[1]));
+      });
+      pickedTf.push(shuffleArray(remainingTf)[0]);
+      pickedTf = shuffleArray(pickedTf);
+
+      // Phần III: Rút ngẫu nhiên 2 câu TLN/mục × 3 mục = 6 câu TLN
+      let pickedSa = [];
+      QUIZ_DATA.forEach(sec => {
+        const shufSa = shuffleArray(sec.sa);
+        pickedSa = pickedSa.concat(shufSa.slice(0, 2).map(item => ({ ...item })));
+      });
+      pickedSa = shuffleArray(pickedSa);
+
+      examState = {
+        mcq: pickedMcq,
+        tf: pickedTf,
+        sa: pickedSa,
+        submitted: false
+      };
+    }
+
+    function startExam() {
+      if (!saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi bắt đầu!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+      prepareExamState();
+      document.getElementById("examStartScreen").classList.add("hidden");
+      const container = document.getElementById("quiz-exam");
+      container.classList.remove("hidden");
+      renderExamQuiz();
+      startCountdown();
+      showToast("Đã bắt đầu tính giờ 50 phút cho Bài kiểm tra chung!");
+    }
+
+    function renderExamQuiz() {
+      const container = document.getElementById("quiz-exam");
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider navy">
+          <span>PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (18 câu – 0,25 điểm/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      examState.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="exam-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="exam_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="exam-mcq-exp-${idx}">
+              <strong>Giải thích:</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN II. Trắc nghiệm Đúng / Sai (4 câu – 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      examState.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            ${item.quote ? `<div class="quote-box">${item.quote}</div>` : ""}
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="exam-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice">
+                      <input type="radio" name="exam_tf_${idx}_${si}" value="true" /> Đúng
+                    </label>
+                    <label class="tf-choice">
+                      <input type="radio" name="exam_tf_${idx}_${si}" value="false" /> Sai
+                    </label>
+                  </div>
+                </div>
+                <div class="explain-box" id="exam-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN III. Trắc nghiệm trả lời ngắn (6 câu – 0,25 điểm/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập giá trị số (dùng dấu phẩy <strong>,</strong> hoặc dấu chấm <strong>.</strong> đều được chấm đúng), không ghi đơn vị.</div>
+      `;
+
+      examState.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="exam-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="exam-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-navy" id="exam-btn-submit" onclick="submitExam(false)">✅ Nộp bài Kiểm tra chung</button>
+          <button type="button" class="btn-secondary" onclick="retryExam()">🔄 Làm lại &amp; Tạo đề mới</button>
+        </div>
+        <div class="result-box" id="exam-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitExam(isAuto) {
+      if (!isAuto && !saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi nộp bài nhé!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      clearInterval(examTimerInterval);
+      document.getElementById("floatingTimer").classList.remove("show");
+
+      const studentName = document.getElementById("studentName").value.trim() || "Chưa nhập tên";
+      const studentClass = document.getElementById("studentClass").value.trim() || "Chưa nhập lớp";
+
+      // Phần I: 18 câu * 0.25 = 4.5đ
+      let mcqRight = 0;
+      examState.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="exam_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`exam-mcq-${idx}`);
+        const expEl = document.getElementById(`exam-mcq-exp-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+
+        document.querySelectorAll(`input[name="exam_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`exam-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) {
+            document.getElementById(`exam-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+          }
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.25 * 100) / 100;
+
+      // Phần II: 4 câu * max 1.0đ = 4.0đ (chuẩn Bộ GD&ĐT: 0 - 0.1 - 0.25 - 0.5 - 1.0)
+      const tfScaleExam = [0, 0.1, 0.25, 0.5, 1.0];
+      let scoreP2 = 0;
+      let tfSubRightTotal = 0;
+      examState.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="exam_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`exam-tf-${idx}-sub-${si}`);
+          const expEl = document.getElementById(`exam-tf-exp-${idx}-${si}`);
+
+          document.querySelectorAll(`input[name="exam_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRightTotal++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          expEl.classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleExam[subRight]) * 100) / 100;
+
+        const card = document.getElementById(`exam-tf-${idx}`);
+        if (subRight === 4) card.classList.add("correct");
+        else if (subRight === 0) card.classList.add("wrong");
+        else card.classList.add("partial");
+      });
+
+      // Phần III: 6 câu * 0.25 = 1.5đ
+      let saRight = 0;
+      examState.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`exam-sa-inp-${idx}`);
+        const card = document.getElementById(`exam-sa-${idx}`);
+        const expEl = document.getElementById(`exam-sa-exp-${idx}`);
+        inp.disabled = true;
+
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.011) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.25 * 100) / 100;
+
+      const totalScore = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+      examState.submitted = true;
+      document.getElementById("exam-btn-submit").disabled = true;
+
+      const scoreText = totalScore.toFixed(2).replace(/\.00$/, "");
+      try {
+        localStorage.setItem("diali12_bai7_score_exam", scoreText);
+        // Đồng bộ điểm cao nhất cho trang chủ index.html
+        const prevHome = parseFloat((localStorage.getItem("diali12_score_bai7") || "").replace(",", "."));
+        if (isNaN(prevHome) || totalScore > prevHome) {
+          localStorage.setItem("diali12_score_bai7", scoreText.replace(".", ","));
+        }
+      } catch (e) {}
+      refreshProgressUI();
+
+      const elapsed = 50 * 60 - examRemainingSeconds;
+      const eMin = String(Math.floor(elapsed / 60)).padStart(2, "0");
+      const eSec = String(elapsed % 60).padStart(2, "0");
+
+      let feedback = "Em hãy xem kĩ phần giải thích từng câu và bấm 'Làm lại & Tạo đề mới' để rèn luyện thêm nhé!";
+      if (totalScore >= 8.5) feedback = "Xuất sắc! Em đã hoàn toàn làm chủ kiến thức Bài 7 theo chuẩn đề thi tốt nghiệp THPT!";
+      else if (totalScore >= 6.5) feedback = "Khá tốt! Em xem lại các câu vận dụng, Đúng/Sai và công thức tính để nâng điểm lên mức giỏi nhé.";
+      else if (totalScore >= 5) feedback = "Đạt yêu cầu! Em ôn lại các sơ đồ tư duy và công thức rồi thử làm đề mới nhé.";
+
+      const resBox = document.getElementById("exam-result");
+      resBox.innerHTML = `
+        <div class="result-score-big" style="color: #0f294a;">🏆 Điểm Kiểm tra chung Bài 7: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div>${feedback}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/18 câu (${scoreP1.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRightTotal}/16 ý (${scoreP2.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/6 câu (${scoreP3.toFixed(2)} đ)</span>
+          <span class="result-pill">Thời gian: ${eMin}:${eSec}</span>
+        </div>
+        <div class="sync-msg" id="exam-sync">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      sendScoreToSheet({
+        sheetName: SHEET_NAME,
+        hoTen: studentName,
+        name: studentName,
+        lop: studentClass,
+        className: studentClass,
+        baiHoc: LESSON_NAME,
+        lesson: SHEET_NAME,
+        muc: "Kiểm tra chung (18 TN + 4 Đ/S + 6 TLN)",
+        section: "Kiểm tra chung (18 TN + 4 Đ/S + 6 TLN)",
+        diemP1: scoreP1.toFixed(2),
+        diemP2: scoreP2.toFixed(2),
+        diemP3: scoreP3.toFixed(2),
+        diem: totalScore.toFixed(2),
+        score: totalScore.toFixed(2),
+        tongDiem: totalScore.toFixed(2),
+        chiTiet: `PI: ${mcqRight}/18 (${scoreP1.toFixed(2)}đ) | PII: ${tfSubRightTotal}/16 ý (${scoreP2.toFixed(2)}đ) | PIII: ${saRight}/6 (${scoreP3.toFixed(2)}đ)`,
+        thoiGian: new Date().toLocaleString("vi-VN")
+      }, "exam-sync");
+    }
+
+    function retryExam() {
+      prepareExamState();
+      renderExamQuiz();
+      startCountdown();
+      document.getElementById("kiemtrachung").scrollIntoView({ behavior: "smooth" });
+      showToast("Đã tạo bộ đề Kiểm tra chung mới (50 phút)!");
+    }
+
+    // ---------- GỬI ĐIỂM GOOGLE APPS SCRIPT ----------
+    function sendScoreToSheet(payload, statusElId) {
+      const statusEl = document.getElementById(statusElId);
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        if (statusEl) {
+          statusEl.style.color = "#15803d";
+          statusEl.textContent = "✅ Đã gửi kết quả thành công lên hệ thống theo dõi!";
+        }
+      })
+      .catch(() => {
+        if (statusEl) {
+          statusEl.style.color = "#d97706";
+          statusEl.textContent = "⚠️ Chưa gửi được trực tuyến (kiểm tra mạng), nhưng điểm đã được lưu trên máy của em.";
+        }
+      });
+    }
+
+    // ---------- KHỞI TẠO TRANG ----------
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFont();
+      loadStudentInfo();
+      QUIZ_DATA.forEach(sec => {
+        prepareSectionState(sec, false);
+        renderSectionQuiz(sec.id);
+      });
+    });
+  </script>
+</body>
+</html>
