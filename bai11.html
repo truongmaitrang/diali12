@@ -1,0 +1,2616 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Bài 11: Chuyển dịch cơ cấu kinh tế – Địa lí 12</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #f0fdfa;
+      --accent: #d97706;
+      --accent-dark: #b45309;
+      --accent-soft: #fffbeb;
+      --blue: #0284c7;
+      --blue-dark: #0369a1;
+      --blue-soft: #f0f9ff;
+      --navy: #0f294a;
+      --green: #15803d;
+      --green-dark: #166534;
+      --green-soft: #f0fdf4;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY TOPBAR)
+    ========================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-nav:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-nav.home {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-nav.home:hover {
+      background: var(--primary-dark);
+      color: #fff;
+    }
+
+    .btn-nav.exam-nav {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .btn-nav.exam-nav:hover {
+      background: var(--blue-dark);
+      color: #fff;
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-font {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f3f4f6;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-font:hover {
+      background: #e5e7eb;
+    }
+
+    /* =========================================================
+       THÔNG BÁO NỔI (TOAST) - THAY THẾ ALERT
+    ========================================================== */
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1200;
+      max-width: 92%;
+      width: 400px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      color: #ffffff;
+      background: #15803d;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      display: none;
+    }
+
+    .toast-box.show {
+      display: block;
+    }
+
+    .toast-box.error {
+      background: #b91c1c;
+    }
+
+    /* =========================================================
+       CONTAINER & HERO BANNER
+    ========================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #115e59 0%, #0f766e 55%, #0284c7 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.24);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 1.42rem;
+      line-height: 1.35;
+    }
+
+    /* =========================================================
+       CARD & FORM HỌC SINH
+    ========================================================== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    @media (max-width: 640px) {
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.24rem;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-navy:hover {
+      background: var(--blue-dark);
+    }
+
+    .btn-navy:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-soft);
+    }
+
+    .save-status {
+      font-size: 0.86rem;
+      color: var(--green);
+      margin-top: 8px;
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+
+    /* Lưới tiến độ 3 phần (2 mục + Kiểm tra chung) */
+    .progress-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .progress-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .prog-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f9fafb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .prog-item.exam-prog {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      grid-column: 1 / -1;
+    }
+
+    .prog-item.done {
+      background: var(--green-soft);
+      border-color: #86efac;
+    }
+
+    .prog-score {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.92rem;
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+
+    .prog-item.exam-prog .prog-score {
+      color: var(--blue-dark);
+    }
+
+    .prog-item.done .prog-score {
+      color: var(--green);
+    }
+
+    /* =========================================================
+       CÁC MỤC NỘI DUNG CHÍNH
+    ========================================================== */
+    .section-wrap {
+      scroll-margin-top: 68px;
+      margin-bottom: 28px;
+    }
+
+    .section-banner {
+      background: linear-gradient(90deg, #0f766e, #0d9488);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 14px 14px 0 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-banner.blue {
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+    }
+
+    .section-banner.exam {
+      background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 55%, #0f766e 100%);
+    }
+
+    .section-body {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      padding: 18px 16px;
+    }
+
+    /* Đồng hồ đếm ngược cố định góc phải khi đang thi */
+    .floating-timer {
+      position: fixed;
+      top: 62px;
+      right: 14px;
+      z-index: 150;
+      background: var(--navy);
+      color: #fef08a;
+      border: 2px solid #f59e0b;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.28);
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .floating-timer.show {
+      display: inline-flex;
+    }
+
+    .floating-timer.urgent {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    .timer-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #fef08a;
+      white-space: nowrap;
+    }
+
+    .timer-badge.urgent {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    /* Hộp lý thuyết, tư liệu, từ khóa */
+    .theory-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .theory-box h3 {
+      margin: 0 0 8px;
+      color: var(--primary-dark);
+      font-size: 1.04rem;
+    }
+
+    .theory-list {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+
+    .theory-list li {
+      margin-bottom: 7px;
+    }
+
+    .quote-box {
+      background: var(--blue-soft);
+      border-left: 4px solid var(--blue);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-style: italic;
+      color: #0c4a6e;
+    }
+
+    .keyword-box {
+      background: #fffbeb;
+      border: 1px dashed #f59e0b;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 12px 0 0;
+      font-size: 0.94rem;
+    }
+
+    .keyword-box strong {
+      color: var(--accent-dark);
+    }
+
+    .exam-intro {
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-left: 5px solid var(--navy);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .exam-start-box {
+      text-align: center;
+      padding: 24px 16px;
+      border: 2px dashed #93c5fd;
+      border-radius: 14px;
+      background: #f8fafc;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================
+       SƠ ĐỒ SVG & BẢNG CUỘN NGANG
+    ========================================================== */
+    .diagram-box {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      max-width: 820px;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .btn-zoom {
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-zoom:hover {
+      background: #e0f2fe;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.92rem;
+    }
+
+    th {
+      background: #f0fdfa;
+      color: var(--primary-dark);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid #99f6e4;
+      border-right: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th.num-col, td.num-col {
+      text-align: center;
+    }
+
+    th:last-child, td:last-child {
+      border-right: none;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* =========================================================
+       GIAO DIỆN BÀI TẬP LUYỆN TẬP
+    ========================================================== */
+    .quiz-divider {
+      margin: 22px 0 14px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.95rem;
+    }
+
+    .quiz-divider.navy {
+      border-left-color: var(--navy);
+    }
+
+    .quiz-divider .pts-tag {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .quiz-divider.navy .pts-tag {
+      background: var(--navy);
+    }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .q-card.correct { border-color: #22c55e; background: #f0fdf4; }
+    .q-card.wrong { border-color: #ef4444; background: #fef2f2; }
+    .q-card.partial { border-color: #f59e0b; background: #fffbeb; }
+
+    .q-text {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #111827;
+    }
+
+    .q-num {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .opt-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .opt-label:hover {
+      border-color: #5eead4;
+      background: #f0fdfa;
+    }
+
+    .opt-label input[type="radio"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .opt-label.opt-correct {
+      border-color: #16a34a !important;
+      background: #dcfce7 !important;
+      font-weight: 600;
+    }
+
+    .opt-label.opt-wrong {
+      border-color: #dc2626 !important;
+      background: #fee2e2 !important;
+    }
+
+    /* Đúng / Sai */
+    .tf-item {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tf-text { flex: 1 1 250px; }
+    .tf-btns { display: flex; gap: 8px; flex-shrink: 0; }
+
+    .tf-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: #f9fafb;
+    }
+
+    .tf-choice input {
+      accent-color: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .tf-item.tf-right { border-color: #22c55e; background: #dcfce7; }
+    .tf-item.tf-wrong { border-color: #ef4444; background: #fee2e2; }
+
+    /* Trả lời ngắn (Phần III Địa lí) */
+    .sa-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .sa-input {
+      width: 190px;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .sa-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .sa-input.sa-right { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .sa-input.sa-wrong { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+
+    .sa-unit { font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+
+    .sa-hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .explain-box {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--blue);
+      font-size: 0.9rem;
+      color: #1e293b;
+    }
+
+    .explain-box.show { display: block; }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+      border: 2px solid #93c5fd;
+    }
+
+    .result-box.show { display: block; }
+
+    .result-score-big {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .result-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 8px 0;
+      font-size: 0.92rem;
+    }
+
+    .result-pill {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .sync-msg {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--blue-dark);
+    }
+
+    /* =========================================================
+       MODAL PHÓNG TO SƠ ĐỒ SVG
+    ========================================================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.85);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1000px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-body {
+      overflow: auto;
+      padding: 16px;
+      text-align: center;
+      background: #f8fafc;
+      flex: 1;
+    }
+
+    #zoomContainer {
+      display: inline-block;
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    #zoomContainer svg {
+      width: 820px;
+      max-width: none;
+      height: auto;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- THANH ĐIỀU HƯỚNG CỐ ĐỊNH -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-group">
+        <a href="index.html" class="btn-nav home">← Trang chủ</a>
+        <a href="#muc1" class="btn-nav">Mục 1</a>
+        <a href="#muc2" class="btn-nav">Mục 2</a>
+        <a href="#tongket" class="btn-nav">Bảng tổng kết</a>
+        <a href="#kiemtrachung" class="btn-nav exam-nav">📝 Kiểm tra chung</a>
+      </div>
+      <div class="font-controls" aria-label="Điều chỉnh cỡ chữ">
+        <button type="button" class="btn-font" onclick="changeFont(-0.1)" title="Giảm cỡ chữ">A-</button>
+        <button type="button" class="btn-font" onclick="resetFont()" title="Cỡ chữ mặc định">A</button>
+        <button type="button" class="btn-font" onclick="changeFont(0.1)" title="Tăng cỡ chữ">A+</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ĐỒNG HỒ ĐẾM NGƯỢC CỐ ĐỊNH KHI LÀM BÀI KIỂM TRA CHUNG -->
+  <div id="floatingTimer" class="floating-timer" aria-live="off">⏱️ 50:00</div>
+
+  <!-- THÔNG BÁO NỔI (THAY THẾ ALERT) -->
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <main class="container">
+    <!-- BANNER TIÊU ĐỀ (KHÔNG CÓ DÒNG <p> MÔ TẢ) -->
+    <header class="hero">
+      <div class="hero-badge">ĐỊA LÍ 12 • KẾT NỐI TRI THỨC • PHẦN 3: ĐỊA LÍ CÁC NGÀNH KINH TẾ</div>
+      <h1 style="margin: 0;">BÀI 11: CHUYỂN DỊCH CƠ CẤU KINH TẾ</h1>
+    </header>
+
+    <!-- THÔNG TIN HỌC SINH & TIẾN ĐỘ 3 PHẦN -->
+    <section class="card" id="studentCard" style="scroll-margin-top: 72px;">
+      <h2 class="card-title">👤 Thông tin học sinh &amp; Tiến độ làm bài</h2>
+      <div class="student-grid">
+        <div class="field">
+          <label for="studentName">Họ và tên học sinh (*)</label>
+          <input type="text" id="studentName" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="studentClass">Lớp (*)</label>
+          <input type="text" id="studentClass" placeholder="Ví dụ: 12A1" />
+        </div>
+        <button type="button" class="btn-primary" onclick="saveStudentInfo(true)">Lưu thông tin</button>
+      </div>
+      <div id="saveStatus" class="save-status"></div>
+
+      <div class="progress-grid">
+        <a href="#muc1" class="prog-item" id="prog-muc1">
+          <span><strong>Mục 1:</strong> Ý nghĩa chuyển dịch</span>
+          <span class="prog-score" id="score-muc1">Chưa làm</span>
+        </a>
+        <a href="#muc2" class="prog-item" id="prog-muc2">
+          <span><strong>Mục 2:</strong> Chuyển dịch theo hướng CNH–HĐH</span>
+          <span class="prog-score" id="score-muc2">Chưa làm</span>
+        </a>
+        <a href="#kiemtrachung" class="prog-item exam-prog" id="prog-exam">
+          <span><strong>📝 Kiểm tra chung cuối bài (18 TN + 4 Đ/S + 6 TLN • 50 phút)</strong></span>
+          <span class="prog-score" id="score-exam">Chưa làm</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SƠ ĐỒ TỔNG QUAN TOÀN BÀI (SVG #1) -->
+    <section class="card">
+      <h2 class="card-title">🗺️ Nhìn nhanh toàn bài: Kiến thức trọng tâm Bài 11 – Chuyển dịch cơ cấu kinh tế</h2>
+      <div class="diagram-box">
+        <svg id="svg-overview" viewBox="0 0 820 270" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan Bài 11: Chuyển dịch cơ cấu kinh tế')">
+          <rect x="0" y="0" width="820" height="270" rx="12" fill="#f0fdfa"/>
+          <rect x="135" y="14" width="550" height="44" rx="10" fill="#0f766e"/>
+          <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">BÀI 11: CHUYỂN DỊCH CƠ CẤU KINH TẾ Ở VIỆT NAM</text>
+
+          <line x1="295" y1="58" x2="210" y2="90" stroke="#0f766e" stroke-width="2.5"/>
+          <line x1="525" y1="58" x2="610" y2="90" stroke="#0284c7" stroke-width="2.5"/>
+
+          <!-- Khối trái: 3 Ý nghĩa cốt lõi -->
+          <rect x="18" y="90" width="384" height="164" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+          <text x="210" y="114" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#115e59">1. 3 Ý NGHĨA CỐT LÕI</text>
+          <text x="30" y="138" font-size="11.4" fill="#1f2937">• <tspan font-weight="bold" fill="#0f766e">Nguồn lực:</tspan> Phát huy lợi thế so sánh, sử dụng hợp lí</text>
+          <text x="38" y="155" font-size="11.2" fill="#1f2937">nguồn lực, tái cơ cấu nền kinh tế hiệu quả hơn.</text>
+          <text x="30" y="179" font-size="11.4" fill="#1f2937">• <tspan font-weight="bold" fill="#0369a1">KH – CN:</tspan> Áp dụng khoa học – công nghệ, tạo phương</text>
+          <text x="38" y="196" font-size="11.2" fill="#1f2937">thức quản lí mới, hiện đại.</text>
+          <text x="30" y="220" font-size="11.4" fill="#1f2937">• <tspan font-weight="bold" fill="#15803d">Tăng trưởng &amp; Hội nhập:</tspan> Bền vững, hàng hoá chất</text>
+          <text x="38" y="237" font-size="11.2" fill="#1f2937">lượng cao, tham gia chuỗi giá trị toàn cầu.</text>
+
+          <!-- Khối phải: 3 Phương diện chuyển dịch -->
+          <rect x="418" y="90" width="384" height="164" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+          <text x="610" y="114" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0369a1">2. 3 PHƯƠNG DIỆN CHUYỂN DỊCH (CNH – HĐH)</text>
+          <text x="430" y="138" font-size="11.4" fill="#1f2937">• <tspan font-weight="bold" fill="#0f766e">Theo ngành:</tspan> Giảm NLTS (12,6%); tăng CN–XD</text>
+          <text x="438" y="155" font-size="11.2" fill="#1f2937">(37,5%) và Dịch vụ (41,2% năm 2021; 42,4% năm 2024).</text>
+          <text x="430" y="179" font-size="11.4" fill="#1f2937">• <tspan font-weight="bold" fill="#b45309">Theo thành phần KT:</tspan> Giảm Nhà nước (chủ đạo),</text>
+          <text x="438" y="196" font-size="11.2" fill="#1f2937">tăng Ngoài Nhà nước (50,1%, lớn nhất) &amp; FDI (20,0%).</text>
+          <text x="430" y="220" font-size="11.4" fill="#1f2937">• <tspan font-weight="bold" fill="#15803d">Theo lãnh thổ:</tspan> 6 vùng KT–XH, KKT ven biển, cửa</text>
+          <text x="438" y="237" font-size="11.2" fill="#1f2937">khẩu, hành lang KT, vùng chuyên canh, KCN, KCNC.</text>
+        </svg>
+        <div class="diagram-caption">
+          <span>💡 <strong>Mẹo nhớ nhanh:</strong> <strong>3 ý nghĩa</strong> (Lợi thế – KH–CN – Hội nhập) + <strong>3 phương diện</strong> (Ngành – Thành phần – Lãnh thổ).</span>
+          <button type="button" class="btn-zoom" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan Bài 11: Chuyển dịch cơ cấu kinh tế')">🔍 Phóng to sơ đồ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 1: Ý NGHĨA CỦA SỰ CHUYỂN DỊCH CƠ CẤU KINH TẾ
+    ========================================================== -->
+    <section class="section-wrap" id="muc1">
+      <div class="section-banner">
+        <span>1. Ý nghĩa của sự chuyển dịch cơ cấu kinh tế</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (3 ý nghĩa cốt lõi — SGK Địa lí 12)</h3>
+          <ul class="theory-list">
+            <li><strong>1. Phát huy lợi thế &amp; nguồn lực:</strong> Phát huy các <strong>lợi thế so sánh</strong>, khai thác và sử dụng hợp lí các nguồn lực của đất nước, góp phần <strong>tái cơ cấu nền kinh tế</strong> theo hướng hiệu quả hơn.</li>
+            <li><strong>2. Đổi mới khoa học – công nghệ &amp; quản lí:</strong> Tăng cường cập nhật, áp dụng <strong>khoa học – công nghệ</strong> vào sản xuất, tạo nên các <strong>phương thức quản lí mới, hiện đại</strong>.</li>
+            <li><strong>3. Tăng trưởng bền vững &amp; hội nhập toàn cầu:</strong> Thúc đẩy <strong>tăng trưởng kinh tế, bảo vệ môi trường và phát triển bền vững</strong>; tạo năng lực sản xuất hàng hoá khối lượng lớn, chất lượng cao, tham gia <strong>chuỗi giá trị toàn cầu</strong>, nâng cao năng lực cạnh tranh, đẩy nhanh quá trình hội nhập khu vực và thế giới.</li>
+          </ul>
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 1:</strong> Lợi thế so sánh • Tái cơ cấu hiệu quả • Khoa học – công nghệ &amp; quản lí hiện đại • Tăng trưởng bền vững • Chuỗi giá trị toàn cầu • Năng lực cạnh tranh &amp; hội nhập.
+          </div>
+        </div>
+
+        <!-- Bảng 11.1 SGK -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bảng 11.1 – Cơ cấu GDP phân theo ngành kinh tế của nước ta (%)</th>
+                <th class="num-col">Năm 2010</th>
+                <th class="num-col">Năm 2021</th>
+                <th class="num-col">Thay đổi (2010 – 2021)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Nông nghiệp, lâm nghiệp và thuỷ sản</strong></td>
+                <td class="num-col">15,4</td>
+                <td class="num-col"><strong>12,6</strong></td>
+                <td class="num-col" style="color:#dc2626; font-weight:700;">−2,8%</td>
+              </tr>
+              <tr>
+                <td><strong>Công nghiệp và xây dựng</strong></td>
+                <td class="num-col">33,0</td>
+                <td class="num-col"><strong>37,5</strong></td>
+                <td class="num-col" style="color:#15803d; font-weight:700;">+4,5%</td>
+              </tr>
+              <tr>
+                <td><strong>Dịch vụ</strong></td>
+                <td class="num-col">40,6</td>
+                <td class="num-col"><strong>41,2</strong></td>
+                <td class="num-col" style="color:#0284c7; font-weight:700;">+0,6%</td>
+              </tr>
+              <tr>
+                <td><strong>Thuế sản phẩm trừ trợ cấp sản phẩm</strong></td>
+                <td class="num-col">11,0</td>
+                <td class="num-col"><strong>8,7</strong></td>
+                <td class="num-col" style="color:#64748b; font-weight:700;">−2,3%</td>
+              </tr>
+              <tr style="background:#f8fafc;">
+                <td><strong>Tổng số</strong></td>
+                <td class="num-col"><strong>100,0</strong></td>
+                <td class="num-col"><strong>100,0</strong></td>
+                <td class="num-col">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Sơ đồ SVG #2 (Mục 1: 3 ý nghĩa & động lực tăng trưởng) -->
+        <div class="diagram-box">
+          <svg id="svg-muc1" viewBox="0 0 820 250" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: 3 ý nghĩa của sự chuyển dịch cơ cấu kinh tế')">
+            <rect x="0" y="0" width="820" height="250" rx="12" fill="#ffffff"/>
+            <rect x="165" y="14" width="490" height="42" rx="10" fill="#0f766e"/>
+            <text x="410" y="40" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">1. Ý NGHĨA CỦA SỰ CHUYỂN DỊCH CƠ CẤU KINH TẾ</text>
+
+            <line x1="270" y1="56" x2="142" y2="88" stroke="#0f766e" stroke-width="2.5"/>
+            <line x1="410" y1="56" x2="410" y2="88" stroke="#0284c7" stroke-width="2.5"/>
+            <line x1="550" y1="56" x2="678" y2="88" stroke="#15803d" stroke-width="2.5"/>
+
+            <!-- Khung 1 -->
+            <rect x="14" y="88" width="256" height="148" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+            <text x="142" y="112" text-anchor="middle" font-size="13" font-weight="bold" fill="#115e59">PHÁT HUY NGUỒN LỰC</text>
+            <text x="26" y="138" font-size="11.5" fill="#1f2937">• Phát huy các <tspan font-weight="bold">lợi thế so sánh</tspan>.</text>
+            <text x="26" y="162" font-size="11.5" fill="#1f2937">• Khai thác và sử dụng hợp lí</text>
+            <text x="34" y="180" font-size="11.5" fill="#1f2937">các nguồn lực đất nước.</text>
+            <text x="26" y="206" font-size="11.5" font-weight="bold" fill="#0f766e">→ Tái cơ cấu hiệu quả hơn</text>
+
+            <!-- Khung 2 -->
+            <rect x="282" y="88" width="256" height="148" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+            <text x="410" y="112" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">ĐỔI MỚI KH – CN &amp; QUẢN LÍ</text>
+            <text x="294" y="138" font-size="11.5" fill="#1f2937">• Tăng cường cập nhật, áp dụng</text>
+            <text x="302" y="156" font-size="11.5" font-weight="bold" fill="#0369a1">khoa học – công nghệ</text>
+            <text x="294" y="180" font-size="11.5" fill="#1f2937">• Hình thành các <tspan font-weight="bold">phương thức</tspan></text>
+            <text x="302" y="198" font-size="11.5" font-weight="bold" fill="#1f2937">quản lí mới, hiện đại</text>
+            <text x="294" y="220" font-size="11.3" font-weight="bold" fill="#0284c7">→ Nâng cao năng suất lao động</text>
+
+            <!-- Khung 3 -->
+            <rect x="550" y="88" width="256" height="148" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+            <text x="678" y="112" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d">BỀN VỮNG &amp; HỘI NHẬP</text>
+            <text x="562" y="138" font-size="11.5" fill="#1f2937">• Tăng trưởng KT gắn với</text>
+            <text x="570" y="156" font-size="11.5" font-weight="bold" fill="#15803d">bảo vệ môi trường, bền vững.</text>
+            <text x="562" y="180" font-size="11.5" fill="#1f2937">• Hàng hoá lớn, chất lượng cao,</text>
+            <text x="570" y="198" font-size="11.5" fill="#1f2937">tham gia <tspan font-weight="bold">chuỗi giá trị toàn cầu</tspan>.</text>
+            <text x="562" y="220" font-size="11.3" font-weight="bold" fill="#166534">→ Tăng cạnh tranh &amp; hội nhập</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ 3 ý nghĩa của sự chuyển dịch cơ cấu kinh tế (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: 3 ý nghĩa của sự chuyển dịch cơ cấu kinh tế')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc1"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 2: CHUYỂN DỊCH CƠ CẤU KINH TẾ THEO HƯỚNG CNH – HĐH
+    ========================================================== -->
+    <section class="section-wrap" id="muc2">
+      <div class="section-banner blue">
+        <span>2. Chuyển dịch cơ cấu kinh tế theo hướng công nghiệp hoá, hiện đại hoá</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (Theo ngành • Theo thành phần kinh tế • Theo lãnh thổ)</h3>
+          <ul class="theory-list">
+            <li><strong>a) Chuyển dịch cơ cấu kinh tế theo ngành:</strong>
+              <br/>• <em>Giữa các nhóm ngành:</em> Giảm tỉ trọng <strong>Nông nghiệp, lâm nghiệp và thuỷ sản</strong> (15,4% → 12,6%); tăng tỉ trọng <strong>Công nghiệp và xây dựng</strong> (33,0% → 37,5%) và <strong>Dịch vụ</strong> (40,6% → 41,2%). Công nghiệp là <strong>động lực chính</strong> trong tăng trưởng; dịch vụ chiếm <strong>tỉ trọng lớn nhất</strong> trong GDP (đạt <strong>42,4%</strong> năm 2024).
+              <br/>• <em>Trong nội bộ từng nhóm ngành:</em> Tăng ngành hiệu quả cao, hàm lượng KH–CN cao; giảm ngành hiệu quả thấp, thâm dụng tài nguyên/lao động. Cụ thể: <strong>NN–LN–TS</strong> tăng tỉ trọng thuỷ sản, giảm tỉ trọng nông nghiệp, liên kết chuỗi giá trị sản xuất – chế biến – tiêu thụ; <strong>Công nghiệp</strong> giảm khai khoáng, tăng chế biến – chế tạo, chú trọng công nghệ cao, công nghiệp xanh, công nghiệp hỗ trợ; <strong>Dịch vụ</strong> đa dạng hoá, chuyển đổi số (thương mại điện tử, tài chính – ngân hàng, logistics, du lịch...).
+              <br/>• <em>Nguyên nhân:</em> Công cuộc Đổi mới, CNH – HĐH, khoa học – công nghệ và hội nhập quốc tế.
+            </li>
+            <li><strong>b) Chuyển dịch cơ cấu kinh tế theo thành phần kinh tế:</strong>
+              <br/>• <strong>Kinh tế Nhà nước</strong> (29,3% năm 2010 → 21,2% năm 2021): Giảm tỉ trọng nhưng <strong>giữ vai trò chủ đạo</strong>, ổn định kinh tế vĩ mô, nắm giữ ngành then chốt, bảo đảm cân đối lớn và quốc phòng – an ninh (<em>lưu ý: vai trò chủ đạo không đồng nghĩa tỉ trọng GDP lớn nhất</em>).
+              <br/>• <strong>Kinh tế ngoài Nhà nước</strong> (43,0% → 50,1%): Tăng tỉ trọng, <strong>đóng góp tỉ trọng GDP lớn nhất</strong>, phát huy nguồn lực trong nhân dân, tạo động lực phát triển địa phương và cả nước.
+              <br/>• <strong>Khu vực có vốn đầu tư nước ngoài – FDI</strong> (15,2% → 20,0%): Tăng tỉ trọng, thu hút vốn, công nghệ, phương thức quản lí hiện đại, thúc đẩy tham gia chuỗi giá trị toàn cầu và hội nhập.
+              <br/>• <em>Thuế sản phẩm trừ trợ cấp sản phẩm:</em> 12,5% (2010) → 8,7% (2021).
+              <br/>• <em>Nguyên nhân:</em> Đường lối phát triển nền kinh tế nhiều thành phần, cơ chế thị trường định hướng XHCN, mở cửa hội nhập.
+            </li>
+            <li><strong>c) Chuyển dịch cơ cấu kinh tế theo lãnh thổ:</strong>
+              <br/>• Phát triển <strong>6 vùng kinh tế – xã hội</strong>; hình thành <strong>khu kinh tế ven biển, khu kinh tế cửa khẩu, hành lang kinh tế</strong>.
+              <br/>• Theo từng ngành: <strong>Nông nghiệp</strong> (vùng chuyên canh, khu nông nghiệp công nghệ cao, trang trại); <strong>Công nghiệp</strong> (khu công nghiệp, khu chế xuất, khu công nghệ cao, trung tâm công nghiệp); <strong>Dịch vụ</strong> (đa dạng, hiện đại về GTVT, thương mại, du lịch).
+              <br/>• <em>Mục tiêu:</em> Khai thác tốt hơn lợi thế lãnh thổ, huy động nguồn lực, nâng cao hiệu quả KT–XH và bảo vệ môi trường.
+            </li>
+          </ul>
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 2:</strong> Ngành (<strong>CN là động lực chính • Dịch vụ lớn nhất 42,4% năm 2024 • Tăng thuỷ sản, chế biến – chế tạo, chuyển đổi số</strong>) • Thành phần (<strong>Nhà nước chủ đạo • Ngoài Nhà nước lớn nhất 50,1% • FDI tăng lên 20,0%</strong>) • Lãnh thổ (<strong>6 vùng KT–XH, KKT ven biển/cửa khẩu, vùng chuyên canh, KCN, KCNC</strong>).
+          </div>
+        </div>
+
+        <!-- Bảng 11.2 SGK -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bảng 11.2 – Cơ cấu GDP phân theo thành phần kinh tế của nước ta (%)</th>
+                <th class="num-col">Năm 2010</th>
+                <th class="num-col">Năm 2021</th>
+                <th class="num-col">Thay đổi (2010 – 2021)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Kinh tế Nhà nước</strong></td>
+                <td class="num-col">29,3</td>
+                <td class="num-col"><strong>21,2</strong></td>
+                <td class="num-col" style="color:#dc2626; font-weight:700;">−8,1%</td>
+              </tr>
+              <tr>
+                <td><strong>Kinh tế ngoài Nhà nước</strong></td>
+                <td class="num-col">43,0</td>
+                <td class="num-col"><strong>50,1</strong></td>
+                <td class="num-col" style="color:#15803d; font-weight:700;">+7,1%</td>
+              </tr>
+              <tr>
+                <td><strong>Khu vực có vốn đầu tư nước ngoài (FDI)</strong></td>
+                <td class="num-col">15,2</td>
+                <td class="num-col"><strong>20,0</strong></td>
+                <td class="num-col" style="color:#0284c7; font-weight:700;">+4,8%</td>
+              </tr>
+              <tr>
+                <td><strong>Thuế sản phẩm trừ trợ cấp sản phẩm</strong></td>
+                <td class="num-col">12,5</td>
+                <td class="num-col"><strong>8,7</strong></td>
+                <td class="num-col" style="color:#64748b; font-weight:700;">−3,8%</td>
+              </tr>
+              <tr style="background:#f8fafc;">
+                <td><strong>Tổng số</strong></td>
+                <td class="num-col"><strong>100,0</strong></td>
+                <td class="num-col"><strong>100,0</strong></td>
+                <td class="num-col">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Biểu đồ SVG #3 (Cơ cấu GDP theo thành phần kinh tế 2010 vs 2021) -->
+        <div class="diagram-box">
+          <svg id="svg-chart-tp" viewBox="0 0 820 290" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-chart-tp', 'Biểu đồ cơ cấu GDP theo thành phần kinh tế năm 2010 và năm 2021 (%)')">
+            <rect x="0" y="0" width="820" height="290" rx="12" fill="#ffffff"/>
+            <text x="410" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#115e59">CƠ CẤU GDP PHÂN THEO THÀNH PHẦN KINH TẾ NĂM 2010 VÀ 2021 (%)</text>
+
+            <!-- Chú giải -->
+            <rect x="295" y="36" width="16" height="12" rx="3" fill="#94a3b8"/>
+            <text x="317" y="46" font-size="12" font-weight="bold" fill="#475569">Năm 2010</text>
+            <rect x="425" y="36" width="16" height="12" rx="3" fill="#0f766e"/>
+            <text x="447" y="46" font-size="12" font-weight="bold" fill="#0f766e">Năm 2021</text>
+
+            <!-- Scale: start x=250, 1% = 7.8px => 50.1% = 390.8px -->
+            <!-- 1. Kinh tế Nhà nước -->
+            <text x="240" y="88" text-anchor="end" font-size="12.2" font-weight="bold" fill="#1f2937">Kinh tế Nhà nước</text>
+            <rect x="250" y="66" width="228.5" height="18" rx="4" fill="#94a3b8"/>
+            <text x="486" y="80" font-size="11.8" font-weight="bold" fill="#475569">29,3%</text>
+            <rect x="250" y="88" width="165.4" height="18" rx="4" fill="#d97706"/>
+            <text x="423" y="102" font-size="11.8" font-weight="bold" fill="#dc2626">21,2% (−8,1% • Chủ đạo)</text>
+
+            <!-- 2. Kinh tế ngoài Nhà nước -->
+            <text x="240" y="144" text-anchor="end" font-size="12.2" font-weight="bold" fill="#1f2937">Kinh tế ngoài Nhà nước</text>
+            <rect x="250" y="122" width="335.4" height="18" rx="4" fill="#94a3b8"/>
+            <text x="593" y="136" font-size="11.8" font-weight="bold" fill="#475569">43,0%</text>
+            <rect x="250" y="144" width="390.8" height="18" rx="4" fill="#0f766e"/>
+            <text x="648" y="158" font-size="11.8" font-weight="bold" fill="#15803d">50,1% (+7,1% • Lớn nhất)</text>
+
+            <!-- 3. Khu vực có vốn ĐTNN (FDI) -->
+            <text x="240" y="200" text-anchor="end" font-size="12.2" font-weight="bold" fill="#1f2937">Khu vực có vốn ĐTNN (FDI)</text>
+            <rect x="250" y="178" width="118.6" height="18" rx="4" fill="#94a3b8"/>
+            <text x="376" y="192" font-size="11.8" font-weight="bold" fill="#475569">15,2%</text>
+            <rect x="250" y="200" width="156.0" height="18" rx="4" fill="#0284c7"/>
+            <text x="414" y="214" font-size="11.8" font-weight="bold" fill="#0369a1">20,0% (+4,8%)</text>
+
+            <!-- 4. Thuế SP trừ trợ cấp SP -->
+            <text x="240" y="256" text-anchor="end" font-size="12.2" font-weight="bold" fill="#1f2937">Thuế SP trừ trợ cấp SP</text>
+            <rect x="250" y="234" width="97.5" height="18" rx="4" fill="#94a3b8"/>
+            <text x="355" y="248" font-size="11.8" font-weight="bold" fill="#475569">12,5%</text>
+            <rect x="250" y="256" width="67.9" height="18" rx="4" fill="#64748b"/>
+            <text x="326" y="270" font-size="11.8" font-weight="bold" fill="#475569">8,7% (−3,8%)</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Biểu đồ so sánh cơ cấu GDP theo thành phần kinh tế năm 2010 và 2021 (bấm vào biểu đồ để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-chart-tp', 'Biểu đồ cơ cấu GDP theo thành phần kinh tế năm 2010 và năm 2021 (%)')">🔍 Phóng to biểu đồ</button>
+          </div>
+        </div>
+
+        <!-- Sơ đồ SVG #4 (Mục 2: 3 phương diện chuyển dịch) -->
+        <div class="diagram-box">
+          <svg id="svg-muc2" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc2', 'Sơ đồ Mục 2: 3 phương diện chuyển dịch cơ cấu kinh tế')">
+            <rect x="0" y="0" width="820" height="265" rx="12" fill="#ffffff"/>
+            <rect x="145" y="14" width="530" height="42" rx="10" fill="#0369a1"/>
+            <text x="410" y="40" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">2. CHUYỂN DỊCH CƠ CẤU KINH TẾ THEO 3 PHƯƠNG DIỆN</text>
+
+            <line x1="270" y1="56" x2="142" y2="86" stroke="#0f766e" stroke-width="2.5"/>
+            <line x1="410" y1="56" x2="410" y2="86" stroke="#d97706" stroke-width="2.5"/>
+            <line x1="550" y1="56" x2="678" y2="86" stroke="#15803d" stroke-width="2.5"/>
+
+            <!-- Phương diện 1: Theo ngành -->
+            <rect x="14" y="86" width="256" height="164" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+            <text x="142" y="109" text-anchor="middle" font-size="13" font-weight="bold" fill="#115e59">a) THEO NGÀNH</text>
+            <text x="24" y="132" font-size="11.2" fill="#1f2937">• Giảm NLTS, tăng CN–XD &amp; DV.</text>
+            <text x="24" y="152" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold" fill="#0f766e">CN</tspan> động lực chính; <tspan font-weight="bold" fill="#0369a1">DV</tspan> lớn nhất.</text>
+            <text x="24" y="174" font-size="11.2" fill="#1f2937">• Nội bộ: Tăng thuỷ sản; tăng CN</text>
+            <text x="32" y="191" font-size="11.2" fill="#1f2937">chế biến – chế tạo, CN xanh;</text>
+            <text x="32" y="208" font-size="11.2" fill="#1f2937">dịch vụ chuyển đổi số (TMĐT,</text>
+            <text x="32" y="225" font-size="11.2" fill="#1f2937">logistics, tài chính, du lịch).</text>
+
+            <!-- Phương diện 2: Theo thành phần KT -->
+            <rect x="282" y="86" width="256" height="164" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="410" y="109" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">b) THEO THÀNH PHẦN KT</text>
+            <text x="292" y="132" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold" fill="#b45309">Nhà nước (21,2%):</tspan> Giảm tỉ trọng</text>
+            <text x="300" y="149" font-size="11.2" fill="#1f2937">nhưng giữ <tspan font-weight="bold">vai trò chủ đạo</tspan>.</text>
+            <text x="292" y="173" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold" fill="#15803d">Ngoài Nhà nước (50,1%):</tspan> Tăng,</text>
+            <text x="300" y="190" font-size="11.2" fill="#1f2937">đóng góp GDP <tspan font-weight="bold">lớn nhất</tspan>.</text>
+            <text x="292" y="214" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold" fill="#0369a1">FDI (20,0%):</tspan> Tăng nhanh, hút</text>
+            <text x="300" y="231" font-size="11.2" fill="#1f2937">vốn, công nghệ, quản lí hiện đại.</text>
+
+            <!-- Phương diện 3: Theo lãnh thổ -->
+            <rect x="550" y="86" width="256" height="164" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+            <text x="678" y="109" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d">c) THEO LÃNH THỔ</text>
+            <text x="560" y="132" font-size="11.2" fill="#1f2937">• Phát triển <tspan font-weight="bold">6 vùng KT – XH</tspan>;</text>
+            <text x="568" y="149" font-size="11.2" fill="#1f2937">KKT ven biển, cửa khẩu, hành lang.</text>
+            <text x="560" y="173" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold">NN:</tspan> Vùng chuyên canh, trang trại,</text>
+            <text x="568" y="190" font-size="11.2" fill="#1f2937">khu nông nghiệp công nghệ cao.</text>
+            <text x="560" y="214" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold">CN:</tspan> KCN, KCX, KCNC, TTCN.</text>
+            <text x="560" y="234" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold">DV:</tspan> GTVT, thương mại, du lịch.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ 3 phương diện chuyển dịch cơ cấu kinh tế (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc2', 'Sơ đồ Mục 2: 3 phương diện chuyển dịch cơ cấu kinh tế')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc2"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BẢNG TỔNG KẾT TOÀN BÀI & 4 CÔNG THỨC TÍNH NHANH (#tongket)
+    ========================================================== -->
+    <section class="card" id="tongket" style="scroll-margin-top: 68px;">
+      <h2 class="card-title">📊 Bảng hệ thống tổng kết toàn bộ Bài 11 &amp; Công thức tính nhanh</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 28%;">Nội dung trọng tâm</th>
+              <th style="width: 72%;">Kiến thức cốt lõi bắt buộc nhớ (SGK Địa lí 12)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Ý nghĩa chuyển dịch cơ cấu kinh tế</strong></td>
+              <td>Phát huy lợi thế so sánh, sử dụng hợp lí nguồn lực, tái cơ cấu hiệu quả; cập nhật KH–CN và quản lí hiện đại; thúc đẩy tăng trưởng bền vững, bảo vệ môi trường, tham gia chuỗi giá trị toàn cầu và hội nhập.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Chuyển dịch theo ngành</strong></td>
+              <td>2010 → 2021: NLTS giảm (15,4% → <strong>12,6%</strong>), CN–XD tăng (33,0% → <strong>37,5%</strong>), Dịch vụ tăng (40,6% → <strong>41,2%</strong>; năm 2024 đạt <strong>42,4%</strong>). CN là động lực chính, DV lớn nhất. Nội bộ: tăng thuỷ sản, CN chế biến – chế tạo, CN xanh, dịch vụ chuyển đổi số.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Chuyển dịch theo thành phần KT</strong></td>
+              <td>2010 → 2021: Kinh tế Nhà nước giảm (29,3% → <strong>21,2%</strong>) nhưng giữ <strong>vai trò chủ đạo</strong>; Ngoài Nhà nước tăng (43,0% → <strong>50,1%</strong>, <strong>lớn nhất</strong>); FDI tăng (15,2% → <strong>20,0%</strong>) hút vốn, công nghệ, quản lí hiện đại.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Chuyển dịch theo lãnh thổ</strong></td>
+              <td>Phát triển <strong>6 vùng KT–XH</strong>, KKT ven biển, KKT cửa khẩu, hành lang kinh tế; vùng chuyên canh, khu NN công nghệ cao, trang trại; KCN, KCX, KCNC, TTCN; dịch vụ GTVT, thương mại, du lịch hiện đại.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 34%;">Dạng toán Trả lời ngắn (Phần III)</th>
+              <th style="width: 44%;">Công thức tính nhanh</th>
+              <th style="width: 22%;">Đơn vị thường gặp</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Tăng thêm / Giảm đi (%)</strong></td>
+              <td>Giá trị lớn − Giá trị nhỏ (cùng đơn vị %)</td>
+              <td>%</td>
+            </tr>
+            <tr>
+              <td><strong>2. Tổng tỉ trọng 2 khu vực / ngành</strong></td>
+              <td>Tỉ trọng khu vực A (%) + Tỉ trọng khu vực B (%)</td>
+              <td>%</td>
+            </tr>
+            <tr>
+              <td><strong>3. Chênh lệch tỉ trọng</strong></td>
+              <td>Tỉ trọng cao hơn (%) − Tỉ trọng thấp hơn (%)</td>
+              <td>%</td>
+            </tr>
+            <tr>
+              <td><strong>4. Gấp bao nhiêu lần</strong></td>
+              <td>Tỉ trọng lớn ÷ Tỉ trọng nhỏ</td>
+              <td>lần</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BÀI KIỂM TRA CHUNG CUỐI BÀI (#kiemtrachung)
+    ========================================================== -->
+    <section class="section-wrap" id="kiemtrachung">
+      <div class="section-banner exam">
+        <span>📝 BÀI KIỂM TRA CHUNG CUỐI BÀI 11 (CHUẨN ĐỀ THI TỐT NGHIỆP THPT)</span>
+        <span class="timer-badge" id="examTimerBadge">⏱️ 50:00</span>
+      </div>
+      <div class="section-body">
+        <div class="exam-intro">
+          <strong>📌 Cấu trúc chuẩn đề thi tốt nghiệp THPT môn Địa lí (28 câu = 10,0 điểm • Thời gian: 50 phút):</strong><br/>
+          • <strong>Phần I (18 câu Trắc nghiệm nhiều phương án – 4,5 điểm):</strong> Tự động rút ngẫu nhiên <strong>9 câu/mục × 2 mục = 18 câu</strong>, mỗi câu 0,25 điểm.<br/>
+          • <strong>Phần II (4 câu Trắc nghiệm Đúng/Sai – 4,0 điểm):</strong> Gồm <strong>2 câu/mục × 2 mục = 4 câu</strong>, chấm đúng quy tắc chuẩn của Bộ GD&amp;ĐT: đúng 1 ý = <strong>0,1đ</strong>; 2 ý = <strong>0,25đ</strong>; 3 ý = <strong>0,5đ</strong>; 4 ý = <strong>1,0đ</strong>.<br/>
+          • <strong>Phần III (6 câu Trắc nghiệm trả lời ngắn – 1,5 điểm):</strong> Gồm <strong>3 câu/mục × 2 mục = 6 câu</strong>, mỗi câu 0,25 điểm (nhập dấu phẩy <code>,</code> hay dấu chấm <code>.</code> đều được chấm đúng).
+        </div>
+
+        <div id="examStartScreen" class="exam-start-box">
+          <p style="margin: 0 0 14px; font-weight: 600; color: #334155;">
+            Em hãy nhập đầy đủ <strong>Họ và tên</strong> và <strong>Lớp</strong> ở đầu trang, sau đó bấm nút bên dưới để bắt đầu tính giờ 50 phút.
+          </p>
+          <button type="button" class="btn-navy" onclick="startExam()">🚀 Bắt đầu làm bài (50 phút)</button>
+        </div>
+
+        <div id="quiz-exam" class="hidden"></div>
+      </div>
+    </section>
+
+    <footer>
+      Trường Trung cấp Kỹ thuật Vân Phong • Bài 11 – Địa lí 12 (Kết nối tri thức) • Chuẩn đề thi tốt nghiệp THPT
+    </footer>
+  </main>
+
+  <!-- MODAL PHÓNG TO SƠ ĐỒ SVG -->
+  <div class="modal-backdrop" id="zoomModal" onclick="if(event.target===this) closeZoom()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="zoomTitle">Sơ đồ minh họa</strong>
+        <div class="font-controls">
+          <button type="button" class="btn-font" onclick="zoomDiagram(-0.2)">➖ Thu nhỏ</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0)">100%</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0.2)">➕ Phóng to</button>
+          <button type="button" class="btn-nav home" onclick="closeZoom()">✕ Đóng</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="zoomContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH GOOGLE APPS SCRIPT LƯU ĐIỂM
+    // =========================================================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxaPbm3T1Oo_lBM0-lbz_ess_wTcw6jXq2-sbiIOiGxSKzYg7s--xu485bi7j5f1GIwPA/exec";
+    const SHEET_NAME = "Địa 12 - Bài 11";
+    const LESSON_NAME = "Địa 12 - Bài 11: Chuyển dịch cơ cấu kinh tế";
+
+    // =========================================================================
+    // NGÂN HÀNG 24 CÂU TN + 4 CÂU ĐÚNG/SAI + 6 CÂU TRẢ LỜI NGẮN (BÁM SÁT SGK)
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        id: "muc1",
+        num: 1,
+        sheetLabel: "Mục 1 (Ý nghĩa chuyển dịch)",
+        mcq: [
+          {
+            q: "Ý nghĩa hàng đầu của sự chuyển dịch cơ cấu kinh tế đối với việc khai thác các nguồn lực đất nước là",
+            opts: [
+              "phát huy các lợi thế so sánh, khai thác và sử dụng hợp lí nguồn lực, tái cơ cấu nền kinh tế hiệu quả hơn.",
+              "khai thác tối đa mọi tài nguyên thiên nhiên không cần quy hoạch.",
+              "duy trì cơ cấu kinh tế thuần nông truyền thống.",
+              "thu hẹp quy mô sản xuất của các ngành công nghiệp chế biến."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Chuyển dịch cơ cấu kinh tế giúp phát huy lợi thế so sánh, khai thác và sử dụng hợp lí các nguồn lực, tái cơ cấu nền kinh tế hiệu quả hơn."
+          },
+          {
+            q: "Về mặt khoa học – công nghệ và quản lí, sự chuyển dịch cơ cấu kinh tế mang lại ý nghĩa nào sau đây?",
+            opts: [
+              "Tăng cường cập nhật, áp dụng khoa học – công nghệ và tạo nên các phương thức quản lí mới, hiện đại.",
+              "Hạn chế việc ứng dụng công nghệ số trong sản xuất và dịch vụ.",
+              "Quay trở lại phương thức quản lí tập trung bao cấp truyền thống.",
+              "Chỉ tập trung sử dụng lao động thủ công giản đơn."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Chuyển dịch cơ cấu kinh tế thúc đẩy áp dụng khoa học – công nghệ và hình thành các phương thức quản lí mới, hiện đại."
+          },
+          {
+            q: "Đối với quá trình hội nhập kinh tế quốc tế, sự chuyển dịch cơ cấu kinh tế có ý nghĩa quan trọng nào?",
+            opts: [
+              "Tạo năng lực sản xuất hàng hoá khối lượng lớn, chất lượng cao, tham gia chuỗi giá trị toàn cầu và nâng cao năng lực cạnh tranh.",
+              "Làm giảm khối lượng hàng hoá xuất khẩu sang các thị trường lớn.",
+              "Tách nền kinh tế nước ta khỏi các chuỗi cung ứng khu vực.",
+              "Hạn chế thu hút vốn đầu tư trực tiếp nước ngoài (FDI)."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Giúp tạo ra hàng hoá khối lượng lớn, chất lượng cao, tham gia sâu vào chuỗi giá trị toàn cầu, tăng năng lực cạnh tranh và hội nhập."
+          },
+          {
+            q: "Sự chuyển dịch cơ cấu kinh tế theo hướng hiện đại gắn liền với mục tiêu phát triển nào sau đây?",
+            opts: [
+              "Thúc đẩy tăng trưởng kinh tế, bảo vệ môi trường và phát triển bền vững.",
+              "Tăng trưởng kinh tế bằng mọi giá mà không cần quan tâm môi trường.",
+              "Giảm tốc độ tăng trưởng GDP để bảo tồn sản xuất tự cấp tự túc.",
+              "Chỉ phát triển các ngành khai thác tài nguyên thô."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Chuyển dịch cơ cấu kinh tế hướng tới thúc đẩy tăng trưởng kinh tế, bảo vệ môi trường và phát triển bền vững."
+          },
+          {
+            q: "Theo Bảng 11.1 SGK, tỉ trọng ngành Nông nghiệp, lâm nghiệp và thuỷ sản trong GDP nước ta giai đoạn 2010 – 2021 thay đổi như thế nào?",
+            opts: [
+              "Giảm từ 15,4% xuống 12,6%.",
+              "Tăng từ 12,6% lên 15,4%.",
+              "Tăng từ 33,0% lên 37,5%.",
+              "Giữ nguyên ở mức 41,2%."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Theo Bảng 11.1, tỉ trọng Nông nghiệp, lâm nghiệp và thuỷ sản giảm từ 15,4% (2010) xuống 12,6% (2021)."
+          },
+          {
+            q: "Theo Bảng 11.1 SGK, nhóm ngành nào có mức TĂNG tỉ trọng trong GDP LỚN NHẤT giai đoạn 2010 – 2021?",
+            opts: [
+              "Công nghiệp và xây dựng (tăng 4,5%, từ 33,0% lên 37,5%).",
+              "Dịch vụ (tăng 0,6%, từ 40,6% lên 41,2%).",
+              "Nông nghiệp, lâm nghiệp và thuỷ sản (giảm 2,8%).",
+              "Thuế sản phẩm trừ trợ cấp sản phẩm (giảm 2,3%)."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Công nghiệp và xây dựng tăng 4,5% (37,5 − 33,0), cao hơn nhiều so với mức tăng của Dịch vụ (0,6%)."
+          },
+          {
+            q: "Theo Bảng 11.1 SGK, nhóm ngành kinh tế chiếm tỉ trọng LỚN NHẤT trong cơ cấu GDP nước ta cả năm 2010 và năm 2021 là",
+            opts: [
+              "Dịch vụ (40,6% năm 2010 và 41,2% năm 2021).",
+              "Công nghiệp và xây dựng.",
+              "Nông nghiệp, lâm nghiệp và thuỷ sản.",
+              "Thuế sản phẩm trừ trợ cấp sản phẩm."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Ngành Dịch vụ luôn chiếm tỉ trọng lớn nhất trong cơ cấu GDP (40,6% năm 2010, 41,2% năm 2021 và đạt 42,4% năm 2024)."
+          },
+          {
+            q: "Xu hướng giảm tỉ trọng ngành Nông nghiệp, lâm nghiệp và thuỷ sản trong GDP nước ta hiện nay phản ánh điều gì?",
+            opts: [
+              "Tốc độ tăng trưởng của công nghiệp – xây dựng và dịch vụ nhanh hơn, phù hợp với quá trình công nghiệp hoá, hiện đại hoá.",
+              "Sản lượng lương thực và nông sản của nước ta ngày càng sụt giảm nghiêm trọng.",
+              "Ngành nông nghiệp không còn vai trò bảo đảm an ninh lương thực.",
+              "Nước ta ngừng xuất khẩu các mặt hàng nông sản chủ lực."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Tỉ trọng nông nghiệp giảm không có nghĩa là sản lượng giảm, mà do công nghiệp và dịch vụ tăng trưởng nhanh hơn theo quy luật CNH – HĐH."
+          },
+          {
+            q: "Phát biểu nào sau đây KHÔNG phải là ý nghĩa của sự chuyển dịch cơ cấu kinh tế ở nước ta?",
+            opts: [
+              "Tăng cường các ngành hiệu quả thấp, thâm dụng tài nguyên và lao động giản đơn.",
+              "Phát huy lợi thế so sánh và sử dụng hợp lí các nguồn lực đất nước.",
+              "Áp dụng khoa học – công nghệ và phương thức quản lí hiện đại.",
+              "Nâng cao năng lực cạnh tranh và đẩy nhanh hội nhập khu vực, thế giới."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Chuyển dịch cơ cấu kinh tế nhằm GIẢM các ngành hiệu quả thấp, thâm dụng tài nguyên và TĂNG ngành có hàm lượng KH–CN cao."
+          },
+          {
+            q: "Việc nâng cao hàm lượng khoa học – công nghệ trong quá trình chuyển dịch cơ cấu kinh tế giúp hàng hoá Việt Nam đạt được lợi thế nào?",
+            opts: [
+              "Nâng cao chất lượng, giá trị gia tăng và khả năng tham gia sâu vào chuỗi giá trị toàn cầu.",
+              "Chỉ tiêu thụ được ở thị trường nội địa mà không thể xuất khẩu.",
+              "Làm tăng sự phụ thuộc vào xuất khẩu nguyên liệu thô chưa qua chế biến.",
+              "Làm giảm năng suất lao động trong các ngành công nghiệp."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Ứng dụng KH–CN giúp sản phẩm đạt chuẩn quốc tế, tăng giá trị gia tăng và tham gia vững chắc vào chuỗi giá trị toàn cầu."
+          },
+          {
+            q: "Nguyên nhân sâu xa khiến mọi quốc gia đang phát triển như Việt Nam đều phải đẩy mạnh chuyển dịch cơ cấu kinh tế là",
+            opts: [
+              "khai thác hiệu quả các nguồn lực, nâng cao năng suất lao động và thích ứng với xu thế phát triển của nền kinh tế thế giới.",
+              "do diện tích đất nông nghiệp không còn khả năng canh tác.",
+              "nhằm xoá bỏ hoàn toàn ngành nông nghiệp, lâm nghiệp và thuỷ sản.",
+              "do thị trường trong nước không có nhu cầu tiêu thụ hàng hoá."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Chuyển dịch cơ cấu kinh tế là tất yếu khách quan để tối ưu nguồn lực, tăng năng suất và hội nhập kinh tế quốc tế."
+          },
+          {
+            q: "Nhận xét nào sau đây thể hiện mối liên hệ giữa chuyển dịch cơ cấu kinh tế với phát triển bền vững ở nước ta?",
+            opts: [
+              "Vừa thúc đẩy tăng trưởng kinh tế hiệu quả, vừa giảm thâm dụng tài nguyên và gắn với bảo vệ môi trường.",
+              "Chỉ tập trung tăng nhanh sản lượng khai khoáng để tối đa hoá GDP.",
+              "Ưu tiên phát triển các ngành công nghiệp gây ô nhiễm nhưng chi phí thấp.",
+              "Tách biệt hoàn toàn mục tiêu tăng trưởng kinh tế với mục tiêu bảo vệ môi trường."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Phát triển bền vững đòi hỏi kết hợp hài hoà giữa tăng trưởng kinh tế, tiến bộ xã hội và bảo vệ môi trường."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu về ý nghĩa của sự chuyển dịch cơ cấu kinh tế (SGK Địa lí 12) sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Chuyển dịch cơ cấu kinh tế giúp phát huy các lợi thế so sánh, khai thác và sử dụng hợp lí các nguồn lực của đất nước, tái cơ cấu nền kinh tế theo hướng hiệu quả hơn; tăng cường áp dụng khoa học – công nghệ, tạo phương thức quản lí hiện đại; thúc đẩy tăng trưởng kinh tế, bảo vệ môi trường, phát triển bền vững và tham gia chuỗi giá trị toàn cầu.”",
+            items: [
+              { text: "Chuyển dịch cơ cấu kinh tế giúp phát huy lợi thế so sánh và sử dụng hợp lí nguồn lực đất nước.", ans: true, exp: "[Nhận biết] Đúng. Thông tin nêu trực tiếp trong tư liệu." },
+              { text: "Quá trình chuyển dịch cơ cấu kinh tế tạo điều kiện áp dụng khoa học – công nghệ và phương thức quản lí hiện đại.", ans: true, exp: "[Nhận biết] Đúng. Được nêu rõ trong đoạn tư liệu." },
+              { text: "Chuyển dịch cơ cấu kinh tế chỉ phục vụ thị trường trong nước, không liên quan đến chuỗi giá trị toàn cầu.", ans: false, exp: "[Thông hiểu] Sai. Giúp tạo hàng hoá chất lượng cao, tham gia chuỗi giá trị toàn cầu và đẩy nhanh hội nhập." },
+              { text: "Gắn chuyển dịch cơ cấu kinh tế với bảo vệ môi trường là định hướng tất yếu để phát triển bền vững.", ans: true, exp: "[Vận dụng] Đúng. Giúp tăng trưởng dài hạn mà không đánh đổi tài nguyên và môi trường." }
+            ]
+          },
+          {
+            stem: "Đọc Bảng 11.1 (Cơ cấu GDP phân theo ngành kinh tế nước ta năm 2010 và năm 2021, %) sau đây, chọn Đúng hoặc Sai:",
+            quote: "“• Nông nghiệp, lâm nghiệp và thuỷ sản: 15,4% (2010) → 12,6% (2021) • Công nghiệp và xây dựng: 33,0% (2010) → 37,5% (2021) • Dịch vụ: 40,6% (2010) → 41,2% (2021) • Thuế sản phẩm trừ trợ cấp sản phẩm: 11,0% (2010) → 8,7% (2021).”",
+            items: [
+              { text: "Giai đoạn 2010 – 2021, tỉ trọng ngành Nông nghiệp, lâm nghiệp và thuỷ sản giảm.", ans: true, exp: "[Nhận biết] Đúng. Giảm từ 15,4% xuống còn 12,6%." },
+              { text: "Năm 2021, ngành Công nghiệp và xây dựng chiếm tỉ trọng lớn nhất trong cơ cấu GDP.", ans: false, exp: "[Nhận biết] Sai. Ngành Dịch vụ chiếm tỉ trọng lớn nhất (41,2%), Công nghiệp – xây dựng đứng thứ hai (37,5%)." },
+              { text: "Giai đoạn 2010 – 2021, ngành Công nghiệp và xây dựng có mức tăng tỉ trọng lớn hơn ngành Dịch vụ.", ans: true, exp: "[Thông hiểu] Đúng. Công nghiệp – xây dựng tăng 4,5%, lớn hơn mức tăng của Dịch vụ (0,6%)." },
+              { text: "Sự chuyển dịch cơ cấu GDP theo ngành giai đoạn 2010 – 2021 phản ánh đúng định hướng công nghiệp hoá, hiện đại hoá của nước ta.", ans: true, exp: "[Vận dụng] Đúng. Giảm tỉ trọng nông nghiệp, tăng tỉ trọng công nghiệp – xây dựng và dịch vụ." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Theo Bảng 11.1 SGK, tỉ trọng ngành Nông nghiệp, lâm nghiệp và thuỷ sản trong GDP nước ta năm 2010 là 15,4% và năm 2021 là 12,6%. Tính mức giảm tỉ trọng của ngành này giai đoạn 2010 – 2021 (đơn vị: %, làm tròn đến một chữ số thập phân).",
+            unit: "%",
+            ans: 2.8,
+            exp: "[Thông hiểu] Mức giảm = 15,4 − 12,6 = 2,8 (%)."
+          },
+          {
+            q: "Theo Bảng 11.1 SGK, tỉ trọng ngành Công nghiệp và xây dựng trong GDP nước ta tăng từ 33,0% (năm 2010) lên 37,5% (năm 2021). Tính mức tăng thêm tỉ trọng của ngành này (đơn vị: %, làm tròn đến một chữ số thập phân).",
+            unit: "%",
+            ans: 4.5,
+            exp: "[Thông hiểu] Mức tăng thêm = 37,5 − 33,0 = 4,5 (%)."
+          },
+          {
+            q: "Theo Bảng 11.1 SGK, năm 2021 tỉ trọng ngành Công nghiệp và xây dựng là 37,5% và ngành Dịch vụ là 41,2%. Tính tổng tỉ trọng của hai ngành này trong GDP năm 2021 (đơn vị: %, làm tròn đến một chữ số thập phân).",
+            unit: "%",
+            ans: 78.7,
+            exp: "[Thông hiểu] Tổng tỉ trọng = 37,5 + 41,2 = 78,7 (%)."
+          }
+        ]
+      },
+      {
+        id: "muc2",
+        num: 2,
+        sheetLabel: "Mục 2 (Chuyển dịch theo hướng CNH–HĐH)",
+        mcq: [
+          {
+            q: "Trong cơ cấu kinh tế theo ngành của nước ta hiện nay, ngành nào là động lực chính trong tăng trưởng và ngành nào chiếm tỉ trọng lớn nhất trong GDP?",
+            opts: [
+              "Công nghiệp là động lực chính; Dịch vụ chiếm tỉ trọng lớn nhất (đạt 42,4% năm 2024).",
+              "Nông nghiệp là động lực chính; Công nghiệp chiếm tỉ trọng lớn nhất.",
+              "Dịch vụ là động lực chính; Nông nghiệp chiếm tỉ trọng lớn nhất.",
+              "Khai khoáng là động lực chính; Thuế sản phẩm chiếm tỉ trọng lớn nhất."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Công nghiệp là động lực chính trong tăng trưởng kinh tế; Dịch vụ chiếm tỉ trọng lớn nhất trong GDP (41,2% năm 2021 và 42,4% năm 2024)."
+          },
+          {
+            q: "Trong nội bộ ngành Nông nghiệp, lâm nghiệp và thuỷ sản, cơ cấu chuyển dịch theo hướng nào sau đây?",
+            opts: [
+              "Tăng tỉ trọng thuỷ sản, giảm tỉ trọng nông nghiệp, gắn với liên kết chuỗi giá trị sản xuất – chế biến – tiêu thụ.",
+              "Giảm tỉ trọng thuỷ sản, tăng mạnh tỉ trọng trồng lúa độc canh.",
+              "Ngừng liên kết chế biến để chỉ bán nông sản thô.",
+              "Giảm ứng dụng công nghệ cao trong sản xuất nông nghiệp."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Trong nội bộ NN–LN–TS: tăng tỉ trọng thuỷ sản, giảm tỉ trọng nông nghiệp, đẩy mạnh liên kết chuỗi giá trị sản xuất – chế biến – tiêu thụ."
+          },
+          {
+            q: "Trong nội bộ ngành Công nghiệp nước ta, xu hướng chuyển dịch nổi bật hiện nay là",
+            opts: [
+              "giảm tỉ trọng công nghiệp khai khoáng, tăng tỉ trọng công nghiệp chế biến – chế tạo, chú trọng công nghệ cao, công nghiệp xanh và công nghiệp hỗ trợ.",
+              "tăng mạnh tỉ trọng công nghiệp khai khoáng thô để xuất khẩu.",
+              "giảm tỉ trọng công nghiệp chế biến, chế tạo và công nghiệp hỗ trợ.",
+              "hạn chế phát triển công nghiệp xanh và năng lượng tái tạo."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Công nghiệp chuyển dịch theo hướng giảm khai khoáng, tăng chế biến – chế tạo, chú trọng công nghệ cao, công nghiệp xanh và công nghiệp hỗ trợ."
+          },
+          {
+            q: "Trong nội bộ ngành Dịch vụ, các lĩnh vực mới phát triển mạnh gắn với chuyển đổi số hiện nay là",
+            opts: [
+              "thương mại điện tử, tài chính – ngân hàng, logistics và du lịch.",
+              "chỉ tập trung vào thương mại chợ truyền thống.",
+              "ngừng phát triển giao thông vận tải và dịch vụ tài chính.",
+              "thu hẹp quy mô ngành du lịch và bưu chính viễn thông."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Dịch vụ đa dạng hoá và đẩy mạnh chuyển đổi số với thương mại điện tử, tài chính – ngân hàng, logistics, du lịch..."
+          },
+          {
+            q: "Theo Bảng 11.2 SGK, thành phần kinh tế nào đóng góp tỉ trọng GDP LỚN NHẤT của nước ta năm 2021?",
+            opts: [
+              "Kinh tế ngoài Nhà nước (50,1%).",
+              "Kinh tế Nhà nước (21,2%).",
+              "Khu vực có vốn đầu tư nước ngoài (20,0%).",
+              "Thuế sản phẩm trừ trợ cấp sản phẩm (8,7%)."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Kinh tế ngoài Nhà nước tăng từ 43,0% (2010) lên 50,1% (2021), đóng góp tỉ trọng GDP lớn nhất."
+          },
+          {
+            q: "Mặc dù tỉ trọng trong GDP giảm từ 29,3% (2010) xuống 21,2% (2021), khu vực kinh tế Nhà nước vẫn giữ vai trò nào trong nền kinh tế?",
+            opts: [
+              "Giữ vai trò chủ đạo, ổn định kinh tế vĩ mô, nắm giữ ngành then chốt, bảo đảm cân đối lớn và quốc phòng – an ninh.",
+              "Không còn giữ vai trò quan trọng trong điều tiết kinh tế vĩ mô.",
+              "Chỉ hoạt động trong lĩnh vực buôn bán nhỏ lẻ ở địa phương.",
+              "Đóng góp tỉ trọng lớn nhất trong tổng GDP cả nước."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Vai trò chủ đạo của kinh tế Nhà nước thể hiện ở việc ổn định vĩ mô, nắm giữ ngành then chốt và quốc phòng – an ninh (không đồng nghĩa tỉ trọng GDP lớn nhất)."
+          },
+          {
+            q: "Vai trò nổi bật của khu vực có vốn đầu tư nước ngoài (FDI — tăng từ 15,2% lên 20,0%) đối với nền kinh tế nước ta là",
+            opts: [
+              "thu hút vốn, công nghệ, phương thức quản lí hiện đại, thúc đẩy tham gia chuỗi giá trị toàn cầu và hội nhập.",
+              "thay thế hoàn toàn vai trò chủ đạo của kinh tế Nhà nước.",
+              "chỉ đầu tư vào lĩnh vực trồng lúa nước truyền thống.",
+              "hạn chế hoạt động xuất khẩu hàng công nghiệp chế biến."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Khu vực FDI giúp thu hút vốn, công nghệ, quản lí hiện đại và đẩy mạnh xuất khẩu, tham gia chuỗi giá trị toàn cầu."
+          },
+          {
+            q: "Nguyên nhân chủ yếu thúc đẩy sự chuyển dịch cơ cấu kinh tế theo thành phần ở nước ta là",
+            opts: [
+              "đường lối phát triển nền kinh tế nhiều thành phần, cơ chế thị trường định hướng XHCN và mở cửa hội nhập.",
+              "do tài nguyên khoáng sản ở tất cả các vùng đã cạn kiệt.",
+              "do Nhà nước xoá bỏ hoàn toàn khu vực kinh tế ngoài Nhà nước.",
+              "do khí hậu nước ta có sự phân hoá theo chiều Bắc – Nam."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Đường lối phát triển kinh tế nhiều thành phần theo cơ chế thị trường định hướng XHCN và hội nhập quốc tế là nguyên nhân quyết định."
+          },
+          {
+            q: "Trong chuyển dịch cơ cấu kinh tế theo lãnh thổ, cả nước ta hiện nay được tổ chức phát triển theo bao nhiêu vùng kinh tế – xã hội?",
+            opts: ["6 vùng kinh tế – xã hội.", "3 vùng kinh tế – xã hội.", "8 vùng kinh tế – xã hội.", "4 vùng kinh tế – xã hội."],
+            ans: 0,
+            exp: "[Nhận biết] Chuyển dịch theo lãnh thổ gắn với phát triển 6 vùng kinh tế – xã hội, khu kinh tế ven biển, khu kinh tế cửa khẩu và hành lang kinh tế."
+          },
+          {
+            q: "Các hình thức tổ chức lãnh thổ tiêu biểu trong chuyển dịch cơ cấu lãnh thổ ngành Nông nghiệp nước ta là",
+            opts: [
+              "vùng chuyên canh, khu nông nghiệp công nghệ cao và trang trại.",
+              "khu chế xuất, khu công nghiệp và trung tâm công nghiệp.",
+              "khu kinh tế cửa khẩu và cảng hàng không quốc tế.",
+              "trung tâm tài chính – ngân hàng quốc tế."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Nông nghiệp hình thành các vùng chuyên canh, khu nông nghiệp công nghệ cao và trang trại."
+          },
+          {
+            q: "Các hình thức tổ chức lãnh thổ tiêu biểu trong chuyển dịch cơ cấu lãnh thổ ngành Công nghiệp nước ta là",
+            opts: [
+              "khu công nghiệp, khu chế xuất, khu công nghệ cao và trung tâm công nghiệp.",
+              "vùng chuyên canh cây công nghiệp và trang trại chăn nuôi.",
+              "vườn quốc gia và khu dự trữ sinh quyển thế giới.",
+              "các hợp tác xã sản xuất thủ công truyền thống."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Công nghiệp phát triển mạnh các khu công nghiệp, khu chế xuất, khu công nghệ cao và trung tâm công nghiệp."
+          },
+          {
+            q: "Mục tiêu tổng quát của sự chuyển dịch cơ cấu kinh tế theo lãnh thổ ở nước ta là",
+            opts: [
+              "khai thác tốt hơn lợi thế lãnh thổ, huy động nguồn lực, nâng cao hiệu quả kinh tế – xã hội và bảo vệ môi trường.",
+              "tập trung toàn bộ các khu công nghiệp vào duy nhất một vùng đồng bằng.",
+              "ngừng phát triển kinh tế tại các khu vực ven biển và biên giới.",
+              "xoá bỏ sự chuyên môn hoá sản xuất giữa các vùng kinh tế."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Tổ chức lãnh thổ hợp lí giúp phát huy thế mạnh riêng của từng vùng, thu hút nguồn lực và phát triển bền vững."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc Bảng 11.2 (Cơ cấu GDP phân theo thành phần kinh tế nước ta năm 2010 và năm 2021, %) sau đây, chọn Đúng hoặc Sai:",
+            quote: "“• Kinh tế Nhà nước: 29,3% (2010) → 21,2% (2021) • Kinh tế ngoài Nhà nước: 43,0% (2010) → 50,1% (2021) • Khu vực có vốn đầu tư nước ngoài (FDI): 15,2% (2010) → 20,0% (2021) • Thuế sản phẩm trừ trợ cấp sản phẩm: 12,5% (2010) → 8,7% (2021).”",
+            items: [
+              { text: "Giai đoạn 2010 – 2021, tỉ trọng khu vực kinh tế ngoài Nhà nước và khu vực có vốn đầu tư nước ngoài đều tăng.", ans: true, exp: "[Nhận biết] Đúng. Ngoài Nhà nước tăng 43,0% → 50,1%; FDI tăng 15,2% → 20,0%." },
+              { text: "Năm 2021, khu vực kinh tế Nhà nước chiếm tỉ trọng lớn nhất trong cơ cấu GDP cả nước.", ans: false, exp: "[Nhận biết] Sai. Kinh tế ngoài Nhà nước chiếm tỉ trọng lớn nhất (50,1%), kinh tế Nhà nước là 21,2%." },
+              { text: "Dù tỉ trọng GDP giảm xuống 21,2% nhưng kinh tế Nhà nước vẫn giữ vai trò chủ đạo trong nền kinh tế.", ans: true, exp: "[Thông hiểu] Đúng. Kinh tế Nhà nước nắm giữ các ngành then chốt, ổn định vĩ mô và bảo đảm quốc phòng – an ninh." },
+              { text: "Sự tăng nhanh tỉ trọng của kinh tế ngoài Nhà nước và FDI phản ánh hiệu quả của đường lối phát triển nền kinh tế nhiều thành phần và mở cửa hội nhập.", ans: true, exp: "[Vận dụng] Đúng. Huy động được mạnh mẽ nguồn lực trong nhân dân và nguồn lực từ bên ngoài." }
+            ]
+          },
+          {
+            stem: "Đọc đoạn tư liệu về chuyển dịch cơ cấu nội bộ ngành và theo lãnh thổ (SGK Địa lí 12) sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Trong nội bộ các ngành kinh tế, nước ta tăng các ngành có hiệu quả và hàm lượng KH–CN cao (như thuỷ sản, công nghiệp chế biến – chế tạo, công nghiệp xanh, thương mại điện tử, logistics). Về lãnh thổ, phát triển 6 vùng kinh tế – xã hội, hình thành các khu kinh tế ven biển, khu kinh tế cửa khẩu, vùng chuyên canh, khu nông nghiệp công nghệ cao và khu công nghiệp.”",
+            items: [
+              { text: "Trong nội bộ ngành công nghiệp, nước ta chú trọng tăng tỉ trọng công nghiệp chế biến – chế tạo và công nghiệp xanh.", ans: true, exp: "[Nhận biết] Đúng. Thông tin nêu trực tiếp trong tư liệu." },
+              { text: "Chuyển dịch nội bộ ngành kinh tế nước ta hướng tới tăng tỉ trọng các ngành khai khoáng thô và thâm dụng lao động giản đơn.", ans: false, exp: "[Nhận biết] Sai. Giảm các ngành hiệu quả thấp, thâm dụng tài nguyên/lao động và tăng ngành có hàm lượng KH–CN cao." },
+              { text: "Hình thành các khu kinh tế ven biển và khu kinh tế cửa khẩu là biểu hiện của chuyển dịch cơ cấu kinh tế theo lãnh thổ.", ans: true, exp: "[Thông hiểu] Đúng. Giúp phát huy thế mạnh vị trí địa lí ven biển và biên giới." },
+              { text: "Kết hợp đồng bộ chuyển dịch theo ngành, theo thành phần và theo lãnh thổ sẽ tạo ra sức mạnh tổng hợp cho quá trình công nghiệp hoá, hiện đại hoá.", ans: true, exp: "[Vận dụng] Đúng. Ba phương diện chuyển dịch gắn bó chặt chẽ, bổ trợ lẫn nhau." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Theo Bảng 11.2 SGK, tỉ trọng khu vực kinh tế Nhà nước trong GDP nước ta giảm từ 29,3% (năm 2010) xuống còn 21,2% (năm 2021). Tính mức giảm tỉ trọng của khu vực này giai đoạn 2010 – 2021 (đơn vị: %, làm tròn đến một chữ số thập phân).",
+            unit: "%",
+            ans: 8.1,
+            exp: "[Thông hiểu] Mức giảm = 29,3 − 21,2 = 8,1 (%)."
+          },
+          {
+            q: "Theo Bảng 11.2 SGK, tỉ trọng khu vực kinh tế ngoài Nhà nước trong GDP nước ta tăng từ 43,0% (năm 2010) lên 50,1% (năm 2021). Tính mức tăng thêm tỉ trọng của khu vực này (đơn vị: %, làm tròn đến một chữ số thập phân).",
+            unit: "%",
+            ans: 7.1,
+            exp: "[Thông hiểu] Mức tăng thêm = 50,1 − 43,0 = 7,1 (%)."
+          },
+          {
+            q: "Theo Bảng 11.2 SGK, tỉ trọng khu vực có vốn đầu tư nước ngoài (FDI) trong GDP nước ta tăng từ 15,2% (năm 2010) lên 20,0% (năm 2021). Tính mức tăng thêm tỉ trọng của khu vực này (đơn vị: %, làm tròn đến một chữ số thập phân).",
+            unit: "%",
+            ans: 4.8,
+            exp: "[Thông hiểu] Mức tăng thêm = 20,0 − 15,2 = 4,8 (%)."
+          }
+        ]
+      }
+    ];
+
+    const sectionState = {};
+    let examState = null;
+    let examTimerInterval = null;
+    let examRemainingSeconds = 50 * 60;
+
+    // ---------- THÔNG BÁO NỔI (TOAST) ----------
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toastBox");
+      el.textContent = msg;
+      el.className = "toast-box show" + (isError ? " error" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.className = "toast-box";
+      }, 3400);
+    }
+
+    // ---------- TIỆN ÍCH CỠ CHỮ ----------
+    let fontScale = 1;
+    try {
+      fontScale = parseFloat(localStorage.getItem("diali12_font_scale") || "1");
+    } catch (e) {}
+
+    function applyFont() {
+      fontScale = Math.min(1.4, Math.max(0.85, Math.round(fontScale * 10) / 10));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+      try {
+        localStorage.setItem("diali12_font_scale", fontScale);
+      } catch (e) {}
+    }
+    function changeFont(delta) { fontScale += delta; applyFont(); }
+    function resetFont() { fontScale = 1; applyFont(); }
+
+    // ---------- PHÓNG TO SƠ ĐỒ SVG ----------
+    let currentZoom = 1;
+    function openZoom(svgId, title) {
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl) return;
+      document.getElementById("zoomTitle").textContent = title;
+      const container = document.getElementById("zoomContainer");
+      container.innerHTML = "";
+      const clone = svgEl.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.removeAttribute("onclick");
+      clone.style.cursor = "default";
+      container.appendChild(clone);
+      currentZoom = 1;
+      container.style.transform = "scale(1)";
+      document.getElementById("zoomModal").classList.add("open");
+    }
+    function zoomDiagram(delta) {
+      if (delta === 0) currentZoom = 1;
+      else currentZoom = Math.min(2.2, Math.max(0.6, Math.round((currentZoom + delta) * 10) / 10));
+      document.getElementById("zoomContainer").style.transform = `scale(${currentZoom})`;
+    }
+    function closeZoom() {
+      document.getElementById("zoomModal").classList.remove("open");
+    }
+
+    // ---------- LƯU THÔNG TIN HỌC SINH (localStorage) ----------
+    function loadStudentInfo() {
+      let savedName = "";
+      let savedClass = "";
+      try {
+        savedName = localStorage.getItem("diali12_student_name") || localStorage.getItem("studentName") || "";
+        savedClass = localStorage.getItem("diali12_student_class") || localStorage.getItem("studentClass") || "";
+      } catch (e) {}
+      document.getElementById("studentName").value = savedName;
+      document.getElementById("studentClass").value = savedClass;
+      if (savedName && savedClass) {
+        document.getElementById("saveStatus").textContent = `✅ Đã tự động điền thông tin: ${savedName} – Lớp ${savedClass}`;
+      }
+      refreshProgressUI();
+    }
+
+    function saveStudentInfo(showFeedback) {
+      const name = document.getElementById("studentName").value.trim();
+      const cls = document.getElementById("studentClass").value.trim();
+      if (!name || !cls) {
+        if (showFeedback) {
+          document.getElementById("saveStatus").style.color = "#dc2626";
+          document.getElementById("saveStatus").textContent = "⚠️ Vui lòng nhập đầy đủ Họ tên và Lớp!";
+          showToast("Vui lòng nhập đầy đủ Họ tên và Lớp!", true);
+        }
+        return false;
+      }
+      try {
+        localStorage.setItem("diali12_student_name", name);
+        localStorage.setItem("diali12_student_class", cls);
+        localStorage.setItem("studentName", name);
+        localStorage.setItem("studentClass", cls);
+      } catch (e) {}
+      if (showFeedback) {
+        document.getElementById("saveStatus").style.color = "#15803d";
+        document.getElementById("saveStatus").textContent = `✅ Đã lưu: ${name} – Lớp ${cls}`;
+        showToast("Đã lưu thông tin học sinh!");
+      }
+      return true;
+    }
+
+    function refreshProgressUI() {
+      try {
+        QUIZ_DATA.forEach(sec => {
+          const saved = localStorage.getItem(`diali12_bai11_score_${sec.id}`);
+          const progEl = document.getElementById(`prog-${sec.id}`);
+          const scoreEl = document.getElementById(`score-${sec.id}`);
+          if (saved !== null) {
+            progEl.classList.add("done");
+            scoreEl.textContent = `${saved} / 10 đ`;
+          }
+        });
+        const savedExam = localStorage.getItem("diali12_bai11_score_exam");
+        if (savedExam !== null) {
+          document.getElementById("prog-exam").classList.add("done");
+          document.getElementById("score-exam").textContent = `${savedExam} / 10 đ`;
+        }
+      } catch (e) {}
+    }
+
+    // ---------- TIỆN ÍCH XÁO TRỘN & SỐ THẬP PHÂN ----------
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function cloneAndShuffleMcq(item) {
+      const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      return { q: item.q, opts: shuffleArray(indexed), exp: item.exp };
+    }
+
+    function cloneTf(item) {
+      return {
+        stem: item.stem,
+        quote: item.quote,
+        items: item.items.map(it => ({ ...it }))
+      };
+    }
+
+    function parseVNNumber(str) {
+      if (!str) return NaN;
+      const cleaned = str.trim().replace(/\s+/g, "").replace(",", ".");
+      if (!/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+      return parseFloat(cleaned);
+    }
+
+    // ---------- A. LUYỆN TẬP TỪNG MỤC (9 TN = 4,5đ + 2 Đ/S = 4,0đ + 3 TLN = 1,5đ) ----------
+    function prepareSectionState(sec, shuffleQuestions) {
+      let mcqSource = shuffleQuestions ? shuffleArray(sec.mcq) : sec.mcq.slice();
+      let mcqList = mcqSource.slice(0, 9).map(cloneAndShuffleMcq);
+
+      let tfList = sec.tf.map(cloneTf);
+      if (shuffleQuestions) tfList = shuffleArray(tfList);
+
+      let saList = sec.sa.map(item => ({ ...item }));
+      if (shuffleQuestions) saList = shuffleArray(saList);
+
+      sectionState[sec.id] = {
+        meta: sec,
+        mcq: mcqList,
+        tf: tfList,
+        sa: saList,
+        submitted: false
+      };
+    }
+
+    function renderSectionQuiz(secId) {
+      const st = sectionState[secId];
+      const container = document.getElementById(`quiz-${secId}`);
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider">
+          <span>PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (9 câu – 0,5 điểm/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      st.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="${secId}-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="${secId}_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="${secId}-mcq-exp-${idx}">
+              <strong>Giải thích:</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN II. Trắc nghiệm Đúng / Sai (2 câu – 1 ý: 0,2đ; 2 ý: 0,5đ; 3 ý: 1,0đ; 4 ý: 2,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      st.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            ${item.quote ? `<div class="quote-box">${item.quote}</div>` : ""}
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="${secId}-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice">
+                      <input type="radio" name="${secId}_tf_${idx}_${si}" value="true" /> Đúng
+                    </label>
+                    <label class="tf-choice">
+                      <input type="radio" name="${secId}_tf_${idx}_${si}" value="false" /> Sai
+                    </label>
+                  </div>
+                </div>
+                <div class="explain-box" id="${secId}-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN III. Trắc nghiệm trả lời ngắn (3 câu – 0,5 điểm/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập giá trị số (dùng dấu phẩy <strong>,</strong> hoặc dấu chấm <strong>.</strong> đều được chấm đúng), không ghi đơn vị.</div>
+      `;
+
+      st.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="${secId}-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="${secId}-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-primary" id="${secId}-btn-submit" onclick="submitSection('${secId}')">✅ Nộp bài Mục ${st.meta.num}</button>
+          <button type="button" class="btn-secondary" onclick="retrySection('${secId}')">🔄 Làm lại &amp; Trộn đề Mục ${st.meta.num}</button>
+        </div>
+        <div class="result-box" id="${secId}-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitSection(secId) {
+      const st = sectionState[secId];
+      if (!saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi nộp bài nhé!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      const studentName = document.getElementById("studentName").value.trim();
+      const studentClass = document.getElementById("studentClass").value.trim();
+
+      // Phần I: 9 câu * 0.5 = 4.5đ
+      let mcqRight = 0;
+      st.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="${secId}_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`${secId}-mcq-${idx}`);
+        const expEl = document.getElementById(`${secId}-mcq-exp-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+
+        document.querySelectorAll(`input[name="${secId}_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`${secId}-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) {
+            document.getElementById(`${secId}-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+          }
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.5 * 100) / 100;
+
+      // Phần II: 2 câu * max 2.0đ = 4.0đ (0, 0.2, 0.5, 1.0, 2.0)
+      const tfScaleSection = [0, 0.2, 0.5, 1.0, 2.0];
+      let scoreP2 = 0;
+      let tfSubRightTotal = 0;
+      st.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="${secId}_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`${secId}-tf-${idx}-sub-${si}`);
+          const expEl = document.getElementById(`${secId}-tf-exp-${idx}-${si}`);
+
+          document.querySelectorAll(`input[name="${secId}_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRightTotal++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          expEl.classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleSection[subRight]) * 100) / 100;
+
+        const card = document.getElementById(`${secId}-tf-${idx}`);
+        if (subRight === 4) card.classList.add("correct");
+        else if (subRight === 0) card.classList.add("wrong");
+        else card.classList.add("partial");
+      });
+
+      // Phần III: 3 câu * 0.5 = 1.5đ
+      let saRight = 0;
+      st.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`${secId}-sa-inp-${idx}`);
+        const card = document.getElementById(`${secId}-sa-${idx}`);
+        const expEl = document.getElementById(`${secId}-sa-exp-${idx}`);
+        inp.disabled = true;
+
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.011) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.5 * 100) / 100;
+
+      const totalScore = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+      st.submitted = true;
+      document.getElementById(`${secId}-btn-submit`).disabled = true;
+
+      try {
+        localStorage.setItem(`diali12_bai11_score_${secId}`, totalScore.toFixed(2).replace(/\.00$/, ""));
+      } catch (e) {}
+      refreshProgressUI();
+
+      let feedback = "Em hãy đọc lại phần tóm tắt lý thuyết và bấm 'Làm lại & Trộn đề' để củng cố kiến thức nhé!";
+      if (totalScore >= 8.5) feedback = "Xuất sắc! Em đã nắm rất vững kiến thức mục này theo chuẩn đề thi tốt nghiệp!";
+      else if (totalScore >= 6.5) feedback = "Khá tốt! Em xem kĩ phần giải thích các câu sai để đạt điểm tuyệt đối nhé.";
+      else if (totalScore >= 5) feedback = "Đạt yêu cầu! Em ôn lại các từ khóa, công thức và thử làm lại lần nữa nhé.";
+
+      const resBox = document.getElementById(`${secId}-result`);
+      resBox.innerHTML = `
+        <div class="result-score-big">🎯 Điểm Mục ${st.meta.num}: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div>${feedback}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/9 câu (${scoreP1.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRightTotal}/8 ý (${scoreP2.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/3 câu (${scoreP3.toFixed(2)} đ)</span>
+        </div>
+        <div class="sync-msg" id="${secId}-sync">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      sendScoreToSheet({
+        sheetName: SHEET_NAME,
+        hoTen: studentName,
+        name: studentName,
+        lop: studentClass,
+        className: studentClass,
+        baiHoc: LESSON_NAME,
+        lesson: SHEET_NAME,
+        muc: st.meta.sheetLabel,
+        section: st.meta.sheetLabel,
+        diemP1: scoreP1.toFixed(2),
+        diemP2: scoreP2.toFixed(2),
+        diemP3: scoreP3.toFixed(2),
+        diem: totalScore.toFixed(2),
+        score: totalScore.toFixed(2),
+        tongDiem: totalScore.toFixed(2),
+        chiTiet: `PI: ${mcqRight}/9 (${scoreP1.toFixed(2)}đ) | PII: ${tfSubRightTotal}/8 ý (${scoreP2.toFixed(2)}đ) | PIII: ${saRight}/3 (${scoreP3.toFixed(2)}đ)`,
+        thoiGian: new Date().toLocaleString("vi-VN")
+      }, `${secId}-sync`);
+    }
+
+    function retrySection(secId) {
+      const sec = QUIZ_DATA.find(s => s.id === secId);
+      if (!sec) return;
+      prepareSectionState(sec, true);
+      renderSectionQuiz(secId);
+      document.getElementById(`quiz-${secId}`).scrollIntoView({ behavior: "smooth" });
+      showToast(`Đã trộn lại đề Mục ${sec.num}!`);
+    }
+
+    // ---------- B. BÀI KIỂM TRA CHUNG CUỐI BÀI (50 PHÚT • 18 TN + 4 Đ/S + 6 TLN) ----------
+    function updateExamTimerUI() {
+      const mins = String(Math.floor(examRemainingSeconds / 60)).padStart(2, "0");
+      const secs = String(examRemainingSeconds % 60).padStart(2, "0");
+      const text = `⏱️ ${mins}:${secs}`;
+      const badge = document.getElementById("examTimerBadge");
+      const floatEl = document.getElementById("floatingTimer");
+      if (badge) {
+        badge.textContent = text;
+        badge.classList.toggle("urgent", examRemainingSeconds <= 300);
+      }
+      if (floatEl) {
+        floatEl.textContent = text;
+        floatEl.classList.toggle("urgent", examRemainingSeconds <= 300);
+      }
+    }
+
+    function startCountdown() {
+      clearInterval(examTimerInterval);
+      examRemainingSeconds = 50 * 60;
+      document.getElementById("floatingTimer").classList.add("show");
+      updateExamTimerUI();
+      examTimerInterval = setInterval(() => {
+        examRemainingSeconds--;
+        updateExamTimerUI();
+        if (examRemainingSeconds <= 0) {
+          clearInterval(examTimerInterval);
+          showToast("⏰ Đã hết 50 phút! Hệ thống tự động nộp bài Kiểm tra chung.", true);
+          if (examState && !examState.submitted) {
+            submitExam(true);
+          }
+        }
+      }, 1000);
+    }
+
+    function prepareExamState() {
+      // Rút ngẫu nhiên 9 câu TN từ mỗi mục × 2 mục = 18 câu TN
+      let pickedMcq = [];
+      QUIZ_DATA.forEach(sec => {
+        const shuffled = shuffleArray(sec.mcq);
+        pickedMcq = pickedMcq.concat(shuffled.slice(0, 9).map(cloneAndShuffleMcq));
+      });
+      pickedMcq = shuffleArray(pickedMcq);
+
+      // Lấy 2 câu Đúng/Sai từ mỗi mục × 2 mục = 4 câu Đ/S
+      let pickedTf = [];
+      QUIZ_DATA.forEach(sec => {
+        sec.tf.forEach(tfItem => pickedTf.push(cloneTf(tfItem)));
+      });
+      pickedTf = shuffleArray(pickedTf);
+
+      // Lấy 3 câu Trả lời ngắn từ mỗi mục × 2 mục = 6 câu TLN
+      let pickedSa = [];
+      QUIZ_DATA.forEach(sec => {
+        sec.sa.forEach(saItem => pickedSa.push({ ...saItem }));
+      });
+      pickedSa = shuffleArray(pickedSa);
+
+      examState = {
+        mcq: pickedMcq,
+        tf: pickedTf,
+        sa: pickedSa,
+        submitted: false
+      };
+    }
+
+    function startExam() {
+      if (!saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi bắt đầu!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+      prepareExamState();
+      document.getElementById("examStartScreen").classList.add("hidden");
+      const container = document.getElementById("quiz-exam");
+      container.classList.remove("hidden");
+      renderExamQuiz();
+      startCountdown();
+      showToast("Đã bắt đầu tính giờ 50 phút cho Bài kiểm tra chung!");
+    }
+
+    function renderExamQuiz() {
+      const container = document.getElementById("quiz-exam");
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider navy">
+          <span>PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (18 câu – 0,25 điểm/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      examState.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="exam-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="exam_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="exam-mcq-exp-${idx}">
+              <strong>Giải thích:</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN II. Trắc nghiệm Đúng / Sai (4 câu – 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      examState.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            ${item.quote ? `<div class="quote-box">${item.quote}</div>` : ""}
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="exam-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice">
+                      <input type="radio" name="exam_tf_${idx}_${si}" value="true" /> Đúng
+                    </label>
+                    <label class="tf-choice">
+                      <input type="radio" name="exam_tf_${idx}_${si}" value="false" /> Sai
+                    </label>
+                  </div>
+                </div>
+                <div class="explain-box" id="exam-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN III. Trắc nghiệm trả lời ngắn (6 câu – 0,25 điểm/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập giá trị số (dùng dấu phẩy <strong>,</strong> hoặc dấu chấm <strong>.</strong> đều được chấm đúng), không ghi đơn vị.</div>
+      `;
+
+      examState.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="exam-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="exam-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-navy" id="exam-btn-submit" onclick="submitExam(false)">✅ Nộp bài Kiểm tra chung</button>
+          <button type="button" class="btn-secondary" onclick="retryExam()">🔄 Làm lại &amp; Tạo đề mới</button>
+        </div>
+        <div class="result-box" id="exam-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitExam(isAuto) {
+      if (!isAuto && !saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi nộp bài nhé!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      clearInterval(examTimerInterval);
+      document.getElementById("floatingTimer").classList.remove("show");
+
+      const studentName = document.getElementById("studentName").value.trim() || "Chưa nhập tên";
+      const studentClass = document.getElementById("studentClass").value.trim() || "Chưa nhập lớp";
+
+      // Phần I: 18 câu * 0.25 = 4.5đ
+      let mcqRight = 0;
+      examState.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="exam_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`exam-mcq-${idx}`);
+        const expEl = document.getElementById(`exam-mcq-exp-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+
+        document.querySelectorAll(`input[name="exam_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`exam-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) {
+            document.getElementById(`exam-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+          }
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.25 * 100) / 100;
+
+      // Phần II: 4 câu * max 1.0đ = 4.0đ (chuẩn Bộ GD&ĐT: 0 - 0.1 - 0.25 - 0.5 - 1.0)
+      const tfScaleExam = [0, 0.1, 0.25, 0.5, 1.0];
+      let scoreP2 = 0;
+      let tfSubRightTotal = 0;
+      examState.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="exam_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`exam-tf-${idx}-sub-${si}`);
+          const expEl = document.getElementById(`exam-tf-exp-${idx}-${si}`);
+
+          document.querySelectorAll(`input[name="exam_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRightTotal++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          expEl.classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleExam[subRight]) * 100) / 100;
+
+        const card = document.getElementById(`exam-tf-${idx}`);
+        if (subRight === 4) card.classList.add("correct");
+        else if (subRight === 0) card.classList.add("wrong");
+        else card.classList.add("partial");
+      });
+
+      // Phần III: 6 câu * 0.25 = 1.5đ
+      let saRight = 0;
+      examState.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`exam-sa-inp-${idx}`);
+        const card = document.getElementById(`exam-sa-${idx}`);
+        const expEl = document.getElementById(`exam-sa-exp-${idx}`);
+        inp.disabled = true;
+
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.011) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.25 * 100) / 100;
+
+      const totalScore = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+      examState.submitted = true;
+      document.getElementById("exam-btn-submit").disabled = true;
+
+      const scoreText = totalScore.toFixed(2).replace(/\.00$/, "");
+      try {
+        localStorage.setItem("diali12_bai11_score_exam", scoreText);
+        // Đồng bộ điểm cao nhất cho trang chủ index.html
+        const prevHome = parseFloat((localStorage.getItem("diali12_score_bai11") || "").replace(",", "."));
+        if (isNaN(prevHome) || totalScore > prevHome) {
+          localStorage.setItem("diali12_score_bai11", scoreText.replace(".", ","));
+        }
+      } catch (e) {}
+      refreshProgressUI();
+
+      const elapsed = 50 * 60 - examRemainingSeconds;
+      const eMin = String(Math.floor(elapsed / 60)).padStart(2, "0");
+      const eSec = String(elapsed % 60).padStart(2, "0");
+
+      let feedback = "Em hãy xem kĩ phần giải thích từng câu và bấm 'Làm lại & Tạo đề mới' để rèn luyện thêm nhé!";
+      if (totalScore >= 8.5) feedback = "Xuất sắc! Em đã hoàn toàn làm chủ kiến thức Bài 11 theo chuẩn đề thi tốt nghiệp THPT!";
+      else if (totalScore >= 6.5) feedback = "Khá tốt! Em xem lại các câu vận dụng, Đúng/Sai và công thức tính để nâng điểm lên mức giỏi nhé.";
+      else if (totalScore >= 5) feedback = "Đạt yêu cầu! Em ôn lại các sơ đồ tư duy và công thức rồi thử làm đề mới nhé.";
+
+      const resBox = document.getElementById("exam-result");
+      resBox.innerHTML = `
+        <div class="result-score-big" style="color: #0f294a;">🏆 Điểm Kiểm tra chung Bài 11: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div>${feedback}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/18 câu (${scoreP1.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRightTotal}/16 ý (${scoreP2.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/6 câu (${scoreP3.toFixed(2)} đ)</span>
+          <span class="result-pill">Thời gian: ${eMin}:${eSec}</span>
+        </div>
+        <div class="sync-msg" id="exam-sync">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      sendScoreToSheet({
+        sheetName: SHEET_NAME,
+        hoTen: studentName,
+        name: studentName,
+        lop: studentClass,
+        className: studentClass,
+        baiHoc: LESSON_NAME,
+        lesson: SHEET_NAME,
+        muc: "Kiểm tra chung (18 TN + 4 Đ/S + 6 TLN)",
+        section: "Kiểm tra chung (18 TN + 4 Đ/S + 6 TLN)",
+        diemP1: scoreP1.toFixed(2),
+        diemP2: scoreP2.toFixed(2),
+        diemP3: scoreP3.toFixed(2),
+        diem: totalScore.toFixed(2),
+        score: totalScore.toFixed(2),
+        tongDiem: totalScore.toFixed(2),
+        chiTiet: `PI: ${mcqRight}/18 (${scoreP1.toFixed(2)}đ) | PII: ${tfSubRightTotal}/16 ý (${scoreP2.toFixed(2)}đ) | PIII: ${saRight}/6 (${scoreP3.toFixed(2)}đ)`,
+        thoiGian: new Date().toLocaleString("vi-VN")
+      }, "exam-sync");
+    }
+
+    function retryExam() {
+      prepareExamState();
+      renderExamQuiz();
+      startCountdown();
+      document.getElementById("kiemtrachung").scrollIntoView({ behavior: "smooth" });
+      showToast("Đã tạo bộ đề Kiểm tra chung mới (50 phút)!");
+    }
+
+    // ---------- GỬI ĐIỂM GOOGLE APPS SCRIPT ----------
+    function sendScoreToSheet(payload, statusElId) {
+      const statusEl = document.getElementById(statusElId);
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        if (statusEl) {
+          statusEl.style.color = "#15803d";
+          statusEl.textContent = "✅ Đã gửi kết quả thành công lên hệ thống theo dõi!";
+        }
+      })
+      .catch(() => {
+        if (statusEl) {
+          statusEl.style.color = "#d97706";
+          statusEl.textContent = "⚠️ Chưa gửi được trực tuyến (kiểm tra mạng), nhưng điểm đã được lưu trên máy của em.";
+        }
+      });
+    }
+
+    // ---------- KHỞI TẠO TRANG ----------
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFont();
+      loadStudentInfo();
+      QUIZ_DATA.forEach(sec => {
+        prepareSectionState(sec, false);
+        renderSectionQuiz(sec.id);
+      });
+    });
+  </script>
+</body>
+</html>

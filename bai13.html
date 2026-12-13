@@ -1,0 +1,2593 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Bài 13: Vấn đề phát triển ngành lâm nghiệp và thuỷ sản – Địa lí 12</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #f0fdfa;
+      --accent: #d97706;
+      --accent-dark: #b45309;
+      --accent-soft: #fffbeb;
+      --blue: #0284c7;
+      --blue-dark: #0369a1;
+      --blue-soft: #f0f9ff;
+      --navy: #0f294a;
+      --green: #15803d;
+      --green-dark: #166534;
+      --green-soft: #f0fdf4;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY TOPBAR)
+    ========================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-nav:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-nav.home {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-nav.home:hover {
+      background: var(--primary-dark);
+      color: #fff;
+    }
+
+    .btn-nav.exam-nav {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .btn-nav.exam-nav:hover {
+      background: var(--blue-dark);
+      color: #fff;
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-font {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f3f4f6;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-font:hover {
+      background: #e5e7eb;
+    }
+
+    /* =========================================================
+       THÔNG BÁO NỔI (TOAST) - THAY THẾ ALERT
+    ========================================================== */
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1200;
+      max-width: 92%;
+      width: 400px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      color: #ffffff;
+      background: #15803d;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      display: none;
+    }
+
+    .toast-box.show {
+      display: block;
+    }
+
+    .toast-box.error {
+      background: #b91c1c;
+    }
+
+    /* =========================================================
+       CONTAINER & HERO BANNER
+    ========================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #115e59 0%, #0f766e 55%, #0284c7 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.24);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 1.42rem;
+      line-height: 1.35;
+    }
+
+    /* =========================================================
+       CARD & FORM HỌC SINH
+    ========================================================== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    @media (max-width: 640px) {
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.24rem;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-navy:hover {
+      background: var(--blue-dark);
+    }
+
+    .btn-navy:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-soft);
+    }
+
+    .save-status {
+      font-size: 0.86rem;
+      color: var(--green);
+      margin-top: 8px;
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+
+    /* Lưới tiến độ 3 phần (2 mục + Kiểm tra chung) */
+    .progress-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .progress-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .prog-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f9fafb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .prog-item.exam-prog {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      grid-column: 1 / -1;
+    }
+
+    .prog-item.done {
+      background: var(--green-soft);
+      border-color: #86efac;
+    }
+
+    .prog-score {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.92rem;
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+
+    .prog-item.exam-prog .prog-score {
+      color: var(--blue-dark);
+    }
+
+    .prog-item.done .prog-score {
+      color: var(--green);
+    }
+
+    /* =========================================================
+       CÁC MỤC NỘI DUNG CHÍNH
+    ========================================================== */
+    .section-wrap {
+      scroll-margin-top: 68px;
+      margin-bottom: 28px;
+    }
+
+    .section-banner {
+      background: linear-gradient(90deg, #0f766e, #0d9488);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 14px 14px 0 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-banner.blue {
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+    }
+
+    .section-banner.exam {
+      background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 55%, #0f766e 100%);
+    }
+
+    .section-body {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      padding: 18px 16px;
+    }
+
+    /* Đồng hồ đếm ngược cố định góc phải khi đang thi */
+    .floating-timer {
+      position: fixed;
+      top: 62px;
+      right: 14px;
+      z-index: 150;
+      background: var(--navy);
+      color: #fef08a;
+      border: 2px solid #f59e0b;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.28);
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .floating-timer.show {
+      display: inline-flex;
+    }
+
+    .floating-timer.urgent {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    .timer-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #fef08a;
+      white-space: nowrap;
+    }
+
+    .timer-badge.urgent {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    /* Hộp lý thuyết, tư liệu, từ khóa */
+    .theory-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .theory-box h3 {
+      margin: 0 0 8px;
+      color: var(--primary-dark);
+      font-size: 1.04rem;
+    }
+
+    .theory-list {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+
+    .theory-list li {
+      margin-bottom: 7px;
+    }
+
+    .quote-box {
+      background: var(--blue-soft);
+      border-left: 4px solid var(--blue);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-style: italic;
+      color: #0c4a6e;
+    }
+
+    .keyword-box {
+      background: #fffbeb;
+      border: 1px dashed #f59e0b;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 12px 0 0;
+      font-size: 0.94rem;
+    }
+
+    .keyword-box strong {
+      color: var(--accent-dark);
+    }
+
+    .exam-intro {
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-left: 5px solid var(--navy);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .exam-start-box {
+      text-align: center;
+      padding: 24px 16px;
+      border: 2px dashed #93c5fd;
+      border-radius: 14px;
+      background: #f8fafc;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================
+       SƠ ĐỒ SVG & BẢNG CUỘN NGANG
+    ========================================================== */
+    .diagram-box {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      max-width: 820px;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .btn-zoom {
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-zoom:hover {
+      background: #e0f2fe;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.92rem;
+    }
+
+    th {
+      background: #f0fdfa;
+      color: var(--primary-dark);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid #99f6e4;
+      border-right: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th.num-col, td.num-col {
+      text-align: center;
+    }
+
+    th:last-child, td:last-child {
+      border-right: none;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* =========================================================
+       GIAO DIỆN BÀI TẬP LUYỆN TẬP
+    ========================================================== */
+    .quiz-divider {
+      margin: 22px 0 14px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.95rem;
+    }
+
+    .quiz-divider.navy {
+      border-left-color: var(--navy);
+    }
+
+    .quiz-divider .pts-tag {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .quiz-divider.navy .pts-tag {
+      background: var(--navy);
+    }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .q-card.correct { border-color: #22c55e; background: #f0fdf4; }
+    .q-card.wrong { border-color: #ef4444; background: #fef2f2; }
+    .q-card.partial { border-color: #f59e0b; background: #fffbeb; }
+
+    .q-text {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #111827;
+    }
+
+    .q-num {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .opt-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .opt-label:hover {
+      border-color: #5eead4;
+      background: #f0fdfa;
+    }
+
+    .opt-label input[type="radio"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .opt-label.opt-correct {
+      border-color: #16a34a !important;
+      background: #dcfce7 !important;
+      font-weight: 600;
+    }
+
+    .opt-label.opt-wrong {
+      border-color: #dc2626 !important;
+      background: #fee2e2 !important;
+    }
+
+    /* Đúng / Sai */
+    .tf-item {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tf-text { flex: 1 1 250px; }
+    .tf-btns { display: flex; gap: 8px; flex-shrink: 0; }
+
+    .tf-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: #f9fafb;
+    }
+
+    .tf-choice input {
+      accent-color: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .tf-item.tf-right { border-color: #22c55e; background: #dcfce7; }
+    .tf-item.tf-wrong { border-color: #ef4444; background: #fee2e2; }
+
+    /* Trả lời ngắn (Phần III Địa lí) */
+    .sa-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .sa-input {
+      width: 190px;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .sa-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .sa-input.sa-right { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .sa-input.sa-wrong { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+
+    .sa-unit { font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+
+    .sa-hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .explain-box {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--blue);
+      font-size: 0.9rem;
+      color: #1e293b;
+    }
+
+    .explain-box.show { display: block; }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+      border: 2px solid #93c5fd;
+    }
+
+    .result-box.show { display: block; }
+
+    .result-score-big {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .result-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 8px 0;
+      font-size: 0.92rem;
+    }
+
+    .result-pill {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .sync-msg {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--blue-dark);
+    }
+
+    /* =========================================================
+       MODAL PHÓNG TO SƠ ĐỒ SVG
+    ========================================================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.85);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1000px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-body {
+      overflow: auto;
+      padding: 16px;
+      text-align: center;
+      background: #f8fafc;
+      flex: 1;
+    }
+
+    #zoomContainer {
+      display: inline-block;
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    #zoomContainer svg {
+      width: 820px;
+      max-width: none;
+      height: auto;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- THANH ĐIỀU HƯỚNG CỐ ĐỊNH -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-group">
+        <a href="index.html" class="btn-nav home">← Trang chủ</a>
+        <a href="#muc1" class="btn-nav">Mục 1</a>
+        <a href="#muc2" class="btn-nav">Mục 2</a>
+        <a href="#tongket" class="btn-nav">Bảng tổng kết</a>
+        <a href="#kiemtrachung" class="btn-nav exam-nav">📝 Kiểm tra chung</a>
+      </div>
+      <div class="font-controls" aria-label="Điều chỉnh cỡ chữ">
+        <button type="button" class="btn-font" onclick="changeFont(-0.1)" title="Giảm cỡ chữ">A-</button>
+        <button type="button" class="btn-font" onclick="resetFont()" title="Cỡ chữ mặc định">A</button>
+        <button type="button" class="btn-font" onclick="changeFont(0.1)" title="Tăng cỡ chữ">A+</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ĐỒNG HỒ ĐẾM NGƯỢC CỐ ĐỊNH KHI LÀM BÀI KIỂM TRA CHUNG -->
+  <div id="floatingTimer" class="floating-timer" aria-live="off">⏱️ 50:00</div>
+
+  <!-- THÔNG BÁO NỔI (THAY THẾ ALERT) -->
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <main class="container">
+    <!-- BANNER TIÊU ĐỀ (KHÔNG CÓ DÒNG <p> MÔ TẢ) -->
+    <header class="hero">
+      <div class="hero-badge">ĐỊA LÍ 12 • KẾT NỐI TRI THỨC • PHẦN 3: ĐỊA LÍ CÁC NGÀNH KINH TẾ</div>
+      <h1 style="margin: 0;">BÀI 13: VẤN ĐỀ PHÁT TRIỂN NGÀNH LÂM NGHIỆP VÀ THUỶ SẢN</h1>
+    </header>
+
+    <!-- THÔNG TIN HỌC SINH & TIẾN ĐỘ 3 PHẦN -->
+    <section class="card" id="studentCard" style="scroll-margin-top: 72px;">
+      <h2 class="card-title">👤 Thông tin học sinh &amp; Tiến độ làm bài</h2>
+      <div class="student-grid">
+        <div class="field">
+          <label for="studentName">Họ và tên học sinh (*)</label>
+          <input type="text" id="studentName" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="studentClass">Lớp (*)</label>
+          <input type="text" id="studentClass" placeholder="Ví dụ: 12A1" />
+        </div>
+        <button type="button" class="btn-primary" onclick="saveStudentInfo(true)">Lưu thông tin</button>
+      </div>
+      <div id="saveStatus" class="save-status"></div>
+
+      <div class="progress-grid">
+        <a href="#muc1" class="prog-item" id="prog-muc1">
+          <span><strong>Mục 1:</strong> Ngành lâm nghiệp</span>
+          <span class="prog-score" id="score-muc1">Chưa làm</span>
+        </a>
+        <a href="#muc2" class="prog-item" id="prog-muc2">
+          <span><strong>Mục 2:</strong> Ngành thuỷ sản</span>
+          <span class="prog-score" id="score-muc2">Chưa làm</span>
+        </a>
+        <a href="#kiemtrachung" class="prog-item exam-prog" id="prog-exam">
+          <span><strong>📝 Kiểm tra chung cuối bài (18 TN + 4 Đ/S + 6 TLN • 50 phút)</strong></span>
+          <span class="prog-score" id="score-exam">Chưa làm</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SƠ ĐỒ TỔNG QUAN TOÀN BÀI (SVG #1) -->
+    <section class="card">
+      <h2 class="card-title">🗺️ Nhìn nhanh toàn bài: 4 nội dung trọng tâm Bài 13 (Cập nhật số liệu 2024)</h2>
+      <div class="diagram-box">
+        <svg id="svg-overview" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan Bài 13: Ngành lâm nghiệp và thuỷ sản')">
+          <rect x="0" y="0" width="820" height="265" rx="12" fill="#f0fdfa"/>
+          <rect x="125" y="14" width="570" height="44" rx="10" fill="#0f766e"/>
+          <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">BÀI 13: VẤN ĐỀ PHÁT TRIỂN NGÀNH LÂM NGHIỆP VÀ THUỶ SẢN</text>
+
+          <line x1="250" y1="58" x2="112" y2="90" stroke="#15803d" stroke-width="2.5"/>
+          <line x1="360" y1="58" x2="310" y2="90" stroke="#0f766e" stroke-width="2.5"/>
+          <line x1="460" y1="58" x2="510" y2="90" stroke="#0284c7" stroke-width="2.5"/>
+          <line x1="570" y1="58" x2="708" y2="90" stroke="#d97706" stroke-width="2.5"/>
+
+          <!-- Nhánh 1 -->
+          <rect x="18" y="90" width="188" height="160" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+          <text x="112" y="114" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">1. LÂM NGHIỆP: TM &amp; HC</text>
+          <text x="28" y="138" font-size="11.2" fill="#1f2937">• 3/4 đồi núi, khí hậu NĐ</text>
+          <text x="36" y="154" font-size="11" fill="#1f2937">ẩm, nhiều gỗ quý &amp; LSNG.</text>
+          <text x="28" y="176" font-size="11.2" fill="#1f2937">• Giao đất rừng, xuất khẩu</text>
+          <text x="36" y="192" font-size="11" fill="#1f2937">gỗ lớn, KH–CN tiến bộ.</text>
+          <text x="28" y="216" font-size="11" fill="#dc2626">• HC: Cháy rừng, phá rừng,</text>
+          <text x="36" y="232" font-size="11" fill="#dc2626">chất lượng rừng TN thấp.</text>
+
+          <!-- Nhánh 2 -->
+          <rect x="216" y="90" width="188" height="160" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+          <text x="310" y="114" text-anchor="middle" font-size="12" font-weight="bold" fill="#115e59">2. PHÁT TRIỂN &amp; QL RỪNG</text>
+          <text x="226" y="138" font-size="11.2" font-weight="bold" fill="#0f766e">• Chiếm 3,0% GTSX NLTS</text>
+          <text x="226" y="156" font-size="11" fill="#1f2937">  Tăng TB 6,5%/năm.</text>
+          <text x="226" y="178" font-size="11.2" font-weight="bold" fill="#15803d">• Gỗ 2024: 24,0 triệu m³</text>
+          <text x="226" y="196" font-size="11" fill="#1f2937">  Rừng sản xuất ~53%.</text>
+          <text x="226" y="218" font-size="11" fill="#1f2937">• Đóng cửa rừng tự nhiên,</text>
+          <text x="234" y="234" font-size="11" fill="#1f2937">cộng đồng bảo vệ rừng.</text>
+
+          <!-- Nhánh 3 -->
+          <rect x="416" y="90" width="188" height="160" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+          <text x="510" y="114" text-anchor="middle" font-size="12" font-weight="bold" fill="#0369a1">3. THUỶ SẢN: TM &amp; HC</text>
+          <text x="426" y="138" font-size="11.2" fill="#1f2937">• Bờ biển 3 260 km, <tspan font-weight="bold" fill="#0369a1">4 ngư</tspan></text>
+          <text x="434" y="154" font-size="11" font-weight="bold" fill="#0369a1">trường trọng điểm</text><text x="536" y="154" font-size="11" fill="#1f2937">.</text>
+          <text x="426" y="176" font-size="11.2" fill="#1f2937">• Vịnh, đầm phá, sông dày</text>
+          <text x="434" y="192" font-size="11" fill="#1f2937">đặc; thị trường XK rộng.</text>
+          <text x="426" y="216" font-size="11" fill="#dc2626">• HC: Bão, ô nhiễm nước,</text>
+          <text x="434" y="232" font-size="11" fill="#dc2626">chống IUU, suy giảm ven bờ.</text>
+
+          <!-- Nhánh 4 -->
+          <rect x="614" y="90" width="188" height="160" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+          <text x="708" y="114" text-anchor="middle" font-size="12" font-weight="bold" fill="#b45309">4. PHÁT TRIỂN THUỶ SẢN</text>
+          <text x="624" y="138" font-size="11.2" font-weight="bold" fill="#b45309">• Chiếm 23,0% GTSX NLTS</text>
+          <text x="624" y="158" font-size="11.2" font-weight="bold" fill="#0369a1">• 2024: 9 663,8 nghìn tấn</text>
+          <text x="624" y="180" font-size="11.2" fill="#15803d">• <tspan font-weight="bold">Nuôi trồng: 60,2%</tspan></text>
+          <text x="632" y="196" font-size="11" fill="#1f2937">(5 817,6 nghìn tấn — ĐBSCL)</text>
+          <text x="624" y="218" font-size="11.2" fill="#0f766e">• <tspan font-weight="bold">Khai thác: 39,8%</tspan></text>
+          <text x="632" y="234" font-size="11" fill="#1f2937">(3 846,2 nghìn tấn — xa bờ)</text>
+        </svg>
+        <div class="diagram-caption">
+          <span>💡 <strong>Mẹo nhớ nhanh:</strong> Lâm nghiệp (<strong>3% GTSX • 24,0 tr m³ gỗ • 53% rừng SX</strong>) • Thuỷ sản (<strong>23% GTSX • 9 663,8 nghìn tấn • Nuôi trồng 60,2%</strong>).</span>
+          <button type="button" class="btn-zoom" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan Bài 13: Ngành lâm nghiệp và thuỷ sản')">🔍 Phóng to sơ đồ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 1: VẤN ĐỀ PHÁT TRIỂN NGÀNH LÂM NGHIỆP
+    ========================================================== -->
+    <section class="section-wrap" id="muc1">
+      <div class="section-banner">
+        <span>1. Vấn đề phát triển ngành lâm nghiệp</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (Thế mạnh &amp; Hạn chế • Phát triển &amp; Phân bố • Quản lí rừng)</h3>
+          <ul class="theory-list">
+            <li><strong>1. Thế mạnh và hạn chế:</strong>
+              <br/>• <em>Tự nhiên:</em> <strong>3/4 diện tích là đồi núi</strong>, khí hậu nhiệt đới ẩm gió mùa giúp rừng phát triển nhanh, giàu gỗ quý và <strong>lâm sản ngoài gỗ</strong> (măng, mộc nhĩ, dược liệu...). <em>Hạn chế:</em> thiên tai (bão, lũ, hạn hán gây cháy rừng), địa hình chia cắt gây khó khăn cho khai thác và bảo vệ rừng.
+              <br/>• <em>Kinh tế – xã hội:</em> chính sách giao đất giao rừng, phát triển kinh tế lâm nghiệp bền vững; nhu cầu gỗ và sản phẩm gỗ xuất khẩu lớn; khoa học – công nghệ tiến bộ. <em>Hạn chế:</em> chất lượng rừng tự nhiên còn thấp, tình trạng cháy rừng và chặt phá rừng trái phép vẫn xảy ra.
+            </li>
+            <li><strong>2. Tình hình phát triển và phân bố (cập nhật 2024):</strong>
+              <br/>• Năm 2024, giá trị sản xuất ngành lâm nghiệp chiếm khoảng <strong>3,0%</strong> cơ cấu giá trị sản xuất nông – lâm – thuỷ sản, tốc độ tăng trưởng trung bình đạt <strong>6,5%/năm</strong>.
+              <br/>• <em>Lâm sinh (trồng rừng, khoanh nuôi, bảo vệ rừng):</em> đẩy mạnh trồng rừng nguyên liệu giấy, gỗ trụ mỏ, rừng phòng hộ, khoanh nuôi tái sinh; diện tích <strong>rừng sản xuất chiếm khoảng 53%</strong> tổng diện tích rừng cả nước.
+              <br/>• <em>Khai thác, chế biến gỗ và lâm sản:</em> thực hiện <strong>đóng cửa rừng tự nhiên</strong>, đẩy mạnh khai thác gỗ rừng trồng; năm 2024 sản lượng gỗ khai thác đạt <strong>24,0 triệu m³</strong> (tăng mạnh so với <strong>18,9 triệu m³</strong> năm 2021). Sản phẩm chính: gỗ tròn, gỗ xẻ, ván sàn, đồ gỗ, gỗ dán, giấy... Vùng có sản lượng gỗ khai thác lớn nhất là <strong>Bắc Trung Bộ và Duyên hải miền Trung</strong> (chiếm gần 60%), tiếp đến là <strong>Trung du và miền núi phía Bắc</strong>.
+            </li>
+            <li><strong>3. Vấn đề quản lí và bảo vệ tài nguyên rừng:</strong>
+              <br/>• Ngăn chặn phá rừng, cháy rừng; bảo vệ nghiêm ngặt rừng đặc dụng và rừng phòng hộ; trồng mới, nâng cao chất lượng rừng.
+              <br/>• Trao quyền sử dụng đất rừng lâu dài, <strong>quản lí rừng dựa vào cộng đồng</strong>, ổn định đời sống người dân gắn với nghề rừng và phát triển du lịch sinh thái.
+            </li>
+          </ul>
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 1:</strong> Chiếm <strong>3,0% GTSX</strong> • Tăng <strong>6,5%/năm</strong> • Rừng sản xuất <strong>~53%</strong> • Gỗ 2024: <strong>24,0 triệu m³</strong> (2021: 18,9 triệu m³) • Đóng cửa rừng tự nhiên • Lớn nhất: <strong>BTB &amp; DHMT</strong> (gần 60%) • Quản lí rừng dựa vào cộng đồng.
+          </div>
+        </div>
+
+        <!-- Bảng 3 loại rừng & chức năng -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 24%;">Loại rừng</th>
+                <th style="width: 48%;">Chức năng chủ yếu</th>
+                <th style="width: 28%;">Yêu cầu quản lí, sử dụng</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Rừng phòng hộ</strong></td>
+                <td>Bảo vệ nguồn nước, bảo vệ đất, chống xói mòn, chống sa mạc hoá, chắn gió, chắn cát bay, chắn sóng lấn biển, điều hoà khí hậu.</td>
+                <td>Bảo vệ nghiêm ngặt, trồng mới và phục hồi rừng đầu nguồn, rừng ngập mặn ven biển.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Rừng đặc dụng</strong></td>
+                <td>Bảo tồn thiên nhiên, hệ sinh thái rừng, nguồn gen sinh vật quý hiếm (vườn quốc gia, khu dự trữ thiên nhiên), nghiên cứu khoa học và du lịch sinh thái.</td>
+                <td>Bảo vệ nghiêm ngặt tuyệt đối, ngăn chặn săn bắt và chặt phá trái phép.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Rừng sản xuất</strong><br/><em>(~53% diện tích rừng)</em></td>
+                <td>Cung cấp gỗ nguyên liệu (giấy, gỗ trụ mỏ, đồ gỗ, gỗ dán...) và lâm sản ngoài gỗ phục vụ tiêu dùng, xuất khẩu.</td>
+                <td>Đẩy mạnh trồng rừng thâm canh, khai thác gỗ rừng trồng bền vững gắn với chế biến.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Sơ đồ SVG #2 (Mục 1) -->
+        <div class="diagram-box">
+          <svg id="svg-muc1" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: Vấn đề phát triển ngành lâm nghiệp Việt Nam')">
+            <rect x="0" y="0" width="820" height="265" rx="12" fill="#ffffff"/>
+            <rect x="165" y="14" width="490" height="42" rx="10" fill="#0f766e"/>
+            <text x="410" y="40" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">1. VẤN ĐỀ PHÁT TRIỂN NGÀNH LÂM NGHIỆP (2024)</text>
+
+            <line x1="270" y1="56" x2="142" y2="86" stroke="#15803d" stroke-width="2.5"/>
+            <line x1="410" y1="56" x2="410" y2="86" stroke="#0f766e" stroke-width="2.5"/>
+            <line x1="550" y1="56" x2="678" y2="86" stroke="#0284c7" stroke-width="2.5"/>
+
+            <!-- Cột 1 -->
+            <rect x="14" y="86" width="256" height="164" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+            <text x="142" y="109" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">THẾ MẠNH &amp; HẠN CHẾ</text>
+            <text x="24" y="132" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold" fill="#15803d">Tự nhiên:</tspan> 3/4 đồi núi, khí hậu</text>
+            <text x="32" y="149" font-size="11.2" fill="#1f2937">NĐ ẩm, gỗ quý, lâm sản ngoài gỗ.</text>
+            <text x="24" y="171" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold" fill="#0369a1">KT–XH:</tspan> Giao đất rừng, nhu cầu</text>
+            <text x="32" y="188" font-size="11.2" fill="#1f2937">xuất khẩu gỗ lớn, KH–CN tiến bộ.</text>
+            <text x="24" y="212" font-size="11.2" fill="#dc2626">• <tspan font-weight="bold">Hạn chế:</tspan> Cháy rừng, phá rừng,</text>
+            <text x="32" y="229" font-size="11.2" fill="#dc2626">địa hình chia cắt, rừng TN thấp.</text>
+
+            <!-- Cột 2 -->
+            <rect x="282" y="86" width="256" height="164" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+            <text x="410" y="109" text-anchor="middle" font-size="13" font-weight="bold" fill="#115e59">PHÁT TRIỂN &amp; PHÂN BỐ</text>
+            <text x="292" y="132" font-size="11.2" font-weight="bold" fill="#0f766e">• 3,0% GTSX NLTS • +6,5%/năm</text>
+            <text x="292" y="154" font-size="11.2" fill="#1f2937">• Rừng sản xuất chiếm <tspan font-weight="bold">~53%</tspan>.</text>
+            <text x="292" y="176" font-size="11.2" fill="#1f2937">• Đóng cửa rừng TN, khai thác</text>
+            <text x="300" y="193" font-size="11.2" fill="#1f2937">rừng trồng: <tspan font-weight="bold" fill="#15803d">24,0 triệu m³</tspan> (2024).</text>
+            <text x="292" y="216" font-size="11.2" fill="#1f2937">• Lớn nhất: <tspan font-weight="bold">BTB &amp; DHMT</tspan> (~60%),</text>
+            <text x="300" y="233" font-size="11.2" fill="#1f2937">thứ hai là TD&amp;MNPB.</text>
+
+            <!-- Cột 3 -->
+            <rect x="550" y="86" width="256" height="164" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+            <text x="678" y="109" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">QUẢN LÍ &amp; BẢO VỆ RỪNG</text>
+            <text x="560" y="132" font-size="11.2" fill="#1f2937">• Ngăn chặn phá rừng, cháy rừng.</text>
+            <text x="560" y="154" font-size="11.2" fill="#1f2937">• Bảo vệ nghiêm ngặt <tspan font-weight="bold">rừng đặc</tspan></text>
+            <text x="568" y="171" font-size="11.2" fill="#1f2937"><tspan font-weight="bold">dụng</tspan> và <tspan font-weight="bold">rừng phòng hộ</tspan>.</text>
+            <text x="560" y="194" font-size="11.2" fill="#1f2937">• Trồng mới, nâng chất lượng rừng.</text>
+            <text x="560" y="216" font-size="11.2" fill="#1f2937">• Trao quyền đất rừng lâu dài,</text>
+            <text x="568" y="233" font-size="11.2" font-weight="bold" fill="#0369a1">quản lí dựa vào cộng đồng.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ tóm tắt Mục 1 (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: Vấn đề phát triển ngành lâm nghiệp Việt Nam')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc1"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 2: VẤN ĐỀ PHÁT TRIỂN NGÀNH THUỶ SẢN
+    ========================================================== -->
+    <section class="section-wrap" id="muc2">
+      <div class="section-banner blue">
+        <span>2. Vấn đề phát triển ngành thuỷ sản</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (Thế mạnh &amp; Hạn chế • Chuyển dịch • Khai thác &amp; Nuôi trồng)</h3>
+          <ul class="theory-list">
+            <li><strong>1. Thế mạnh và hạn chế:</strong>
+              <br/>• <em>Tự nhiên:</em> Bờ biển dài <strong>3 260 km</strong>, vùng đặc quyền kinh tế rộng; nguồn lợi hải sản phong phú với <strong>4 ngư trường trọng điểm</strong> (Hải Phòng – Quảng Ninh; Ninh Thuận – Bình Thuận – Bà Rịa – Vũng Tàu; Cà Mau – Kiên Giang; quần đảo Hoàng Sa, Trường Sa); nhiều vũng vịnh, đầm phá, bãi triều, rừng ngập mặn và mạng lưới sông ngòi dày đặc thuận lợi nuôi trồng nước mặn, nước lợ, nước ngọt. <em>Hạn chế:</em> bão, áp thấp nhiệt đới, gió mùa Đông Bắc; ô nhiễm môi trường nước và suy giảm nguồn lợi ven bờ.
+              <br/>• <em>Kinh tế – xã hội:</em> Lao động giàu kinh nghiệm đánh bắt và nuôi trồng; tàu thuyền, ngư cụ, công nghiệp chế biến ngày càng hiện đại; thị trường trong nước và xuất khẩu rộng lớn (<strong>Hoa Kỳ, EU, Nhật Bản...</strong>). <em>Hạn chế:</em> quy mô sản xuất một số nơi còn nhỏ lẻ, yêu cầu khắt khe về truy xuất nguồn gốc (<strong>chống khai thác IUU</strong>) và biến động thị trường.
+            </li>
+            <li><strong>2. Sự chuyển dịch cơ cấu, tình hình phát triển và phân bố (cập nhật 2024):</strong>
+              <br/>• <em>Chuyển dịch cơ cấu:</em> Ngành thuỷ sản phát triển mạnh, năm 2024 chiếm <strong>23,0%</strong> tổng giá trị sản xuất nông – lâm – thuỷ sản. Cơ cấu sản lượng chuyển dịch theo hướng <strong>tăng nhanh tỉ trọng nuôi trồng</strong> (đạt <strong>60,2%</strong> năm 2024), <strong>giảm tỉ trọng khai thác</strong> (còn <strong>39,8%</strong>).
+              <br/>• <em>Khai thác thuỷ sản:</em> Sản lượng tăng từ <strong>2 472,2 nghìn tấn</strong> (2010) lên <strong>3 846,2 nghìn tấn</strong> (2024), chiếm <strong>39,8%</strong> tổng sản lượng; đẩy mạnh <strong>đánh bắt xa bờ</strong>, kiểm soát vùng đánh bắt và truy xuất nguồn gốc. Vùng dẫn đầu: <strong>Đồng bằng sông Cửu Long</strong>, <strong>Duyên hải Nam Trung Bộ và Tây Nguyên</strong> (các tỉnh đứng đầu: Kiên Giang, Cà Mau, Bình Định, Bình Thuận, Bến Tre...).
+              <br/>• <em>Nuôi trồng thuỷ sản:</em> Tốc độ tăng nhanh hơn khai thác, sản lượng tăng từ <strong>2 732,3 nghìn tấn</strong> (2010) lên <strong>5 817,6 nghìn tấn</strong> (2024) (tăng 3 085,3 nghìn tấn), chiếm <strong>60,2%</strong>; phát triển trang trại công nghệ cao, nuôi hữu cơ; sản phẩm chủ lực (<strong>tôm, cá tra</strong>) xuất khẩu sang Hoa Kỳ, EU, Nhật Bản... Vùng nuôi trồng lớn nhất: <strong>Đồng bằng sông Cửu Long</strong> và <strong>Đồng bằng sông Hồng</strong>.
+            </li>
+          </ul>
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 2:</strong> 4 ngư trường trọng điểm • <strong>23,0% GTSX</strong> • 2024: <strong>9 663,8 nghìn tấn</strong> (Nuôi trồng <strong>60,2%</strong> = 5 817,6 nghìn tấn; Khai thác <strong>39,8%</strong> = 3 846,2 nghìn tấn) • Xa bờ &amp; chống IUU • Tôm, cá tra xuất khẩu Hoa Kỳ, EU, Nhật Bản • Dẫn đầu: <strong>ĐBSCL</strong>.
+          </div>
+        </div>
+
+        <!-- Bảng 13.2 SGK -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bảng 13.2 – Sản lượng thuỷ sản nước ta giai đoạn 2010 – 2024</th>
+                <th class="num-col">Năm 2010</th>
+                <th class="num-col">Năm 2024</th>
+                <th class="num-col">Thay đổi (2010 – 2024)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tổng sản lượng</strong> (nghìn tấn)</td>
+                <td class="num-col">5 204,5</td>
+                <td class="num-col"><strong>9 663,8</strong></td>
+                <td class="num-col" style="color:#0f766e; font-weight:700;">+4 459,3 nghìn tấn</td>
+              </tr>
+              <tr>
+                <td>— <strong>Khai thác</strong> (nghìn tấn / %)</td>
+                <td class="num-col">2 472,2 (47,5%)</td>
+                <td class="num-col"><strong>3 846,2 (39,8%)</strong></td>
+                <td class="num-col" style="color:#0284c7; font-weight:700;">+1 374,0 (−7,7% tỉ trọng)</td>
+              </tr>
+              <tr>
+                <td>— <strong>Nuôi trồng</strong> (nghìn tấn / %)</td>
+                <td class="num-col">2 732,3 (52,5%)</td>
+                <td class="num-col"><strong>5 817,6 (60,2%)</strong></td>
+                <td class="num-col" style="color:#15803d; font-weight:700;">+3 085,3 (+7,7% tỉ trọng)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Sơ đồ SVG #3 (Mục 2: 3 cột Thuỷ sản) -->
+        <div class="diagram-box">
+          <svg id="svg-muc2" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc2', 'Sơ đồ Mục 2: Vấn đề phát triển ngành thuỷ sản Việt Nam')">
+            <rect x="0" y="0" width="820" height="265" rx="12" fill="#ffffff"/>
+            <rect x="165" y="14" width="490" height="42" rx="10" fill="#0369a1"/>
+            <text x="410" y="40" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">2. VẤN ĐỀ PHÁT TRIỂN NGÀNH THUỶ SẢN (2024)</text>
+
+            <line x1="270" y1="56" x2="142" y2="86" stroke="#0284c7" stroke-width="2.5"/>
+            <line x1="410" y1="56" x2="410" y2="86" stroke="#0f766e" stroke-width="2.5"/>
+            <line x1="550" y1="56" x2="678" y2="86" stroke="#15803d" stroke-width="2.5"/>
+
+            <!-- Cột 1: Thế mạnh & Hạn chế -->
+            <rect x="14" y="86" width="256" height="164" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+            <text x="142" y="109" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">THẾ MẠNH &amp; HẠN CHẾ</text>
+            <text x="24" y="132" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold" fill="#0369a1">Tự nhiên:</tspan> Bờ biển 3 260 km,</text>
+            <text x="32" y="149" font-size="11.2" fill="#1f2937">4 ngư trường, vịnh, đầm phá, sông.</text>
+            <text x="24" y="171" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold" fill="#0f766e">KT–XH:</tspan> LĐ kinh nghiệm, tàu</text>
+            <text x="32" y="188" font-size="11.2" fill="#1f2937">hiện đại, XK Hoa Kỳ, EU, Nhật.</text>
+            <text x="24" y="212" font-size="11.2" fill="#dc2626">• <tspan font-weight="bold">Hạn chế:</tspan> Bão, ô nhiễm nước,</text>
+            <text x="32" y="229" font-size="11.2" fill="#dc2626">suy giảm ven bờ, chống IUU.</text>
+
+            <!-- Cột 2: Khai thác -->
+            <rect x="282" y="86" width="256" height="164" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+            <text x="410" y="109" text-anchor="middle" font-size="13" font-weight="bold" fill="#115e59">KHAI THÁC (39,8%)</text>
+            <text x="292" y="132" font-size="11.2" font-weight="bold" fill="#0f766e">• 2024: 3 846,2 nghìn tấn</text>
+            <text x="292" y="152" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold">4 ngư trường trọng điểm:</tspan></text>
+            <text x="298" y="168" font-size="10.8" fill="#1f2937">HP–QN; NT–BT–BRVT;</text>
+            <text x="298" y="183" font-size="10.8" fill="#1f2937">CM–KG; Hoàng Sa–Trường Sa.</text>
+            <text x="292" y="206" font-size="11.2" fill="#1f2937">• Đẩy mạnh <tspan font-weight="bold">xa bờ</tspan> &amp; truy xuất.</text>
+            <text x="292" y="228" font-size="11.2" fill="#1f2937">• Dẫn đầu: <tspan font-weight="bold">ĐBSCL, DHNTB &amp; TN</tspan>.</text>
+
+            <!-- Cột 3: Nuôi trồng -->
+            <rect x="550" y="86" width="256" height="164" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+            <text x="678" y="109" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d">NUÔI TRỒNG (60,2%)</text>
+            <text x="560" y="132" font-size="11.2" font-weight="bold" fill="#15803d">• 2024: 5 817,6 nghìn tấn</text>
+            <text x="560" y="152" font-size="11.2" fill="#1f2937">• Tăng nhanh hơn khai thác</text>
+            <text x="568" y="169" font-size="11.2" fill="#1f2937">(+3 085,3 nghìn tấn từ 2010).</text>
+            <text x="560" y="192" font-size="11.2" fill="#1f2937">• Trang trại <tspan font-weight="bold">công nghệ cao</tspan>,</text>
+            <text x="568" y="209" font-size="11.2" fill="#1f2937">hữu cơ; chủ lực: <tspan font-weight="bold">tôm, cá tra</tspan>.</text>
+            <text x="560" y="232" font-size="11.2" fill="#1f2937">• Lớn nhất: <tspan font-weight="bold">ĐBSCL &amp; ĐBSH</tspan>.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ tóm tắt Mục 2 (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc2', 'Sơ đồ Mục 2: Vấn đề phát triển ngành thuỷ sản Việt Nam')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <!-- Biểu đồ cột nhóm SVG #4 (Sản lượng Khai thác vs Nuôi trồng 2010 & 2024) -->
+        <div class="diagram-box">
+          <svg id="svg-chart-ts" viewBox="0 0 820 250" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-chart-ts', 'Biểu đồ so sánh sản lượng thuỷ sản Khai thác và Nuôi trồng năm 2010 và 2024 (nghìn tấn)')">
+            <rect x="0" y="0" width="820" height="250" rx="12" fill="#ffffff"/>
+            <text x="410" y="22" text-anchor="middle" font-size="13.8" font-weight="bold" fill="#115e59">SẢN LƯỢNG THUỶ SẢN KHAI THÁC VÀ NUÔI TRỒNG NĂM 2010 &amp; 2024 (nghìn tấn)</text>
+
+            <!-- Chú giải -->
+            <rect x="265" y="34" width="16" height="12" rx="3" fill="#0284c7"/>
+            <text x="287" y="44" font-size="12" font-weight="bold" fill="#0369a1">Khai thác</text>
+            <rect x="425" y="34" width="16" height="12" rx="3" fill="#0f766e"/>
+            <text x="447" y="44" font-size="12" font-weight="bold" fill="#0f766e">Nuôi trồng</text>
+
+            <!-- Trục: đáy y=210, max 6500 nghìn tấn -> 1000 = 23px (6000 = 138px -> y=72) -->
+            <line x1="90" y1="210" x2="750" y2="210" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="90" y1="66" x2="90" y2="210" stroke="#94a3b8" stroke-width="1.5"/>
+
+            <line x1="90" y1="164" x2="750" y2="164" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+            <text x="80" y="168" text-anchor="end" font-size="11" fill="#64748b">2 000</text>
+            <line x1="90" y1="118" x2="750" y2="118" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+            <text x="80" y="122" text-anchor="end" font-size="11" fill="#64748b">4 000</text>
+            <line x1="90" y1="72" x2="750" y2="72" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+            <text x="80" y="76" text-anchor="end" font-size="11" fill="#64748b">6 000</text>
+            <text x="80" y="214" text-anchor="end" font-size="11" fill="#64748b">0</text>
+
+            <!-- Năm 2010: Khai thác 2472.2 (h=56.9, y=153.1) | Nuôi trồng 2732.3 (h=62.8, y=147.2) -->
+            <rect x="195" y="153.1" width="76" height="56.9" rx="5" fill="#0284c7"/>
+            <text x="233" y="146" text-anchor="middle" font-size="11.8" font-weight="bold" fill="#0369a1">2 472,2 (47,5%)</text>
+            <rect x="285" y="147.2" width="76" height="62.8" rx="5" fill="#0f766e"/>
+            <text x="323" y="140" text-anchor="middle" font-size="11.8" font-weight="bold" fill="#0f766e">2 732,3 (52,5%)</text>
+            <text x="278" y="232" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">Năm 2010 (Tổng: 5 204,5)</text>
+
+            <!-- Năm 2024: Khai thác 3846.2 (h=88.5, y=121.5) | Nuôi trồng 5817.6 (h=133.8, y=76.2) -->
+            <rect x="495" y="121.5" width="76" height="88.5" rx="5" fill="#0284c7"/>
+            <text x="533" y="114" text-anchor="middle" font-size="11.8" font-weight="bold" fill="#0369a1">3 846,2 (39,8%)</text>
+            <rect x="585" y="76.2" width="76" height="133.8" rx="5" fill="#0f766e"/>
+            <text x="623" y="69" text-anchor="middle" font-size="11.8" font-weight="bold" fill="#0f766e">5 817,6 (60,2%)</text>
+            <text x="578" y="232" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">Năm 2024 (Tổng: 9 663,8)</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Biểu đồ so sánh sản lượng thuỷ sản Khai thác và Nuôi trồng năm 2010 &amp; 2024 (bấm để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-chart-ts', 'Biểu đồ so sánh sản lượng thuỷ sản Khai thác và Nuôi trồng năm 2010 và 2024 (nghìn tấn)')">🔍 Phóng to biểu đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc2"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BẢNG TỔNG KẾT TOÀN BÀI & 4 CÔNG THỨC TÍNH NHANH (#tongket)
+    ========================================================== -->
+    <section class="card" id="tongket" style="scroll-margin-top: 68px;">
+      <h2 class="card-title">📊 Bảng tổng kết so sánh Lâm nghiệp – Thuỷ sản &amp; Công thức tính nhanh</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 22%;">Tiêu chí</th>
+              <th style="width: 39%;">Ngành Lâm nghiệp (2024)</th>
+              <th style="width: 39%;">Ngành Thuỷ sản (2024)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tỉ trọng GTSX NLTS</strong></td>
+              <td>Khoảng <strong>3,0%</strong> (tăng trưởng TB 6,5%/năm).</td>
+              <td>Khoảng <strong>23,0%</strong> (tăng trưởng mạnh).</td>
+            </tr>
+            <tr>
+              <td><strong>Quy mô &amp; Cơ cấu</strong></td>
+              <td>Sản lượng gỗ khai thác: <strong>24,0 triệu m³</strong> (2021: 18,9 triệu m³); rừng sản xuất ~<strong>53%</strong> diện tích rừng.</td>
+              <td>Tổng sản lượng: <strong>9 663,8 nghìn tấn</strong> (Nuôi trồng <strong>60,2%</strong> = 5 817,6 nghìn tấn; Khai thác <strong>39,8%</strong> = 3 846,2 nghìn tấn).</td>
+            </tr>
+            <tr>
+              <td><strong>Vùng trọng điểm</strong></td>
+              <td>Khai thác gỗ lớn nhất: <strong>Bắc Trung Bộ &amp; Duyên hải miền Trung</strong> (~60%), thứ hai TD&amp;MNPB.</td>
+              <td>Khai thác: <strong>ĐBSCL, DHNTB &amp; TN</strong>. Nuôi trồng: <strong>ĐBSCL &amp; ĐBSH</strong>. 4 ngư trường trọng điểm.</td>
+            </tr>
+            <tr>
+              <td><strong>Định hướng bền vững</strong></td>
+              <td>Đóng cửa rừng tự nhiên, bảo vệ rừng phòng hộ – đặc dụng, giao đất rừng lâu dài, quản lí dựa vào cộng đồng.</td>
+              <td>Đẩy mạnh đánh bắt xa bờ, chống khai thác IUU, truy xuất nguồn gốc, nuôi trồng công nghệ cao – hữu cơ.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 34%;">Dạng toán Trả lời ngắn (Phần III)</th>
+              <th style="width: 44%;">Công thức tính nhanh</th>
+              <th style="width: 22%;">Đơn vị thường gặp</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Sản lượng tăng thêm</strong></td>
+              <td>Sản lượng năm sau − Sản lượng năm đầu</td>
+              <td>triệu m³, nghìn tấn</td>
+            </tr>
+            <tr>
+              <td><strong>2. Tỉ trọng phần còn lại (%)</strong></td>
+              <td>100% − Tổng các tỉ trọng đã biết (%)</td>
+              <td>%</td>
+            </tr>
+            <tr>
+              <td><strong>3. Tính tỉ trọng thành phần (%)</strong></td>
+              <td>(Giá trị bộ phận ÷ Tổng giá trị) × 100</td>
+              <td>%</td>
+            </tr>
+            <tr>
+              <td><strong>4. Gấp bao nhiêu lần</strong></td>
+              <td>Giá trị lớn ÷ Giá trị nhỏ</td>
+              <td>lần</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BÀI KIỂM TRA CHUNG CUỐI BÀI (#kiemtrachung)
+    ========================================================== -->
+    <section class="section-wrap" id="kiemtrachung">
+      <div class="section-banner exam">
+        <span>📝 BÀI KIỂM TRA CHUNG CUỐI BÀI 13 (CHUẨN ĐỀ THI TỐT NGHIỆP THPT)</span>
+        <span class="timer-badge" id="examTimerBadge">⏱️ 50:00</span>
+      </div>
+      <div class="section-body">
+        <div class="exam-intro">
+          <strong>📌 Cấu trúc chuẩn đề thi tốt nghiệp THPT môn Địa lí (28 câu = 10,0 điểm • Thời gian: 50 phút):</strong><br/>
+          • <strong>Phần I (18 câu Trắc nghiệm nhiều phương án – 4,5 điểm):</strong> Tự động rút ngẫu nhiên <strong>9 câu/mục × 2 mục = 18 câu</strong>, mỗi câu 0,25 điểm.<br/>
+          • <strong>Phần II (4 câu Trắc nghiệm Đúng/Sai – 4,0 điểm):</strong> Gồm <strong>2 câu/mục × 2 mục = 4 câu</strong>, chấm đúng quy tắc chuẩn của Bộ GD&amp;ĐT: đúng 1 ý = <strong>0,1đ</strong>; 2 ý = <strong>0,25đ</strong>; 3 ý = <strong>0,5đ</strong>; 4 ý = <strong>1,0đ</strong>.<br/>
+          • <strong>Phần III (6 câu Trắc nghiệm trả lời ngắn – 1,5 điểm):</strong> Gồm <strong>3 câu/mục × 2 mục = 6 câu</strong>, mỗi câu 0,25 điểm (nhập dấu phẩy <code>,</code> hay dấu chấm <code>.</code> đều được chấm đúng).
+        </div>
+
+        <div id="examStartScreen" class="exam-start-box">
+          <p style="margin: 0 0 14px; font-weight: 600; color: #334155;">
+            Em hãy nhập đầy đủ <strong>Họ và tên</strong> và <strong>Lớp</strong> ở đầu trang, sau đó bấm nút bên dưới để bắt đầu tính giờ 50 phút.
+          </p>
+          <button type="button" class="btn-navy" onclick="startExam()">🚀 Bắt đầu làm bài (50 phút)</button>
+        </div>
+
+        <div id="quiz-exam" class="hidden"></div>
+      </div>
+    </section>
+
+    <footer>
+      Trường Trung cấp Kỹ thuật Vân Phong • Bài 13 – Địa lí 12 (Kết nối tri thức) • Chuẩn đề thi tốt nghiệp THPT
+    </footer>
+  </main>
+
+  <!-- MODAL PHÓNG TO SƠ ĐỒ SVG -->
+  <div class="modal-backdrop" id="zoomModal" onclick="if(event.target===this) closeZoom()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="zoomTitle">Sơ đồ minh họa</strong>
+        <div class="font-controls">
+          <button type="button" class="btn-font" onclick="zoomDiagram(-0.2)">➖ Thu nhỏ</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0)">100%</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0.2)">➕ Phóng to</button>
+          <button type="button" class="btn-nav home" onclick="closeZoom()">✕ Đóng</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="zoomContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH GOOGLE APPS SCRIPT LƯU ĐIỂM
+    // =========================================================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxaPbm3T1Oo_lBM0-lbz_ess_wTcw6jXq2-sbiIOiGxSKzYg7s--xu485bi7j5f1GIwPA/exec";
+    const SHEET_NAME = "Địa 12 - Bài 13";
+    const LESSON_NAME = "Địa 12 - Bài 13: Vấn đề phát triển ngành lâm nghiệp và thuỷ sản";
+
+    // =========================================================================
+    // NGÂN HÀNG 24 CÂU TN + 4 CÂU ĐÚNG/SAI + 6 CÂU TRẢ LỜI NGẮN (BÁM SÁT SGK)
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        id: "muc1",
+        num: 1,
+        sheetLabel: "Mục 1 (Ngành lâm nghiệp)",
+        mcq: [
+          {
+            q: "Thế mạnh tự nhiên cơ bản nhất để phát triển ngành lâm nghiệp nước ta là",
+            opts: [
+              "3/4 diện tích là đồi núi, khí hậu nhiệt đới ẩm gió mùa giúp rừng phát triển nhanh, giàu gỗ quý và lâm sản ngoài gỗ.",
+              "3/4 diện tích là đồng bằng phù sa ven biển.",
+              "khí hậu ôn đới lạnh quanh năm thích hợp trồng rừng lá kim.",
+              "hoàn toàn không xảy ra bão, lũ và hạn hán gây cháy rừng."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] 3/4 diện tích đồi núi cùng khí hậu nhiệt đới ẩm gió mùa giúp rừng sinh trưởng nhanh, giàu gỗ quý và lâm sản ngoài gỗ (măng, mộc nhĩ, dược liệu...)."
+          },
+          {
+            q: "Năm 2024, giá trị sản xuất ngành lâm nghiệp chiếm khoảng bao nhiêu phần trăm cơ cấu giá trị sản xuất nông – lâm – thuỷ sản nước ta?",
+            opts: ["3,0%.", "23,0%.", "6,5%.", "53,0%."],
+            ans: 0,
+            exp: "[Nhận biết] Năm 2024, ngành lâm nghiệp chiếm khoảng 3,0% cơ cấu giá trị sản xuất nông – lâm – thuỷ sản, tốc độ tăng trưởng TB đạt 6,5%/năm."
+          },
+          {
+            q: "Tốc độ tăng trưởng trung bình hằng năm của ngành lâm nghiệp nước ta hiện nay đạt khoảng",
+            opts: ["6,5%/năm.", "3,0%/năm.", "1,5%/năm.", "24,0%/năm."],
+            ans: 0,
+            exp: "[Nhận biết] Ngành lâm nghiệp duy trì tốc độ tăng trưởng trung bình khoảng 6,5%/năm."
+          },
+          {
+            q: "Trong cơ cấu diện tích rừng cả nước hiện nay, rừng sản xuất chiếm khoảng bao nhiêu phần trăm?",
+            opts: ["53%.", "23%.", "30%.", "80%."],
+            ans: 0,
+            exp: "[Nhận biết] Diện tích rừng sản xuất chiếm khoảng 53% tổng diện tích rừng cả nước."
+          },
+          {
+            q: "Năm 2024, sản lượng gỗ khai thác của nước ta đạt khoảng bao nhiêu triệu m³?",
+            opts: ["24,0 triệu m³.", "18,9 triệu m³.", "53,0 triệu m³.", "6,5 triệu m³."],
+            ans: 0,
+            exp: "[Nhận biết] Sản lượng gỗ khai thác tăng từ 18,9 triệu m³ (2021) lên 24,0 triệu m³ (2024)."
+          },
+          {
+            q: "Vùng có sản lượng gỗ khai thác LỚN NHẤT cả nước hiện nay (chiếm gần 60% cả nước) là",
+            opts: [
+              "Bắc Trung Bộ và Duyên hải miền Trung.",
+              "Đồng bằng sông Cửu Long.",
+              "Đồng bằng sông Hồng.",
+              "Đông Nam Bộ."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Bắc Trung Bộ và Duyên hải miền Trung dẫn đầu cả nước về sản lượng gỗ khai thác (gần 60%), tiếp đến là Trung du và miền núi phía Bắc."
+          },
+          {
+            q: "Chủ trương quan trọng nhất của Nhà nước ta trong khai thác gỗ hiện nay là",
+            opts: [
+              "đóng cửa rừng tự nhiên và đẩy mạnh khai thác gỗ từ rừng trồng.",
+              "tăng mạnh khai thác gỗ quý từ rừng tự nhiên để xuất khẩu thô.",
+              "chuyển toàn bộ rừng đặc dụng sang làm rừng sản xuất.",
+              "ngừng hoàn toàn việc trồng rừng nguyên liệu giấy và gỗ trụ mỏ."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Nhà nước thực hiện chủ trương đóng cửa rừng tự nhiên, chuyển sang khai thác gỗ rừng trồng gắn với chế biến."
+          },
+          {
+            q: "Nhóm sản phẩm nào sau đây thuộc loại “lâm sản ngoài gỗ” của ngành lâm nghiệp nước ta?",
+            opts: [
+              "Măng, mộc nhĩ, dược liệu...",
+              "Gỗ tròn, gỗ xẻ, ván sàn.",
+              "Gỗ dán, đồ gỗ nội thất, giấy.",
+              "Tôm, cá tra, mực ống."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Lâm sản ngoài gỗ gồm măng, mộc nhĩ, thảo dược, nhựa thông, song mây..."
+          },
+          {
+            q: "Chức năng chủ yếu của rừng phòng hộ là gì?",
+            opts: [
+              "Bảo vệ nguồn nước, bảo vệ đất, chống xói mòn, chắn gió, chắn cát bay, chắn sóng lấn biển và điều hoà khí hậu.",
+              "Cung cấp gỗ nguyên liệu cho công nghiệp giấy và đồ gỗ xuất khẩu.",
+              "Chỉ phục vụ hoạt động khai thác khoáng sản dưới tán rừng.",
+              "Tạo diện tích đất canh tác cây lương thực ngắn ngày."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Rừng phòng hộ giữ vai trò bảo vệ nguồn nước, chống xói mòn, chắn gió, chắn cát bay, chắn sóng và điều hoà khí hậu."
+          },
+          {
+            q: "Chức năng chủ yếu của rừng đặc dụng (vườn quốc gia, khu dự trữ thiên nhiên) là",
+            opts: [
+              "bảo tồn thiên nhiên, hệ sinh thái rừng, nguồn gen sinh vật quý hiếm, nghiên cứu khoa học và du lịch sinh thái.",
+              "cung cấp gỗ trụ mỏ và gỗ xẻ quy mô lớn nhất cả nước.",
+              "chuyển đổi sang trồng cây công nghiệp hằng năm.",
+              "chăn thả gia súc lớn với mật độ cao."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Rừng đặc dụng được bảo vệ nghiêm ngặt để bảo tồn đa dạng sinh học, nguồn gen quý hiếm, nghiên cứu khoa học và du lịch sinh thái."
+          },
+          {
+            q: "Hạn chế về mặt kinh tế – xã hội đối với sự phát triển ngành lâm nghiệp nước ta hiện nay là",
+            opts: [
+              "chất lượng rừng tự nhiên còn thấp, tình trạng cháy rừng và chặt phá rừng trái phép vẫn xảy ra.",
+              "nhu cầu tiêu thụ đồ gỗ và sản phẩm gỗ xuất khẩu rất nhỏ.",
+              "không có chính sách giao đất, giao rừng cho người dân.",
+              "địa hình cả nước hoàn toàn bằng phẳng không trồng được rừng."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Chất lượng rừng tự nhiên còn thấp cùng nạn chặt phá rừng trái phép, cháy rừng là những thách thức lớn của ngành lâm nghiệp."
+          },
+          {
+            q: "Giải pháp “trao quyền sử dụng đất rừng lâu dài và quản lí rừng dựa vào cộng đồng” mang lại ý nghĩa cốt lõi nào?",
+            opts: [
+              "Giúp ổn định đời sống người dân gắn với nghề rừng, du lịch sinh thái và nâng cao trách nhiệm bảo vệ, phát triển rừng bền vững.",
+              "Làm tăng tình trạng chặt phá rừng tự phát để bán đất.",
+              "Tách người dân địa phương ra khỏi hoạt động bảo vệ rừng.",
+              "Giảm diện tích rừng trồng nguyên liệu trên cả nước."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Khi người dân có sinh kế ổn định từ nghề rừng và du lịch sinh thái, họ sẽ trở thành lực lượng nòng cốt bảo vệ rừng hiệu quả nhất."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu về ngành lâm nghiệp nước ta (SGK Địa lí 12 — cập nhật 2024) sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Năm 2024, giá trị sản xuất ngành lâm nghiệp chiếm khoảng 3,0% cơ cấu giá trị sản xuất nông – lâm – thuỷ sản, tốc độ tăng trưởng trung bình đạt 6,5%/năm. Diện tích rừng sản xuất chiếm khoảng 53% tổng diện tích rừng. Nước ta thực hiện đóng cửa rừng tự nhiên, đẩy mạnh khai thác gỗ rừng trồng với sản lượng đạt 24,0 triệu m³ (năm 2021 là 18,9 triệu m³); vùng khai thác gỗ lớn nhất là Bắc Trung Bộ và Duyên hải miền Trung.”",
+            items: [
+              { text: "Năm 2024, sản lượng gỗ khai thác của nước ta đạt 24,0 triệu m³, tăng so với năm 2021.", ans: true, exp: "[Nhận biết] Đúng. Tăng từ 18,9 triệu m³ (2021) lên 24,0 triệu m³ (2024)." },
+              { text: "Sản lượng gỗ khai thác nước ta hiện nay chủ yếu đến từ việc chặt phá rừng tự nhiên.", ans: false, exp: "[Nhận biết] Sai. Nước ta đã đóng cửa rừng tự nhiên và đẩy mạnh khai thác gỗ từ rừng trồng." },
+              { text: "Bắc Trung Bộ và Duyên hải miền Trung là vùng dẫn đầu cả nước về sản lượng gỗ khai thác (chiếm gần 60%).", ans: true, exp: "[Thông hiểu] Đúng. Tiếp theo là Trung du và miền núi phía Bắc." },
+              { text: "Dù tỉ trọng trong cơ cấu nông – lâm – thuỷ sản còn nhỏ (3,0%) nhưng lâm nghiệp có vai trò đặc biệt quan trọng về cả kinh tế xuất khẩu đồ gỗ lẫn sinh thái.", ans: true, exp: "[Vận dụng] Đúng. Vừa cung cấp gỗ chế biến xuất khẩu, vừa phòng hộ và bảo vệ môi trường." }
+            ]
+          },
+          {
+            stem: "Đọc đoạn tư liệu về quản lí và bảo vệ tài nguyên rừng sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Để phát triển lâm nghiệp bền vững, nước ta cần ngăn chặn phá rừng, cháy rừng; bảo vệ nghiêm ngặt rừng đặc dụng và rừng phòng hộ; trồng mới, nâng cao chất lượng rừng; trao quyền sử dụng đất rừng lâu dài, quản lí rừng dựa vào cộng đồng, ổn định đời sống người dân gắn với nghề rừng và du lịch sinh thái.”",
+            items: [
+              { text: "Rừng đặc dụng và rừng phòng hộ cần được bảo vệ nghiêm ngặt.", ans: true, exp: "[Nhận biết] Đúng. Nêu trực tiếp trong đoạn tư liệu." },
+              { text: "Quản lí rừng chỉ là trách nhiệm riêng của cơ quan kiểm lâm, không cần sự tham gia của cộng đồng dân cư.", ans: false, exp: "[Nhận biết] Sai. Cần quản lí rừng dựa vào cộng đồng và trao quyền sử dụng đất rừng lâu dài cho người dân." },
+              { text: "Phát triển du lịch sinh thái dưới tán rừng là một hướng đi giúp tăng thu nhập cho người dân mà vẫn bảo vệ được rừng.", ans: true, exp: "[Thông hiểu] Đúng. Gắn sinh kế bền vững của người dân với công tác bảo vệ rừng." },
+              { text: "Nâng cao chất lượng rừng trồng và chế biến sâu đồ gỗ xuất khẩu giúp gia tăng giá trị kinh tế của ngành lâm nghiệp.", ans: true, exp: "[Vận dụng] Đúng. Chế biến sâu (ván sàn, đồ gỗ nội thất) mang lại giá trị cao hơn nhiều so với bán gỗ tròn thô." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Sản lượng gỗ khai thác của nước ta năm 2024 là 24,0 triệu m³ và năm 2021 là 18,9 triệu m³. Tính sản lượng gỗ khai thác năm 2024 tăng thêm bao nhiêu triệu m³ so với năm 2021 (làm tròn đến một chữ số thập phân).",
+            unit: "triệu m³",
+            ans: 5.1,
+            exp: "[Thông hiểu] 24,0 − 18,9 = 5,1 (triệu m³)."
+          },
+          {
+            q: "Năm 2024, giá trị sản xuất ngành lâm nghiệp chiếm 3,0% và ngành thuỷ sản chiếm 23,0% trong tổng giá trị sản xuất nông – lâm – thuỷ sản. Hãy tính tỉ trọng của ngành nông nghiệp năm 2024 (đơn vị: %, làm tròn đến một chữ số thập phân).",
+            unit: "%",
+            ans: 74.0,
+            exp: "[Thông hiểu] Tỉ trọng ngành nông nghiệp = 100 − (3,0 + 23,0) = 74,0 (%)."
+          },
+          {
+            q: "Diện tích rừng sản xuất chiếm 53% tổng diện tích rừng cả nước. Tính tổng tỉ lệ diện tích của rừng phòng hộ và rừng đặc dụng trong tổng diện tích rừng cả nước (đơn vị: %).",
+            unit: "%",
+            ans: 47,
+            exp: "[Thông hiểu] 100 − 53 = 47 (%)."
+          }
+        ]
+      },
+      {
+        id: "muc2",
+        num: 2,
+        sheetLabel: "Mục 2 (Ngành thuỷ sản)",
+        mcq: [
+          {
+            q: "Bốn ngư trường trọng điểm của nước ta được nêu trong SGK Địa lí 12 là",
+            opts: [
+              "Hải Phòng – Quảng Ninh; Ninh Thuận – Bình Thuận – Bà Rịa – Vũng Tàu; Cà Mau – Kiên Giang; quần đảo Hoàng Sa, Trường Sa.",
+              "Thanh Hoá – Nghệ An; Huế – Đà Nẵng; Phú Yên – Khánh Hoà; vịnh Bắc Bộ.",
+              "Quảng Ninh – Nam Định; Quảng Bình – Quảng Trị; Bến Tre – Trà Vinh; vịnh Thái Lan.",
+              "Hải Phòng – Thái Bình; Đà Nẵng – Quảng Nam; Sóc Trăng – Bạc Liêu; Côn Đảo."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] 4 ngư trường trọng điểm: Hải Phòng – Quảng Ninh; Ninh Thuận – Bình Thuận – Bà Rịa – Vũng Tàu; Cà Mau – Kiên Giang; quần đảo Hoàng Sa, Trường Sa."
+          },
+          {
+            q: "Năm 2024, ngành thuỷ sản chiếm khoảng bao nhiêu phần trăm tổng giá trị sản xuất nông – lâm – thuỷ sản nước ta?",
+            opts: ["23,0%.", "3,0%.", "39,8%.", "60,2%."],
+            ans: 0,
+            exp: "[Nhận biết] Năm 2024, ngành thuỷ sản phát triển mạnh và chiếm 23,0% tổng giá trị sản xuất nông – lâm – thuỷ sản."
+          },
+          {
+            q: "Cơ cấu sản lượng ngành thuỷ sản nước ta giai đoạn 2010 – 2024 chuyển dịch theo xu hướng nào?",
+            opts: [
+              "Tăng nhanh tỉ trọng nuôi trồng (lên 60,2%), giảm tỉ trọng khai thác (còn 39,8%).",
+              "Tăng nhanh tỉ trọng khai thác, giảm tỉ trọng nuôi trồng.",
+              "Tỉ trọng khai thác luôn lớn hơn tỉ trọng nuôi trồng.",
+              "Cơ cấu sản lượng không thay đổi giữa hai phân ngành."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Nuôi trồng tăng từ 52,5% (2010) lên 60,2% (2024); khai thác giảm từ 47,5% xuống 39,8%."
+          },
+          {
+            q: "Theo Bảng 13.2, năm 2024 tổng sản lượng thuỷ sản của nước ta đạt",
+            opts: ["9 663,8 nghìn tấn.", "5 204,5 nghìn tấn.", "5 817,6 nghìn tấn.", "3 846,2 nghìn tấn."],
+            ans: 0,
+            exp: "[Nhận biết] Năm 2024, tổng sản lượng thuỷ sản đạt 9 663,8 nghìn tấn (khai thác 3 846,2 nghìn tấn; nuôi trồng 5 817,6 nghìn tấn)."
+          },
+          {
+            q: "Trong hoạt động khai thác thuỷ sản hiện nay, định hướng quan trọng hàng đầu của nước ta là",
+            opts: [
+              "đẩy mạnh đánh bắt xa bờ, kiểm soát vùng đánh bắt và thực hiện truy xuất nguồn gốc (chống khai thác IUU).",
+              "tập trung toàn bộ tàu thuyền đánh bắt tận diệt ở vùng ven bờ.",
+              "ngừng sử dụng các phương tiện tàu thuyền công suất lớn.",
+              "không cần quản lí nhật kí khai thác của ngư dân."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Đẩy mạnh đánh bắt xa bờ vừa giảm áp lực ven bờ, bảo vệ chủ quyền biển đảo, vừa kết hợp kiểm soát chống khai thác IUU."
+          },
+          {
+            q: "Hai vùng dẫn đầu cả nước về khai thác thuỷ sản hiện nay là",
+            opts: [
+              "Đồng bằng sông Cửu Long; Duyên hải Nam Trung Bộ và Tây Nguyên.",
+              "Trung du và miền núi phía Bắc; Đồng bằng sông Hồng.",
+              "Bắc Trung Bộ; Đông Nam Bộ.",
+              "Tây Nguyên; Trung du và miền núi phía Bắc."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Khai thác thuỷ sản dẫn đầu ở ĐBSCL và Duyên hải Nam Trung Bộ & Tây Nguyên (các tỉnh tiêu biểu: Kiên Giang, Cà Mau, Bình Định, Bình Thuận, Bến Tre...)."
+          },
+          {
+            q: "Hai vùng nuôi trồng thuỷ sản lớn nhất cả nước hiện nay là",
+            opts: [
+              "Đồng bằng sông Cửu Long và Đồng bằng sông Hồng.",
+              "Trung du và miền núi phía Bắc và Tây Nguyên.",
+              "Bắc Trung Bộ và Đông Nam Bộ.",
+              "Tây Nguyên và Duyên hải Nam Trung Bộ."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] ĐBSCL và ĐBSH có mạng lưới sông ngòi, bãi triều, mặt nước lớn nên là hai vùng nuôi trồng thuỷ sản lớn nhất nước."
+          },
+          {
+            q: "Hai sản phẩm nuôi trồng thuỷ sản chủ lực xuất khẩu mạnh sang Hoa Kỳ, EU, Nhật Bản của nước ta là",
+            opts: [
+              "tôm và cá tra.",
+              "cá hồi và cá tuyết vùng cực.",
+              "cá ngừ đại dương và san hô.",
+              "cá voi và hải cẩu."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Tôm và cá tra là hai sản phẩm nuôi trồng thuỷ sản xuất khẩu chủ lực của Việt Nam sang Hoa Kỳ, EU, Nhật Bản..."
+          },
+          {
+            q: "Điều kiện tự nhiên thuận lợi trực tiếp để nước ta phát triển nuôi trồng thuỷ sản nước mặn, nước lợ và nước ngọt là",
+            opts: [
+              "nhiều vũng vịnh, đầm phá, bãi triều, rừng ngập mặn và mạng lưới sông ngòi dày đặc.",
+              "địa hình 3/4 là đồi núi cao trên 2 000 m.",
+              "chỉ có duy nhất các đảo san hô ngoài khơi xa.",
+              "khí hậu lạnh giá có băng tuyết vào mùa đông."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Vũng vịnh, đầm phá, bãi triều, rừng ngập mặn thuận lợi nuôi nước mặn/lợ; sông ngòi, ao hồ dày đặc thuận lợi nuôi nước ngọt."
+          },
+          {
+            q: "Hạn chế tự nhiên chủ yếu gây trở ngại cho hoạt động đánh bắt và nuôi trồng thuỷ sản nước ta là",
+            opts: [
+              "bão, áp thấp nhiệt đới, gió mùa Đông Bắc; ô nhiễm môi trường nước và suy giảm nguồn lợi ven bờ.",
+              "thiếu đường bờ biển và không có ngư trường trọng điểm.",
+              "nguồn lao động không có kinh nghiệm đánh bắt trên biển.",
+              "nhiệt độ nước biển quá lạnh khiến cá không thể sinh sản."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Bão, áp thấp nhiệt đới, gió mùa Đông Bắc hạn chế số ngày ra khơi; ô nhiễm nước và suy giảm nguồn lợi ven bờ ảnh hưởng lớn đến sản xuất."
+          },
+          {
+            q: "Vì sao sản lượng thuỷ sản nuôi trồng ở nước ta tăng nhanh hơn nhiều so với sản lượng khai thác giai đoạn 2010 – 2024?",
+            opts: [
+              "Chủ động được nguồn giống, áp dụng trang trại công nghệ cao – hữu cơ, ít phụ thuộc thời tiết và đáp ứng trực tiếp nhu cầu xuất khẩu.",
+              "Do nước ta ngừng hoàn toàn hoạt động đánh bắt hải sản trên Biển Đông.",
+              "Do diện tích mặt nước nuôi trồng lớn hơn diện tích Biển Đông.",
+              "Do nhu cầu tiêu thụ tôm và cá tra trên thế giới giảm mạnh."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Nuôi trồng chủ động hơn về sản lượng, chất lượng, ít chịu rủi ro bão gió trên biển và dễ đạt chuẩn xuất khẩu công nghệ cao."
+          },
+          {
+            q: "Việc thực hiện nghiêm quy định chống khai thác thuỷ sản bất hợp pháp (chống IUU) và truy xuất nguồn gốc có ý nghĩa quan trọng nhất nào?",
+            opts: [
+              "Bảo vệ nguồn lợi thuỷ sản lâu dài, giữ uy tín thương hiệu và mở rộng xuất khẩu sang các thị trường lớn như EU, Hoa Kỳ, Nhật Bản.",
+              "Làm giảm sản lượng thuỷ sản nuôi trồng ở Đồng bằng sông Cửu Long.",
+              "Thu hẹp phạm vi hoạt động của các tàu đánh bắt xa bờ.",
+              "Chỉ có tác dụng đối với hoạt động nuôi cá nước ngọt trong ao."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Chống IUU và truy xuất nguồn gốc là điều kiện bắt buộc để tháo gỡ thẻ vàng EU, phát triển thuỷ sản bền vững và giữ vững thị trường xuất khẩu."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc Bảng 13.2 (Sản lượng thuỷ sản nước ta năm 2010 và năm 2024, nghìn tấn) sau đây, chọn Đúng hoặc Sai:",
+            quote: "“• Năm 2010: Tổng số 5 204,5 | Khai thác 2 472,2 (47,5%) | Nuôi trồng 2 732,3 (52,5%). • Năm 2024: Tổng số 9 663,8 | Khai thác 3 846,2 (39,8%) | Nuôi trồng 5 817,6 (60,2%).”",
+            items: [
+              { text: "Giai đoạn 2010 – 2024, cả sản lượng khai thác và sản lượng nuôi trồng thuỷ sản đều tăng.", ans: true, exp: "[Nhận biết] Đúng. Khai thác tăng 2 472,2 → 3 846,2 nghìn tấn; Nuôi trồng tăng 2 732,3 → 5 817,6 nghìn tấn." },
+              { text: "Năm 2024, sản lượng thuỷ sản khai thác chiếm tỉ trọng lớn hơn sản lượng nuôi trồng.", ans: false, exp: "[Nhận biết] Sai. Năm 2024 nuôi trồng chiếm 60,2%, cao hơn nhiều so với khai thác (39,8%)." },
+              { text: "Giai đoạn 2010 – 2024, tốc độ tăng của nuôi trồng nhanh hơn khai thác làm tỉ trọng nuôi trồng tăng thêm 7,7%.", ans: true, exp: "[Thông hiểu] Đúng. 60,2% − 52,5% = 7,7%." },
+              { text: "Xu hướng tăng nhanh tỉ trọng nuôi trồng giúp ngành thuỷ sản chủ động hơn về nguyên liệu chế biến xuất khẩu và giảm áp lực khai thác ven bờ.", ans: true, exp: "[Vận dụng] Đúng. Đây là hướng chuyển dịch hiện đại, bền vững của ngành thuỷ sản." }
+            ]
+          },
+          {
+            stem: "Đọc đoạn tư liệu về phát triển thuỷ sản bền vững ở nước ta sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Việt Nam có bờ biển dài 3 260 km với 4 ngư trường trọng điểm, sản lượng năm 2024 đạt 9 663,8 nghìn tấn (chiếm 23,0% GTSX nông – lâm – thuỷ sản). Ngành đang đẩy mạnh đánh bắt xa bờ, chống khai thác IUU, phát triển trang trại nuôi trồng công nghệ cao, nuôi hữu cơ để xuất khẩu tôm, cá tra sang Hoa Kỳ, EU, Nhật Bản...”",
+            items: [
+              { text: "Hải Phòng – Quảng Ninh và Cà Mau – Kiên Giang là hai trong bốn ngư trường trọng điểm của nước ta.", ans: true, exp: "[Nhận biết] Đúng. Nằm trong 4 ngư trường trọng điểm của SGK." },
+              { text: "Ngành thuỷ sản nước ta hiện nay chỉ phục vụ tiêu dùng trong nước, chưa xuất khẩu sang Hoa Kỳ và EU.", ans: false, exp: "[Nhận biết] Sai. Xuất khẩu mạnh sang Hoa Kỳ, EU, Nhật Bản... với sản phẩm chủ lực là tôm, cá tra." },
+              { text: "Đẩy mạnh đánh bắt xa bờ vừa góp phần bảo vệ nguồn lợi thuỷ sản ven bờ vừa góp phần bảo vệ chủ quyền biển đảo.", ans: true, exp: "[Thông hiểu] Đúng. Mang ý nghĩa kép về cả kinh tế biển và an ninh quốc phòng." },
+              { text: "Phát triển nuôi trồng công nghệ cao, hữu cơ và truy xuất nguồn gốc giúp nâng cao giá trị gia tăng và đáp ứng tiêu chuẩn khắt khe toàn cầu.", ans: true, exp: "[Vận dụng] Đúng. Giúp sản phẩm thuỷ sản Việt Nam đứng vững ở các thị trường cao cấp." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Theo Bảng 13.2, tổng sản lượng thuỷ sản nước ta tăng từ 5 204,5 nghìn tấn (năm 2010) lên 9 663,8 nghìn tấn (năm 2024). Tính tổng sản lượng thuỷ sản năm 2024 tăng thêm bao nhiêu nghìn tấn so với năm 2010 (làm tròn đến một chữ số thập phân).",
+            unit: "nghìn tấn",
+            ans: 4459.3,
+            exp: "[Thông hiểu] 9 663,8 − 5 204,5 = 4 459,3 (nghìn tấn)."
+          },
+          {
+            q: "Năm 2024, tỉ trọng sản lượng thuỷ sản khai thác của nước ta là 39,8%. Hãy tính tỉ trọng sản lượng thuỷ sản nuôi trồng năm 2024 (đơn vị: %, làm tròn đến một chữ số thập phân).",
+            unit: "%",
+            ans: 60.2,
+            exp: "[Thông hiểu] 100 − 39,8 = 60,2 (%)."
+          },
+          {
+            q: "Theo Bảng 13.2, năm 2024 sản lượng thuỷ sản nuôi trồng là 5 817,6 nghìn tấn và sản lượng khai thác là 3 846,2 nghìn tấn. Cho biết sản lượng nuôi trồng gấp bao nhiêu lần sản lượng khai thác (làm tròn kết quả đến một chữ số thập phân).",
+            unit: "lần",
+            ans: 1.5,
+            exp: "[Thông hiểu] 5 817,6 ÷ 3 846,2 ≈ 1,5125 → làm tròn 1 chữ số thập phân là 1,5 (lần)."
+          }
+        ]
+      }
+    ];
+
+    const sectionState = {};
+    let examState = null;
+    let examTimerInterval = null;
+    let examRemainingSeconds = 50 * 60;
+
+    // ---------- THÔNG BÁO NỔI (TOAST) ----------
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toastBox");
+      el.textContent = msg;
+      el.className = "toast-box show" + (isError ? " error" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.className = "toast-box";
+      }, 3400);
+    }
+
+    // ---------- TIỆN ÍCH CỠ CHỮ ----------
+    let fontScale = 1;
+    try {
+      fontScale = parseFloat(localStorage.getItem("diali12_font_scale") || "1");
+    } catch (e) {}
+
+    function applyFont() {
+      fontScale = Math.min(1.4, Math.max(0.85, Math.round(fontScale * 10) / 10));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+      try {
+        localStorage.setItem("diali12_font_scale", fontScale);
+      } catch (e) {}
+    }
+    function changeFont(delta) { fontScale += delta; applyFont(); }
+    function resetFont() { fontScale = 1; applyFont(); }
+
+    // ---------- PHÓNG TO SƠ ĐỒ SVG ----------
+    let currentZoom = 1;
+    function openZoom(svgId, title) {
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl) return;
+      document.getElementById("zoomTitle").textContent = title;
+      const container = document.getElementById("zoomContainer");
+      container.innerHTML = "";
+      const clone = svgEl.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.removeAttribute("onclick");
+      clone.style.cursor = "default";
+      container.appendChild(clone);
+      currentZoom = 1;
+      container.style.transform = "scale(1)";
+      document.getElementById("zoomModal").classList.add("open");
+    }
+    function zoomDiagram(delta) {
+      if (delta === 0) currentZoom = 1;
+      else currentZoom = Math.min(2.2, Math.max(0.6, Math.round((currentZoom + delta) * 10) / 10));
+      document.getElementById("zoomContainer").style.transform = `scale(${currentZoom})`;
+    }
+    function closeZoom() {
+      document.getElementById("zoomModal").classList.remove("open");
+    }
+
+    // ---------- LƯU THÔNG TIN HỌC SINH (localStorage) ----------
+    function loadStudentInfo() {
+      let savedName = "";
+      let savedClass = "";
+      try {
+        savedName = localStorage.getItem("diali12_student_name") || localStorage.getItem("studentName") || "";
+        savedClass = localStorage.getItem("diali12_student_class") || localStorage.getItem("studentClass") || "";
+      } catch (e) {}
+      document.getElementById("studentName").value = savedName;
+      document.getElementById("studentClass").value = savedClass;
+      if (savedName && savedClass) {
+        document.getElementById("saveStatus").textContent = `✅ Đã tự động điền thông tin: ${savedName} – Lớp ${savedClass}`;
+      }
+      refreshProgressUI();
+    }
+
+    function saveStudentInfo(showFeedback) {
+      const name = document.getElementById("studentName").value.trim();
+      const cls = document.getElementById("studentClass").value.trim();
+      if (!name || !cls) {
+        if (showFeedback) {
+          document.getElementById("saveStatus").style.color = "#dc2626";
+          document.getElementById("saveStatus").textContent = "⚠️ Vui lòng nhập đầy đủ Họ tên và Lớp!";
+          showToast("Vui lòng nhập đầy đủ Họ tên và Lớp!", true);
+        }
+        return false;
+      }
+      try {
+        localStorage.setItem("diali12_student_name", name);
+        localStorage.setItem("diali12_student_class", cls);
+        localStorage.setItem("studentName", name);
+        localStorage.setItem("studentClass", cls);
+      } catch (e) {}
+      if (showFeedback) {
+        document.getElementById("saveStatus").style.color = "#15803d";
+        document.getElementById("saveStatus").textContent = `✅ Đã lưu: ${name} – Lớp ${cls}`;
+        showToast("Đã lưu thông tin học sinh!");
+      }
+      return true;
+    }
+
+    function refreshProgressUI() {
+      try {
+        QUIZ_DATA.forEach(sec => {
+          const saved = localStorage.getItem(`diali12_bai13_score_${sec.id}`);
+          const progEl = document.getElementById(`prog-${sec.id}`);
+          const scoreEl = document.getElementById(`score-${sec.id}`);
+          if (saved !== null) {
+            progEl.classList.add("done");
+            scoreEl.textContent = `${saved} / 10 đ`;
+          }
+        });
+        const savedExam = localStorage.getItem("diali12_bai13_score_exam");
+        if (savedExam !== null) {
+          document.getElementById("prog-exam").classList.add("done");
+          document.getElementById("score-exam").textContent = `${savedExam} / 10 đ`;
+        }
+      } catch (e) {}
+    }
+
+    // ---------- TIỆN ÍCH XÁO TRỘN & SỐ THẬP PHÂN ----------
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function cloneAndShuffleMcq(item) {
+      const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      return { q: item.q, opts: shuffleArray(indexed), exp: item.exp };
+    }
+
+    function cloneTf(item) {
+      return {
+        stem: item.stem,
+        quote: item.quote,
+        items: item.items.map(it => ({ ...it }))
+      };
+    }
+
+    function parseVNNumber(str) {
+      if (!str) return NaN;
+      const cleaned = str.trim().replace(/\s+/g, "").replace(",", ".");
+      if (!/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+      return parseFloat(cleaned);
+    }
+
+    // ---------- A. LUYỆN TẬP TỪNG MỤC (9 TN = 4,5đ + 2 Đ/S = 4,0đ + 3 TLN = 1,5đ) ----------
+    function prepareSectionState(sec, shuffleQuestions) {
+      let mcqSource = shuffleQuestions ? shuffleArray(sec.mcq) : sec.mcq.slice();
+      let mcqList = mcqSource.slice(0, 9).map(cloneAndShuffleMcq);
+
+      let tfList = sec.tf.map(cloneTf);
+      if (shuffleQuestions) tfList = shuffleArray(tfList);
+
+      let saList = sec.sa.map(item => ({ ...item }));
+      if (shuffleQuestions) saList = shuffleArray(saList);
+
+      sectionState[sec.id] = {
+        meta: sec,
+        mcq: mcqList,
+        tf: tfList,
+        sa: saList,
+        submitted: false
+      };
+    }
+
+    function renderSectionQuiz(secId) {
+      const st = sectionState[secId];
+      const container = document.getElementById(`quiz-${secId}`);
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider">
+          <span>PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (9 câu – 0,5 điểm/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      st.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="${secId}-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="${secId}_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="${secId}-mcq-exp-${idx}">
+              <strong>Giải thích:</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN II. Trắc nghiệm Đúng / Sai (2 câu – 1 ý: 0,2đ; 2 ý: 0,5đ; 3 ý: 1,0đ; 4 ý: 2,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      st.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            ${item.quote ? `<div class="quote-box">${item.quote}</div>` : ""}
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="${secId}-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice">
+                      <input type="radio" name="${secId}_tf_${idx}_${si}" value="true" /> Đúng
+                    </label>
+                    <label class="tf-choice">
+                      <input type="radio" name="${secId}_tf_${idx}_${si}" value="false" /> Sai
+                    </label>
+                  </div>
+                </div>
+                <div class="explain-box" id="${secId}-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN III. Trắc nghiệm trả lời ngắn (3 câu – 0,5 điểm/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập giá trị số (dùng dấu phẩy <strong>,</strong> hoặc dấu chấm <strong>.</strong> đều được chấm đúng), không ghi đơn vị.</div>
+      `;
+
+      st.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="${secId}-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="${secId}-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-primary" id="${secId}-btn-submit" onclick="submitSection('${secId}')">✅ Nộp bài Mục ${st.meta.num}</button>
+          <button type="button" class="btn-secondary" onclick="retrySection('${secId}')">🔄 Làm lại &amp; Trộn đề Mục ${st.meta.num}</button>
+        </div>
+        <div class="result-box" id="${secId}-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitSection(secId) {
+      const st = sectionState[secId];
+      if (!saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi nộp bài nhé!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      const studentName = document.getElementById("studentName").value.trim();
+      const studentClass = document.getElementById("studentClass").value.trim();
+
+      // Phần I: 9 câu * 0.5 = 4.5đ
+      let mcqRight = 0;
+      st.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="${secId}_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`${secId}-mcq-${idx}`);
+        const expEl = document.getElementById(`${secId}-mcq-exp-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+
+        document.querySelectorAll(`input[name="${secId}_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`${secId}-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) {
+            document.getElementById(`${secId}-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+          }
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.5 * 100) / 100;
+
+      // Phần II: 2 câu * max 2.0đ = 4.0đ (0, 0.2, 0.5, 1.0, 2.0)
+      const tfScaleSection = [0, 0.2, 0.5, 1.0, 2.0];
+      let scoreP2 = 0;
+      let tfSubRightTotal = 0;
+      st.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="${secId}_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`${secId}-tf-${idx}-sub-${si}`);
+          const expEl = document.getElementById(`${secId}-tf-exp-${idx}-${si}`);
+
+          document.querySelectorAll(`input[name="${secId}_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRightTotal++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          expEl.classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleSection[subRight]) * 100) / 100;
+
+        const card = document.getElementById(`${secId}-tf-${idx}`);
+        if (subRight === 4) card.classList.add("correct");
+        else if (subRight === 0) card.classList.add("wrong");
+        else card.classList.add("partial");
+      });
+
+      // Phần III: 3 câu * 0.5 = 1.5đ
+      let saRight = 0;
+      st.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`${secId}-sa-inp-${idx}`);
+        const card = document.getElementById(`${secId}-sa-${idx}`);
+        const expEl = document.getElementById(`${secId}-sa-exp-${idx}`);
+        inp.disabled = true;
+
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.011) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.5 * 100) / 100;
+
+      const totalScore = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+      st.submitted = true;
+      document.getElementById(`${secId}-btn-submit`).disabled = true;
+
+      try {
+        localStorage.setItem(`diali12_bai13_score_${secId}`, totalScore.toFixed(2).replace(/\.00$/, ""));
+      } catch (e) {}
+      refreshProgressUI();
+
+      let feedback = "Em hãy đọc lại phần tóm tắt lý thuyết và bấm 'Làm lại & Trộn đề' để củng cố kiến thức nhé!";
+      if (totalScore >= 8.5) feedback = "Xuất sắc! Em đã nắm rất vững kiến thức mục này theo chuẩn đề thi tốt nghiệp!";
+      else if (totalScore >= 6.5) feedback = "Khá tốt! Em xem kĩ phần giải thích các câu sai để đạt điểm tuyệt đối nhé.";
+      else if (totalScore >= 5) feedback = "Đạt yêu cầu! Em ôn lại các từ khóa, công thức và thử làm lại lần nữa nhé.";
+
+      const resBox = document.getElementById(`${secId}-result`);
+      resBox.innerHTML = `
+        <div class="result-score-big">🎯 Điểm Mục ${st.meta.num}: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div>${feedback}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/9 câu (${scoreP1.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRightTotal}/8 ý (${scoreP2.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/3 câu (${scoreP3.toFixed(2)} đ)</span>
+        </div>
+        <div class="sync-msg" id="${secId}-sync">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      sendScoreToSheet({
+        sheetName: SHEET_NAME,
+        hoTen: studentName,
+        name: studentName,
+        lop: studentClass,
+        className: studentClass,
+        baiHoc: LESSON_NAME,
+        lesson: SHEET_NAME,
+        muc: st.meta.sheetLabel,
+        section: st.meta.sheetLabel,
+        diemP1: scoreP1.toFixed(2),
+        diemP2: scoreP2.toFixed(2),
+        diemP3: scoreP3.toFixed(2),
+        diem: totalScore.toFixed(2),
+        score: totalScore.toFixed(2),
+        tongDiem: totalScore.toFixed(2),
+        chiTiet: `PI: ${mcqRight}/9 (${scoreP1.toFixed(2)}đ) | PII: ${tfSubRightTotal}/8 ý (${scoreP2.toFixed(2)}đ) | PIII: ${saRight}/3 (${scoreP3.toFixed(2)}đ)`,
+        thoiGian: new Date().toLocaleString("vi-VN")
+      }, `${secId}-sync`);
+    }
+
+    function retrySection(secId) {
+      const sec = QUIZ_DATA.find(s => s.id === secId);
+      if (!sec) return;
+      prepareSectionState(sec, true);
+      renderSectionQuiz(secId);
+      document.getElementById(`quiz-${secId}`).scrollIntoView({ behavior: "smooth" });
+      showToast(`Đã trộn lại đề Mục ${sec.num}!`);
+    }
+
+    // ---------- B. BÀI KIỂM TRA CHUNG CUỐI BÀI (50 PHÚT • 18 TN + 4 Đ/S + 6 TLN) ----------
+    function updateExamTimerUI() {
+      const mins = String(Math.floor(examRemainingSeconds / 60)).padStart(2, "0");
+      const secs = String(examRemainingSeconds % 60).padStart(2, "0");
+      const text = `⏱️ ${mins}:${secs}`;
+      const badge = document.getElementById("examTimerBadge");
+      const floatEl = document.getElementById("floatingTimer");
+      if (badge) {
+        badge.textContent = text;
+        badge.classList.toggle("urgent", examRemainingSeconds <= 300);
+      }
+      if (floatEl) {
+        floatEl.textContent = text;
+        floatEl.classList.toggle("urgent", examRemainingSeconds <= 300);
+      }
+    }
+
+    function startCountdown() {
+      clearInterval(examTimerInterval);
+      examRemainingSeconds = 50 * 60;
+      document.getElementById("floatingTimer").classList.add("show");
+      updateExamTimerUI();
+      examTimerInterval = setInterval(() => {
+        examRemainingSeconds--;
+        updateExamTimerUI();
+        if (examRemainingSeconds <= 0) {
+          clearInterval(examTimerInterval);
+          showToast("⏰ Đã hết 50 phút! Hệ thống tự động nộp bài Kiểm tra chung.", true);
+          if (examState && !examState.submitted) {
+            submitExam(true);
+          }
+        }
+      }, 1000);
+    }
+
+    function prepareExamState() {
+      // Rút ngẫu nhiên 9 câu TN từ mỗi mục × 2 mục = 18 câu TN
+      let pickedMcq = [];
+      QUIZ_DATA.forEach(sec => {
+        const shuffled = shuffleArray(sec.mcq);
+        pickedMcq = pickedMcq.concat(shuffled.slice(0, 9).map(cloneAndShuffleMcq));
+      });
+      pickedMcq = shuffleArray(pickedMcq);
+
+      // Lấy 2 câu Đúng/Sai từ mỗi mục × 2 mục = 4 câu Đ/S
+      let pickedTf = [];
+      QUIZ_DATA.forEach(sec => {
+        sec.tf.forEach(tfItem => pickedTf.push(cloneTf(tfItem)));
+      });
+      pickedTf = shuffleArray(pickedTf);
+
+      // Lấy 3 câu Trả lời ngắn từ mỗi mục × 2 mục = 6 câu TLN
+      let pickedSa = [];
+      QUIZ_DATA.forEach(sec => {
+        sec.sa.forEach(saItem => pickedSa.push({ ...saItem }));
+      });
+      pickedSa = shuffleArray(pickedSa);
+
+      examState = {
+        mcq: pickedMcq,
+        tf: pickedTf,
+        sa: pickedSa,
+        submitted: false
+      };
+    }
+
+    function startExam() {
+      if (!saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi bắt đầu!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+      prepareExamState();
+      document.getElementById("examStartScreen").classList.add("hidden");
+      const container = document.getElementById("quiz-exam");
+      container.classList.remove("hidden");
+      renderExamQuiz();
+      startCountdown();
+      showToast("Đã bắt đầu tính giờ 50 phút cho Bài kiểm tra chung!");
+    }
+
+    function renderExamQuiz() {
+      const container = document.getElementById("quiz-exam");
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider navy">
+          <span>PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (18 câu – 0,25 điểm/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      examState.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="exam-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="exam_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="exam-mcq-exp-${idx}">
+              <strong>Giải thích:</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN II. Trắc nghiệm Đúng / Sai (4 câu – 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      examState.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            ${item.quote ? `<div class="quote-box">${item.quote}</div>` : ""}
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="exam-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice">
+                      <input type="radio" name="exam_tf_${idx}_${si}" value="true" /> Đúng
+                    </label>
+                    <label class="tf-choice">
+                      <input type="radio" name="exam_tf_${idx}_${si}" value="false" /> Sai
+                    </label>
+                  </div>
+                </div>
+                <div class="explain-box" id="exam-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN III. Trắc nghiệm trả lời ngắn (6 câu – 0,25 điểm/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập giá trị số (dùng dấu phẩy <strong>,</strong> hoặc dấu chấm <strong>.</strong> đều được chấm đúng), không ghi đơn vị.</div>
+      `;
+
+      examState.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="exam-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="exam-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-navy" id="exam-btn-submit" onclick="submitExam(false)">✅ Nộp bài Kiểm tra chung</button>
+          <button type="button" class="btn-secondary" onclick="retryExam()">🔄 Làm lại &amp; Tạo đề mới</button>
+        </div>
+        <div class="result-box" id="exam-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitExam(isAuto) {
+      if (!isAuto && !saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi nộp bài nhé!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      clearInterval(examTimerInterval);
+      document.getElementById("floatingTimer").classList.remove("show");
+
+      const studentName = document.getElementById("studentName").value.trim() || "Chưa nhập tên";
+      const studentClass = document.getElementById("studentClass").value.trim() || "Chưa nhập lớp";
+
+      // Phần I: 18 câu * 0.25 = 4.5đ
+      let mcqRight = 0;
+      examState.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="exam_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`exam-mcq-${idx}`);
+        const expEl = document.getElementById(`exam-mcq-exp-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+
+        document.querySelectorAll(`input[name="exam_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`exam-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) {
+            document.getElementById(`exam-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+          }
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.25 * 100) / 100;
+
+      // Phần II: 4 câu * max 1.0đ = 4.0đ (chuẩn Bộ GD&ĐT: 0 - 0.1 - 0.25 - 0.5 - 1.0)
+      const tfScaleExam = [0, 0.1, 0.25, 0.5, 1.0];
+      let scoreP2 = 0;
+      let tfSubRightTotal = 0;
+      examState.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="exam_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`exam-tf-${idx}-sub-${si}`);
+          const expEl = document.getElementById(`exam-tf-exp-${idx}-${si}`);
+
+          document.querySelectorAll(`input[name="exam_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRightTotal++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          expEl.classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleExam[subRight]) * 100) / 100;
+
+        const card = document.getElementById(`exam-tf-${idx}`);
+        if (subRight === 4) card.classList.add("correct");
+        else if (subRight === 0) card.classList.add("wrong");
+        else card.classList.add("partial");
+      });
+
+      // Phần III: 6 câu * 0.25 = 1.5đ
+      let saRight = 0;
+      examState.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`exam-sa-inp-${idx}`);
+        const card = document.getElementById(`exam-sa-${idx}`);
+        const expEl = document.getElementById(`exam-sa-exp-${idx}`);
+        inp.disabled = true;
+
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.011) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.25 * 100) / 100;
+
+      const totalScore = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+      examState.submitted = true;
+      document.getElementById("exam-btn-submit").disabled = true;
+
+      const scoreText = totalScore.toFixed(2).replace(/\.00$/, "");
+      try {
+        localStorage.setItem("diali12_bai13_score_exam", scoreText);
+        // Đồng bộ điểm cao nhất cho trang chủ index.html
+        const prevHome = parseFloat((localStorage.getItem("diali12_score_bai13") || "").replace(",", "."));
+        if (isNaN(prevHome) || totalScore > prevHome) {
+          localStorage.setItem("diali12_score_bai13", scoreText.replace(".", ","));
+        }
+      } catch (e) {}
+      refreshProgressUI();
+
+      const elapsed = 50 * 60 - examRemainingSeconds;
+      const eMin = String(Math.floor(elapsed / 60)).padStart(2, "0");
+      const eSec = String(elapsed % 60).padStart(2, "0");
+
+      let feedback = "Em hãy xem kĩ phần giải thích từng câu và bấm 'Làm lại & Tạo đề mới' để rèn luyện thêm nhé!";
+      if (totalScore >= 8.5) feedback = "Xuất sắc! Em đã hoàn toàn làm chủ kiến thức Bài 13 theo chuẩn đề thi tốt nghiệp THPT!";
+      else if (totalScore >= 6.5) feedback = "Khá tốt! Em xem lại các câu vận dụng, Đúng/Sai và công thức tính để nâng điểm lên mức giỏi nhé.";
+      else if (totalScore >= 5) feedback = "Đạt yêu cầu! Em ôn lại các sơ đồ tư duy và công thức rồi thử làm đề mới nhé.";
+
+      const resBox = document.getElementById("exam-result");
+      resBox.innerHTML = `
+        <div class="result-score-big" style="color: #0f294a;">🏆 Điểm Kiểm tra chung Bài 13: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div>${feedback}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/18 câu (${scoreP1.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRightTotal}/16 ý (${scoreP2.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/6 câu (${scoreP3.toFixed(2)} đ)</span>
+          <span class="result-pill">Thời gian: ${eMin}:${eSec}</span>
+        </div>
+        <div class="sync-msg" id="exam-sync">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      sendScoreToSheet({
+        sheetName: SHEET_NAME,
+        hoTen: studentName,
+        name: studentName,
+        lop: studentClass,
+        className: studentClass,
+        baiHoc: LESSON_NAME,
+        lesson: SHEET_NAME,
+        muc: "Kiểm tra chung (18 TN + 4 Đ/S + 6 TLN)",
+        section: "Kiểm tra chung (18 TN + 4 Đ/S + 6 TLN)",
+        diemP1: scoreP1.toFixed(2),
+        diemP2: scoreP2.toFixed(2),
+        diemP3: scoreP3.toFixed(2),
+        diem: totalScore.toFixed(2),
+        score: totalScore.toFixed(2),
+        tongDiem: totalScore.toFixed(2),
+        chiTiet: `PI: ${mcqRight}/18 (${scoreP1.toFixed(2)}đ) | PII: ${tfSubRightTotal}/16 ý (${scoreP2.toFixed(2)}đ) | PIII: ${saRight}/6 (${scoreP3.toFixed(2)}đ)`,
+        thoiGian: new Date().toLocaleString("vi-VN")
+      }, "exam-sync");
+    }
+
+    function retryExam() {
+      prepareExamState();
+      renderExamQuiz();
+      startCountdown();
+      document.getElementById("kiemtrachung").scrollIntoView({ behavior: "smooth" });
+      showToast("Đã tạo bộ đề Kiểm tra chung mới (50 phút)!");
+    }
+
+    // ---------- GỬI ĐIỂM GOOGLE APPS SCRIPT ----------
+    function sendScoreToSheet(payload, statusElId) {
+      const statusEl = document.getElementById(statusElId);
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        if (statusEl) {
+          statusEl.style.color = "#15803d";
+          statusEl.textContent = "✅ Đã gửi kết quả thành công lên hệ thống theo dõi!";
+        }
+      })
+      .catch(() => {
+        if (statusEl) {
+          statusEl.style.color = "#d97706";
+          statusEl.textContent = "⚠️ Chưa gửi được trực tuyến (kiểm tra mạng), nhưng điểm đã được lưu trên máy của em.";
+        }
+      });
+    }
+
+    // ---------- KHỞI TẠO TRANG ----------
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFont();
+      loadStudentInfo();
+      QUIZ_DATA.forEach(sec => {
+        prepareSectionState(sec, false);
+        renderSectionQuiz(sec.id);
+      });
+    });
+  </script>
+</body>
+</html>

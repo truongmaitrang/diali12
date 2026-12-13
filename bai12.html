@@ -1,0 +1,3127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Bài 12: Vấn đề phát triển ngành nông nghiệp – Địa lí 12</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #f0fdfa;
+      --accent: #d97706;
+      --accent-dark: #b45309;
+      --accent-soft: #fffbeb;
+      --blue: #0284c7;
+      --blue-dark: #0369a1;
+      --blue-soft: #f0f9ff;
+      --navy: #0f294a;
+      --green: #15803d;
+      --green-dark: #166534;
+      --green-soft: #f0fdf4;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY TOPBAR)
+    ========================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-nav:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-nav.home {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-nav.home:hover {
+      background: var(--primary-dark);
+      color: #fff;
+    }
+
+    .btn-nav.exam-nav {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .btn-nav.exam-nav:hover {
+      background: var(--blue-dark);
+      color: #fff;
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-font {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f3f4f6;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-font:hover {
+      background: #e5e7eb;
+    }
+
+    /* =========================================================
+       THÔNG BÁO NỔI (TOAST) - THAY THẾ ALERT
+    ========================================================== */
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1200;
+      max-width: 92%;
+      width: 400px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      color: #ffffff;
+      background: #15803d;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      display: none;
+    }
+
+    .toast-box.show {
+      display: block;
+    }
+
+    .toast-box.error {
+      background: #b91c1c;
+    }
+
+    /* =========================================================
+       CONTAINER & HERO BANNER
+    ========================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #115e59 0%, #0f766e 55%, #0284c7 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.24);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 1.42rem;
+      line-height: 1.35;
+    }
+
+    /* =========================================================
+       CARD & FORM HỌC SINH
+    ========================================================== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    @media (max-width: 640px) {
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.24rem;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-navy:hover {
+      background: var(--blue-dark);
+    }
+
+    .btn-navy:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-soft);
+    }
+
+    .save-status {
+      font-size: 0.86rem;
+      color: var(--green);
+      margin-top: 8px;
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+
+    /* Lưới tiến độ 5 phần (4 mục + Kiểm tra chung) */
+    .progress-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .progress-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .prog-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f9fafb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .prog-item.exam-prog {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      grid-column: 1 / -1;
+    }
+
+    .prog-item.done {
+      background: var(--green-soft);
+      border-color: #86efac;
+    }
+
+    .prog-score {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.92rem;
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+
+    .prog-item.exam-prog .prog-score {
+      color: var(--blue-dark);
+    }
+
+    .prog-item.done .prog-score {
+      color: var(--green);
+    }
+
+    /* =========================================================
+       CÁC MỤC NỘI DUNG CHÍNH
+    ========================================================== */
+    .section-wrap {
+      scroll-margin-top: 68px;
+      margin-bottom: 28px;
+    }
+
+    .section-banner {
+      background: linear-gradient(90deg, #0f766e, #0d9488);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 14px 14px 0 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-banner.blue {
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+    }
+
+    .section-banner.green {
+      background: linear-gradient(90deg, #166534, #15803d);
+    }
+
+    .section-banner.amber {
+      background: linear-gradient(90deg, #b45309, #d97706);
+    }
+
+    .section-banner.exam {
+      background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 55%, #0f766e 100%);
+    }
+
+    .section-body {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      padding: 18px 16px;
+    }
+
+    /* Đồng hồ đếm ngược cố định góc phải khi đang thi */
+    .floating-timer {
+      position: fixed;
+      top: 62px;
+      right: 14px;
+      z-index: 150;
+      background: var(--navy);
+      color: #fef08a;
+      border: 2px solid #f59e0b;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.28);
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .floating-timer.show {
+      display: inline-flex;
+    }
+
+    .floating-timer.urgent {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    .timer-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #fef08a;
+      white-space: nowrap;
+    }
+
+    .timer-badge.urgent {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    /* Hộp lý thuyết, tư liệu, từ khóa */
+    .theory-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .theory-box h3 {
+      margin: 0 0 8px;
+      color: var(--primary-dark);
+      font-size: 1.04rem;
+    }
+
+    .theory-list {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+
+    .theory-list li {
+      margin-bottom: 7px;
+    }
+
+    .quote-box {
+      background: var(--blue-soft);
+      border-left: 4px solid var(--blue);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-style: italic;
+      color: #0c4a6e;
+    }
+
+    .keyword-box {
+      background: #fffbeb;
+      border: 1px dashed #f59e0b;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 12px 0 0;
+      font-size: 0.94rem;
+    }
+
+    .keyword-box strong {
+      color: var(--accent-dark);
+    }
+
+    .exam-intro {
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-left: 5px solid var(--navy);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .exam-start-box {
+      text-align: center;
+      padding: 24px 16px;
+      border: 2px dashed #93c5fd;
+      border-radius: 14px;
+      background: #f8fafc;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================
+       SƠ ĐỒ SVG & BẢNG CUỘN NGANG
+    ========================================================== */
+    .diagram-box {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      max-width: 820px;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .btn-zoom {
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-zoom:hover {
+      background: #e0f2fe;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.92rem;
+    }
+
+    th {
+      background: #f0fdfa;
+      color: var(--primary-dark);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid #99f6e4;
+      border-right: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th.num-col, td.num-col {
+      text-align: center;
+    }
+
+    th:last-child, td:last-child {
+      border-right: none;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* =========================================================
+       GIAO DIỆN BÀI TẬP LUYỆN TẬP
+    ========================================================== */
+    .quiz-divider {
+      margin: 22px 0 14px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.95rem;
+    }
+
+    .quiz-divider.navy {
+      border-left-color: var(--navy);
+    }
+
+    .quiz-divider .pts-tag {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .quiz-divider.navy .pts-tag {
+      background: var(--navy);
+    }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .q-card.correct { border-color: #22c55e; background: #f0fdf4; }
+    .q-card.wrong { border-color: #ef4444; background: #fef2f2; }
+    .q-card.partial { border-color: #f59e0b; background: #fffbeb; }
+
+    .q-text {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #111827;
+    }
+
+    .q-num {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .opt-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .opt-label:hover {
+      border-color: #5eead4;
+      background: #f0fdfa;
+    }
+
+    .opt-label input[type="radio"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .opt-label.opt-correct {
+      border-color: #16a34a !important;
+      background: #dcfce7 !important;
+      font-weight: 600;
+    }
+
+    .opt-label.opt-wrong {
+      border-color: #dc2626 !important;
+      background: #fee2e2 !important;
+    }
+
+    /* Đúng / Sai */
+    .tf-item {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tf-text { flex: 1 1 250px; }
+    .tf-btns { display: flex; gap: 8px; flex-shrink: 0; }
+
+    .tf-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: #f9fafb;
+    }
+
+    .tf-choice input {
+      accent-color: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .tf-item.tf-right { border-color: #22c55e; background: #dcfce7; }
+    .tf-item.tf-wrong { border-color: #ef4444; background: #fee2e2; }
+
+    /* Trả lời ngắn (Phần III Địa lí) */
+    .sa-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .sa-input {
+      width: 190px;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .sa-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .sa-input.sa-right { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .sa-input.sa-wrong { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+
+    .sa-unit { font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+
+    .sa-hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .explain-box {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--blue);
+      font-size: 0.9rem;
+      color: #1e293b;
+    }
+
+    .explain-box.show { display: block; }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+      border: 2px solid #93c5fd;
+    }
+
+    .result-box.show { display: block; }
+
+    .result-score-big {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .result-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 8px 0;
+      font-size: 0.92rem;
+    }
+
+    .result-pill {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .sync-msg {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--blue-dark);
+    }
+
+    /* =========================================================
+       MODAL PHÓNG TO SƠ ĐỒ SVG
+    ========================================================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.85);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1000px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-body {
+      overflow: auto;
+      padding: 16px;
+      text-align: center;
+      background: #f8fafc;
+      flex: 1;
+    }
+
+    #zoomContainer {
+      display: inline-block;
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    #zoomContainer svg {
+      width: 820px;
+      max-width: none;
+      height: auto;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- THANH ĐIỀU HƯỚNG CỐ ĐỊNH -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-group">
+        <a href="index.html" class="btn-nav home">← Trang chủ</a>
+        <a href="#muc1" class="btn-nav">Mục 1</a>
+        <a href="#muc2" class="btn-nav">Mục 2</a>
+        <a href="#muc3" class="btn-nav">Mục 3</a>
+        <a href="#muc4" class="btn-nav">Mục 4</a>
+        <a href="#tongket" class="btn-nav">Bảng tổng kết</a>
+        <a href="#kiemtrachung" class="btn-nav exam-nav">📝 Kiểm tra chung</a>
+      </div>
+      <div class="font-controls" aria-label="Điều chỉnh cỡ chữ">
+        <button type="button" class="btn-font" onclick="changeFont(-0.1)" title="Giảm cỡ chữ">A-</button>
+        <button type="button" class="btn-font" onclick="resetFont()" title="Cỡ chữ mặc định">A</button>
+        <button type="button" class="btn-font" onclick="changeFont(0.1)" title="Tăng cỡ chữ">A+</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ĐỒNG HỒ ĐẾM NGƯỢC CỐ ĐỊNH KHI LÀM BÀI KIỂM TRA CHUNG -->
+  <div id="floatingTimer" class="floating-timer" aria-live="off">⏱️ 50:00</div>
+
+  <!-- THÔNG BÁO NỔI (THAY THẾ ALERT) -->
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <main class="container">
+    <!-- BANNER TIÊU ĐỀ (KHÔNG CÓ DÒNG <p> MÔ TẢ) -->
+    <header class="hero">
+      <div class="hero-badge">ĐỊA LÍ 12 • KẾT NỐI TRI THỨC • PHẦN 3: ĐỊA LÍ CÁC NGÀNH KINH TẾ</div>
+      <h1 style="margin: 0;">BÀI 12: VẤN ĐỀ PHÁT TRIỂN NGÀNH NÔNG NGHIỆP</h1>
+    </header>
+
+    <!-- THÔNG TIN HỌC SINH & TIẾN ĐỘ 5 PHẦN -->
+    <section class="card" id="studentCard" style="scroll-margin-top: 72px;">
+      <h2 class="card-title">👤 Thông tin học sinh &amp; Tiến độ làm bài</h2>
+      <div class="student-grid">
+        <div class="field">
+          <label for="studentName">Họ và tên học sinh (*)</label>
+          <input type="text" id="studentName" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="studentClass">Lớp (*)</label>
+          <input type="text" id="studentClass" placeholder="Ví dụ: 12A1" />
+        </div>
+        <button type="button" class="btn-primary" onclick="saveStudentInfo(true)">Lưu thông tin</button>
+      </div>
+      <div id="saveStatus" class="save-status"></div>
+
+      <div class="progress-grid">
+        <a href="#muc1" class="prog-item" id="prog-muc1">
+          <span><strong>Mục 1:</strong> Thế mạnh &amp; Hạn chế</span>
+          <span class="prog-score" id="score-muc1">Chưa làm</span>
+        </a>
+        <a href="#muc2" class="prog-item" id="prog-muc2">
+          <span><strong>Mục 2:</strong> Chuyển dịch cơ cấu NN</span>
+          <span class="prog-score" id="score-muc2">Chưa làm</span>
+        </a>
+        <a href="#muc3" class="prog-item" id="prog-muc3">
+          <span><strong>Mục 3:</strong> Trồng trọt &amp; Chăn nuôi</span>
+          <span class="prog-score" id="score-muc3">Chưa làm</span>
+        </a>
+        <a href="#muc4" class="prog-item" id="prog-muc4">
+          <span><strong>Mục 4:</strong> Xu hướng phát triển</span>
+          <span class="prog-score" id="score-muc4">Chưa làm</span>
+        </a>
+        <a href="#kiemtrachung" class="prog-item exam-prog" id="prog-exam">
+          <span><strong>📝 Kiểm tra chung cuối bài (18 TN + 4 Đ/S + 6 TLN • 50 phút)</strong></span>
+          <span class="prog-score" id="score-exam">Chưa làm</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SƠ ĐỒ TỔNG QUAN TOÀN BÀI (SVG #1) -->
+    <section class="card">
+      <h2 class="card-title">🗺️ Nhìn nhanh toàn bài: 4 nội dung trọng tâm Bài 12 – Ngành nông nghiệp</h2>
+      <div class="diagram-box">
+        <svg id="svg-overview" viewBox="0 0 820 270" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan Bài 12: Vấn đề phát triển ngành nông nghiệp')">
+          <rect x="0" y="0" width="820" height="270" rx="12" fill="#f0fdfa"/>
+          <rect x="135" y="14" width="550" height="44" rx="10" fill="#0f766e"/>
+          <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">BÀI 12: VẤN ĐỀ PHÁT TRIỂN NGÀNH NÔNG NGHIỆP</text>
+
+          <line x1="250" y1="58" x2="112" y2="90" stroke="#0f766e" stroke-width="2.5"/>
+          <line x1="360" y1="58" x2="310" y2="90" stroke="#0284c7" stroke-width="2.5"/>
+          <line x1="460" y1="58" x2="510" y2="90" stroke="#15803d" stroke-width="2.5"/>
+          <line x1="570" y1="58" x2="708" y2="90" stroke="#d97706" stroke-width="2.5"/>
+
+          <!-- Nhánh 1 -->
+          <rect x="18" y="90" width="188" height="164" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+          <text x="112" y="114" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#115e59">1. THẾ MẠNH &amp; HẠN CHẾ</text>
+          <text x="28" y="138" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold" fill="#0f766e">Tự nhiên:</tspan> 3/4 đồi núi,</text>
+          <text x="36" y="154" font-size="11" fill="#1f2937">1/4 ĐB; khí hậu NĐ ẩm;</text>
+          <text x="36" y="170" font-size="11" fill="#1f2937">nước, sinh vật phong phú.</text>
+          <text x="28" y="192" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold" fill="#0369a1">KT–XH:</tspan> Dân đông, KH–CN,</text>
+          <text x="36" y="208" font-size="11" fill="#1f2937">thị trường, chính sách.</text>
+          <text x="28" y="232" font-size="11" fill="#dc2626">• Hạn chế: Thiên tai, BĐKH.</text>
+
+          <!-- Nhánh 2 -->
+          <rect x="216" y="90" width="188" height="164" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+          <text x="310" y="114" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0369a1">2. CHUYỂN DỊCH CƠ CẤU</text>
+          <text x="226" y="138" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold" fill="#dc2626">Trồng trọt giảm:</tspan></text>
+          <text x="234" y="154" font-size="11" fill="#1f2937">73,4% → 60,8% (2021).</text>
+          <text x="226" y="176" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold" fill="#15803d">Chăn nuôi tăng:</tspan></text>
+          <text x="234" y="192" font-size="11" fill="#1f2937">25,1% → 34,7% (2021).</text>
+          <text x="226" y="214" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold" fill="#0284c7">Dịch vụ NN tăng:</tspan></text>
+          <text x="234" y="230" font-size="11" fill="#1f2937">1,5% → 4,5% (gấp 3 lần).</text>
+
+          <!-- Nhánh 3 -->
+          <rect x="416" y="90" width="188" height="164" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+          <text x="510" y="114" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#15803d">3. TRỒNG TRỌT &amp; CHĂN NUÔI</text>
+          <text x="426" y="138" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold" fill="#15803d">Lúa:</tspan> ĐBSCL lớn nhất</text>
+          <text x="434" y="154" font-size="11" fill="#1f2937">(53,8% DT; 55,5% SL).</text>
+          <text x="426" y="176" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold">Cây CN:</tspan> &gt;2,6 tr ha</text>
+          <text x="434" y="192" font-size="11" fill="#1f2937">(Tây Nguyên, ĐNB, TD&amp;MN).</text>
+          <text x="426" y="214" font-size="11.2" fill="#1f2937">• <tspan font-weight="bold">Chăn nuôi:</tspan> Gia cầm</text>
+          <text x="434" y="230" font-size="11" fill="#1f2937">tăng nhanh (524,1 tr con).</text>
+
+          <!-- Nhánh 4 -->
+          <rect x="614" y="90" width="188" height="164" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+          <text x="708" y="114" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b45309">4. XU HƯỚNG PHÁT TRIỂN</text>
+          <text x="624" y="138" font-size="11.2" fill="#1f2937">• Chuyển sang <tspan font-weight="bold" fill="#b45309">kinh tế</tspan></text>
+          <text x="632" y="154" font-size="11" font-weight="bold" fill="#b45309">nông nghiệp</text><text x="698" y="154" font-size="11" fill="#1f2937"> đa giá trị.</text>
+          <text x="624" y="178" font-size="11.2" fill="#1f2937">• Nông nghiệp <tspan font-weight="bold" fill="#15803d">xanh, hữu</tspan></text>
+          <text x="632" y="194" font-size="11" fill="#1f2937"><tspan font-weight="bold" fill="#15803d">cơ, tuần hoàn</tspan>, chuyển đổi số.</text>
+          <text x="624" y="218" font-size="11.2" fill="#1f2937">• Gắn xây dựng <tspan font-weight="bold" fill="#0369a1">nông thôn</tspan></text>
+          <text x="632" y="234" font-size="11" font-weight="bold" fill="#0369a1">mới hiện đại</text><text x="704" y="234" font-size="11" fill="#1f2937">.</text>
+        </svg>
+        <div class="diagram-caption">
+          <span>💡 <strong>Mẹo nhớ nhanh:</strong> Thế mạnh &amp; Hạn chế → Giảm trồng trọt, tăng chăn nuôi &amp; dịch vụ → Phân bố 2 ngành → 3 xu hướng lớn.</span>
+          <button type="button" class="btn-zoom" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan Bài 12: Vấn đề phát triển ngành nông nghiệp')">🔍 Phóng to sơ đồ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 1: THẾ MẠNH VÀ HẠN CHẾ ĐỐI VỚI PHÁT TRIỂN NÔNG NGHIỆP
+    ========================================================== -->
+    <section class="section-wrap" id="muc1">
+      <div class="section-banner">
+        <span>1. Thế mạnh và hạn chế đối với phát triển nông nghiệp</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (Điều kiện tự nhiên &amp; Kinh tế – xã hội)</h3>
+          <ul class="theory-list">
+            <li><strong>1. Điều kiện tự nhiên:</strong>
+              <br/>• <em>Địa hình và đất:</em> <strong>3/4 diện tích là đồi núi</strong> với đất feralit thuận lợi trồng cây công nghiệp, cây ăn quả và có đồng cỏ chăn nuôi gia súc lớn; <strong>1/4 diện tích là đồng bằng</strong> (châu thổ sông Hồng, sông Cửu Long, đồng bằng ven biển) với đất phù sa màu mỡ thuận lợi trồng cây lương thực, thực phẩm, nuôi lợn và gia cầm.
+              <br/>• <em>Khí hậu:</em> Nhiệt đới ẩm gió mùa, phân hoá theo chiều Bắc – Nam, theo độ cao và theo mùa → phát triển nền nông nghiệp nhiệt đới đa dạng, sản xuất quanh năm, là cơ sở quy hoạch các vùng chuyên canh.
+              <br/>• <em>Nguồn nước:</em> Mạng lưới sông ngòi dày đặc, nhiều hồ đầm, nguồn nước ngầm phong phú phục vụ tưới tiêu.
+              <br/>• <em>Sinh vật:</em> Phong phú, nhiều giống cây trồng và vật nuôi bản địa quý.
+              <br/>• <em>Hạn chế tự nhiên:</em> Thiên tai (bão, lũ lụt, hạn hán, rét đậm rét hại, xâm nhập mặn), biến đổi khí hậu, sâu bệnh và tình trạng đất suy thoái.
+            </li>
+            <li><strong>2. Điều kiện kinh tế – xã hội:</strong>
+              <br/>• <em>Dân cư và lao động:</em> Dân số đông tạo thị trường tiêu thụ lớn; lao động dồi dào, giàu kinh nghiệm sản xuất nông nghiệp, trình độ ngày càng nâng cao.
+              <br/>• <em>KH–CN và cơ sở vật chất – kĩ thuật:</em> Công tác lai tạo giống, hệ thống thuỷ lợi, công nghiệp chế biến ngày càng hoàn thiện.
+              <br/>• <em>Thị trường:</em> Thị trường trong và ngoài nước ngày càng mở rộng (Hoa Kỳ, EU, Nhật Bản...).
+              <br/>• <em>Chính sách:</em> Đẩy mạnh tái cơ cấu, phát triển nông nghiệp hữu cơ, công nghệ cao, chuyển tư duy sang kinh tế nông nghiệp.
+              <br/>• <em>Hạn chế KT–XH:</em> Cơ sở vật chất, công nghiệp chế biến ở một số vùng còn hạn chế; thị trường biến động; việc đáp ứng các tiêu chuẩn khắt khe toàn cầu còn gặp khó khăn.
+            </li>
+          </ul>
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 1:</strong> Tự nhiên (<strong>3/4 đồi núi feralit • 1/4 ĐB phù sa • Khí hậu NĐ ẩm phân hoá • Nước &amp; sinh vật</strong> vs <strong>Thiên tai, BĐKH, đất suy thoái</strong>) | KT–XH (<strong>Dân đông, LĐ giàu kinh nghiệm • KH–CN, thuỷ lợi • Thị trường Hoa Kỳ, EU, Nhật Bản • Chính sách</strong> vs <strong>Chế biến hạn chế, biến động thị trường</strong>).
+          </div>
+        </div>
+
+        <!-- Bảng so sánh Thế mạnh - Hạn chế -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 18%;">Nhóm nhân tố</th>
+                <th style="width: 48%;">✅ Thế mạnh chủ yếu</th>
+                <th style="width: 34%;">⚠️ Hạn chế cần khắc phục</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Điều kiện tự nhiên</strong></td>
+                <td>
+                  • <strong>Địa hình &amp; đất:</strong> 3/4 đồi núi (feralit → cây CN, cây ăn quả, gia súc lớn); 1/4 đồng bằng (phù sa → lương thực, thực phẩm, lợn, gia cầm).<br/>
+                  • <strong>Khí hậu:</strong> Nhiệt đới ẩm gió mùa, phân hoá đa dạng → nông nghiệp quanh năm, đa dạng vùng chuyên canh.<br/>
+                  • <strong>Nước &amp; sinh vật:</strong> Sông ngòi dày đặc, hồ đầm, nước ngầm; nhiều giống bản địa quý.
+                </td>
+                <td>
+                  • Thiên tai (bão, lũ lụt, hạn hán, rét đậm rét hại, xâm nhập mặn).<br/>
+                  • Biến đổi khí hậu diễn biến phức tạp.<br/>
+                  • Sâu bệnh hại, dịch bệnh và đất canh tác bị suy thoái.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Điều kiện kinh tế – xã hội</strong></td>
+                <td>
+                  • <strong>Dân cư – LĐ:</strong> Thị trường lớn; lao động dồi dào, giàu kinh nghiệm, trình độ nâng cao.<br/>
+                  • <strong>KH–CN &amp; CSVC:</strong> Lai tạo giống, thuỷ lợi, chế biến ngày càng hoàn thiện.<br/>
+                  • <strong>Thị trường &amp; Chính sách:</strong> Mở rộng xuất khẩu (Hoa Kỳ, EU, Nhật Bản...); chính sách tái cơ cấu, nông nghiệp hữu cơ, công nghệ cao.
+                </td>
+                <td>
+                  • Cơ sở vật chất, công nghiệp chế biến một số vùng còn hạn chế.<br/>
+                  • Thị trường tiêu thụ nông sản còn biến động.<br/>
+                  • Khó khăn khi đáp ứng các tiêu chuẩn khắt khe toàn cầu.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Sơ đồ SVG #2 (Mục 1) -->
+        <div class="diagram-box">
+          <svg id="svg-muc1" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: Thế mạnh và hạn chế đối với phát triển nông nghiệp')">
+            <rect x="0" y="0" width="820" height="265" rx="12" fill="#ffffff"/>
+            <rect x="135" y="14" width="550" height="42" rx="10" fill="#0f766e"/>
+            <text x="410" y="40" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">1. THẾ MẠNH &amp; HẠN CHẾ ĐỐI VỚI PHÁT TRIỂN NÔNG NGHIỆP</text>
+
+            <line x1="295" y1="56" x2="210" y2="88" stroke="#0f766e" stroke-width="2.5"/>
+            <line x1="525" y1="56" x2="610" y2="88" stroke="#0284c7" stroke-width="2.5"/>
+
+            <!-- Khối trái: Tự nhiên -->
+            <rect x="18" y="88" width="384" height="162" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+            <text x="210" y="112" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#115e59">🌿 ĐIỀU KIỆN TỰ NHIÊN</text>
+            <text x="30" y="135" font-size="11.3" fill="#1f2937">• <tspan font-weight="bold" fill="#15803d">Đất &amp; địa hình:</tspan> 3/4 đồi núi (feralit) | 1/4 ĐB (phù sa).</text>
+            <text x="30" y="155" font-size="11.3" fill="#1f2937">• <tspan font-weight="bold" fill="#15803d">Khí hậu:</tspan> NĐ ẩm gió mùa, phân hoá → SX quanh năm.</text>
+            <text x="30" y="175" font-size="11.3" fill="#1f2937">• <tspan font-weight="bold" fill="#15803d">Nước &amp; SV:</tspan> Sông ngòi dày đặc; nhiều giống bản địa quý.</text>
+            <rect x="30" y="190" width="360" height="48" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+            <text x="40" y="209" font-size="11.2" font-weight="bold" fill="#b91c1c">⚠️ Hạn chế tự nhiên:</text>
+            <text x="40" y="227" font-size="11.1" fill="#1f2937">Thiên tai (bão, lũ, hạn, rét hại, mặn), BĐKH, sâu bệnh, đất thoái hoá.</text>
+
+            <!-- Khối phải: KT-XH -->
+            <rect x="418" y="88" width="384" height="162" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+            <text x="610" y="112" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0369a1">🏭 ĐIỀU KIỆN KINH TẾ – XÃ HỘI</text>
+            <text x="430" y="135" font-size="11.3" fill="#1f2937">• <tspan font-weight="bold" fill="#0369a1">Dân cư – LĐ:</tspan> Đông, giàu kinh nghiệm, trình độ tăng.</text>
+            <text x="430" y="155" font-size="11.3" fill="#1f2937">• <tspan font-weight="bold" fill="#0369a1">KH–CN &amp; CSVC:</tspan> Giống mới, thuỷ lợi, chế biến hoàn thiện.</text>
+            <text x="430" y="175" font-size="11.3" fill="#1f2937">• <tspan font-weight="bold" fill="#0369a1">Thị trường &amp; CS:</tspan> Xuất khẩu Hoa Kỳ, EU, Nhật; tái cơ cấu.</text>
+            <rect x="430" y="190" width="360" height="48" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+            <text x="440" y="209" font-size="11.2" font-weight="bold" fill="#b91c1c">⚠️ Hạn chế kinh tế – xã hội:</text>
+            <text x="440" y="227" font-size="11.1" fill="#1f2937">Chế biến vài vùng còn yếu; thị trường biến động; chuẩn toàn cầu khắt khe.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ tóm tắt Mục 1 (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: Thế mạnh và hạn chế đối với phát triển nông nghiệp')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc1"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 2: SỰ CHUYỂN DỊCH CƠ CẤU NÔNG NGHIỆP
+    ========================================================== -->
+    <section class="section-wrap" id="muc2">
+      <div class="section-banner blue">
+        <span>2. Sự chuyển dịch cơ cấu nông nghiệp</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (Chuyển dịch cơ cấu nội ngành nông nghiệp)</h3>
+          <ul class="theory-list">
+            <li><strong>Xu hướng chung (2010 – 2021):</strong> Chuyển dịch tích cực theo hướng <strong>giảm tỉ trọng ngành trồng trọt</strong> (từ <strong>73,4%</strong> xuống <strong>60,8%</strong>), <strong>tăng tỉ trọng ngành chăn nuôi</strong> (từ <strong>25,1%</strong> lên <strong>34,7%</strong>) và <strong>dịch vụ nông nghiệp</strong> (từ <strong>1,5%</strong> lên <strong>4,5%</strong>, tăng gấp 3 lần). Tuy nhiên, trồng trọt vẫn chiếm tỉ trọng cao nhất.</li>
+            <li><strong>Trong nội bộ từng ngành:</strong> Chuyển mạnh từ sản xuất nhỏ lẻ sang <strong>sản xuất hàng hoá tập trung</strong>, ứng dụng <strong>công nghệ cao, nông nghiệp hữu cơ, an toàn sinh học</strong> nhằm nâng cao năng suất, chất lượng và giá trị gia tăng.</li>
+          </ul>
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 2:</strong> Trồng trọt giảm (<strong>73,4% → 60,8%</strong>, −12,6%) • Chăn nuôi tăng (<strong>25,1% → 34,7%</strong>, +9,6%) • Dịch vụ NN tăng gấp 3 (<strong>1,5% → 4,5%</strong>) • Hàng hoá tập trung, công nghệ cao, hữu cơ, an toàn sinh học.
+          </div>
+        </div>
+
+        <!-- Bảng 12.1 SGK -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bảng 12.1 – Cơ cấu giá trị sản xuất ngành nông nghiệp nước ta (%)</th>
+                <th class="num-col">Năm 2010</th>
+                <th class="num-col">Năm 2015</th>
+                <th class="num-col">Năm 2021</th>
+                <th class="num-col">Thay đổi (2010 – 2021)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Trồng trọt</strong></td>
+                <td class="num-col">73,4</td>
+                <td class="num-col">66,9</td>
+                <td class="num-col"><strong>60,8</strong></td>
+                <td class="num-col" style="color:#dc2626; font-weight:700;">−12,6%</td>
+              </tr>
+              <tr>
+                <td><strong>Chăn nuôi</strong></td>
+                <td class="num-col">25,1</td>
+                <td class="num-col">30,7</td>
+                <td class="num-col"><strong>34,7</strong></td>
+                <td class="num-col" style="color:#15803d; font-weight:700;">+9,6%</td>
+              </tr>
+              <tr>
+                <td><strong>Dịch vụ nông nghiệp</strong></td>
+                <td class="num-col">1,5</td>
+                <td class="num-col">2,4</td>
+                <td class="num-col"><strong>4,5</strong></td>
+                <td class="num-col" style="color:#0284c7; font-weight:700;">+3,0%</td>
+              </tr>
+              <tr style="background:#f8fafc;">
+                <td><strong>Tổng số</strong></td>
+                <td class="num-col"><strong>100,0</strong></td>
+                <td class="num-col"><strong>100,0</strong></td>
+                <td class="num-col"><strong>100,0</strong></td>
+                <td class="num-col">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Biểu đồ cột ngang SVG #3 (Mục 2: Cơ cấu 2010 vs 2021) -->
+        <div class="diagram-box">
+          <svg id="svg-muc2" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc2', 'Biểu đồ cơ cấu giá trị sản xuất ngành nông nghiệp năm 2010 và năm 2021 (%)')">
+            <rect x="0" y="0" width="820" height="265" rx="12" fill="#ffffff"/>
+            <text x="410" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#115e59">CƠ CẤU GIÁ TRỊ SẢN XUẤT NGÀNH NÔNG NGHIỆP NĂM 2010 VÀ 2021 (%)</text>
+
+            <!-- Chú giải -->
+            <rect x="295" y="36" width="16" height="12" rx="3" fill="#94a3b8"/>
+            <text x="317" y="46" font-size="12" font-weight="bold" fill="#475569">Năm 2010</text>
+            <rect x="425" y="36" width="16" height="12" rx="3" fill="#0f766e"/>
+            <text x="447" y="46" font-size="12" font-weight="bold" fill="#0f766e">Năm 2021</text>
+
+            <!-- Scale: start x=215, 1% = 6.2px => 73.4% = 455px -->
+            <!-- 1. Trồng trọt -->
+            <text x="205" y="92" text-anchor="end" font-size="12.5" font-weight="bold" fill="#1f2937">Trồng trọt</text>
+            <rect x="215" y="68" width="455.1" height="20" rx="4" fill="#94a3b8"/>
+            <text x="678" y="83" font-size="12" font-weight="bold" fill="#475569">73,4%</text>
+            <rect x="215" y="92" width="377.0" height="20" rx="4" fill="#0f766e"/>
+            <text x="600" y="107" font-size="12" font-weight="bold" fill="#dc2626">60,8% (−12,6%)</text>
+
+            <!-- 2. Chăn nuôi -->
+            <text x="205" y="158" text-anchor="end" font-size="12.5" font-weight="bold" fill="#1f2937">Chăn nuôi</text>
+            <rect x="215" y="134" width="155.6" height="20" rx="4" fill="#94a3b8"/>
+            <text x="378" y="149" font-size="12" font-weight="bold" fill="#475569">25,1%</text>
+            <rect x="215" y="158" width="215.1" height="20" rx="4" fill="#15803d"/>
+            <text x="438" y="173" font-size="12" font-weight="bold" fill="#15803d">34,7% (+9,6%)</text>
+
+            <!-- 3. Dịch vụ nông nghiệp -->
+            <text x="205" y="224" text-anchor="end" font-size="12.5" font-weight="bold" fill="#1f2937">Dịch vụ nông nghiệp</text>
+            <rect x="215" y="200" width="9.3" height="20" rx="4" fill="#94a3b8"/>
+            <text x="232" y="215" font-size="12" font-weight="bold" fill="#475569">1,5%</text>
+            <rect x="215" y="224" width="27.9" height="20" rx="4" fill="#0284c7"/>
+            <text x="251" y="239" font-size="12" font-weight="bold" fill="#0369a1">4,5% (+3,0% • Gấp 3 lần)</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Biểu đồ so sánh cơ cấu giá trị sản xuất ngành nông nghiệp năm 2010 và 2021 (bấm để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc2', 'Biểu đồ cơ cấu giá trị sản xuất ngành nông nghiệp năm 2010 và năm 2021 (%)')">🔍 Phóng to biểu đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc2"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 3: TÌNH HÌNH PHÁT TRIỂN VÀ PHÂN BỐ NÔNG NGHIỆP
+    ========================================================== -->
+    <section class="section-wrap" id="muc3">
+      <div class="section-banner green">
+        <span>3. Tình hình phát triển và phân bố nông nghiệp</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (Trồng trọt &amp; Chăn nuôi — SGK Địa lí 12)</h3>
+          <ul class="theory-list">
+            <li><strong>1. Ngành trồng trọt:</strong>
+              <br/>• <em>Cây lương thực:</em> Chiếm <strong>hơn 1/2 diện tích gieo trồng</strong>, đảm bảo an ninh lương thực và xuất khẩu; <strong>lúa</strong> là cây chủ đạo (diện tích xu hướng giảm nhưng năng suất tăng nhờ KH–CN). <strong>Đồng bằng sông Cửu Long</strong> lớn nhất cả nước (<strong>53,8% diện tích</strong> và <strong>55,5% sản lượng lúa</strong> cả nước năm 2021), Đồng bằng sông Hồng đứng thứ hai. Ngô, sắn, khoai lang làm nguyên liệu chế biến và thức ăn chăn nuôi.
+              <br/>• <em>Cây công nghiệp:</em> Năm 2021 tổng diện tích <strong>hơn 2,6 triệu ha</strong>, chủ yếu là <strong>cây công nghiệp lâu năm</strong> (cà phê, cao su, hồ tiêu, điều, chè). <strong>Tây Nguyên</strong> (cà phê – nhiều nhất ở Đắk Lắk, hồ tiêu, chè), <strong>Đông Nam Bộ</strong> (cao su, điều, hồ tiêu), <strong>Trung du và miền núi Bắc Bộ</strong> (chè lớn nhất cả nước). Cây hằng năm: lạc, đậu tương, mía, bông.
+              <br/>• <em>Cây ăn quả:</em> Diện tích tăng nhanh (cam, xoài, nhãn, vải thiều, sầu riêng...); nhiều vùng đặc sản có chỉ dẫn địa lí (nhãn lồng Hưng Yên, vải thiều Lục Ngạn, bưởi Phúc Trạch, sầu riêng Cai Lậy); vùng trồng chính: ĐBSCL, DHNTB &amp; Tây Nguyên, TD&amp;MNPB.
+              <br/>• <em>Cây rau đậu &amp; dược liệu:</em> Phát triển vành đai rau ven thành phố lớn theo hướng công nghệ cao; cây dược liệu ở vùng núi.
+            </li>
+            <li><strong>2. Ngành chăn nuôi:</strong>
+              <br/>• Tỉ trọng ngày càng tăng (<strong>34,7%</strong> năm 2021), chuyển sang mô hình trang trại, công nghệ cao, an toàn sinh học, gắn với công nghiệp chế biến.
+              <br/>• <em>Lợn:</em> Vật nuôi lấy thịt quan trọng nhất, nuôi nhiều ở TD&amp;MNPB, ĐBSH, Đông Nam Bộ.
+              <br/>• <em>Gia cầm:</em> Tăng rất nhanh (301,9 → <strong>524,1 triệu con</strong>) nhờ công nghiệp chế biến thức ăn (gà nhiều ở ĐBSH, TD&amp;MNPB; vịt nhiều nhất ở ĐBSCL).
+              <br/>• <em>Trâu:</em> Số lượng giảm (2,9 → <strong>2,3 triệu con</strong>) do cơ giới hoá, nuôi nhiều ở TD&amp;MNPB, Bắc Trung Bộ.
+              <br/>• <em>Bò:</em> Tăng theo hướng chuyên môn hoá (5,9 → <strong>6,4 triệu con</strong>): bò sữa trên cao nguyên và ven đô thị lớn; bò thịt tập trung ở DHNTB &amp; Tây Nguyên, Bắc Trung Bộ, TD&amp;MNPB. Dê, cừu phát triển ở vùng khô hạn (Ninh Thuận/Khánh Hoà, Lâm Đồng...).
+            </li>
+          </ul>
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 3:</strong> Lúa: <strong>ĐBSCL (53,8% DT; 55,5% SL)</strong> • Cây CN (&gt;2,6 tr ha): <strong>Tây Nguyên (cà phê Đắk Lắk) • ĐNB (cao su, điều) • TD&amp;MNBB (chè)</strong> • Chăn nuôi: <strong>Gia cầm tăng rất nhanh (524,1 tr con) • Trâu giảm (cơ giới hoá) • Vịt nhiều nhất ĐBSCL</strong>.
+          </div>
+        </div>
+
+        <!-- Bảng 12.2 SGK -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bảng 12.2 – Số lượng một số vật nuôi của nước ta (triệu con)</th>
+                <th class="num-col">Năm 2010</th>
+                <th class="num-col">Năm 2021</th>
+                <th class="num-col">Xu hướng (2010 – 2021)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Trâu</strong></td>
+                <td class="num-col">2,9</td>
+                <td class="num-col"><strong>2,3</strong></td>
+                <td class="num-col" style="color:#dc2626; font-weight:700;">Giảm 0,6 triệu con</td>
+              </tr>
+              <tr>
+                <td><strong>Bò</strong></td>
+                <td class="num-col">5,9</td>
+                <td class="num-col"><strong>6,4</strong></td>
+                <td class="num-col" style="color:#15803d; font-weight:700;">Tăng 0,5 triệu con</td>
+              </tr>
+              <tr>
+                <td><strong>Lợn</strong></td>
+                <td class="num-col">27,3</td>
+                <td class="num-col"><strong>23,1</strong></td>
+                <td class="num-col" style="color:#d97706; font-weight:700;">Biến động (dịch tả lợn)</td>
+              </tr>
+              <tr>
+                <td><strong>Gia cầm</strong></td>
+                <td class="num-col">301,9</td>
+                <td class="num-col"><strong>524,1</strong></td>
+                <td class="num-col" style="color:#0284c7; font-weight:700;">Tăng rất nhanh (+222,2 tr)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Sơ đồ SVG #4 (Mục 3: Phân bố Trồng trọt & Chăn nuôi) -->
+        <div class="diagram-box">
+          <svg id="svg-muc3" viewBox="0 0 820 270" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc3', 'Sơ đồ Mục 3: Phân bố ngành Trồng trọt và Chăn nuôi ở Việt Nam')">
+            <rect x="0" y="0" width="820" height="270" rx="12" fill="#ffffff"/>
+            <rect x="145" y="14" width="530" height="42" rx="10" fill="#15803d"/>
+            <text x="410" y="40" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">3. PHÂN BỐ NGÀNH TRỒNG TRỌT &amp; CHĂN NUÔI VIỆT NAM</text>
+
+            <line x1="295" y1="56" x2="210" y2="88" stroke="#15803d" stroke-width="2.5"/>
+            <line x1="525" y1="56" x2="610" y2="88" stroke="#d97706" stroke-width="2.5"/>
+
+            <!-- Khối trái: Trồng trọt -->
+            <rect x="18" y="88" width="384" height="168" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+            <text x="210" y="112" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#166534">🌾 TRỒNG TRỌT (60,8% NĂM 2021)</text>
+            <text x="30" y="136" font-size="11.3" fill="#1f2937">• <tspan font-weight="bold" fill="#15803d">Lúa:</tspan> ĐBSCL lớn nhất (53,8% DT; 55,5% SL), thứ hai ĐBSH.</text>
+            <text x="30" y="158" font-size="11.3" fill="#1f2937">• <tspan font-weight="bold" fill="#b45309">Cây CN (&gt;2,6 tr ha):</tspan> Tây Nguyên (cà phê Đắk Lắk,</text>
+            <text x="38" y="174" font-size="11.2" fill="#1f2937">hồ tiêu); ĐNB (cao su, điều); TD&amp;MNBB (chè lớn nhất).</text>
+            <text x="30" y="198" font-size="11.3" fill="#1f2937">• <tspan font-weight="bold" fill="#0f766e">Cây ăn quả:</tspan> ĐBSCL, DHNTB &amp; TN, TD&amp;MNPB</text>
+            <text x="38" y="214" font-size="11.2" fill="#1f2937">(nhãn Hưng Yên, vải Lục Ngạn, bưởi Phúc Trạch, sầu riêng).</text>
+            <text x="30" y="238" font-size="11.3" fill="#1f2937">• <tspan font-weight="bold">Rau &amp; dược liệu:</tspan> Vành đai ven đô thị lớn; vùng núi.</text>
+
+            <!-- Khối phải: Chăn nuôi -->
+            <rect x="418" y="88" width="384" height="168" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="610" y="112" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#b45309">🐄 CHĂN NUÔI (34,7% NĂM 2021)</text>
+            <text x="430" y="136" font-size="11.3" fill="#1f2937">• <tspan font-weight="bold" fill="#b45309">Lợn (23,1 tr):</tspan> Lấy thịt chủ yếu (TD&amp;MNPB, ĐBSH, ĐNB).</text>
+            <text x="430" y="160" font-size="11.3" fill="#1f2937">• <tspan font-weight="bold" fill="#0369a1">Gia cầm (524,1 tr):</tspan> Tăng rất nhanh; gà nhiều ở</text>
+            <text x="438" y="176" font-size="11.2" fill="#1f2937">ĐBSH, TD&amp;MNPB; <tspan font-weight="bold">vịt nhiều nhất ở ĐBSCL</tspan>.</text>
+            <text x="430" y="200" font-size="11.3" fill="#1f2937">• <tspan font-weight="bold" fill="#dc2626">Trâu (2,3 tr):</tspan> Giảm do cơ giới hoá (TD&amp;MNPB, BTB).</text>
+            <text x="430" y="222" font-size="11.3" fill="#1f2937">• <tspan font-weight="bold" fill="#15803d">Bò (6,4 tr):</tspan> Bò sữa cao nguyên &amp; ven đô; bò thịt</text>
+            <text x="438" y="238" font-size="11.2" fill="#1f2937">DHNTB &amp; TN, BTB, TD&amp;MNPB. Dê, cừu ở vùng khô hạn.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ phân bố Trồng trọt &amp; Chăn nuôi (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc3', 'Sơ đồ Mục 3: Phân bố ngành Trồng trọt và Chăn nuôi ở Việt Nam')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc3"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 4: XU HƯỚNG PHÁT TRIỂN NÔNG NGHIỆP
+    ========================================================== -->
+    <section class="section-wrap" id="muc4">
+      <div class="section-banner amber">
+        <span>4. Xu hướng phát triển nông nghiệp</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (3 xu hướng lớn — SGK Địa lí 12)</h3>
+          <ul class="theory-list">
+            <li><strong>1. Chuyển tư duy sang kinh tế nông nghiệp:</strong> Phát triển nông nghiệp hiệu quả, bền vững, tích hợp đa giá trị; chuyển tư duy từ <strong>sản xuất nông nghiệp</strong> sang <strong>kinh tế nông nghiệp</strong> gắn với nhu cầu thị trường và chuỗi giá trị.</li>
+            <li><strong>2. Nông nghiệp xanh, hữu cơ, công nghệ cao &amp; chuyển đổi số:</strong> Đẩy mạnh nông nghiệp xanh, hữu cơ, tuần hoàn, ứng dụng khoa học – công nghệ cao, <strong>chuyển đổi số</strong>, truy xuất nguồn gốc, thích ứng với biến đổi khí hậu.</li>
+            <li><strong>3. Gắn với xây dựng nông thôn mới hiện đại:</strong> Phát triển nông nghiệp gắn với xây dựng <strong>nông thôn mới</strong> hiện đại, đồng bộ hạ tầng và dịch vụ xã hội tiệm cận khu vực đô thị.</li>
+          </ul>
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 4:</strong> Sản xuất NN → <strong>Kinh tế nông nghiệp</strong> (đa giá trị, chuỗi giá trị) • <strong>Nông nghiệp xanh, hữu cơ, tuần hoàn, chuyển đổi số, truy xuất nguồn gốc</strong> • Gắn <strong>nông thôn mới hiện đại</strong>.
+          </div>
+        </div>
+
+        <!-- Sơ đồ SVG #5 (Mục 4: 3 xu hướng lớn) -->
+        <div class="diagram-box">
+          <svg id="svg-muc4" viewBox="0 0 820 245" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc4', 'Sơ đồ Mục 4: 3 xu hướng phát triển ngành nông nghiệp Việt Nam')">
+            <rect x="0" y="0" width="820" height="245" rx="12" fill="#ffffff"/>
+            <rect x="160" y="14" width="500" height="42" rx="10" fill="#b45309"/>
+            <text x="410" y="40" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">4. BA XU HƯỚNG PHÁT TRIỂN NÔNG NGHIỆP VIỆT NAM</text>
+
+            <line x1="270" y1="56" x2="142" y2="88" stroke="#0f766e" stroke-width="2.5"/>
+            <line x1="410" y1="56" x2="410" y2="88" stroke="#15803d" stroke-width="2.5"/>
+            <line x1="550" y1="56" x2="678" y2="88" stroke="#0284c7" stroke-width="2.5"/>
+
+            <!-- Xu hướng 1 -->
+            <rect x="14" y="88" width="256" height="142" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+            <text x="142" y="112" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#115e59">1. KINH TẾ NÔNG NGHIỆP</text>
+            <text x="26" y="138" font-size="11.3" fill="#1f2937">• Hiệu quả, bền vững,</text>
+            <text x="34" y="155" font-size="11.3" font-weight="bold" fill="#0f766e">tích hợp đa giá trị.</text>
+            <text x="26" y="178" font-size="11.3" fill="#1f2937">• Chuyển từ SX nông nghiệp</text>
+            <text x="34" y="195" font-size="11.3" fill="#1f2937">sang <tspan font-weight="bold">kinh tế nông nghiệp</tspan></text>
+            <text x="34" y="212" font-size="11.3" fill="#1f2937">gắn thị trường, chuỗi giá trị.</text>
+
+            <!-- Xu hướng 2 -->
+            <rect x="282" y="88" width="256" height="142" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+            <text x="410" y="112" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#15803d">2. XANH &amp; CÔNG NGHỆ CAO</text>
+            <text x="294" y="138" font-size="11.3" fill="#1f2937">• Nông nghiệp <tspan font-weight="bold" fill="#15803d">xanh, hữu cơ,</tspan></text>
+            <text x="302" y="155" font-size="11.3" font-weight="bold" fill="#15803d">tuần hoàn</text><text x="362" y="155" font-size="11.3" fill="#1f2937">, công nghệ cao.</text>
+            <text x="294" y="178" font-size="11.3" fill="#1f2937">• Đẩy mạnh <tspan font-weight="bold">chuyển đổi số</tspan>,</text>
+            <text x="302" y="195" font-size="11.3" fill="#1f2937">truy xuất nguồn gốc.</text>
+            <text x="294" y="215" font-size="11.3" fill="#0369a1">• Thích ứng biến đổi khí hậu.</text>
+
+            <!-- Xu hướng 3 -->
+            <rect x="550" y="88" width="256" height="142" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+            <text x="678" y="112" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0369a1">3. NÔNG THÔN MỚI HIỆN ĐẠI</text>
+            <text x="562" y="138" font-size="11.3" fill="#1f2937">• Gắn phát triển nông nghiệp</text>
+            <text x="570" y="155" font-size="11.3" fill="#1f2937">với <tspan font-weight="bold" fill="#0369a1">nông thôn mới hiện đại</tspan>.</text>
+            <text x="562" y="178" font-size="11.3" fill="#1f2937">• Đồng bộ hạ tầng kĩ thuật</text>
+            <text x="570" y="195" font-size="11.3" fill="#1f2937">và dịch vụ xã hội tiệm cận</text>
+            <text x="570" y="212" font-size="11.3" font-weight="bold" fill="#0f766e">khu vực đô thị.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ 3 xu hướng phát triển nông nghiệp (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc4', 'Sơ đồ Mục 4: 3 xu hướng phát triển ngành nông nghiệp Việt Nam')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc4"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BẢNG TỔNG KẾT TOÀN BÀI & 4 CÔNG THỨC TÍNH NHANH (#tongket)
+    ========================================================== -->
+    <section class="card" id="tongket" style="scroll-margin-top: 68px;">
+      <h2 class="card-title">📊 Bảng hệ thống vùng chuyên canh nông sản chủ lực &amp; Công thức tính nhanh</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">Nhóm nông sản / Vật nuôi</th>
+              <th style="width: 44%;">Vùng phân bố trọng điểm</th>
+              <th style="width: 32%;">Số liệu / Điểm nhấn (SGK)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Lúa (cây lương thực)</strong></td>
+              <td>Lớn nhất: <strong>ĐBSCL</strong>; thứ hai: <strong>ĐBSH</strong>.</td>
+              <td>ĐBSCL: <strong>53,8% DT</strong> và <strong>55,5% SL</strong> lúa (2021).</td>
+            </tr>
+            <tr>
+              <td><strong>Cây công nghiệp lâu năm</strong></td>
+              <td><strong>Tây Nguyên</strong> (cà phê – Đắk Lắk, hồ tiêu, chè); <strong>Đông Nam Bộ</strong> (cao su, điều, hồ tiêu); <strong>TD&amp;MNBB</strong> (chè lớn nhất).</td>
+              <td>Tổng diện tích cây CN đạt <strong>hơn 2,6 triệu ha</strong> (2021).</td>
+            </tr>
+            <tr>
+              <td><strong>Cây ăn quả đặc sản</strong></td>
+              <td>ĐBSCL, DHNTB &amp; Tây Nguyên, TD&amp;MNPB.</td>
+              <td>Nhãn lồng Hưng Yên, vải Lục Ngạn, bưởi Phúc Trạch, sầu riêng Cai Lậy.</td>
+            </tr>
+            <tr>
+              <td><strong>Lợn &amp; Gia cầm</strong></td>
+              <td>Lợn: TD&amp;MNPB, ĐBSH, ĐNB. Gà: ĐBSH, TD&amp;MNPB. Vịt: nhiều nhất <strong>ĐBSCL</strong>.</td>
+              <td>Gia cầm tăng rất nhanh: 301,9 → <strong>524,1 triệu con</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Trâu &amp; Bò</strong></td>
+              <td>Trâu: TD&amp;MNPB, BTB. Bò sữa: cao nguyên &amp; ven đô; Bò thịt: DHNTB &amp; TN, BTB, TD&amp;MNPB.</td>
+              <td>Trâu giảm (2,9 → <strong>2,3 tr</strong>); Bò tăng (5,9 → <strong>6,4 tr</strong>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 34%;">Dạng toán Trả lời ngắn (Phần III)</th>
+              <th style="width: 44%;">Công thức tính nhanh</th>
+              <th style="width: 22%;">Đơn vị thường gặp</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Mức tăng thêm / giảm đi / chênh lệch</strong></td>
+              <td>Giá trị lớn − Giá trị nhỏ (cùng đơn vị đo)</td>
+              <td>%, triệu con</td>
+            </tr>
+            <tr>
+              <td><strong>2. Tỉ lệ phần còn lại</strong></td>
+              <td>100% − Tỉ lệ đã biết (%)</td>
+              <td>%</td>
+            </tr>
+            <tr>
+              <td><strong>3. Tính giá trị bộ phận</strong></td>
+              <td>(Tổng giá trị × Tỉ lệ %) ÷ 100</td>
+              <td>triệu ha</td>
+            </tr>
+            <tr>
+              <td><strong>4. Gấp bao nhiêu lần</strong></td>
+              <td>Giá trị lớn ÷ Giá trị nhỏ</td>
+              <td>lần</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BÀI KIỂM TRA CHUNG CUỐI BÀI (#kiemtrachung)
+    ========================================================== -->
+    <section class="section-wrap" id="kiemtrachung">
+      <div class="section-banner exam">
+        <span>📝 BÀI KIỂM TRA CHUNG CUỐI BÀI 12 (CHUẨN ĐỀ THI TỐT NGHIỆP THPT)</span>
+        <span class="timer-badge" id="examTimerBadge">⏱️ 50:00</span>
+      </div>
+      <div class="section-body">
+        <div class="exam-intro">
+          <strong>📌 Cấu trúc chuẩn đề thi tốt nghiệp THPT môn Địa lí (28 câu = 10,0 điểm • Thời gian: 50 phút):</strong><br/>
+          • <strong>Phần I (18 câu Trắc nghiệm nhiều phương án – 4,5 điểm):</strong> Tự động rút ngẫu nhiên <strong>5 câu Mục 1 + 4 câu Mục 2 + 5 câu Mục 3 + 4 câu Mục 4 = 18 câu</strong>, mỗi câu 0,25 điểm.<br/>
+          • <strong>Phần II (4 câu Trắc nghiệm Đúng/Sai – 4,0 điểm):</strong> Tự động rút ngẫu nhiên <strong>1 câu/mục × 4 mục = 4 câu</strong>, chấm đúng quy tắc chuẩn của Bộ GD&amp;ĐT: đúng 1 ý = <strong>0,1đ</strong>; 2 ý = <strong>0,25đ</strong>; 3 ý = <strong>0,5đ</strong>; 4 ý = <strong>1,0đ</strong>.<br/>
+          • <strong>Phần III (6 câu Trắc nghiệm trả lời ngắn – 1,5 điểm):</strong> Tự động rút ngẫu nhiên <strong>6 câu từ 12 câu</strong>, mỗi câu 0,25 điểm (nhập dấu phẩy <code>,</code> hay dấu chấm <code>.</code> đều được chấm đúng).
+        </div>
+
+        <div id="examStartScreen" class="exam-start-box">
+          <p style="margin: 0 0 14px; font-weight: 600; color: #334155;">
+            Em hãy nhập đầy đủ <strong>Họ và tên</strong> và <strong>Lớp</strong> ở đầu trang, sau đó bấm nút bên dưới để bắt đầu tính giờ 50 phút.
+          </p>
+          <button type="button" class="btn-navy" onclick="startExam()">🚀 Bắt đầu làm bài (50 phút)</button>
+        </div>
+
+        <div id="quiz-exam" class="hidden"></div>
+      </div>
+    </section>
+
+    <footer>
+      Trường Trung cấp Kỹ thuật Vân Phong • Bài 12 – Địa lí 12 (Kết nối tri thức) • Chuẩn đề thi tốt nghiệp THPT
+    </footer>
+  </main>
+
+  <!-- MODAL PHÓNG TO SƠ ĐỒ SVG -->
+  <div class="modal-backdrop" id="zoomModal" onclick="if(event.target===this) closeZoom()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="zoomTitle">Sơ đồ minh họa</strong>
+        <div class="font-controls">
+          <button type="button" class="btn-font" onclick="zoomDiagram(-0.2)">➖ Thu nhỏ</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0)">100%</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0.2)">➕ Phóng to</button>
+          <button type="button" class="btn-nav home" onclick="closeZoom()">✕ Đóng</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="zoomContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH GOOGLE APPS SCRIPT LƯU ĐIỂM
+    // =========================================================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxaPbm3T1Oo_lBM0-lbz_ess_wTcw6jXq2-sbiIOiGxSKzYg7s--xu485bi7j5f1GIwPA/exec";
+    const SHEET_NAME = "Địa 12 - Bài 12";
+    const LESSON_NAME = "Địa 12 - Bài 12: Vấn đề phát triển ngành nông nghiệp";
+
+    // =========================================================================
+    // NGÂN HÀNG 48 CÂU TN + 8 CÂU ĐÚNG/SAI + 12 CÂU TRẢ LỜI NGẮN (BÁM SÁT SGK)
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        id: "muc1",
+        num: 1,
+        sheetLabel: "Mục 1 (Thế mạnh & Hạn chế)",
+        mcq: [
+          {
+            q: "Với 3/4 diện tích lãnh thổ là đồi núi và đất feralit là chủ yếu, nước ta có thế mạnh tự nhiên nổi bật để phát triển",
+            opts: [
+              "cây công nghiệp, cây ăn quả và đồng cỏ chăn nuôi gia súc lớn.",
+              "vùng chuyên canh lúa nước quy mô lớn nhất cả nước.",
+              "nuôi vịt đàn quy mô lớn trên các vùng ngập nước.",
+              "chỉ trồng được các loại cây lương thực ngắn ngày."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] 3/4 diện tích đồi núi với đất feralit tạo thế mạnh trồng cây công nghiệp, cây ăn quả và có đồng cỏ chăn nuôi gia súc lớn."
+          },
+          {
+            q: "Khu vực đồng bằng nước ta (chiếm 1/4 diện tích, chủ yếu là đất phù sa) có thế mạnh tự nhiên trực tiếp để phát triển",
+            opts: [
+              "cây lương thực, thực phẩm, nuôi lợn và gia cầm.",
+              "cây công nghiệp lâu năm trên quy mô lớn nhất cả nước.",
+              "các trang trại chăn nuôi trâu, bò thịt trên đồng cỏ núi cao.",
+              "trồng các loại cây dược liệu ôn đới trên 2 600 m."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] 1/4 diện tích đồng bằng (châu thổ sông Hồng, sông Cửu Long, ven biển) với đất phù sa thuận lợi cho cây lương thực, thực phẩm, lợn và gia cầm."
+          },
+          {
+            q: "Đặc điểm khí hậu nhiệt đới ẩm gió mùa có sự phân hoá theo chiều Bắc – Nam, theo độ cao và theo mùa tạo thế mạnh nào cho nông nghiệp?",
+            opts: [
+              "Phát triển nền nông nghiệp nhiệt đới đa dạng, sản xuất quanh năm và là cơ sở quy hoạch vùng chuyên canh.",
+              "Chỉ cho phép sản xuất nông nghiệp duy nhất một vụ trong năm.",
+              "Loại bỏ hoàn toàn sâu bệnh hại và thiên tai trên đồng ruộng.",
+              "Chỉ trồng được các giống cây có nguồn gốc ôn đới."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Khí hậu nhiệt đới ẩm gió mùa phân hoá đa dạng giúp phát triển nền nông nghiệp nhiệt đới phong phú, sản xuất quanh năm và quy hoạch vùng chuyên canh."
+          },
+          {
+            q: "Nguồn nước phục vụ tưới tiêu cho sản xuất nông nghiệp nước ta phong phú nhờ có",
+            opts: [
+              "mạng lưới sông ngòi dày đặc, nhiều hồ đầm và nguồn nước ngầm.",
+              "lượng băng tuyết tan chảy quanh năm từ các dãy núi cao.",
+              "chỉ dựa duy nhất vào nguồn nước biển ven bờ.",
+              "lượng mưa phân bố đồng đều tất cả các tháng trong năm."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Nước ta có mạng lưới sông ngòi dày đặc, nhiều hồ đầm và nguồn nước ngầm phong phú phục vụ tưới tiêu."
+          },
+          {
+            q: "Thế mạnh về tài nguyên sinh vật đối với phát triển nông nghiệp nước ta là",
+            opts: [
+              "sinh vật phong phú, có nhiều giống cây trồng và vật nuôi bản địa quý.",
+              "chỉ có một số ít giống cây trồng nhập ngoại từ châu Âu.",
+              "hoàn toàn không có các loài động, thực vật nhiệt đới.",
+              "không cần công tác lai tạo giống mới."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Sinh vật phong phú với nhiều giống cây trồng, vật nuôi bản địa quý là cơ sở lai tạo và phát triển nông sản đặc sản."
+          },
+          {
+            q: "Hạn chế tự nhiên chủ yếu gây trở ngại cho sản xuất nông nghiệp nước ta là",
+            opts: [
+              "thiên tai (bão, lũ lụt, hạn hán, rét đậm rét hại, xâm nhập mặn), biến đổi khí hậu, sâu bệnh và đất suy thoái.",
+              "thiếu ánh sáng Mặt Trời và nhiệt độ quá thấp quanh năm.",
+              "không có diện tích đồng bằng châu thổ để trồng lúa.",
+              "mạng lưới sông ngòi quá thưa thớt trên cả nước."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Thiên tai, biến đổi khí hậu, sâu bệnh và tình trạng đất suy thoái là những hạn chế tự nhiên lớn nhất đối với nông nghiệp."
+          },
+          {
+            q: "Điều kiện dân cư và lao động tạo thế mạnh nào sau đây cho phát triển nông nghiệp nước ta?",
+            opts: [
+              "Dân số đông tạo thị trường tiêu thụ lớn; lao động dồi dào, giàu kinh nghiệm và trình độ ngày càng nâng cao.",
+              "Toàn bộ lao động nông nghiệp đều đã tốt nghiệp đại học.",
+              "Thị trường tiêu thụ trong nước rất nhỏ hẹp.",
+              "Lao động nông nghiệp thiếu kinh nghiệm canh tác lúa nước."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Dân số đông là thị trường lớn; lao động dồi dào, giàu kinh nghiệm sản xuất nông nghiệp và trình độ ngày càng nâng cao."
+          },
+          {
+            q: "Thị trường xuất khẩu nông sản nước ta hiện nay ngày càng mở rộng tới các thị trường lớn nào sau đây?",
+            opts: [
+              "Hoa Kỳ, EU, Nhật Bản...",
+              "Chỉ tiêu thụ nội bộ trong phạm vi từng xã, huyện.",
+              "Hoàn toàn không xuất khẩu sang các nước phát triển.",
+              "Chỉ xuất khẩu sang các nước ở châu Nam Cực."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Nông sản Việt Nam ngày càng mở rộng xuất khẩu sang các thị trường lớn như Hoa Kỳ, EU, Nhật Bản..."
+          },
+          {
+            q: "Chính sách phát triển nông nghiệp của Nhà nước ta hiện nay tập trung vào định hướng nào?",
+            opts: [
+              "Tái cơ cấu ngành, phát triển nông nghiệp hữu cơ, công nghệ cao và chuyển tư duy sang kinh tế nông nghiệp.",
+              "Quay lại sản xuất tự cấp tự túc, không gắn với thị trường.",
+              "Hạn chế áp dụng khoa học – công nghệ vào lai tạo giống.",
+              "Ngừng đầu tư hệ thống thuỷ lợi và công nghiệp chế biến."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Chính sách của Nhà nước thúc đẩy tái cơ cấu, nông nghiệp hữu cơ, công nghệ cao và chuyển sang tư duy kinh tế nông nghiệp."
+          },
+          {
+            q: "Hạn chế về mặt kinh tế – xã hội đối với phát triển nông nghiệp nước ta hiện nay là",
+            opts: [
+              "cơ sở vật chất và công nghiệp chế biến một số vùng còn hạn chế, thị trường biến động, đáp ứng tiêu chuẩn toàn cầu còn khó khăn.",
+              "thiếu nguồn lao động có kinh nghiệm trong trồng trọt.",
+              "thị trường trong nước không có nhu cầu tiêu thụ lương thực.",
+              "Nhà nước không có chính sách hỗ trợ phát triển nông nghiệp."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Cơ sở vật chất, công nghiệp chế biến ở một số vùng chưa đồng bộ, thị trường biến động và tiêu chuẩn xuất khẩu khắt khe là những hạn chế KT–XH."
+          },
+          {
+            q: "Yếu tố khoa học – công nghệ và cơ sở vật chất – kĩ thuật góp phần trực tiếp nâng cao năng suất cây trồng, vật nuôi thông qua hoạt động nào?",
+            opts: [
+              "Lai tạo giống mới chất lượng cao, hoàn thiện hệ thống thuỷ lợi và phát triển công nghiệp chế biến.",
+              "Mở rộng diện tích đốt rừng làm nương rẫy trên sườn dốc.",
+              "Tăng cường sử dụng sức kéo thủ công thay cho máy móc.",
+              "Bỏ hoang đất đồng bằng để chuyển sang khai thác khoáng sản."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Lai tạo giống, thuỷ lợi và chế biến là trụ cột KH–CN và CSVC giúp tăng năng suất và giá trị nông sản."
+          },
+          {
+            q: "Để khắc phục hạn chế về tiêu chuẩn toàn cầu khắt khe khi xuất khẩu nông sản sang EU, Hoa Kỳ, Nhật Bản, giải pháp quan trọng nhất là",
+            opts: [
+              "đẩy mạnh sản xuất theo chuẩn hữu cơ, an toàn sinh học, truy xuất nguồn gốc và nâng cao công nghệ chế biến sâu.",
+              "tăng cường phun thuốc bảo vệ thực vật hoá học để tăng sản lượng nhanh.",
+              "chỉ xuất khẩu nông sản thô chưa qua sơ chế, đóng gói.",
+              "giảm diện tích các vùng chuyên canh nông sản hàng hoá."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Sản xuất hữu cơ, an toàn sinh học, truy xuất nguồn gốc và chế biến sâu giúp nông sản đáp ứng tiêu chuẩn khắt khe của thị trường quốc tế."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu về điều kiện tự nhiên phát triển nông nghiệp (SGK Địa lí 12) sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Nước ta có 3/4 diện tích là đồi núi với đất feralit thuận lợi trồng cây công nghiệp, cây ăn quả và chăn nuôi gia súc lớn; 1/4 diện tích là đồng bằng với đất phù sa màu mỡ thuận lợi trồng cây lương thực, thực phẩm, nuôi lợn, gia cầm. Khí hậu nhiệt đới ẩm gió mùa phân hoá đa dạng cho phép sản xuất quanh năm. Tuy nhiên, thiên tai, biến đổi khí hậu, sâu bệnh và đất suy thoái gây nhiều khó khăn.”",
+            items: [
+              { text: "Đất feralit ở vùng đồi núi nước ta thuận lợi cho phát triển cây công nghiệp và cây ăn quả.", ans: true, exp: "[Nhận biết] Đúng. Thông tin nêu trực tiếp trong tư liệu." },
+              { text: "Đồng bằng chiếm 3/4 diện tích lãnh thổ nước ta, thuận lợi cho trồng cây lương thực.", ans: false, exp: "[Nhận biết] Sai. Đồng bằng chỉ chiếm 1/4 diện tích (3/4 diện tích là đồi núi)." },
+              { text: "Sự phân hoá khí hậu theo chiều Bắc – Nam, độ cao và theo mùa là cơ sở quan trọng để quy hoạch các vùng chuyên canh nông sản đa dạng.", ans: true, exp: "[Thông hiểu] Đúng. Mỗi vùng sinh thái có lợi thế riêng cho từng loại cây trồng, vật nuôi." },
+              { text: "Biến đổi khí hậu và xâm nhập mặn đòi hỏi nông nghiệp nước ta phải chú trọng lai tạo giống chịu mặn, chịu hạn và đầu tư thuỷ lợi.", ans: true, exp: "[Vận dụng] Đúng. Đây là giải pháp thích ứng thiết thực trước hạn chế tự nhiên." }
+            ]
+          },
+          {
+            stem: "Đọc đoạn tư liệu về điều kiện kinh tế – xã hội phát triển nông nghiệp sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Dân số đông tạo thị trường tiêu thụ lớn; lao động nông nghiệp dồi dào, giàu kinh nghiệm. Công tác lai tạo giống, thuỷ lợi, chế biến ngày càng hoàn thiện; thị trường xuất khẩu mở rộng (Hoa Kỳ, EU, Nhật Bản...). Tuy nhiên, công nghiệp chế biến một số vùng còn hạn chế, thị trường biến động và việc đáp ứng tiêu chuẩn toàn cầu còn khó khăn.”",
+            items: [
+              { text: "Hoa Kỳ, EU và Nhật Bản là những thị trường xuất khẩu nông sản quan trọng đang mở rộng của nước ta.", ans: true, exp: "[Nhận biết] Đúng. Nêu trực tiếp trong tư liệu." },
+              { text: "Công nghiệp chế biến nông sản ở tất cả các vùng nước ta hiện nay đều đã hoàn thiện ở mức cao nhất.", ans: false, exp: "[Nhận biết] Sai. Cơ sở vật chất và công nghiệp chế biến ở một số vùng vẫn còn hạn chế." },
+              { text: "Việc thị trường nông sản thế giới biến động là một trong những thách thức kinh tế – xã hội đối với nông nghiệp nước ta.", ans: true, exp: "[Thông hiểu] Đúng. Đòi hỏi sản xuất phải gắn chặt với dự báo thị trường và đa dạng hoá đối tác." },
+              { text: "Phát triển công nghiệp chế biến sâu gắn với vùng nguyên liệu sẽ giúp nâng cao giá trị gia tăng và giảm rủi ro biến động thị trường.", ans: true, exp: "[Vận dụng] Đúng. Chế biến sâu giúp bảo quản lâu hơn, tăng giá trị xuất khẩu và ổn định đầu ra." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Địa hình nước ta có 3/4 diện tích là đồi núi (75%) và 1/4 diện tích là đồng bằng (25%). Tính mức chênh lệch tỉ lệ diện tích giữa đồi núi và đồng bằng ở nước ta (đơn vị: %).",
+            unit: "%",
+            ans: 50,
+            exp: "[Thông hiểu] Mức chênh lệch = 75 − 25 = 50 (%)."
+          },
+          {
+            q: "Tổng diện tích đất liền nước ta khoảng 33,1 triệu ha, trong đó đồng bằng chiếm 1/4 diện tích. Tính diện tích vùng đồng bằng nước ta (đơn vị: triệu ha, làm tròn kết quả đến một chữ số thập phân).",
+            unit: "triệu ha",
+            ans: 8.3,
+            exp: "[Thông hiểu] 33,1 ÷ 4 = 8,275 → làm tròn 1 chữ số thập phân là 8,3 (triệu ha)."
+          },
+          {
+            q: "Năm 2021, Đồng bằng sông Cửu Long chiếm 53,8% tổng diện tích gieo trồng lúa của cả nước. Tính tỉ lệ diện tích gieo trồng lúa của các vùng còn lại trên cả nước năm 2021 (đơn vị: %, làm tròn đến một chữ số thập phân).",
+            unit: "%",
+            ans: 46.2,
+            exp: "[Thông hiểu] 100 − 53,8 = 46,2 (%)."
+          }
+        ]
+      },
+      {
+        id: "muc2",
+        num: 2,
+        sheetLabel: "Mục 2 (Chuyển dịch cơ cấu NN)",
+        mcq: [
+          {
+            q: "Giai đoạn 2010 – 2021, cơ cấu giá trị sản xuất ngành nông nghiệp nước ta chuyển dịch theo xu hướng nào sau đây?",
+            opts: [
+              "Giảm tỉ trọng trồng trọt, tăng tỉ trọng chăn nuôi và dịch vụ nông nghiệp.",
+              "Tăng tỉ trọng trồng trọt, giảm tỉ trọng chăn nuôi và dịch vụ nông nghiệp.",
+              "Giữ nguyên tỉ trọng của cả ba phân ngành trồng trọt, chăn nuôi, dịch vụ.",
+              "Giảm mạnh tỉ trọng chăn nuôi và dịch vụ nông nghiệp."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Theo Bảng 12.1: Trồng trọt giảm (73,4% → 60,8%), Chăn nuôi tăng (25,1% → 34,7%) và Dịch vụ nông nghiệp tăng (1,5% → 4,5%)."
+          },
+          {
+            q: "Theo Bảng 12.1 SGK, phân ngành nào vẫn chiếm tỉ trọng CAO NHẤT trong cơ cấu giá trị sản xuất nông nghiệp nước ta năm 2021?",
+            opts: [
+              "Trồng trọt (60,8%).",
+              "Chăn nuôi (34,7%).",
+              "Dịch vụ nông nghiệp (4,5%).",
+              "Lâm nghiệp."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Dù giảm từ 73,4% xuống 60,8% nhưng Trồng trọt vẫn chiếm tỉ trọng lớn nhất trong cơ cấu giá trị sản xuất nông nghiệp."
+          },
+          {
+            q: "Theo Bảng 12.1 SGK, tỉ trọng ngành chăn nuôi trong giá trị sản xuất nông nghiệp nước ta tăng từ 25,1% (năm 2010) lên mức nào vào năm 2021?",
+            opts: ["34,7%.", "30,7%.", "60,8%.", "4,5%."],
+            ans: 0,
+            exp: "[Nhận biết] Tỉ trọng ngành chăn nuôi tăng liên tục: 25,1% (2010) → 30,7% (2015) → 34,7% (2021)."
+          },
+          {
+            q: "Theo Bảng 12.1 SGK, tỉ trọng dịch vụ nông nghiệp giai đoạn 2010 – 2021 thay đổi như thế nào?",
+            opts: [
+              "Tăng liên tục từ 1,5% lên 4,5% (gấp 3 lần).",
+              "Giảm liên tục từ 4,5% xuống 1,5%.",
+              "Tăng từ 1,5% lên 2,4% rồi giảm mạnh.",
+              "Chiếm tỉ trọng lớn hơn ngành chăn nuôi."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Dịch vụ nông nghiệp tăng từ 1,5% (2010) → 2,4% (2015) → 4,5% (2021), tức tăng gấp 3 lần."
+          },
+          {
+            q: "Trong nội bộ từng ngành trồng trọt và chăn nuôi, cơ cấu sản xuất đang chuyển dịch theo hướng nào?",
+            opts: [
+              "Chuyển từ sản xuất nhỏ lẻ sang sản xuất hàng hoá tập trung, ứng dụng công nghệ cao, hữu cơ, an toàn sinh học.",
+              "Chuyển từ sản xuất hàng hoá tập trung về sản xuất nhỏ lẻ hộ gia đình.",
+              "Giảm ứng dụng công nghệ cao để tăng sử dụng lao động thủ công.",
+              "Hạn chế mô hình nông nghiệp hữu cơ và an toàn sinh học."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Trong nội bộ từng ngành: chuyển từ nhỏ lẻ sang sản xuất hàng hoá tập trung, công nghệ cao, hữu cơ, an toàn sinh học, nâng cao giá trị gia tăng."
+          },
+          {
+            q: "Theo Bảng 12.1 SGK, phân ngành có mức TĂNG tỉ trọng (tính theo phần trăm điểm) lớn nhất giai đoạn 2010 – 2021 là",
+            opts: [
+              "Chăn nuôi (tăng 9,6%, từ 25,1% lên 34,7%).",
+              "Dịch vụ nông nghiệp (tăng 3,0%, từ 1,5% lên 4,5%).",
+              "Trồng trọt (giảm 12,6%).",
+              "Không có phân ngành nào tăng."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Chăn nuôi tăng thêm 9,6% (34,7 − 25,1), lớn hơn mức tăng của Dịch vụ nông nghiệp (3,0%)."
+          },
+          {
+            q: "Theo Bảng 12.1 SGK, phân ngành có tốc độ tăng trưởng tỉ trọng (số lần gấp) nhanh nhất giai đoạn 2010 – 2021 là",
+            opts: [
+              "Dịch vụ nông nghiệp (gấp 3 lần, từ 1,5% lên 4,5%).",
+              "Chăn nuôi (gấp ~1,38 lần).",
+              "Trồng trọt (giảm).",
+              "Cả ba phân ngành tăng như nhau."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Dịch vụ nông nghiệp tăng gấp 3 lần (4,5 ÷ 1,5 = 3), nhanh hơn tốc độ tăng của chăn nuôi (34,7 ÷ 25,1 ≈ 1,38 lần)."
+          },
+          {
+            q: "Việc tăng nhanh tỉ trọng ngành chăn nuôi trong cơ cấu nông nghiệp nước ta chủ yếu nhằm đáp ứng yếu tố nào?",
+            opts: [
+              "Nhu cầu tiêu dùng thực phẩm (thịt, trứng, sữa) tăng cao khi mức sống người dân được cải thiện và đẩy mạnh sản xuất hàng hoá.",
+              "Diện tích đất trồng lúa không còn đủ để sản xuất lương thực.",
+              "Nhu cầu sử dụng sức kéo của trâu, bò trong nông nghiệp tăng vọt.",
+              "Giảm hoàn toàn sản lượng cây công nghiệp và cây ăn quả."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Mức sống tăng làm nhu cầu thịt, trứng, sữa tăng mạnh; đồng thời cơ sở thức ăn và công nghệ chăn nuôi phát triển giúp chăn nuôi tăng tỉ trọng nhanh."
+          },
+          {
+            q: "Vai trò của phân ngành dịch vụ nông nghiệp (làm đất, thuỷ lợi, giống, bảo vệ thực vật, thú y, thu hoạch...) ngày càng tăng chứng tỏ",
+            opts: [
+              "nông nghiệp nước ta ngày càng chuyên môn hoá, hiện đại hoá và gắn chặt với chuỗi giá trị.",
+              "người nông dân không còn tham gia vào sản xuất trồng trọt.",
+              "sản xuất nông nghiệp đang thu hẹp quy mô trên cả nước.",
+              "tỉ trọng dịch vụ nông nghiệp đã vượt qua ngành trồng trọt."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Dịch vụ nông nghiệp phát triển giúp cơ giới hoá, cung cấp giống chuẩn, bảo vệ thực vật – thú y chuyên nghiệp, nâng cao hiệu quả toàn ngành."
+          },
+          {
+            q: "Mô hình sản xuất “an toàn sinh học” trong chăn nuôi mang lại lợi ích trực tiếp nào sau đây?",
+            opts: [
+              "Hạn chế tối đa nguy cơ bùng phát dịch bệnh, đảm bảo chất lượng thịt – trứng – sữa sạch và bảo vệ môi trường.",
+              "Làm tăng mật độ nuôi thả tự do không cần kiểm soát dịch bệnh.",
+              "Giảm chi phí đầu tư chuồng trại xuống bằng 0.",
+              "Chỉ áp dụng được cho chăn nuôi quy mô hộ gia đình nhỏ lẻ."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Chăn nuôi an toàn sinh học kiểm soát chặt mầm bệnh, xử lí chất thải tốt và tạo sản phẩm sạch đạt chuẩn xuất khẩu."
+          },
+          {
+            q: "Sự chuyển dịch cơ cấu nông nghiệp nước ta giai đoạn 2010 – 2021 phù hợp với quy luật phát triển nào của nông nghiệp hiện đại?",
+            opts: [
+              "Giảm dần tính thuần nông trồng trọt, nâng cao tỉ trọng chăn nuôi và dịch vụ để gia tăng hiệu quả kinh tế.",
+              "Tăng tối đa tỉ trọng trồng trọt tự cấp tự túc lên trên 85%.",
+              "Xoá bỏ hoàn toàn phân ngành dịch vụ nông nghiệp.",
+              "Tách rời trồng trọt với chăn nuôi và công nghiệp chế biến."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Nền nông nghiệp hiện đại luôn có xu hướng giảm tỉ trọng trồng trọt thuần tuý, tăng mạnh chăn nuôi và dịch vụ nông nghiệp."
+          },
+          {
+            q: "Vì sao việc chuyển từ sản xuất nhỏ lẻ sang sản xuất hàng hoá tập trung lại giúp nâng cao giá trị gia tăng cho nông sản Việt Nam?",
+            opts: [
+              "Dễ dàng áp dụng đồng bộ công nghệ cao, kiểm soát chất lượng đồng đều, giảm giá thành và kết nối trực tiếp với nhà máy chế biến, xuất khẩu.",
+              "Giúp mỗi hộ nông dân tự trồng một loại cây khác nhau không cần theo quy hoạch.",
+              "Làm giảm sản lượng nông sản thu hoạch trên một đơn vị diện tích.",
+              "Không cần đầu tư vào hệ thống thuỷ lợi và giao thông nông thôn."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Sản xuất hàng hoá tập trung quy mô lớn là tiền đề để cơ giới hoá, chuẩn hoá chất lượng và tham gia chuỗi cung ứng toàn cầu."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc Bảng 12.1 (Cơ cấu giá trị sản xuất ngành nông nghiệp nước ta giai đoạn 2010 – 2021, %) sau đây, chọn Đúng hoặc Sai:",
+            quote: "“• Trồng trọt: 73,4% (2010) → 66,9% (2015) → 60,8% (2021) • Chăn nuôi: 25,1% (2010) → 30,7% (2015) → 34,7% (2021) • Dịch vụ nông nghiệp: 1,5% (2010) → 2,4% (2015) → 4,5% (2021).”",
+            items: [
+              { text: "Giai đoạn 2010 – 2021, tỉ trọng ngành trồng trọt giảm liên tục.", ans: true, exp: "[Nhận biết] Đúng. Giảm liên tục từ 73,4% → 66,9% → 60,8%." },
+              { text: "Năm 2021, ngành chăn nuôi đã vượt qua ngành trồng trọt để chiếm tỉ trọng cao nhất.", ans: false, exp: "[Nhận biết] Sai. Năm 2021, Trồng trọt vẫn chiếm tỉ trọng cao nhất (60,8%), Chăn nuôi đứng thứ hai (34,7%)." },
+              { text: "Tỉ trọng dịch vụ nông nghiệp năm 2021 tăng gấp 3 lần so với năm 2010.", ans: true, exp: "[Thông hiểu] Đúng. 4,5% ÷ 1,5% = 3 lần." },
+              { text: "Xu hướng chuyển dịch trên cho thấy ngành nông nghiệp nước ta đang từng bước hiện đại hoá và đa dạng hoá nguồn thu.", ans: true, exp: "[Vận dụng] Đúng. Tăng chăn nuôi và dịch vụ nông nghiệp là hướng đi tiến bộ của nông nghiệp hàng hoá." }
+            ]
+          },
+          {
+            stem: "Đọc đoạn tư liệu về chuyển dịch nội bộ ngành nông nghiệp (SGK Địa lí 12) sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Trong nội bộ từng ngành trồng trọt và chăn nuôi, nước ta đang chuyển mạnh từ sản xuất nhỏ lẻ sang sản xuất hàng hoá tập trung, ứng dụng công nghệ cao, phát triển nông nghiệp hữu cơ, an toàn sinh học nhằm nâng cao năng suất, chất lượng và giá trị gia tăng.”",
+            items: [
+              { text: "Sản xuất nông nghiệp nước ta đang chuyển dịch từ nhỏ lẻ sang sản xuất hàng hoá tập trung.", ans: true, exp: "[Nhận biết] Đúng. Nêu trực tiếp trong tư liệu." },
+              { text: "Nông nghiệp hữu cơ và an toàn sinh học là hai hướng đi quan trọng trong nội bộ trồng trọt và chăn nuôi.", ans: true, exp: "[Nhận biết] Đúng. Được nhấn mạnh trong đoạn tư liệu." },
+              { text: "Việc giảm tỉ trọng ngành trồng trọt trong cơ cấu nông nghiệp đồng nghĩa với việc sản lượng lương thực nước ta bị sụt giảm.", ans: false, exp: "[Thông hiểu] Sai. Tỉ trọng trồng trọt giảm là do chăn nuôi và dịch vụ tăng nhanh hơn, còn sản lượng và giá trị trồng trọt vẫn tăng." },
+              { text: "Ứng dụng công nghệ cao vào sản xuất hàng hoá tập trung giúp nâng cao sức cạnh tranh của nông sản Việt Nam trên thị trường quốc tế.", ans: true, exp: "[Vận dụng] Đúng. Giúp đồng bộ chất lượng, tối ưu chi phí và đạt chuẩn xuất khẩu." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Theo Bảng 12.1 SGK, tỉ trọng ngành trồng trọt trong giá trị sản xuất nông nghiệp giảm từ 73,4% (năm 2010) xuống còn 60,8% (năm 2021). Tính mức giảm tỉ trọng của ngành trồng trọt (đơn vị: %, làm tròn đến một chữ số thập phân).",
+            unit: "%",
+            ans: 12.6,
+            exp: "[Thông hiểu] Mức giảm = 73,4 − 60,8 = 12,6 (%)."
+          },
+          {
+            q: "Theo Bảng 12.1 SGK, tỉ trọng ngành chăn nuôi tăng từ 25,1% (năm 2010) lên 34,7% (năm 2021). Tính mức tăng thêm tỉ trọng của ngành chăn nuôi (đơn vị: %, làm tròn đến một chữ số thập phân).",
+            unit: "%",
+            ans: 9.6,
+            exp: "[Thông hiểu] Mức tăng thêm = 34,7 − 25,1 = 9,6 (%)."
+          },
+          {
+            q: "Theo Bảng 12.1 SGK, tỉ trọng dịch vụ nông nghiệp năm 2010 là 1,5% và năm 2021 là 4,5%. Hỏi tỉ trọng dịch vụ nông nghiệp năm 2021 gấp bao nhiêu lần năm 2010 (đơn vị: lần).",
+            unit: "lần",
+            ans: 3,
+            exp: "[Thông hiểu] 4,5 ÷ 1,5 = 3 (lần)."
+          }
+        ]
+      },
+      {
+        id: "muc3",
+        num: 3,
+        sheetLabel: "Mục 3 (Trồng trọt & Chăn nuôi)",
+        mcq: [
+          {
+            q: "Vùng sản xuất lúa lớn nhất cả nước ta hiện nay (chiếm 53,8% diện tích và 55,5% sản lượng lúa cả nước năm 2021) là",
+            opts: [
+              "Đồng bằng sông Cửu Long.",
+              "Đồng bằng sông Hồng.",
+              "Đông Nam Bộ.",
+              "Trung du và miền núi phía Bắc."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Đồng bằng sông Cửu Long là vựa lúa lớn nhất nước (53,8% diện tích và 55,5% sản lượng năm 2021), đứng thứ hai là ĐB sông Hồng."
+          },
+          {
+            q: "Xu hướng phát triển của cây lúa nước ta hiện nay là",
+            opts: [
+              "diện tích có xu hướng giảm nhưng năng suất tăng nhờ ứng dụng khoa học – công nghệ.",
+              "diện tích và năng suất đều giảm mạnh qua các năm.",
+              "diện tích tăng rất nhanh nhưng năng suất ngày càng giảm.",
+              "chỉ trồng duy nhất ở Đồng bằng sông Hồng."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Diện tích lúa xu hướng giảm nhẹ do chuyển đổi cơ cấu cây trồng, đất ở, nhưng năng suất và chất lượng gạo tăng mạnh nhờ KH–CN."
+          },
+          {
+            q: "Năm 2021, tổng diện tích cây công nghiệp của nước ta đạt hơn 2,6 triệu ha, trong đó chủ yếu là",
+            opts: [
+              "cây công nghiệp lâu năm (cà phê, cao su, hồ tiêu, điều, chè).",
+              "cây công nghiệp hằng năm (bông, đay, cói).",
+              "cây lương thực lấy hạt (ngô, lúa mì).",
+              "cây dược liệu ôn đới trên núi cao."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Cây công nghiệp lâu năm chiếm ưu thế tuyệt đối trong cơ cấu diện tích cây công nghiệp nước ta."
+          },
+          {
+            q: "Vùng chuyên canh cây cà phê lớn nhất cả nước (nhiều nhất tại tỉnh Đắk Lắk) là",
+            opts: [
+              "Tây Nguyên.",
+              "Đông Nam Bộ.",
+              "Trung du và miền núi Bắc Bộ.",
+              "Đồng bằng sông Cửu Long."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Tây Nguyên là vùng trồng cà phê lớn nhất cả nước (nhiều nhất ở Đắk Lắk), ngoài ra còn có hồ tiêu, chè."
+          },
+          {
+            q: "Vùng chuyên canh cây chè lớn nhất cả nước ta là",
+            opts: [
+              "Trung du và miền núi Bắc Bộ.",
+              "Đông Nam Bộ.",
+              "Đồng bằng sông Cửu Long.",
+              "Bắc Trung Bộ."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Trung du và miền núi Bắc Bộ có khí hậu có mùa đông lạnh và đất feralit rất thích hợp nên là vùng trồng chè lớn nhất cả nước."
+          },
+          {
+            q: "Hai cây công nghiệp lâu năm chủ lực, có diện tích lớn nhất ở vùng Đông Nam Bộ là",
+            opts: [
+              "cao su và điều (cùng với hồ tiêu).",
+              "chè và quế.",
+              "lúa nước và dừa.",
+              "vải thiều và nhãn lồng."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Đông Nam Bộ là vùng chuyên canh cao su, điều và hồ tiêu hàng đầu cả nước."
+          },
+          {
+            q: "Các đặc sản cây ăn quả đã có chỉ dẫn địa lí nổi tiếng được nêu trong SGK Địa lí 12 là",
+            opts: [
+              "nhãn lồng Hưng Yên, vải thiều Lục Ngạn, bưởi Phúc Trạch, sầu riêng Cai Lậy.",
+              "táo ôn đới, nho khô, ô-liu và chà là.",
+              "lúa mì, đại mạch, củ cải đường và hướng dương.",
+              "chỉ có duy nhất cam sành ở miền Bắc."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Cây ăn quả phát triển mạnh với nhiều vùng đặc sản có chỉ dẫn địa lí như nhãn lồng Hưng Yên, vải thiều Lục Ngạn, bưởi Phúc Trạch, sầu riêng Cai Lậy."
+          },
+          {
+            q: "Vật nuôi lấy thịt quan trọng nhất ở nước ta, được nuôi nhiều ở Trung du và miền núi phía Bắc, Đồng bằng sông Hồng và Đông Nam Bộ là",
+            opts: ["Lợn.", "Trâu.", "Dê.", "Cừu."],
+            ans: 0,
+            exp: "[Nhận biết] Lợn là vật nuôi lấy thịt quan trọng nhất, tập trung nhiều ở TD&MNPB, ĐBSH và Đông Nam Bộ."
+          },
+          {
+            q: "Theo Bảng 12.2 SGK, loại vật nuôi có số lượng TĂNG RẤT NHANH nhất giai đoạn 2010 – 2021 (từ 301,9 lên 524,1 triệu con) nhờ công nghiệp chế biến thức ăn là",
+            opts: ["Gia cầm.", "Trâu.", "Bò.", "Lợn."],
+            ans: 0,
+            exp: "[Nhận biết] Gia cầm tăng rất nhanh từ 301,9 lên 524,1 triệu con nhờ phát triển công nghiệp chế biến thức ăn."
+          },
+          {
+            q: "Trong chăn nuôi gia cầm nước ta, vịt được nuôi nhiều nhất ở vùng nào sau đây?",
+            opts: [
+              "Đồng bằng sông Cửu Long.",
+              "Tây Nguyên.",
+              "Trung du và miền núi phía Bắc.",
+              "Bắc Trung Bộ."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Gà nuôi nhiều ở ĐBSH, TD&MNPB; vịt nuôi nhiều nhất ở ĐBSCL (nhiều sông rạch, đồng ruộng ngập nước)."
+          },
+          {
+            q: "Nguyên nhân chủ yếu làm cho số lượng đàn trâu nước ta giảm từ 2,9 triệu con (2010) xuống 2,3 triệu con (2021) là",
+            opts: [
+              "quá trình cơ giới hoá trong sản xuất nông nghiệp ngày càng mở rộng làm giảm nhu cầu sức kéo.",
+              "vùng Trung du và miền núi phía Bắc không còn đồng cỏ.",
+              "khí hậu miền Bắc trở nên quá nóng không thích hợp nuôi trâu.",
+              "người dân chuyển toàn bộ sang nuôi cừu và dê."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Cơ giới hoá nông nghiệp (máy cày, máy gặt) thay thế sức kéo làm đàn trâu giảm."
+          },
+          {
+            q: "Chăn nuôi bò sữa ở nước ta hiện nay phân bố tập trung chủ yếu ở hai khu vực nào?",
+            opts: [
+              "Trên các cao nguyên có khí hậu mát mẻ và ven các đô thị lớn.",
+              "Trên các vùng đất ngập mặn ven biển ĐBSCL.",
+              "Ở khu vực núi đá vôi cao trên 2 600 m.",
+              "Chỉ tập trung ở vùng khô hạn Ninh Thuận."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Bò sữa phát triển mạnh trên các cao nguyên (Mộc Châu, Lâm Đồng...) nhờ khí hậu mát, đồng cỏ tốt và ven các đô thị lớn (TP. HCM, Hà Nội) gắn với thị trường tiêu thụ."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu về ngành trồng trọt (SGK Địa lí 12) sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Cây lương thực chiếm hơn 1/2 diện tích gieo trồng, trong đó lúa là chủ đạo; năm 2021 ĐBSCL chiếm 53,8% diện tích và 55,5% sản lượng lúa cả nước. Cây công nghiệp có tổng diện tích hơn 2,6 triệu ha (chủ yếu cây lâu năm): Tây Nguyên nổi bật cà phê (nhiều nhất Đắk Lắk), hồ tiêu; Đông Nam Bộ mạnh cao su, điều; Trung du và miền núi Bắc Bộ có diện tích chè lớn nhất cả nước.”",
+            items: [
+              { text: "Đồng bằng sông Cửu Long chiếm hơn một nửa cả về diện tích và sản lượng lúa của cả nước năm 2021.", ans: true, exp: "[Nhận biết] Đúng. Chiếm 53,8% diện tích và 55,5% sản lượng lúa cả nước." },
+              { text: "Đông Nam Bộ là vùng chuyên canh cây chè lớn nhất cả nước ta.", ans: false, exp: "[Nhận biết] Sai. Vùng chè lớn nhất cả nước là Trung du và miền núi Bắc Bộ; Đông Nam Bộ mạnh về cao su, điều, hồ tiêu." },
+              { text: "Năng suất lúa bình quân của ĐBSCL năm 2021 cao hơn mức năng suất lúa trung bình cả nước.", ans: true, exp: "[Thông hiểu] Đúng. Vì tỉ trọng sản lượng (55,5%) lớn hơn tỉ trọng diện tích (53,8%)." },
+              { text: "Việc xây dựng chỉ dẫn địa lí cho cây ăn quả đặc sản giúp nâng cao uy tín thương hiệu và giá trị xuất khẩu nông sản.", ans: true, exp: "[Vận dụng] Đúng. Chỉ dẫn địa lí giúp bảo vệ thương hiệu và tăng giá bán trên thị trường trong, ngoài nước." }
+            ]
+          },
+          {
+            stem: "Đọc Bảng 12.2 (Số lượng một số vật nuôi nước ta năm 2010 và năm 2021, triệu con) sau đây, chọn Đúng hoặc Sai:",
+            quote: "“• Trâu: 2,9 (2010) → 2,3 (2021) • Bò: 5,9 (2010) → 6,4 (2021) • Lợn: 27,3 (2010) → 23,1 (2021) • Gia cầm: 301,9 (2010) → 524,1 (2021).”",
+            items: [
+              { text: "Giai đoạn 2010 – 2021, số lượng đàn bò và đàn gia cầm của nước ta đều tăng.", ans: true, exp: "[Nhận biết] Đúng. Bò tăng 5,9 → 6,4 triệu con; Gia cầm tăng 301,9 → 524,1 triệu con." },
+              { text: "Giai đoạn 2010 – 2021, số lượng đàn trâu của nước ta tăng mạnh.", ans: false, exp: "[Nhận biết] Sai. Đàn trâu giảm từ 2,9 xuống còn 2,3 triệu con do cơ giới hoá nông nghiệp." },
+              { text: "Đàn gia cầm tăng rất nhanh chủ yếu nhờ sự phát triển của công nghiệp chế biến thức ăn và nhu cầu thị trường lớn.", ans: true, exp: "[Thông hiểu] Đúng. Thức ăn công nghiệp và mô hình trang trại giúp gia cầm tăng trưởng vượt bậc." },
+              { text: "Chăn nuôi nước ta đang chuyển dịch mạnh sang mô hình trang trại, công nghệ cao và an toàn sinh học gắn với công nghiệp chế biến.", ans: true, exp: "[Vận dụng] Đúng. Giúp kiểm soát dịch bệnh và nâng cao chất lượng sản phẩm chăn nuôi." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Theo Bảng 12.2 SGK, số lượng gia cầm nước ta tăng từ 301,9 triệu con (năm 2010) lên 524,1 triệu con (năm 2021). Tính số lượng gia cầm năm 2021 tăng thêm bao nhiêu triệu con so với năm 2010 (làm tròn đến một chữ số thập phân).",
+            unit: "triệu con",
+            ans: 222.2,
+            exp: "[Thông hiểu] Mức tăng thêm = 524,1 − 301,9 = 222,2 (triệu con)."
+          },
+          {
+            q: "Theo Bảng 12.2 SGK, số lượng đàn trâu nước ta giảm từ 2,9 triệu con (năm 2010) xuống còn 2,3 triệu con (năm 2021). Tính số lượng đàn trâu đã giảm bao nhiêu triệu con (làm tròn đến một chữ số thập phân).",
+            unit: "triệu con",
+            ans: 0.6,
+            exp: "[Thông hiểu] Mức giảm = 2,9 − 2,3 = 0,6 (triệu con)."
+          },
+          {
+            q: "Theo Bảng 12.2 SGK, số lượng gia cầm năm 2021 là 524,1 triệu con và năm 2010 là 301,9 triệu con. Cho biết số lượng gia cầm năm 2021 gấp bao nhiêu lần năm 2010 (làm tròn kết quả đến một chữ số thập phân).",
+            unit: "lần",
+            ans: 1.7,
+            exp: "[Thông hiểu] 524,1 ÷ 301,9 ≈ 1,736 → làm tròn 1 chữ số thập phân là 1,7 (lần)."
+          }
+        ]
+      },
+      {
+        id: "muc4",
+        num: 4,
+        sheetLabel: "Mục 4 (Xu hướng phát triển)",
+        mcq: [
+          {
+            q: "Xu hướng chuyển đổi tư duy cốt lõi trong phát triển nông nghiệp nước ta hiện nay là",
+            opts: [
+              "chuyển từ tư duy sản xuất nông nghiệp sang tư duy kinh tế nông nghiệp gắn với nhu cầu thị trường và chuỗi giá trị.",
+              "chuyển từ kinh tế nông nghiệp về sản xuất tự cung tự túc.",
+              "chỉ tập trung tăng tối đa sản lượng thô mà không cần quan tâm thị trường.",
+              "tách biệt hoàn toàn sản xuất nông nghiệp khỏi công nghiệp chế biến."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Xu hướng 1: Phát triển nông nghiệp hiệu quả, bền vững, tích hợp đa giá trị; chuyển tư duy từ sản xuất nông nghiệp sang kinh tế nông nghiệp."
+          },
+          {
+            q: "Phát triển nông nghiệp “tích hợp đa giá trị” được hiểu đúng nhất là",
+            opts: [
+              "kết hợp sản xuất nông sản sạch với chế biến sâu, xây dựng thương hiệu, du lịch nông nghiệp và bảo vệ cảnh quan sinh thái.",
+              "chỉ trồng duy nhất một loại cây lương thực trên cùng một thửa ruộng.",
+              "tăng cường sử dụng phân bón hoá học để tăng năng suất ngắn hạn.",
+              "bán nông sản thô trực tiếp tại ruộng không qua sơ chế."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Tích hợp đa giá trị khai thác đồng thời giá trị kinh tế (nông sản, chế biến), văn hoá, du lịch trải nghiệm và sinh thái."
+          },
+          {
+            q: "Mô hình nông nghiệp nào sau đây thuộc xu hướng thứ hai nhằm bảo vệ môi trường và thích ứng với biến đổi khí hậu?",
+            opts: [
+              "Nông nghiệp xanh, hữu cơ, tuần hoàn và ứng dụng công nghệ cao.",
+              "Nông nghiệp du canh, đốt rừng làm nương rẫy.",
+              "Nông nghiệp lạm dụng thuốc trừ sâu và phân bón hoá học.",
+              "Nông nghiệp khai thác cạn kiệt nguồn nước ngầm."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Xu hướng 2 đẩy mạnh nông nghiệp xanh, hữu cơ, tuần hoàn, ứng dụng KH–CN cao, chuyển đổi số, truy xuất nguồn gốc, thích ứng BĐKH."
+          },
+          {
+            q: "Việc đẩy mạnh “chuyển đổi số” và “truy xuất nguồn gốc” trong nông nghiệp mang lại lợi ích trực tiếp nào?",
+            opts: [
+              "Minh bạch quy trình sản xuất, nâng cao niềm tin của người tiêu dùng và đáp ứng tiêu chuẩn xuất khẩu toàn cầu.",
+              "Làm tăng lượng chất thải nhựa trong quá trình đóng gói nông sản.",
+              "Giảm khả năng kết nối giữa nông dân và doanh nghiệp tiêu thụ.",
+              "Làm giảm chất lượng sản phẩm nông nghiệp."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Truy xuất nguồn gốc và chuyển đổi số giúp minh bạch chất lượng, dễ dàng vượt qua hàng rào kĩ thuật của các thị trường khó tính."
+          },
+          {
+            q: "Xu hướng thứ ba trong phát triển nông nghiệp nước ta là gắn phát triển nông nghiệp với",
+            opts: [
+              "xây dựng nông thôn mới hiện đại, đồng bộ hạ tầng và dịch vụ xã hội tiệm cận khu vực đô thị.",
+              "di chuyển toàn bộ người dân nông thôn vào khu vực nội thành.",
+              "thu hẹp hệ thống trường học, trạm y tế ở khu vực nông thôn.",
+              "ngừng đầu tư giao thông và điện lưới tại vùng nông thôn."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Xu hướng 3: Phát triển nông nghiệp gắn với xây dựng nông thôn mới hiện đại, đồng bộ hạ tầng và dịch vụ xã hội tiệm cận đô thị."
+          },
+          {
+            q: "Đặc trưng của “nông nghiệp tuần hoàn” là gì?",
+            opts: [
+              "Tận dụng phụ phẩm, chất thải nông nghiệp (rơm rạ, phân gia súc...) để tái chế thành phân hữu cơ, năng lượng sinh học, giảm phát thải.",
+              "Đốt bỏ toàn bộ rơm rạ và xả thẳng chất thải chăn nuôi ra sông suối.",
+              "Chỉ sử dụng nguyên liệu nhập khẩu hoàn toàn từ nước ngoài.",
+              "Ngừng hoàn toàn hoạt động chăn nuôi trong các trang trại."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Nông nghiệp tuần hoàn khép kín chu trình sản xuất, biến phụ phẩm thành đầu vào hữu ích, vừa giảm chi phí vừa bảo vệ môi trường."
+          },
+          {
+            q: "Mục tiêu của việc nâng cấp hạ tầng và dịch vụ xã hội nông thôn tiệm cận khu vực đô thị là",
+            opts: [
+              "nâng cao đời sống vật chất, tinh thần của người dân nông thôn và thu hẹp khoảng cách phát triển giữa nông thôn với thành thị.",
+              "làm giảm diện tích cây xanh và không gian sinh thái ở nông thôn.",
+              "xóa bỏ hoàn toàn hoạt động sản xuất nông nghiệp ở địa phương.",
+              "tăng tốc độ di cư tự phát từ nông thôn ra thành phố lớn."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Xây dựng nông thôn mới hiện đại giúp cải thiện chất lượng sống, giữ chân lao động và phát triển nông thôn bền vững."
+          },
+          {
+            q: "Hoạt động nào sau đây thể hiện rõ nhất việc ứng dụng công nghệ cao trong trồng trọt ở nước ta?",
+            opts: [
+              "Trồng rau, hoa trong nhà kính với hệ thống tưới nhỏ giọt tự động và cảm biến điều khiển nhiệt độ, độ ẩm.",
+              "Canh tác hoàn toàn phụ thuộc vào nước mưa tự nhiên.",
+              "Sử dụng sức kéo của trâu, bò để cày xới trên diện tích lớn.",
+              "Thu hoạch và phơi sấy hoàn toàn thủ công ngoài trời."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Nhà kính, tưới nhỏ giọt tự động và cảm biến IoT là biểu hiện điển hình của nông nghiệp công nghệ cao và chuyển đổi số."
+          },
+          {
+            q: "Nội dung nào sau đây KHÔNG thuộc các xu hướng phát triển nông nghiệp nước ta hiện nay?",
+            opts: [
+              "Tăng cường khai thác cạn kiệt tài nguyên đất và nước để chạy theo sản lượng ngắn hạn.",
+              "Chuyển từ tư duy sản xuất nông nghiệp sang kinh tế nông nghiệp.",
+              "Đẩy mạnh nông nghiệp xanh, hữu cơ, tuần hoàn và chuyển đổi số.",
+              "Gắn phát triển nông nghiệp với xây dựng nông thôn mới hiện đại."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Nông nghiệp hiện đại hướng tới hiệu quả, bền vững và bảo vệ môi trường, không khai thác cạn kiệt tài nguyên."
+          },
+          {
+            q: "Sự liên kết chặt chẽ giữa “nhà nông – doanh nghiệp – nhà khoa học – Nhà nước” trong xu hướng kinh tế nông nghiệp giúp giải quyết tốt nhất vấn đề nào?",
+            opts: [
+              "Ổn định đầu ra theo chuỗi giá trị, nâng cao chất lượng giống – kĩ thuật và giảm tình trạng “được mùa mất giá”.",
+              "Làm tăng sự biến động thất thường của giá nông sản.",
+              "Loại bỏ hoàn toàn vai trò của khoa học – công nghệ.",
+              "Hạn chế khả năng xuất khẩu nông sản sang thị trường EU."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Liên kết chuỗi giá trị giúp sản xuất theo đúng đơn đặt hàng thị trường, ổn định giá cả và nâng cao thu nhập cho nông dân."
+          },
+          {
+            q: "Ở Đồng bằng sông Cửu Long, mô hình “lúa – tôm” luân canh thích ứng với xâm nhập mặn là biểu hiện tiêu biểu của xu hướng nào?",
+            opts: [
+              "Nông nghiệp xanh, sinh thái, thích ứng hiệu quả với biến đổi khí hậu.",
+              "Nông nghiệp độc canh chạy theo sản lượng bằng hoá chất.",
+              "Sản xuất tự cấp tự túc không có giá trị hàng hoá.",
+              "Chuyển toàn bộ đất nông nghiệp sang xây dựng khu công nghiệp."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Mô hình lúa – tôm vừa thuận thiên thích ứng mặn mùa khô, vừa tạo sản phẩm sạch giá trị cao."
+          },
+          {
+            q: "Thế hệ trẻ và học sinh THPT có thể đóng góp thiết thực vào xu hướng phát triển nông nghiệp hiện đại thông qua hành động nào?",
+            opts: [
+              "Học tập kiến thức KH–CN, chuyển đổi số, ủng hộ nông sản xanh – sạch và lan toả các mô hình nông nghiệp bền vững.",
+              "Cho rằng nông nghiệp là ngành lạc hậu không cần ứng dụng công nghệ.",
+              "Chỉ tiêu dùng thực phẩm nhập khẩu mà không quan tâm nông sản trong nước.",
+              "Khuyến khích sử dụng nhiều hoá chất nông nghiệp để tăng sản lượng."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Tri thức KH–CN và chuyển đổi số của thế hệ trẻ là động lực quan trọng để hiện đại hoá nông nghiệp Việt Nam."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu về xu hướng phát triển nông nghiệp (SGK Địa lí 12) sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Nông nghiệp nước ta đang phát triển theo 3 xu hướng lớn: (1) Phát triển hiệu quả, bền vững, tích hợp đa giá trị; chuyển tư duy từ sản xuất nông nghiệp sang kinh tế nông nghiệp gắn với thị trường và chuỗi giá trị; (2) Đẩy mạnh nông nghiệp xanh, hữu cơ, tuần hoàn, công nghệ cao, chuyển đổi số, truy xuất nguồn gốc, thích ứng BĐKH; (3) Gắn với xây dựng nông thôn mới hiện đại.”",
+            items: [
+              { text: "Chuyển tư duy từ sản xuất nông nghiệp sang kinh tế nông nghiệp là một xu hướng lớn của nước ta hiện nay.", ans: true, exp: "[Nhận biết] Đúng. Thông tin nêu trực tiếp trong tư liệu." },
+              { text: "Phát triển nông nghiệp hiện đại không cần quan tâm đến việc xây dựng nông thôn mới.", ans: false, exp: "[Nhận biết] Sai. Xu hướng 3 nhấn mạnh gắn phát triển nông nghiệp với xây dựng nông thôn mới hiện đại." },
+              { text: "Nông nghiệp tuần hoàn và hữu cơ góp phần trực tiếp bảo vệ môi trường và nâng cao chất lượng nông sản.", ans: true, exp: "[Thông hiểu] Đúng. Giảm hoá chất độc hại, tái sử dụng phụ phẩm và tạo sản phẩm sạch." },
+              { text: "Truy xuất nguồn gốc và chuyển đổi số giúp nông sản Việt Nam nâng cao khả năng cạnh tranh tại các thị trường khó tính như EU, Hoa Kỳ, Nhật Bản.", ans: true, exp: "[Vận dụng] Đúng. Đáp ứng yêu cầu minh bạch chất lượng của chuỗi cung ứng toàn cầu." }
+            ]
+          },
+          {
+            stem: "Đọc đoạn tư liệu tổng hợp về cơ cấu và xu hướng nông nghiệp nước ta sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Năm 2021, cơ cấu giá trị sản xuất nông nghiệp gồm: Trồng trọt 60,8%, Chăn nuôi 34,7%, Dịch vụ nông nghiệp 4,5%. Việc phát triển đồng bộ nông nghiệp công nghệ cao, kinh tế nông nghiệp và hạ tầng nông thôn mới tiệm cận đô thị đang tạo diện mạo mới cho nông thôn Việt Nam.”",
+            items: [
+              { text: "Năm 2021, tổng tỉ trọng của Chăn nuôi và Dịch vụ nông nghiệp đạt gần 40% giá trị sản xuất nông nghiệp.", ans: true, exp: "[Nhận biết] Đúng. 34,7% + 4,5% = 39,2% (gần 40%)." },
+              { text: "Xây dựng nông thôn mới hiện đại hướng tới hạ tầng và dịch vụ xã hội tiệm cận khu vực đô thị.", ans: true, exp: "[Nhận biết] Đúng. Nêu trực tiếp trong nội dung Mục 4." },
+              { text: "Chuyển sang kinh tế nông nghiệp nghĩa là chỉ cần tăng diện tích trồng trọt mà không cần quan tâm đến hiệu quả và thị trường.", ans: false, exp: "[Thông hiểu] Sai. Kinh tế nông nghiệp đặt trọng tâm vào hiệu quả, giá trị gia tăng, nhu cầu thị trường và chuỗi giá trị." },
+              { text: "Kết hợp phát triển nông nghiệp xanh với du lịch sinh thái nông thôn là cách làm sáng tạo để tích hợp đa giá trị.", ans: true, exp: "[Vận dụng] Đúng. Vừa tăng thu nhập cho nông dân vừa quảng bá văn hoá và bảo vệ môi trường." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Theo Bảng 12.1 SGK, năm 2021 tỉ trọng ngành trồng trọt là 60,8% và ngành chăn nuôi là 34,7%. Cho biết năm 2021 tỉ trọng trồng trọt cao hơn chăn nuôi bao nhiêu phần trăm (làm tròn đến một chữ số thập phân).",
+            unit: "%",
+            ans: 26.1,
+            exp: "[Thông hiểu] Mức cao hơn = 60,8 − 34,7 = 26,1 (%)."
+          },
+          {
+            q: "Theo Bảng 12.2 SGK, số lượng đàn bò nước ta tăng từ 5,9 triệu con (năm 2010) lên 6,4 triệu con (năm 2021). Tính số lượng đàn bò năm 2021 tăng thêm bao nhiêu triệu con so với năm 2010 (làm tròn đến một chữ số thập phân).",
+            unit: "triệu con",
+            ans: 0.5,
+            exp: "[Thông hiểu] Mức tăng thêm = 6,4 − 5,9 = 0,5 (triệu con)."
+          },
+          {
+            q: "Theo Bảng 12.1 SGK, năm 2021 tỉ trọng ngành chăn nuôi là 34,7% và dịch vụ nông nghiệp là 4,5%. Tính tổng tỉ trọng của chăn nuôi và dịch vụ nông nghiệp năm 2021 (đơn vị: %, làm tròn đến một chữ số thập phân).",
+            unit: "%",
+            ans: 39.2,
+            exp: "[Thông hiểu] Tổng tỉ trọng = 34,7 + 4,5 = 39,2 (%)."
+          }
+        ]
+      }
+    ];
+
+    const sectionState = {};
+    let examState = null;
+    let examTimerInterval = null;
+    let examRemainingSeconds = 50 * 60;
+
+    // ---------- THÔNG BÁO NỔI (TOAST) ----------
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toastBox");
+      el.textContent = msg;
+      el.className = "toast-box show" + (isError ? " error" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.className = "toast-box";
+      }, 3400);
+    }
+
+    // ---------- TIỆN ÍCH CỠ CHỮ ----------
+    let fontScale = 1;
+    try {
+      fontScale = parseFloat(localStorage.getItem("diali12_font_scale") || "1");
+    } catch (e) {}
+
+    function applyFont() {
+      fontScale = Math.min(1.4, Math.max(0.85, Math.round(fontScale * 10) / 10));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+      try {
+        localStorage.setItem("diali12_font_scale", fontScale);
+      } catch (e) {}
+    }
+    function changeFont(delta) { fontScale += delta; applyFont(); }
+    function resetFont() { fontScale = 1; applyFont(); }
+
+    // ---------- PHÓNG TO SƠ ĐỒ SVG ----------
+    let currentZoom = 1;
+    function openZoom(svgId, title) {
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl) return;
+      document.getElementById("zoomTitle").textContent = title;
+      const container = document.getElementById("zoomContainer");
+      container.innerHTML = "";
+      const clone = svgEl.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.removeAttribute("onclick");
+      clone.style.cursor = "default";
+      container.appendChild(clone);
+      currentZoom = 1;
+      container.style.transform = "scale(1)";
+      document.getElementById("zoomModal").classList.add("open");
+    }
+    function zoomDiagram(delta) {
+      if (delta === 0) currentZoom = 1;
+      else currentZoom = Math.min(2.2, Math.max(0.6, Math.round((currentZoom + delta) * 10) / 10));
+      document.getElementById("zoomContainer").style.transform = `scale(${currentZoom})`;
+    }
+    function closeZoom() {
+      document.getElementById("zoomModal").classList.remove("open");
+    }
+
+    // ---------- LƯU THÔNG TIN HỌC SINH (localStorage) ----------
+    function loadStudentInfo() {
+      let savedName = "";
+      let savedClass = "";
+      try {
+        savedName = localStorage.getItem("diali12_student_name") || localStorage.getItem("studentName") || "";
+        savedClass = localStorage.getItem("diali12_student_class") || localStorage.getItem("studentClass") || "";
+      } catch (e) {}
+      document.getElementById("studentName").value = savedName;
+      document.getElementById("studentClass").value = savedClass;
+      if (savedName && savedClass) {
+        document.getElementById("saveStatus").textContent = `✅ Đã tự động điền thông tin: ${savedName} – Lớp ${savedClass}`;
+      }
+      refreshProgressUI();
+    }
+
+    function saveStudentInfo(showFeedback) {
+      const name = document.getElementById("studentName").value.trim();
+      const cls = document.getElementById("studentClass").value.trim();
+      if (!name || !cls) {
+        if (showFeedback) {
+          document.getElementById("saveStatus").style.color = "#dc2626";
+          document.getElementById("saveStatus").textContent = "⚠️ Vui lòng nhập đầy đủ Họ tên và Lớp!";
+          showToast("Vui lòng nhập đầy đủ Họ tên và Lớp!", true);
+        }
+        return false;
+      }
+      try {
+        localStorage.setItem("diali12_student_name", name);
+        localStorage.setItem("diali12_student_class", cls);
+        localStorage.setItem("studentName", name);
+        localStorage.setItem("studentClass", cls);
+      } catch (e) {}
+      if (showFeedback) {
+        document.getElementById("saveStatus").style.color = "#15803d";
+        document.getElementById("saveStatus").textContent = `✅ Đã lưu: ${name} – Lớp ${cls}`;
+        showToast("Đã lưu thông tin học sinh!");
+      }
+      return true;
+    }
+
+    function refreshProgressUI() {
+      try {
+        QUIZ_DATA.forEach(sec => {
+          const saved = localStorage.getItem(`diali12_bai12_score_${sec.id}`);
+          const progEl = document.getElementById(`prog-${sec.id}`);
+          const scoreEl = document.getElementById(`score-${sec.id}`);
+          if (saved !== null) {
+            progEl.classList.add("done");
+            scoreEl.textContent = `${saved} / 10 đ`;
+          }
+        });
+        const savedExam = localStorage.getItem("diali12_bai12_score_exam");
+        if (savedExam !== null) {
+          document.getElementById("prog-exam").classList.add("done");
+          document.getElementById("score-exam").textContent = `${savedExam} / 10 đ`;
+        }
+      } catch (e) {}
+    }
+
+    // ---------- TIỆN ÍCH XÁO TRỘN & SỐ THẬP PHÂN ----------
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function cloneAndShuffleMcq(item) {
+      const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      return { q: item.q, opts: shuffleArray(indexed), exp: item.exp };
+    }
+
+    function cloneTf(item) {
+      return {
+        stem: item.stem,
+        quote: item.quote,
+        items: item.items.map(it => ({ ...it }))
+      };
+    }
+
+    function parseVNNumber(str) {
+      if (!str) return NaN;
+      const cleaned = str.trim().replace(/\s+/g, "").replace(",", ".");
+      if (!/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+      return parseFloat(cleaned);
+    }
+
+    // ---------- A. LUYỆN TẬP TỪNG MỤC (9 TN = 4,5đ + 2 Đ/S = 4,0đ + 3 TLN = 1,5đ) ----------
+    function prepareSectionState(sec, shuffleQuestions) {
+      let mcqSource = shuffleQuestions ? shuffleArray(sec.mcq) : sec.mcq.slice();
+      let mcqList = mcqSource.slice(0, 9).map(cloneAndShuffleMcq);
+
+      let tfList = sec.tf.map(cloneTf);
+      if (shuffleQuestions) tfList = shuffleArray(tfList);
+
+      let saList = sec.sa.map(item => ({ ...item }));
+      if (shuffleQuestions) saList = shuffleArray(saList);
+
+      sectionState[sec.id] = {
+        meta: sec,
+        mcq: mcqList,
+        tf: tfList,
+        sa: saList,
+        submitted: false
+      };
+    }
+
+    function renderSectionQuiz(secId) {
+      const st = sectionState[secId];
+      const container = document.getElementById(`quiz-${secId}`);
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider">
+          <span>PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (9 câu – 0,5 điểm/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      st.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="${secId}-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="${secId}_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="${secId}-mcq-exp-${idx}">
+              <strong>Giải thích:</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN II. Trắc nghiệm Đúng / Sai (2 câu – 1 ý: 0,2đ; 2 ý: 0,5đ; 3 ý: 1,0đ; 4 ý: 2,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      st.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            ${item.quote ? `<div class="quote-box">${item.quote}</div>` : ""}
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="${secId}-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice">
+                      <input type="radio" name="${secId}_tf_${idx}_${si}" value="true" /> Đúng
+                    </label>
+                    <label class="tf-choice">
+                      <input type="radio" name="${secId}_tf_${idx}_${si}" value="false" /> Sai
+                    </label>
+                  </div>
+                </div>
+                <div class="explain-box" id="${secId}-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN III. Trắc nghiệm trả lời ngắn (3 câu – 0,5 điểm/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập giá trị số (dùng dấu phẩy <strong>,</strong> hoặc dấu chấm <strong>.</strong> đều được chấm đúng), không ghi đơn vị.</div>
+      `;
+
+      st.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="${secId}-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="${secId}-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-primary" id="${secId}-btn-submit" onclick="submitSection('${secId}')">✅ Nộp bài Mục ${st.meta.num}</button>
+          <button type="button" class="btn-secondary" onclick="retrySection('${secId}')">🔄 Làm lại &amp; Trộn đề Mục ${st.meta.num}</button>
+        </div>
+        <div class="result-box" id="${secId}-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitSection(secId) {
+      const st = sectionState[secId];
+      if (!saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi nộp bài nhé!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      const studentName = document.getElementById("studentName").value.trim();
+      const studentClass = document.getElementById("studentClass").value.trim();
+
+      // Phần I: 9 câu * 0.5 = 4.5đ
+      let mcqRight = 0;
+      st.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="${secId}_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`${secId}-mcq-${idx}`);
+        const expEl = document.getElementById(`${secId}-mcq-exp-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+
+        document.querySelectorAll(`input[name="${secId}_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`${secId}-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) {
+            document.getElementById(`${secId}-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+          }
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.5 * 100) / 100;
+
+      // Phần II: 2 câu * max 2.0đ = 4.0đ (0, 0.2, 0.5, 1.0, 2.0)
+      const tfScaleSection = [0, 0.2, 0.5, 1.0, 2.0];
+      let scoreP2 = 0;
+      let tfSubRightTotal = 0;
+      st.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="${secId}_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`${secId}-tf-${idx}-sub-${si}`);
+          const expEl = document.getElementById(`${secId}-tf-exp-${idx}-${si}`);
+
+          document.querySelectorAll(`input[name="${secId}_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRightTotal++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          expEl.classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleSection[subRight]) * 100) / 100;
+
+        const card = document.getElementById(`${secId}-tf-${idx}`);
+        if (subRight === 4) card.classList.add("correct");
+        else if (subRight === 0) card.classList.add("wrong");
+        else card.classList.add("partial");
+      });
+
+      // Phần III: 3 câu * 0.5 = 1.5đ
+      let saRight = 0;
+      st.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`${secId}-sa-inp-${idx}`);
+        const card = document.getElementById(`${secId}-sa-${idx}`);
+        const expEl = document.getElementById(`${secId}-sa-exp-${idx}`);
+        inp.disabled = true;
+
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.011) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.5 * 100) / 100;
+
+      const totalScore = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+      st.submitted = true;
+      document.getElementById(`${secId}-btn-submit`).disabled = true;
+
+      try {
+        localStorage.setItem(`diali12_bai12_score_${secId}`, totalScore.toFixed(2).replace(/\.00$/, ""));
+      } catch (e) {}
+      refreshProgressUI();
+
+      let feedback = "Em hãy đọc lại phần tóm tắt lý thuyết và bấm 'Làm lại & Trộn đề' để củng cố kiến thức nhé!";
+      if (totalScore >= 8.5) feedback = "Xuất sắc! Em đã nắm rất vững kiến thức mục này theo chuẩn đề thi tốt nghiệp!";
+      else if (totalScore >= 6.5) feedback = "Khá tốt! Em xem kĩ phần giải thích các câu sai để đạt điểm tuyệt đối nhé.";
+      else if (totalScore >= 5) feedback = "Đạt yêu cầu! Em ôn lại các từ khóa, công thức và thử làm lại lần nữa nhé.";
+
+      const resBox = document.getElementById(`${secId}-result`);
+      resBox.innerHTML = `
+        <div class="result-score-big">🎯 Điểm Mục ${st.meta.num}: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div>${feedback}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/9 câu (${scoreP1.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRightTotal}/8 ý (${scoreP2.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/3 câu (${scoreP3.toFixed(2)} đ)</span>
+        </div>
+        <div class="sync-msg" id="${secId}-sync">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      sendScoreToSheet({
+        sheetName: SHEET_NAME,
+        hoTen: studentName,
+        name: studentName,
+        lop: studentClass,
+        className: studentClass,
+        baiHoc: LESSON_NAME,
+        lesson: SHEET_NAME,
+        muc: st.meta.sheetLabel,
+        section: st.meta.sheetLabel,
+        diemP1: scoreP1.toFixed(2),
+        diemP2: scoreP2.toFixed(2),
+        diemP3: scoreP3.toFixed(2),
+        diem: totalScore.toFixed(2),
+        score: totalScore.toFixed(2),
+        tongDiem: totalScore.toFixed(2),
+        chiTiet: `PI: ${mcqRight}/9 (${scoreP1.toFixed(2)}đ) | PII: ${tfSubRightTotal}/8 ý (${scoreP2.toFixed(2)}đ) | PIII: ${saRight}/3 (${scoreP3.toFixed(2)}đ)`,
+        thoiGian: new Date().toLocaleString("vi-VN")
+      }, `${secId}-sync`);
+    }
+
+    function retrySection(secId) {
+      const sec = QUIZ_DATA.find(s => s.id === secId);
+      if (!sec) return;
+      prepareSectionState(sec, true);
+      renderSectionQuiz(secId);
+      document.getElementById(`quiz-${secId}`).scrollIntoView({ behavior: "smooth" });
+      showToast(`Đã trộn lại đề Mục ${sec.num}!`);
+    }
+
+    // ---------- B. BÀI KIỂM TRA CHUNG CUỐI BÀI (50 PHÚT • 18 TN + 4 Đ/S + 6 TLN) ----------
+    function updateExamTimerUI() {
+      const mins = String(Math.floor(examRemainingSeconds / 60)).padStart(2, "0");
+      const secs = String(examRemainingSeconds % 60).padStart(2, "0");
+      const text = `⏱️ ${mins}:${secs}`;
+      const badge = document.getElementById("examTimerBadge");
+      const floatEl = document.getElementById("floatingTimer");
+      if (badge) {
+        badge.textContent = text;
+        badge.classList.toggle("urgent", examRemainingSeconds <= 300);
+      }
+      if (floatEl) {
+        floatEl.textContent = text;
+        floatEl.classList.toggle("urgent", examRemainingSeconds <= 300);
+      }
+    }
+
+    function startCountdown() {
+      clearInterval(examTimerInterval);
+      examRemainingSeconds = 50 * 60;
+      document.getElementById("floatingTimer").classList.add("show");
+      updateExamTimerUI();
+      examTimerInterval = setInterval(() => {
+        examRemainingSeconds--;
+        updateExamTimerUI();
+        if (examRemainingSeconds <= 0) {
+          clearInterval(examTimerInterval);
+          showToast("⏰ Đã hết 50 phút! Hệ thống tự động nộp bài Kiểm tra chung.", true);
+          if (examState && !examState.submitted) {
+            submitExam(true);
+          }
+        }
+      }, 1000);
+    }
+
+    function prepareExamState() {
+      // Phần I: Rút ngẫu nhiên 5 câu M1 + 4 câu M2 + 5 câu M3 + 4 câu M4 = 18 câu TN
+      const takeCounts = [5, 4, 5, 4];
+      let pickedMcq = [];
+      QUIZ_DATA.forEach((sec, idx) => {
+        const shuffled = shuffleArray(sec.mcq);
+        pickedMcq = pickedMcq.concat(shuffled.slice(0, takeCounts[idx]).map(cloneAndShuffleMcq));
+      });
+      pickedMcq = shuffleArray(pickedMcq);
+
+      // Phần II: Rút ngẫu nhiên 1 câu Đ/S từ mỗi mục × 4 mục = 4 câu Đ/S
+      let pickedTf = [];
+      QUIZ_DATA.forEach(sec => {
+        const shufTf = shuffleArray(sec.tf);
+        pickedTf.push(cloneTf(shufTf[0]));
+      });
+      pickedTf = shuffleArray(pickedTf);
+
+      // Phần III: Rút ngẫu nhiên 6 câu từ 12 câu TLN
+      let allSa = [];
+      QUIZ_DATA.forEach(sec => {
+        sec.sa.forEach(item => allSa.push({ ...item }));
+      });
+      const pickedSa = shuffleArray(allSa).slice(0, 6);
+
+      examState = {
+        mcq: pickedMcq,
+        tf: pickedTf,
+        sa: pickedSa,
+        submitted: false
+      };
+    }
+
+    function startExam() {
+      if (!saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi bắt đầu!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+      prepareExamState();
+      document.getElementById("examStartScreen").classList.add("hidden");
+      const container = document.getElementById("quiz-exam");
+      container.classList.remove("hidden");
+      renderExamQuiz();
+      startCountdown();
+      showToast("Đã bắt đầu tính giờ 50 phút cho Bài kiểm tra chung!");
+    }
+
+    function renderExamQuiz() {
+      const container = document.getElementById("quiz-exam");
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider navy">
+          <span>PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (18 câu – 0,25 điểm/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      examState.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="exam-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="exam_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="exam-mcq-exp-${idx}">
+              <strong>Giải thích:</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN II. Trắc nghiệm Đúng / Sai (4 câu – 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      examState.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            ${item.quote ? `<div class="quote-box">${item.quote}</div>` : ""}
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="exam-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice">
+                      <input type="radio" name="exam_tf_${idx}_${si}" value="true" /> Đúng
+                    </label>
+                    <label class="tf-choice">
+                      <input type="radio" name="exam_tf_${idx}_${si}" value="false" /> Sai
+                    </label>
+                  </div>
+                </div>
+                <div class="explain-box" id="exam-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN III. Trắc nghiệm trả lời ngắn (6 câu – 0,25 điểm/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập giá trị số (dùng dấu phẩy <strong>,</strong> hoặc dấu chấm <strong>.</strong> đều được chấm đúng), không ghi đơn vị.</div>
+      `;
+
+      examState.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="exam-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="exam-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-navy" id="exam-btn-submit" onclick="submitExam(false)">✅ Nộp bài Kiểm tra chung</button>
+          <button type="button" class="btn-secondary" onclick="retryExam()">🔄 Làm lại &amp; Tạo đề mới</button>
+        </div>
+        <div class="result-box" id="exam-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitExam(isAuto) {
+      if (!isAuto && !saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi nộp bài nhé!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      clearInterval(examTimerInterval);
+      document.getElementById("floatingTimer").classList.remove("show");
+
+      const studentName = document.getElementById("studentName").value.trim() || "Chưa nhập tên";
+      const studentClass = document.getElementById("studentClass").value.trim() || "Chưa nhập lớp";
+
+      // Phần I: 18 câu * 0.25 = 4.5đ
+      let mcqRight = 0;
+      examState.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="exam_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`exam-mcq-${idx}`);
+        const expEl = document.getElementById(`exam-mcq-exp-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+
+        document.querySelectorAll(`input[name="exam_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`exam-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) {
+            document.getElementById(`exam-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+          }
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.25 * 100) / 100;
+
+      // Phần II: 4 câu * max 1.0đ = 4.0đ (chuẩn Bộ GD&ĐT: 0 - 0.1 - 0.25 - 0.5 - 1.0)
+      const tfScaleExam = [0, 0.1, 0.25, 0.5, 1.0];
+      let scoreP2 = 0;
+      let tfSubRightTotal = 0;
+      examState.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="exam_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`exam-tf-${idx}-sub-${si}`);
+          const expEl = document.getElementById(`exam-tf-exp-${idx}-${si}`);
+
+          document.querySelectorAll(`input[name="exam_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRightTotal++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          expEl.classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleExam[subRight]) * 100) / 100;
+
+        const card = document.getElementById(`exam-tf-${idx}`);
+        if (subRight === 4) card.classList.add("correct");
+        else if (subRight === 0) card.classList.add("wrong");
+        else card.classList.add("partial");
+      });
+
+      // Phần III: 6 câu * 0.25 = 1.5đ
+      let saRight = 0;
+      examState.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`exam-sa-inp-${idx}`);
+        const card = document.getElementById(`exam-sa-${idx}`);
+        const expEl = document.getElementById(`exam-sa-exp-${idx}`);
+        inp.disabled = true;
+
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.011) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.25 * 100) / 100;
+
+      const totalScore = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+      examState.submitted = true;
+      document.getElementById("exam-btn-submit").disabled = true;
+
+      const scoreText = totalScore.toFixed(2).replace(/\.00$/, "");
+      try {
+        localStorage.setItem("diali12_bai12_score_exam", scoreText);
+        // Đồng bộ điểm cao nhất cho trang chủ index.html
+        const prevHome = parseFloat((localStorage.getItem("diali12_score_bai12") || "").replace(",", "."));
+        if (isNaN(prevHome) || totalScore > prevHome) {
+          localStorage.setItem("diali12_score_bai12", scoreText.replace(".", ","));
+        }
+      } catch (e) {}
+      refreshProgressUI();
+
+      const elapsed = 50 * 60 - examRemainingSeconds;
+      const eMin = String(Math.floor(elapsed / 60)).padStart(2, "0");
+      const eSec = String(elapsed % 60).padStart(2, "0");
+
+      let feedback = "Em hãy xem kĩ phần giải thích từng câu và bấm 'Làm lại & Tạo đề mới' để rèn luyện thêm nhé!";
+      if (totalScore >= 8.5) feedback = "Xuất sắc! Em đã hoàn toàn làm chủ kiến thức Bài 12 theo chuẩn đề thi tốt nghiệp THPT!";
+      else if (totalScore >= 6.5) feedback = "Khá tốt! Em xem lại các câu vận dụng, Đúng/Sai và công thức tính để nâng điểm lên mức giỏi nhé.";
+      else if (totalScore >= 5) feedback = "Đạt yêu cầu! Em ôn lại các sơ đồ tư duy và công thức rồi thử làm đề mới nhé.";
+
+      const resBox = document.getElementById("exam-result");
+      resBox.innerHTML = `
+        <div class="result-score-big" style="color: #0f294a;">🏆 Điểm Kiểm tra chung Bài 12: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div>${feedback}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/18 câu (${scoreP1.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRightTotal}/16 ý (${scoreP2.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/6 câu (${scoreP3.toFixed(2)} đ)</span>
+          <span class="result-pill">Thời gian: ${eMin}:${eSec}</span>
+        </div>
+        <div class="sync-msg" id="exam-sync">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      sendScoreToSheet({
+        sheetName: SHEET_NAME,
+        hoTen: studentName,
+        name: studentName,
+        lop: studentClass,
+        className: studentClass,
+        baiHoc: LESSON_NAME,
+        lesson: SHEET_NAME,
+        muc: "Kiểm tra chung (18 TN + 4 Đ/S + 6 TLN)",
+        section: "Kiểm tra chung (18 TN + 4 Đ/S + 6 TLN)",
+        diemP1: scoreP1.toFixed(2),
+        diemP2: scoreP2.toFixed(2),
+        diemP3: scoreP3.toFixed(2),
+        diem: totalScore.toFixed(2),
+        score: totalScore.toFixed(2),
+        tongDiem: totalScore.toFixed(2),
+        chiTiet: `PI: ${mcqRight}/18 (${scoreP1.toFixed(2)}đ) | PII: ${tfSubRightTotal}/16 ý (${scoreP2.toFixed(2)}đ) | PIII: ${saRight}/6 (${scoreP3.toFixed(2)}đ)`,
+        thoiGian: new Date().toLocaleString("vi-VN")
+      }, "exam-sync");
+    }
+
+    function retryExam() {
+      prepareExamState();
+      renderExamQuiz();
+      startCountdown();
+      document.getElementById("kiemtrachung").scrollIntoView({ behavior: "smooth" });
+      showToast("Đã tạo bộ đề Kiểm tra chung mới (50 phút)!");
+    }
+
+    // ---------- GỬI ĐIỂM GOOGLE APPS SCRIPT ----------
+    function sendScoreToSheet(payload, statusElId) {
+      const statusEl = document.getElementById(statusElId);
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        if (statusEl) {
+          statusEl.style.color = "#15803d";
+          statusEl.textContent = "✅ Đã gửi kết quả thành công lên hệ thống theo dõi!";
+        }
+      })
+      .catch(() => {
+        if (statusEl) {
+          statusEl.style.color = "#d97706";
+          statusEl.textContent = "⚠️ Chưa gửi được trực tuyến (kiểm tra mạng), nhưng điểm đã được lưu trên máy của em.";
+        }
+      });
+    }
+
+    // ---------- KHỞI TẠO TRANG ----------
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFont();
+      loadStudentInfo();
+      QUIZ_DATA.forEach(sec => {
+        prepareSectionState(sec, false);
+        renderSectionQuiz(sec.id);
+      });
+    });
+  </script>
+</body>
+</html>
