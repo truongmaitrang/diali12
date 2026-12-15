@@ -1,0 +1,2542 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Bài 17: Một số ngành công nghiệp – Địa lí 12</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --primary-soft: #f0fdfa;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --accent-soft: #f0f9ff;
+      --navy: #0f294a;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --bg: #f0fdfa;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 4px 14px rgba(15, 118, 110, 0.08);
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       STICKY TOP BAR
+    ========================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9px;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-dark);
+    }
+
+    .topbar-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .btn-font {
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-font:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    /* =========================================================
+       HERO HEADER
+    ========================================================== */
+    header.hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
+      color: #ffffff;
+      padding: 22px 16px 26px;
+      text-align: center;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 6px 20px rgba(15, 118, 110, 0.22);
+      margin-bottom: 16px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin-bottom: 8px;
+    }
+
+    header.hero h1 {
+      margin: 0;
+      font-size: 1.48rem;
+      font-weight: 800;
+      line-height: 1.32;
+    }
+
+    @media (max-width: 640px) {
+      header.hero h1 {
+        font-size: 1.24rem;
+      }
+      .topbar-title {
+        font-size: 0.82rem;
+      }
+    }
+
+    /* =========================================================
+       CONTAINER & THANH TAB CHUYỂN MỤC
+    ========================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 12px;
+    }
+
+    .tabs-bar-wrap {
+      position: sticky;
+      top: 49px;
+      z-index: 100;
+      background: rgba(240, 253, 250, 0.95);
+      backdrop-filter: blur(6px);
+      padding: 8px 0 10px;
+      margin-bottom: 12px;
+    }
+
+    .tabs-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .tabs-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+
+    .tab-btn.exam-tab.active {
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* =========================================================
+       CARDS, THEORY BOXES, TABLES
+    ========================================================== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sec-header {
+      background: linear-gradient(90deg, #0f766e, #0d9488);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 12px 12px 0 0;
+      font-size: 1.06rem;
+      font-weight: 800;
+    }
+
+    .sec-header.blue {
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+    }
+
+    .sec-header.green {
+      background: linear-gradient(90deg, #166534, #15803d);
+    }
+
+    .sec-header.navy {
+      background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 55%, #0f766e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sec-body {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 12px 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .theory-block {
+      background: var(--primary-soft);
+      border: 1px solid #99f6e4;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+    }
+
+    .theory-block h3 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+    }
+
+    .theory-list {
+      margin: 4px 0 0;
+      padding-left: 19px;
+    }
+
+    .theory-list li {
+      margin-bottom: 6px;
+    }
+
+    .keyword-box {
+      background: var(--amber-soft);
+      border: 1px dashed #f59e0b;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+
+    .keyword-box strong {
+      color: #b45309;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 0.92rem;
+    }
+
+    th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid #99f6e4;
+      border-right: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th.num-col, td.num-col {
+      text-align: center;
+    }
+
+    th:last-child, td:last-child {
+      border-right: none;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* =========================================================
+       SƠ ĐỒ SVG & MODAL PHÓNG TO
+    ========================================================== */
+    .diagram-box {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      max-width: 820px;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .btn-zoom {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-zoom:hover {
+      background: #e0f2fe;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.86);
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1020px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-close-modal {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      overflow: auto;
+      padding: 14px;
+      text-align: center;
+      background: #f8fafc;
+      flex: 1;
+    }
+
+    #zoomContainer {
+      display: inline-block;
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    #zoomContainer svg {
+      width: 820px;
+      max-width: none;
+      height: auto;
+    }
+
+    /* =========================================================
+       QUIZ & EXAM UI
+    ========================================================== */
+    .quiz-divider {
+      margin: 18px 0 12px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.94rem;
+    }
+
+    .quiz-divider.navy {
+      border-left-color: var(--navy);
+    }
+
+    .pts-tag {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.78rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .quiz-divider.navy .pts-tag {
+      background: var(--navy);
+    }
+
+    .q-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #ffffff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .q-card.correct { border-color: #22c55e; background: #f0fdf4; }
+    .q-card.wrong { border-color: #ef4444; background: #fef2f2; }
+    .q-card.partial { border-color: #f59e0b; background: #fffbeb; }
+
+    .q-text {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .q-num {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .quote-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 10px 13px;
+      border-radius: 8px;
+      margin: 0 0 10px;
+      font-style: italic;
+      color: #0c4a6e;
+      font-size: 0.93rem;
+    }
+
+    .opt-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #ffffff;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .opt-label:hover {
+      border-color: #5eead4;
+      background: var(--primary-soft);
+    }
+
+    .opt-label input[type="radio"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .opt-label.opt-correct {
+      border-color: #16a34a !important;
+      background: #dcfce7 !important;
+      font-weight: 600;
+    }
+
+    .opt-label.opt-wrong {
+      border-color: #dc2626 !important;
+      background: #fee2e2 !important;
+    }
+
+    .tf-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #ffffff;
+    }
+
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tf-text {
+      flex: 1 1 240px;
+    }
+
+    .tf-btns {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tf-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: #f8fafc;
+    }
+
+    .tf-choice input {
+      accent-color: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .tf-item.tf-right { border-color: #22c55e; background: #dcfce7; }
+    .tf-item.tf-wrong { border-color: #ef4444; background: #fee2e2; }
+
+    .sa-hint {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .sa-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .sa-input {
+      width: 190px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+    }
+
+    .sa-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .sa-input.sa-right { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .sa-input.sa-wrong { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+
+    .sa-unit {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .explain-box {
+      display: none;
+      margin-top: 9px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      font-size: 0.89rem;
+      color: #1e293b;
+    }
+
+    .explain-box.show {
+      display: block;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-navy:hover { background: var(--accent-dark); }
+    .btn-navy:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover { background: var(--primary-soft); }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+      border: 2px solid #93c5fd;
+    }
+
+    .result-box.show { display: block; }
+
+    .result-score-big {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .result-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+      font-size: 0.9rem;
+    }
+
+    .result-pill {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .sync-msg {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    /* Exam Form & Timer */
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.98rem;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--primary);
+    }
+
+    .timer-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #fef08a;
+    }
+
+    .timer-badge.urgent {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    .floating-timer {
+      position: fixed;
+      top: 58px;
+      right: 12px;
+      z-index: 150;
+      background: var(--navy);
+      color: #fef08a;
+      border: 2px solid #f59e0b;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.28);
+      display: none;
+    }
+
+    .floating-timer.show { display: inline-flex; }
+    .floating-timer.urgent { background: #dc2626; color: #ffffff; border-color: #fecaca; }
+
+    .exam-start-box {
+      text-align: center;
+      padding: 22px 14px;
+      border: 2px dashed #93c5fd;
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Toast */
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1200;
+      max-width: 92%;
+      width: 400px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      color: #ffffff;
+      background: #15803d;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      display: none;
+    }
+
+    .toast-box.show { display: block; }
+    .toast-box.error { background: #b91c1c; }
+
+    footer {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY TOP BAR -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="index.html" class="btn-home">← Trang chủ</a>
+        <span class="topbar-title">Bài 17: Một số ngành CN</span>
+      </div>
+      <div class="font-controls" aria-label="Chỉnh cỡ chữ">
+        <button type="button" class="btn-font" onclick="changeFont(-0.1)" title="Giảm cỡ chữ">A-</button>
+        <button type="button" class="btn-font" onclick="resetFont()" title="Cỡ chữ mặc định">A</button>
+        <button type="button" class="btn-font" onclick="changeFont(0.1)" title="Tăng cỡ chữ">A+</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ĐỒNG HỒ NỔI KHI ĐANG THI -->
+  <div id="floatingTimer" class="floating-timer">⏱️ 50:00</div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="hero-badge">🌍 ĐỊA LÍ 12 — KẾT NỐI TRI THỨC</div>
+    <h1>BÀI 17: MỘT SỐ NGÀNH CÔNG NGHIỆP</h1>
+  </header>
+
+  <main class="container">
+    <!-- THANH TAB CHUYỂN MỤC -->
+    <div class="tabs-bar-wrap">
+      <div class="tabs-scroll" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-theory" onclick="switchTab('tab-theory')">📖 Lý thuyết &amp; Sơ đồ</button>
+        <button type="button" class="tab-btn" data-tab="tab-muc1" onclick="switchTab('tab-muc1')">✏️ Luyện Mục 1</button>
+        <button type="button" class="tab-btn" data-tab="tab-muc2" onclick="switchTab('tab-muc2')">✏️ Luyện Mục 2</button>
+        <button type="button" class="tab-btn" data-tab="tab-muc3" onclick="switchTab('tab-muc3')">✏️ Luyện Mục 3</button>
+        <button type="button" class="tab-btn exam-tab" data-tab="tab-exam" onclick="switchTab('tab-exam')">⏱️ Kiểm tra 50 phút</button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TAB 1: LÝ THUYẾT & SƠ ĐỒ
+    ========================================================== -->
+    <section id="tab-theory" class="tab-panel active">
+      <!-- SƠ ĐỒ 1: TỔNG QUAN 7 NGÀNH CÔNG NGHIỆP -->
+      <div class="card">
+        <h2 class="card-title">🗺️ Tổng quan 7 ngành công nghiệp trọng điểm ở nước ta</h2>
+        <div class="diagram-box">
+          <svg id="svg-overview" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan 7 ngành công nghiệp trọng điểm')">
+            <rect x="0" y="0" width="820" height="265" rx="12" fill="#f0fdfa"/>
+            <rect x="135" y="14" width="550" height="42" rx="10" fill="#0f766e"/>
+            <text x="410" y="40" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">BÀI 17: 7 NGÀNH CÔNG NGHIỆP TRỌNG ĐIỂM (3 NHÓM LỚN)</text>
+
+            <line x1="260" y1="56" x2="145" y2="88" stroke="#0f766e" stroke-width="2.5"/>
+            <line x1="410" y1="56" x2="410" y2="88" stroke="#0284c7" stroke-width="2.5"/>
+            <line x1="560" y1="56" x2="675" y2="88" stroke="#15803d" stroke-width="2.5"/>
+
+            <!-- Nhóm 1 -->
+            <rect x="18" y="88" width="254" height="162" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+            <text x="145" y="112" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#115e59">NHÓM 1: KHAI THÁC &amp; NĂNG LƯỢNG</text>
+            <text x="28" y="136" font-size="11.3" fill="#0f172a">• <tspan font-weight="bold" fill="#0f766e">Khai thác than:</tspan> 48,3 tr tấn (2021),</text>
+            <text x="36" y="152" font-size="11" fill="#475569">chủ yếu ở Quảng Ninh (antraxit).</text>
+            <text x="28" y="176" font-size="11.3" fill="#0f172a">• <tspan font-weight="bold" fill="#0f766e">Dầu thô &amp; khí:</tspan> Từ 1986; 9,1 tr tấn</text>
+            <text x="36" y="192" font-size="11" fill="#475569">dầu, 7,4 tỉ m³ khí (Cửu Long, Nam Côn Sơn).</text>
+            <text x="28" y="216" font-size="11.3" fill="#0f172a">• <tspan font-weight="bold" fill="#0369a1">Sản xuất điện:</tspan> 244,9 tỉ kWh (2021),</text>
+            <text x="36" y="232" font-size="11" fill="#475569">tăng mạnh năng lượng tái tạo (13,2%).</text>
+
+            <!-- Nhóm 2 -->
+            <rect x="283" y="88" width="254" height="162" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+            <text x="410" y="112" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0369a1">NHÓM 2: CNC &amp; THỰC PHẨM</text>
+            <text x="293" y="136" font-size="11.3" fill="#0f172a">• <tspan font-weight="bold" fill="#0369a1">Điện tử, máy vi tính:</tspan> Tăng rất nhanh,</text>
+            <text x="301" y="152" font-size="11" fill="#475569">xuất khẩu chủ lực, gắn vốn FDI lớn.</text>
+            <text x="293" y="176" font-size="11.3" fill="#0f172a">• <tspan font-weight="bold" fill="#15803d">Chế biến thực phẩm:</tspan> Lâu đời, rộng</text>
+            <text x="301" y="192" font-size="11" fill="#475569">khắp, gắn nguyên liệu NLTS &amp; thị trường.</text>
+            <text x="293" y="216" font-size="11.3" fill="#0f172a">• <tspan font-weight="bold" fill="#b45309">Sản xuất đồ uống:</tspan> Chiết lạnh vô trùng,</text>
+            <text x="301" y="232" font-size="11" fill="#475569">tập trung ở các đô thị lớn.</text>
+
+            <!-- Nhóm 3 -->
+            <rect x="548" y="88" width="254" height="162" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+            <text x="675" y="112" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#15803d">NHÓM 3: CN NHẸ XUẤT KHẨU</text>
+            <text x="558" y="138" font-size="11.3" fill="#0f172a">• <tspan font-weight="bold" fill="#15803d">Dệt &amp; trang phục:</tspan> Sợi, vải, quần áo</text>
+            <text x="566" y="154" font-size="11" fill="#475569">tăng liên tục; ứng dụng <tspan font-weight="bold">công nghệ in 3D</tspan>.</text>
+            <text x="558" y="182" font-size="11.3" fill="#0f172a">• <tspan font-weight="bold" fill="#b45309">Sản xuất giày, dép:</tspan> Phát triển rất</text>
+            <text x="566" y="198" font-size="11" fill="#475569">nhanh từ 2000, xuất khẩu chủ lực,</text>
+            <text x="566" y="214" font-size="11" fill="#475569">tự động hoá, tham gia chuỗi cung ứng.</text>
+            <text x="558" y="236" font-size="11" font-weight="bold" fill="#0f766e">→ Tập trung ở Hà Nội, TP.HCM, ĐNB...</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Bấm vào sơ đồ để phóng to rõ nét trên điện thoại.</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan 7 ngành công nghiệp trọng điểm')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MỤC 1 -->
+      <div class="sec-header">1. Công nghiệp khai thác than, dầu thô, khí tự nhiên và sản xuất điện</div>
+      <div class="sec-body">
+        <div class="theory-block">
+          <h3>1.1. Công nghiệp khai thác than</h3>
+          <ul class="theory-list">
+            <li>Lịch sử khai thác từ <strong>đầu thế kỉ XIX</strong>; ngày nay áp dụng công nghệ tiên tiến, hiện đại, <strong>cơ giới hoá, tự động hoá đồng bộ</strong> nhằm nâng cao năng suất, chất lượng và hạn chế tác động môi trường.</li>
+            <li>Sản lượng có biến động nhưng nhìn chung tăng mạnh (năm 2021 đạt <strong>48,3 triệu tấn</strong>).</li>
+            <li>Mục đích: chủ yếu phục vụ <strong>công nghiệp nhiệt điện</strong> và <strong>xuất khẩu</strong>.</li>
+            <li>Phân bố: tập trung chủ yếu ở <strong>Quảng Ninh</strong> (than antraxit), ngoài ra còn ở Lạng Sơn, Thái Nguyên, Bắc Giang... (than bùn ở ĐBSCL).</li>
+          </ul>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bảng 17.1 – Sản lượng than khai thác nước ta giai đoạn 2000 – 2021</th>
+                <th class="num-col">Năm 2000</th>
+                <th class="num-col">Năm 2010</th>
+                <th class="num-col">Năm 2015</th>
+                <th class="num-col">Năm 2021</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Sản lượng than (triệu tấn)</strong></td>
+                <td class="num-col">11,6</td>
+                <td class="num-col">44,8</td>
+                <td class="num-col">41,7</td>
+                <td class="num-col"><strong>48,3</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="theory-block">
+          <h3>1.2. Công nghiệp khai thác dầu thô và khí tự nhiên</h3>
+          <ul class="theory-list">
+            <li>Phát triển muộn hơn khai thác than (bắt đầu khai thác từ <strong>năm 1986</strong>).</li>
+            <li>Công nghệ hiện đại: khai thác dầu trong đá móng, làm lạnh sâu dòng khí nguyên liệu, nén khí thiên nhiên...</li>
+            <li>Sản lượng có biến động: năm 2021 đạt <strong>9,1 triệu tấn dầu thô</strong> (trong nước) và <strong>7,4 tỉ m³ khí tự nhiên</strong>; đẩy mạnh đầu tư khai thác dầu khí ở nước ngoài.</li>
+            <li>Mục đích: phục vụ <strong>sản xuất điện, công nghiệp lọc – hoá dầu</strong> và <strong>xuất khẩu</strong>.</li>
+            <li>Phân bố: chủ yếu ở thềm lục địa phía nam — hai bể trầm tích lớn nhất là <strong>Cửu Long</strong> và <strong>Nam Côn Sơn</strong> (ngoài ra có Ma-lay – Thổ Chu...). Một số mỏ tiêu biểu: <em>Bạch Hổ, Rồng, Rạng Đông, Hồng Ngọc, Đại Hùng, Lan Tây, Lan Đỏ, Cái Nước...</em></li>
+            <li><em>Định hướng chung than – dầu khí:</em> khai thác tiết kiệm, hiệu quả, tăng cường chế biến sâu để bảo vệ tài nguyên.</li>
+          </ul>
+        </div>
+
+        <div class="theory-block">
+          <h3>1.3. Công nghiệp sản xuất điện</h3>
+          <ul class="theory-list">
+            <li>Hình thành từ lâu, tăng trưởng rất nhanh đáp ứng nhu cầu điện năng và đảm bảo <strong>an ninh năng lượng quốc gia</strong>. Sản lượng năm 2021 đạt <strong>244,9 tỉ kWh</strong>.</li>
+            <li>Cơ cấu nguồn điện năm 2021 chuyển dịch mạnh sang năng lượng sạch: <strong>Nhiệt điện 56,2%</strong>, <strong>Thuỷ điện 30,6%</strong>, <strong>Năng lượng tái tạo &amp; khác 13,2%</strong>.</li>
+            <li>Phân bố:
+              <br/>• <em>Thuỷ điện:</em> Trung du và miền núi Bắc Bộ, Tây Nguyên, BTB &amp; DHMT (Sơn La, Hoà Bình, Lai Châu, Ialy...).
+              <br/>• <em>Nhiệt điện than:</em> chủ yếu ở phía Bắc (Quảng Ninh, Hải Phòng, Thanh Hoá, Hà Tĩnh...) và một số tỉnh phía Nam (Bình Thuận, Trà Vinh...).
+              <br/>• <em>Nhiệt điện khí:</em> chủ yếu ở phía Nam gắn với nguồn khí ngoài khơi (Phú Mỹ – Bà Rịa - Vũng Tàu, Nhơn Trạch – Đồng Nai, Cà Mau...).
+              <br/>• <em>Điện gió, điện mặt trời:</em> phát triển nhanh ở Ninh Thuận, Bình Thuận, Đắk Lắk, Phú Yên, Trà Vinh...
+            </li>
+            <li>Hệ thống lưới điện: hoàn thiện với <strong>lưới điện 500 kV Bắc – Nam</strong> và lưới 220 kV phủ rộng cả nước.</li>
+          </ul>
+        </div>
+
+        <!-- SƠ ĐỒ 2: BIỂU ĐỒ THAN & ĐIỆN -->
+        <div class="diagram-box">
+          <svg id="svg-chart-dien" viewBox="0 0 820 275" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-chart-dien', 'Biểu đồ sản lượng than (2000–2021) và cơ cấu nguồn điện năm 2021')">
+            <rect x="0" y="0" width="820" height="275" rx="12" fill="#ffffff"/>
+            <!-- Nửa trái: Cột sản lượng than -->
+            <text x="205" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#115e59">SẢN LƯỢNG THAN KHAI THÁC (triệu tấn)</text>
+            <line x1="48" y1="220" x2="380" y2="220" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="48" y1="50" x2="48" y2="220" stroke="#94a3b8" stroke-width="1.5"/>
+            <!-- Scale: 50 tr tấn = 150px => 1 tr tấn = 3px -->
+            <rect x="70" y="185.2" width="48" height="34.8" rx="4" fill="#64748b"/>
+            <text x="94" y="179" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#475569">11,6</text>
+            <text x="94" y="238" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">2000</text>
+
+            <rect x="148" y="85.6" width="48" height="134.4" rx="4" fill="#0284c7"/>
+            <text x="172" y="79" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0369a1">44,8</text>
+            <text x="172" y="238" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">2010</text>
+
+            <rect x="226" y="94.9" width="48" height="125.1" rx="4" fill="#0d9488"/>
+            <text x="250" y="88" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f766e">41,7</text>
+            <text x="250" y="238" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">2015</text>
+
+            <rect x="304" y="75.1" width="48" height="144.9" rx="4" fill="#0f766e"/>
+            <text x="328" y="68" text-anchor="middle" font-size="11.8" font-weight="bold" fill="#0f766e">48,3</text>
+            <text x="328" y="238" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">2021</text>
+
+            <!-- Đường phân cách -->
+            <line x1="408" y1="20" x2="408" y2="255" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+            <!-- Nửa phải: Cơ cấu nguồn điện 2021 -->
+            <text x="615" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">CƠ CẤU NGUỒN ĐIỆN NĂM 2021 (%)</text>
+            <text x="615" y="44" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#475569">(Tổng sản lượng: 244,9 tỉ kWh)</text>
+
+            <!-- Thanh ngang: start x=435, max width=350px => 1% = 3.5px -->
+            <text x="435" y="82" font-size="12" font-weight="bold" fill="#0f172a">1. Nhiệt điện (than, khí)</text>
+            <rect x="435" y="90" width="196.7" height="24" rx="5" fill="#d97706"/>
+            <text x="640" y="107" font-size="12.5" font-weight="bold" fill="#b45309">56,2%</text>
+
+            <text x="435" y="142" font-size="12" font-weight="bold" fill="#0f172a">2. Thuỷ điện</text>
+            <rect x="435" y="150" width="107.1" height="24" rx="5" fill="#0284c7"/>
+            <text x="550" y="167" font-size="12.5" font-weight="bold" fill="#0369a1">30,6%</text>
+
+            <text x="435" y="202" font-size="12" font-weight="bold" fill="#0f172a">3. Năng lượng tái tạo &amp; khác</text>
+            <rect x="435" y="210" width="46.2" height="24" rx="5" fill="#15803d"/>
+            <text x="490" y="227" font-size="12.5" font-weight="bold" fill="#15803d">13,2% (Đang tăng nhanh)</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Biểu đồ sản lượng than (2000–2021) và cơ cấu nguồn điện năm 2021.</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-chart-dien', 'Biểu đồ sản lượng than (2000–2021) và cơ cấu nguồn điện năm 2021')">🔍 Phóng to biểu đồ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MỤC 2 -->
+      <div class="sec-header blue">2. Công nghiệp sản xuất sản phẩm điện tử, máy vi tính; chế biến thực phẩm và đồ uống</div>
+      <div class="sec-body">
+        <div class="theory-block">
+          <h3>2.1. Công nghiệp sản xuất sản phẩm điện tử, máy vi tính</h3>
+          <ul class="theory-list">
+            <li>Xuất hiện muộn hơn nhưng <strong>tăng trưởng rất nhanh</strong>, trở thành ngành công nghiệp quan trọng và <strong>mặt hàng xuất khẩu chủ lực</strong>.</li>
+            <li>Cơ cấu đa dạng: linh kiện điện tử, máy vi tính, điện thoại di động, ti vi, tủ lạnh, thiết bị điện dân dụng... (Sản lượng tủ lạnh, tủ đông gia đình tăng từ <strong>1,5 triệu cái</strong> năm 2010 lên <strong>2,7 triệu cái</strong> năm 2021).</li>
+            <li>Phân bố: tập trung ở các địa phương có lợi thế lao động, hạ tầng và thu hút vốn FDI lớn như <strong>Hà Nội, Bắc Ninh, Hải Phòng, Thái Nguyên, Bắc Giang, TP. Hồ Chí Minh, Đồng Nai, Bình Dương</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="theory-block">
+          <h3>2.2. Công nghiệp sản xuất, chế biến thực phẩm</h3>
+          <ul class="theory-list">
+            <li>Phát triển từ lâu đời dựa vào nguồn nguyên liệu <strong>nông – lâm – thuỷ sản dồi dào</strong>, đáp ứng nhu cầu trong nước và xuất khẩu; sản lượng tăng liên tục.</li>
+            <li>Phân bố <strong>rộng khắp cả nước</strong> gắn với nguồn nguyên liệu tại chỗ và thị trường tiêu thụ. Các trung tâm lớn: <strong>TP. Hồ Chí Minh, Hà Nội, Bình Dương, Đồng Nai, Hải Phòng, Đà Nẵng, Cần Thơ</strong>...</li>
+          </ul>
+        </div>
+
+        <div class="theory-block">
+          <h3>2.3. Công nghiệp sản xuất đồ uống</h3>
+          <ul class="theory-list">
+            <li>Truyền thống lâu đời; áp dụng công nghệ mới (<strong>công nghệ chiết lạnh vô trùng, tự động hoá...</strong>) giúp nâng cao chất lượng, giữ vững thị phần trong nước và bước đầu xuất khẩu.</li>
+            <li>Định hướng bền vững: sử dụng <strong>nguyên liệu hữu cơ</strong>, tái sử dụng – tái chế chất thải.</li>
+            <li>Phân bố: tập trung ở các <strong>đô thị lớn</strong> có thị trường tiêu thụ mạnh như <strong>Hà Nội, TP. Hồ Chí Minh, Đà Nẵng, Hạ Long</strong>...</li>
+          </ul>
+        </div>
+
+        <!-- SƠ ĐỒ 3: MỤC 2 -->
+        <div class="diagram-box">
+          <svg id="svg-muc2" viewBox="0 0 820 250" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc2', 'Sơ đồ Mục 2: Điện tử – Máy vi tính, Thực phẩm và Đồ uống')">
+            <rect x="0" y="0" width="820" height="250" rx="12" fill="#ffffff"/>
+            <rect x="145" y="12" width="530" height="40" rx="10" fill="#0369a1"/>
+            <text x="410" y="37" text-anchor="middle" font-size="13.8" font-weight="bold" fill="#ffffff">SO SÁNH 3 NGÀNH CÔNG NGHIỆP MỤC 2</text>
+
+            <rect x="16" y="70" width="254" height="166" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+            <text x="143" y="94" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0369a1">ĐIỆN TỬ, MÁY VI TÍNH</text>
+            <text x="26" y="118" font-size="11.2" fill="#0f172a">• <tspan font-weight="bold">Đặc điểm:</tspan> Tăng rất nhanh,</text>
+            <text x="34" y="134" font-size="11" fill="#475569">xuất khẩu chủ lực (FDI lớn).</text>
+            <text x="26" y="156" font-size="11.2" fill="#0f172a">• <tspan font-weight="bold">Sản phẩm:</tspan> Linh kiện, điện thoại,</text>
+            <text x="34" y="172" font-size="11" fill="#475569">tủ lạnh (1,5 → 2,7 triệu cái).</text>
+            <text x="26" y="196" font-size="11.2" fill="#0f172a">• <tspan font-weight="bold" fill="#0369a1">Phân bố:</tspan> Hà Nội, Bắc Ninh,</text>
+            <text x="34" y="212" font-size="11" fill="#475569">Hải Phòng, Thái Nguyên, Bắc Giang,</text>
+            <text x="34" y="226" font-size="11" fill="#475569">TP.HCM, Đồng Nai, Bình Dương.</text>
+
+            <rect x="283" y="70" width="254" height="166" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+            <text x="410" y="94" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#15803d">CHẾ BIẾN THỰC PHẨM</text>
+            <text x="293" y="118" font-size="11.2" fill="#0f172a">• <tspan font-weight="bold">Đặc điểm:</tspan> Lâu đời, dựa vào</text>
+            <text x="301" y="134" font-size="11" fill="#475569">nguyên liệu NLTS dồi dào.</text>
+            <text x="293" y="156" font-size="11.2" fill="#0f172a">• <tspan font-weight="bold">Xu hướng:</tspan> Sản lượng tăng liên</text>
+            <text x="301" y="172" font-size="11" fill="#475569">tục, phục vụ trong nước &amp; XK.</text>
+            <text x="293" y="196" font-size="11.2" fill="#0f172a">• <tspan font-weight="bold" fill="#15803d">Phân bố:</tspan> Rộng khắp; lớn ở</text>
+            <text x="301" y="212" font-size="11" fill="#475569">TP.HCM, Hà Nội, Bình Dương,</text>
+            <text x="301" y="226" font-size="11" fill="#475569">Đồng Nai, Hải Phòng, Đà Nẵng, CT.</text>
+
+            <rect x="550" y="70" width="254" height="166" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="677" y="94" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b45309">SẢN XUẤT ĐỒ UỐNG</text>
+            <text x="560" y="118" font-size="11.2" fill="#0f172a">• <tspan font-weight="bold">Công nghệ:</tspan> Chiết lạnh vô trùng,</text>
+            <text x="568" y="134" font-size="11" fill="#475569">tự động hoá nâng chất lượng.</text>
+            <text x="560" y="156" font-size="11.2" fill="#0f172a">• <tspan font-weight="bold">Bền vững:</tspan> Nguyên liệu hữu cơ,</text>
+            <text x="568" y="172" font-size="11" fill="#475569">tái sử dụng – tái chế chất thải.</text>
+            <text x="560" y="196" font-size="11.2" fill="#0f172a">• <tspan font-weight="bold" fill="#b45309">Phân bố:</tspan> Gắn thị trường đô thị</text>
+            <text x="568" y="212" font-size="11" fill="#475569">lớn: Hà Nội, TP. Hồ Chí Minh,</text>
+            <text x="568" y="226" font-size="11" fill="#475569">Đà Nẵng, Hạ Long...</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ so sánh 3 ngành công nghiệp Mục 2.</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc2', 'Sơ đồ Mục 2: Điện tử – Máy vi tính, Thực phẩm và Đồ uống')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MỤC 3 -->
+      <div class="sec-header green">3. Công nghiệp dệt, sản xuất trang phục và sản xuất giày, dép</div>
+      <div class="sec-body">
+        <div class="theory-block">
+          <h3>3.1. Công nghiệp dệt và sản xuất trang phục</h3>
+          <ul class="theory-list">
+            <li>Hình thành từ sớm, là một trong những ngành công nghiệp quan trọng hiện nay; sản phẩm chính gồm <strong>sợi, vải, quần áo</strong> có sản lượng tăng liên tục.</li>
+            <li>Ứng dụng công nghệ và kĩ thuật hiện đại, đặc biệt là <strong>công nghệ in 3D</strong> vào quy trình từ kéo sợi, dệt, nhuộm đến may mặc, đóng gói; đáp ứng thị hiếu trong và ngoài nước.</li>
+            <li>Phân bố mạnh ở: <strong>Hà Nội, Hải Phòng, TP. Hồ Chí Minh, Đồng Nai, Bà Rịa – Vũng Tàu, Cần Thơ, Thừa Thiên Huế, Đà Nẵng</strong>...</li>
+          </ul>
+        </div>
+
+        <div class="theory-block">
+          <h3>3.2. Công nghiệp sản xuất giày, dép</h3>
+          <ul class="theory-list">
+            <li>Từ năm 2000 đến nay phát triển rất nhanh, trở thành một trong những <strong>mặt hàng xuất khẩu chủ lực</strong> của đất nước.</li>
+            <li>Đẩy mạnh <strong>tự động hoá, tích hợp hệ thống sản xuất</strong>, thay đổi phương thức cung ứng nguyên, phụ liệu để <strong>tham gia sâu vào chuỗi cung ứng toàn cầu</strong>.</li>
+            <li>Phân bố: tập trung ở <strong>Hà Nội</strong> và các tỉnh phía Nam, đặc biệt là <strong>TP. Hồ Chí Minh, Bình Dương, Đồng Nai</strong>...</li>
+          </ul>
+        </div>
+
+        <!-- SƠ ĐỒ 4: MỤC 3 -->
+        <div class="diagram-box">
+          <svg id="svg-muc3" viewBox="0 0 820 235" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc3', 'Sơ đồ đối chiếu Dệt – Trang phục và Giày – Dép')">
+            <rect x="0" y="0" width="820" height="235" rx="12" fill="#ffffff"/>
+            <rect x="145" y="12" width="530" height="40" rx="10" fill="#15803d"/>
+            <text x="410" y="37" text-anchor="middle" font-size="13.8" font-weight="bold" fill="#ffffff">ĐỐI CHIẾU CÔNG NGHIỆP DỆT – TRANG PHỤC &amp; GIÀY – DÉP</text>
+
+            <rect x="18" y="68" width="382" height="152" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+            <text x="209" y="92" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">DỆT &amp; SẢN XUẤT TRANG PHỤC</text>
+            <text x="30" y="116" font-size="11.3" fill="#0f172a">• <tspan font-weight="bold">Sản phẩm:</tspan> Sợi, vải, quần áo (sản lượng tăng liên tục).</text>
+            <text x="30" y="138" font-size="11.3" fill="#0f172a">• <tspan font-weight="bold" fill="#0f766e">Công nghệ:</tspan> Hiện đại, đặc biệt <tspan font-weight="bold">công nghệ in 3D</tspan> từ</text>
+            <text x="38" y="154" font-size="11.1" fill="#475569">kéo sợi, dệt, nhuộm đến may mặc, đóng gói.</text>
+            <text x="30" y="178" font-size="11.3" fill="#0f172a">• <tspan font-weight="bold" fill="#15803d">Địa bàn trọng điểm:</tspan> Hà Nội, Hải Phòng, TP.HCM,</text>
+            <text x="38" y="194" font-size="11.1" fill="#475569">Đồng Nai, Bà Rịa – Vũng Tàu, Cần Thơ, Huế, Đà Nẵng...</text>
+
+            <rect x="420" y="68" width="382" height="152" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="611" y="92" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">SẢN XUẤT GIÀY, DÉP</text>
+            <text x="432" y="116" font-size="11.3" fill="#0f172a">• <tspan font-weight="bold">Vị thế:</tspan> Phát triển rất nhanh từ 2000, <tspan font-weight="bold">XK chủ lực</tspan>.</text>
+            <text x="432" y="138" font-size="11.3" fill="#0f172a">• <tspan font-weight="bold" fill="#b45309">Công nghệ &amp; Chuỗi:</tspan> Tự động hoá, tích hợp hệ thống,</text>
+            <text x="440" y="154" font-size="11.1" fill="#475569">đổi mới cung ứng nguyên phụ liệu vào chuỗi toàn cầu.</text>
+            <text x="432" y="178" font-size="11.3" fill="#0f172a">• <tspan font-weight="bold" fill="#0369a1">Địa bàn trọng điểm:</tspan> Hà Nội và các tỉnh phía Nam</text>
+            <text x="440" y="194" font-size="11.1" fill="#475569">(đặc biệt TP. Hồ Chí Minh, Bình Dương, Đồng Nai...).</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ đối chiếu Dệt – Trang phục và Giày – Dép.</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc3', 'Sơ đồ đối chiếu Dệt – Trang phục và Giày – Dép')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BẢNG TỔNG KẾT 7 NGÀNH & 4 CÔNG THỨC -->
+      <div class="card">
+        <h2 class="card-title">📊 Bảng tổng kết 7 ngành công nghiệp &amp; 4 công thức tính nhanh</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 24%;">Ngành công nghiệp</th>
+                <th style="width: 42%;">Đặc điểm &amp; Công nghệ nổi bật</th>
+                <th style="width: 34%;">Phân bố trọng điểm</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Khai thác than</strong></td>
+                <td>Từ đầu thế kỉ XIX; cơ giới hoá, tự động hoá; 48,3 tr tấn (2021); phục vụ nhiệt điện &amp; XK.</td>
+                <td>Quảng Ninh (antraxit); Lạng Sơn, Thái Nguyên, Bắc Giang (than bùn ở ĐBSCL).</td>
+              </tr>
+              <tr>
+                <td><strong>2. Dầu thô &amp; khí tự nhiên</strong></td>
+                <td>Từ 1986; 9,1 tr tấn dầu &amp; 7,4 tỉ m³ khí (2021); khai thác trong đá móng, làm lạnh sâu; lọc–hoá dầu, điện, XK.</td>
+                <td>Thềm lục địa phía nam: bể Cửu Long, Nam Côn Sơn (Bạch Hổ, Rồng, Lan Tây...).</td>
+              </tr>
+              <tr>
+                <td><strong>3. Sản xuất điện</strong></td>
+                <td>244,9 tỉ kWh (2021): Nhiệt điện 56,2%, Thuỷ điện 30,6%, NLTT &amp; khác 13,2%; lưới 500 kV Bắc – Nam.</td>
+                <td>Thuỷ điện (TD&amp;MNBB, Tây Nguyên); Nhiệt điện than (phía Bắc); Khí (phía Nam); Gió/MT (Ninh Thuận, Bình Thuận...).</td>
+              </tr>
+              <tr>
+                <td><strong>4. Điện tử, máy vi tính</strong></td>
+                <td>Tăng rất nhanh, XK chủ lực; linh kiện, điện thoại, tủ lạnh (1,5 → 2,7 tr cái); gắn vốn FDI lớn.</td>
+                <td>Hà Nội, Bắc Ninh, Hải Phòng, Thái Nguyên, Bắc Giang, TP.HCM, Đồng Nai, Bình Dương.</td>
+              </tr>
+              <tr>
+                <td><strong>5. Chế biến thực phẩm</strong></td>
+                <td>Lâu đời, nguyên liệu NLTS dồi dào, sản lượng tăng liên tục, đáp ứng trong nước &amp; xuất khẩu.</td>
+                <td>Rộng khắp cả nước; lớn ở TP.HCM, Hà Nội, Bình Dương, Đồng Nai, Hải Phòng, Đà Nẵng, Cần Thơ.</td>
+              </tr>
+              <tr>
+                <td><strong>6. Sản xuất đồ uống</strong></td>
+                <td>Chiết lạnh vô trùng, tự động hoá; hướng tới nguyên liệu hữu cơ, tái chế chất thải.</td>
+                <td>Đô thị lớn: Hà Nội, TP. Hồ Chí Minh, Đà Nẵng, Hạ Long...</td>
+              </tr>
+              <tr>
+                <td><strong>7. Dệt – trang phục &amp; Giày, dép</strong></td>
+                <td>Dệt may ứng dụng công nghệ in 3D; Giày dép tăng nhanh từ 2000, tự động hoá, XK chủ lực.</td>
+                <td>Hà Nội, Hải Phòng, TP.HCM, Bình Dương, Đồng Nai, BR–VT, Cần Thơ, Huế, Đà Nẵng...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="keyword-box">
+          <strong>🧮 4 Công thức tính nhanh (Phần Trả lời ngắn):</strong><br/>
+          1) <strong>Tăng thêm / Chênh lệch</strong> = Giá trị sau (lớn) − Giá trị trước (nhỏ)<br/>
+          2) <strong>Gấp mấy lần</strong> = Giá trị sau ÷ Giá trị trước<br/>
+          3) <strong>Giá trị bộ phận</strong> = (Tổng giá trị × Tỉ trọng %) ÷ 100<br/>
+          4) <strong>Tỉ trọng còn lại (%)</strong> = 100% − Tổng các tỉ trọng đã biết (%)
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2, 3, 4: LUYỆN TẬP TỪNG MỤC
+    ========================================================== -->
+    <section id="tab-muc1" class="tab-panel">
+      <div class="sec-header">✏️ Luyện tập Mục 1: Than, dầu khí và sản xuất điện (Thang 10 điểm)</div>
+      <div class="sec-body"><div id="quiz-muc1"></div></div>
+    </section>
+
+    <section id="tab-muc2" class="tab-panel">
+      <div class="sec-header blue">✏️ Luyện tập Mục 2: Điện tử, thực phẩm và đồ uống (Thang 10 điểm)</div>
+      <div class="sec-body"><div id="quiz-muc2"></div></div>
+    </section>
+
+    <section id="tab-muc3" class="tab-panel">
+      <div class="sec-header green">✏️ Luyện tập Mục 3: Dệt, trang phục và giày, dép (Thang 10 điểm)</div>
+      <div class="sec-body"><div id="quiz-muc3"></div></div>
+    </section>
+
+    <!-- =========================================================
+         TAB 5: KIỂM TRA CHUNG 50 PHÚT
+    ========================================================== -->
+    <section id="tab-exam" class="tab-panel">
+      <div class="sec-header navy">
+        <span>⏱️ BÀI KIỂM TRA CHUNG 50 PHÚT — BÀI 17 (CHUẨN ĐỀ THI TN THPT)</span>
+        <span class="timer-badge" id="examTimerBadge">⏱️ 50:00</span>
+      </div>
+      <div class="sec-body">
+        <div class="student-grid" id="examStudentForm">
+          <div class="field">
+            <label for="studentName">Họ và tên học sinh (*)</label>
+            <input type="text" id="studentName" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="studentClass">Lớp (*)</label>
+            <input type="text" id="studentClass" placeholder="Ví dụ: 12A1" />
+          </div>
+          <button type="button" class="btn-primary" onclick="saveStudentInfo(true)">Lưu thông tin</button>
+        </div>
+
+        <div class="keyword-box" style="margin-bottom: 14px; background: #eff6ff; border-color: #93c5fd;">
+          <strong style="color: #0f294a;">📌 Cấu trúc đề thi chuẩn Bộ GD&amp;ĐT (28 câu — 10,0 điểm — 50 phút):</strong><br/>
+          • <strong>Phần I (18 câu TN – 4,5đ):</strong> 6 câu/mục × 3 mục (0,25đ/câu).<br/>
+          • <strong>Phần II (4 câu Đúng/Sai – 4,0đ):</strong> 1 ý đúng 0,1đ; 2 ý 0,25đ; 3 ý 0,5đ; 4 ý 1,0đ.<br/>
+          • <strong>Phần III (6 câu Trả lời ngắn – 1,5đ):</strong> 2 câu/mục × 3 mục (0,25đ/câu).
+        </div>
+
+        <div id="examStartScreen" class="exam-start-box">
+          <p style="margin: 0 0 14px; font-weight: 600; color: #334155;">
+            Nhập đầy đủ <strong>Họ và tên</strong> và <strong>Lớp</strong> ở trên, sau đó bấm nút bên dưới để bắt đầu làm bài 50 phút.
+          </p>
+          <button type="button" class="btn-navy" onclick="startExam()">🚀 Bắt đầu làm bài (50 phút)</button>
+        </div>
+
+        <div id="quiz-exam" class="hidden"></div>
+      </div>
+    </section>
+
+    <footer>
+      Trường Trung cấp Kỹ thuật Vân Phong • Bài 17 – Địa lí 12 (Kết nối tri thức) • Chuẩn đề thi Tốt nghiệp THPT
+    </footer>
+  </main>
+
+  <!-- MODAL PHÓNG TO SVG -->
+  <div class="modal-backdrop" id="zoomModal" onclick="if(event.target===this) closeZoom()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="zoomTitle">Sơ đồ minh họa</strong>
+        <div class="font-controls">
+          <button type="button" class="btn-font" onclick="zoomDiagram(-0.2)">➖ Thu nhỏ</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0)">100%</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0.2)">➕ Phóng to</button>
+          <button type="button" class="btn-close-modal" onclick="closeZoom()">× Đóng</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="zoomContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH GOOGLE SHEET (Cô có thể đổi URL nếu dùng Sheet riêng cho môn Địa)
+    // =========================================================================
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxaPbm3T1Oo_lBM0-lbz_ess_wTcw6jXq2-sbiIOiGxSKzYg7s--xu485bi7j5f1GIwPA/exec";
+    const SHEET_NAME = "Địa 12 - Bài 17";
+    const LESSON_NAME = "Địa 12 - Bài 17: Một số ngành công nghiệp";
+
+    // =========================================================================
+    // NGÂN HÀNG 51 CÂU HỎI (36 TN + 6 ĐÚNG/SAI + 9 TRẢ LỜI NGẮN — BÁM SÁT SGK)
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        id: "muc1",
+        num: 1,
+        mcq: [
+          {
+            q: "Công nghiệp khai thác than ở nước ta có lịch sử khai thác từ thời kì nào và phân bố tập trung chủ yếu ở tỉnh nào?",
+            opts: [
+              "Đầu thế kỉ XIX; tập trung chủ yếu ở Quảng Ninh (than antraxit).",
+              "Năm 1986; tập trung chủ yếu ở Đồng bằng sông Cửu Long.",
+              "Đầu thế kỉ XXI; tập trung chủ yếu ở Tây Nguyên.",
+              "Giữa thế kỉ XX; tập trung chủ yếu ở Đông Nam Bộ."
+            ],
+            ans: 0,
+            exp: "Khai thác than có lịch sử từ đầu thế kỉ XIX, tập trung chủ yếu ở Quảng Ninh (than antraxit)."
+          },
+          {
+            q: "Sản lượng than khai thác của nước ta năm 2021 (theo Bảng 17.1) đạt",
+            opts: ["48,3 triệu tấn.", "44,8 triệu tấn.", "41,7 triệu tấn.", "11,6 triệu tấn."],
+            ans: 0,
+            exp: "Theo Bảng 17.1: 2000 (11,6), 2010 (44,8), 2015 (41,7), 2021 (48,3 triệu tấn)."
+          },
+          {
+            q: "Than khai thác ở nước ta hiện nay chủ yếu phục vụ mục đích nào sau đây?",
+            opts: [
+              "Phục vụ công nghiệp nhiệt điện và xuất khẩu.",
+              "Chỉ dùng làm nhiên liệu cho giao thông đường hàng không.",
+              "Phục vụ duy nhất ngành công nghiệp dệt may.",
+              "Chỉ phục vụ nhu cầu đun nấu sinh hoạt ở nông thôn."
+            ],
+            ans: 0,
+            exp: "Than khai thác chủ yếu phục vụ công nghiệp nhiệt điện và xuất khẩu."
+          },
+          {
+            q: "Ngành công nghiệp khai thác dầu thô và khí tự nhiên ở nước ta bắt đầu khai thác từ năm nào?",
+            opts: ["Năm 1986.", "Đầu thế kỉ XIX.", "Năm 2000.", "Năm 1975."],
+            ans: 0,
+            exp: "Khai thác dầu thô và khí tự nhiên phát triển muộn hơn khai thác than, bắt đầu từ năm 1986."
+          },
+          {
+            q: "Năm 2021, sản lượng dầu thô (khai thác trong nước) và khí tự nhiên của nước ta lần lượt đạt",
+            opts: [
+              "9,1 triệu tấn dầu thô và 7,4 tỉ m³ khí tự nhiên.",
+              "48,3 triệu tấn dầu thô và 24,0 tỉ m³ khí tự nhiên.",
+              "15,0 triệu tấn dầu thô và 12,0 tỉ m³ khí tự nhiên.",
+              "7,4 triệu tấn dầu thô và 9,1 tỉ m³ khí tự nhiên."
+            ],
+            ans: 0,
+            exp: "Năm 2021, nước ta khai thác đạt 9,1 triệu tấn dầu thô (trong nước) và 7,4 tỉ m³ khí tự nhiên."
+          },
+          {
+            q: "Hai bể trầm tích có trữ lượng và sản lượng khai thác dầu khí lớn nhất ở thềm lục địa phía nam nước ta là",
+            opts: [
+              "Cửu Long và Nam Côn Sơn.",
+              "Sông Hồng và Phú Khánh.",
+              "Quảng Ninh và Thái Nguyên.",
+              "Tư Chính – Vũng Mây và Trường Sa."
+            ],
+            ans: 0,
+            exp: "Hai bể trầm tích lớn nhất ở thềm lục địa phía nam là Cửu Long và Nam Côn Sơn (các mỏ Bạch Hổ, Rồng, Lan Tây, Lan Đỏ...)."
+          },
+          {
+            q: "Công nghệ hiện đại nào sau đây được áp dụng trong công nghiệp khai thác dầu thô và khí tự nhiên nước ta?",
+            opts: [
+              "Khai thác dầu trong đá móng, làm lạnh sâu dòng khí nguyên liệu, nén khí thiên nhiên.",
+              "Công nghệ in 3D và chiết lạnh vô trùng.",
+              "Cơ giới hoá thu hoạch nông sản trên đồng ruộng.",
+              "Chỉ sử dụng phương pháp đào hầm thủ công."
+            ],
+            ans: 0,
+            exp: "Ngành dầu khí áp dụng công nghệ khai thác dầu trong đá móng, làm lạnh sâu dòng khí nguyên liệu, nén khí thiên nhiên..."
+          },
+          {
+            q: "Định hướng chung của ngành công nghiệp khai thác than và dầu khí nước ta là",
+            opts: [
+              "khai thác tiết kiệm, hiệu quả, tăng cường chế biến sâu để bảo vệ tài nguyên.",
+              "tăng tốc khai thác thô tối đa để xuất khẩu toàn bộ.",
+              "ngừng hoàn toàn việc đầu tư khai thác dầu khí ở nước ngoài.",
+              "chỉ khai thác than bùn ở Đồng bằng sông Cửu Long."
+            ],
+            ans: 0,
+            exp: "Khai thác tiết kiệm, hiệu quả và tăng cường chế biến sâu giúp bảo vệ tài nguyên không tái tạo và tăng giá trị."
+          },
+          {
+            q: "Năm 2021, tổng sản lượng điện của nước ta đạt bao nhiêu tỉ kWh và nguồn điện nào chiếm tỉ trọng cao nhất?",
+            opts: [
+              "244,9 tỉ kWh; Nhiệt điện chiếm cao nhất (56,2%).",
+              "244,9 tỉ kWh; Thuỷ điện chiếm cao nhất (56,2%).",
+              "144,9 tỉ kWh; Năng lượng tái tạo chiếm cao nhất (56,2%).",
+              "344,9 tỉ kWh; Nhiệt điện chiếm 30,6%."
+            ],
+            ans: 0,
+            exp: "Năm 2021, sản lượng điện đạt 244,9 tỉ kWh: Nhiệt điện 56,2%, Thuỷ điện 30,6%, Năng lượng tái tạo & khác 13,2%."
+          },
+          {
+            q: "Các nhà máy nhiệt điện chạy bằng khí ở nước ta phân bố chủ yếu ở khu vực nào?",
+            opts: [
+              "Phía Nam, gắn với nguồn khí ngoài khơi (Phú Mỹ, Nhơn Trạch, Cà Mau...).",
+              "Trung du và miền núi Bắc Bộ, gắn với mỏ than Quảng Ninh.",
+              "Khu vực Tây Nguyên, gắn với các hồ thuỷ điện lớn.",
+              "Dải đồng bằng ven biển Bắc Trung Bộ."
+            ],
+            ans: 0,
+            exp: "Nhiệt điện khí tập trung ở phía Nam (Phú Mỹ – BR-VT, Nhơn Trạch – Đồng Nai, Cà Mau...) nhờ nguồn khí ngoài khơi."
+          },
+          {
+            q: "Các nhà máy thuỷ điện lớn của nước ta (Sơn La, Hoà Bình, Lai Châu, Ialy...) phân bố tập trung ở những vùng nào?",
+            opts: [
+              "Trung du và miền núi Bắc Bộ, Tây Nguyên, Bắc Trung Bộ và Duyên hải miền Trung.",
+              "Đồng bằng sông Cửu Long và Đồng bằng sông Hồng.",
+              "Chỉ tập trung ở vùng Đông Nam Bộ.",
+              "Các huyện đảo ngoài khơi Biển Đông."
+            ],
+            ans: 0,
+            exp: "Thuỷ điện tập trung ở các vùng đồi núi có sông dốc, trữ năng thuỷ điện lớn như TD&MNBB, Tây Nguyên, BTB & DHMT."
+          },
+          {
+            q: "Điện gió và điện mặt trời ở nước ta hiện nay phát triển rất nhanh tại các tỉnh tiêu biểu nào?",
+            opts: [
+              "Ninh Thuận, Bình Thuận, Đắk Lắk, Phú Yên, Trà Vinh...",
+              "Hà Giang, Cao Bằng, Lạng Sơn, Bắc Kạn...",
+              "Hà Nội, Bắc Ninh, Hải Dương, Hưng Yên...",
+              "Chỉ có ở khu vực biên giới Tây Bắc."
+            ],
+            ans: 0,
+            exp: "Ninh Thuận, Bình Thuận, Đắk Lắk, Phú Yên, Trà Vinh... có số giờ nắng cao và tốc độ gió lớn nên điện gió, điện mặt trời phát triển nhanh."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc Bảng 17.1 và thông tin về ngành khai thác than, dầu khí sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Sản lượng than khai thác nước ta (triệu tấn): năm 2000 là 11,6; năm 2010 là 44,8; năm 2015 là 41,7; năm 2021 là 48,3. Năm 2021, sản lượng dầu thô khai thác trong nước đạt 9,1 triệu tấn và khí tự nhiên đạt 7,4 tỉ m³, tập trung chủ yếu ở hai bể trầm tích Cửu Long và Nam Côn Sơn.”",
+            items: [
+              { text: "Giai đoạn 2000 – 2021, sản lượng than khai thác nước ta có biến động nhưng nhìn chung tăng mạnh.", ans: true, exp: "Đúng. Tăng từ 11,6 (2000) lên 44,8 (2010), giảm nhẹ 41,7 (2015) rồi tăng lên 48,3 triệu tấn (2021)." },
+              { text: "Than antraxit ở nước ta phân bố tập trung chủ yếu tại Đồng bằng sông Cửu Long.", ans: false, exp: "Sai. Than antraxit tập trung chủ yếu ở Quảng Ninh (ĐBSCL là than bùn)." },
+              { text: "Cửu Long và Nam Côn Sơn là hai bể trầm tích khai thác dầu khí lớn nhất ở thềm lục địa phía nam.", ans: true, exp: "Đúng. Nơi tập trung các mỏ lớn như Bạch Hổ, Rồng, Lan Tây, Lan Đỏ..." },
+              { text: "Khai thác tiết kiệm, hiệu quả và tăng cường chế biến sâu là định hướng chung nhằm bảo vệ tài nguyên than, dầu khí.", ans: true, exp: "Đúng. Giúp nâng cao giá trị kinh tế và sử dụng bền vững tài nguyên khoáng sản." }
+            ]
+          },
+          {
+            stem: "Đọc đoạn tư liệu về ngành công nghiệp sản xuất điện năm 2021 sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Năm 2021, sản lượng điện nước ta đạt 244,9 tỉ kWh với cơ cấu nguồn điện đa dạng: Nhiệt điện chiếm 56,2%, Thuỷ điện chiếm 30,6%, Năng lượng tái tạo và nguồn điện khác chiếm 13,2%. Hệ thống lưới điện 500 kV Bắc – Nam và 220 kV ngày càng hoàn thiện.”",
+            items: [
+              { text: "Năm 2021, nhiệt điện chiếm tỉ trọng lớn nhất trong cơ cấu nguồn điện nước ta.", ans: true, exp: "Đúng. Nhiệt điện chiếm 56,2% tổng sản lượng điện." },
+              { text: "Các nhà máy nhiệt điện than ở nước ta chỉ phân bố duy nhất ở phía Nam.", ans: false, exp: "Sai. Nhiệt điện than phân bố chủ yếu ở phía Bắc (Quảng Ninh, Hải Phòng, Thanh Hoá...) và một số tỉnh phía Nam." },
+              { text: "Năng lượng tái tạo (điện gió, điện mặt trời) đang ngày càng tăng tỉ trọng trong cơ cấu nguồn điện.", ans: true, exp: "Đúng. Đạt 13,2% năm 2021 và phát triển nhanh ở Ninh Thuận, Bình Thuận, Đắk Lắk..." },
+              { text: "Hệ thống lưới điện 500 kV Bắc – Nam giúp truyền tải, điều hoà điện năng giữa các vùng và bảo đảm an ninh năng lượng quốc gia.", ans: true, exp: "Đúng. Kết nối các nguồn điện trên cả nước thành một hệ thống thống nhất." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Sản lượng than khai thác năm 2021 (48,3 triệu tấn) tăng thêm bao nhiêu triệu tấn so với năm 2000 (11,6 triệu tấn)?",
+            unit: "triệu tấn",
+            ans: 36.7,
+            exp: "48,3 − 11,6 = 36,7 (triệu tấn)."
+          },
+          {
+            q: "Sản lượng than khai thác năm 2021 (48,3 triệu tấn) gấp bao nhiêu lần năm 2000 (11,6 triệu tấn)? (làm tròn đến 1 chữ số thập phân)",
+            unit: "lần",
+            ans: 4.2,
+            exp: "48,3 ÷ 11,6 ≈ 4,1638 → làm tròn 1 chữ số thập phân là 4,2 (lần)."
+          },
+          {
+            q: "Năm 2021, tổng sản lượng điện nước ta đạt 244,9 tỉ kWh, trong đó nhiệt điện chiếm 56,2%. Tính sản lượng nhiệt điện năm 2021 (đơn vị: tỉ kWh, làm tròn đến 1 chữ số thập phân)?",
+            unit: "tỉ kWh",
+            ans: 137.6,
+            exp: "(244,9 × 56,2) ÷ 100 = 137,6338 → làm tròn là 137,6 (tỉ kWh)."
+          }
+        ]
+      },
+      {
+        id: "muc2",
+        num: 2,
+        mcq: [
+          {
+            q: "Đặc điểm nổi bật về lịch sử hình thành và tốc độ phát triển của ngành sản xuất sản phẩm điện tử, máy vi tính ở nước ta là",
+            opts: [
+              "xuất hiện muộn hơn nhưng tăng trưởng rất nhanh, trở thành mặt hàng xuất khẩu chủ lực.",
+              "hình thành từ đầu thế kỉ XIX và tăng trưởng chậm.",
+              "chỉ phục vụ nhu cầu tiêu dùng trong nước, chưa xuất khẩu.",
+              "có cơ cấu sản phẩm rất đơn điệu, chỉ sản xuất một mặt hàng."
+            ],
+            ans: 0,
+            exp: "Ngành điện tử, máy vi tính xuất hiện muộn hơn nhưng tăng trưởng rất nhanh, trở thành ngành quan trọng và mặt hàng xuất khẩu chủ lực."
+          },
+          {
+            q: "Nhóm sản phẩm nào sau đây thuộc ngành công nghiệp sản xuất sản phẩm điện tử, máy vi tính?",
+            opts: [
+              "Linh kiện điện tử, máy vi tính, điện thoại di động, ti vi, tủ lạnh, thiết bị điện dân dụng.",
+              "Sợi, vải, quần áo và giày dép xuất khẩu.",
+              "Than antraxit, dầu thô và khí tự nhiên.",
+              "Gạo xay xát, đường mía và nước giải khát."
+            ],
+            ans: 0,
+            exp: "Cơ cấu sản phẩm điện tử, máy vi tính rất đa dạng: linh kiện điện tử, máy vi tính, điện thoại, ti vi, tủ lạnh..."
+          },
+          {
+            q: "Sản lượng tủ lạnh, tủ đông gia đình của nước ta giai đoạn 2010 – 2021 thay đổi như thế nào?",
+            opts: [
+              "Tăng từ 1,5 triệu cái (2010) lên 2,7 triệu cái (2021).",
+              "Giảm từ 2,7 triệu cái xuống 1,5 triệu cái.",
+              "Giữ nguyên ở mức 1,5 triệu cái.",
+              "Tăng từ 1,5 triệu cái lên 10,0 triệu cái."
+            ],
+            ans: 0,
+            exp: "Sản lượng tủ lạnh, tủ đông gia đình tăng từ 1,5 triệu cái (2010) lên 2,7 triệu cái (2021)."
+          },
+          {
+            q: "Ngành công nghiệp sản xuất sản phẩm điện tử, máy vi tính phân bố tập trung chủ yếu ở các địa phương nào?",
+            opts: [
+              "Hà Nội, Bắc Ninh, Hải Phòng, Thái Nguyên, Bắc Giang, TP. Hồ Chí Minh, Đồng Nai, Bình Dương.",
+              "Hà Giang, Cao Bằng, Lai Châu, Điện Biên.",
+              "Kon Tum, Gia Lai, Đắk Nông, Lâm Đồng.",
+              "Cà Mau, Bạc Liêu, Sóc Trăng, Trà Vinh."
+            ],
+            ans: 0,
+            exp: "Tập trung ở các địa phương có lợi thế lao động, hạ tầng tốt và thu hút vốn FDI lớn như Hà Nội, Bắc Ninh, Hải Phòng, Thái Nguyên, Bắc Giang, TP.HCM, Đồng Nai, Bình Dương."
+          },
+          {
+            q: "Nhân tố chủ yếu giúp Bắc Ninh, Thái Nguyên, Hải Phòng, TP. Hồ Chí Minh phát triển mạnh công nghiệp điện tử, máy vi tính là",
+            opts: [
+              "lợi thế về nguồn lao động, cơ sở hạ tầng và thu hút mạnh vốn FDI.",
+              "có trữ lượng dầu mỏ và khí tự nhiên lớn nhất cả nước.",
+              "có diện tích rừng tự nhiên và đồng cỏ lớn nhất cả nước.",
+              "nằm cách xa các tuyến giao thông quốc tế."
+            ],
+            ans: 0,
+            exp: "Nguồn lao động dồi dào, cơ sở hạ tầng đồng bộ và thu hút vốn FDI lớn là động lực trực tiếp phát triển ngành điện tử."
+          },
+          {
+            q: "Ngành công nghiệp sản xuất, chế biến thực phẩm ở nước ta phát triển lâu đời dựa trên thế mạnh cơ bản nhất nào?",
+            opts: [
+              "Nguồn nguyên liệu nông – lâm – thuỷ sản dồi dào và thị trường tiêu thụ rộng lớn.",
+              "Nguồn quặng sắt và than đá có trữ lượng lớn nhất Đông Nam Á.",
+              "Chỉ dựa vào nguồn nguyên liệu nhập khẩu hoàn toàn từ nước ngoài.",
+              "Hệ thống các nhà máy điện gió công suất lớn."
+            ],
+            ans: 0,
+            exp: "Chế biến thực phẩm dựa vào nguồn nguyên liệu nông – lâm – thuỷ sản dồi dào trong nước và thị trường rộng lớn."
+          },
+          {
+            q: "Đặc điểm phân bố của ngành công nghiệp sản xuất, chế biến thực phẩm ở nước ta là",
+            opts: [
+              "phân bố rộng khắp cả nước gắn với nguồn nguyên liệu tại chỗ và thị trường tiêu thụ.",
+              "chỉ tập trung duy nhất tại vùng Trung du và miền núi Bắc Bộ.",
+              "chỉ phân bố ở khu vực thềm lục địa phía nam.",
+              "không phân bố tại các thành phố lớn như Hà Nội và TP. Hồ Chí Minh."
+            ],
+            ans: 0,
+            exp: "Ngành chế biến thực phẩm phân bố rộng khắp cả nước; các trung tâm lớn là TP.HCM, Hà Nội, Bình Dương, Đồng Nai, Hải Phòng, Đà Nẵng, Cần Thơ..."
+          },
+          {
+            q: "Các trung tâm công nghiệp chế biến thực phẩm lớn của nước ta bao gồm",
+            opts: [
+              "TP. Hồ Chí Minh, Hà Nội, Bình Dương, Đồng Nai, Hải Phòng, Đà Nẵng, Cần Thơ...",
+              "chỉ có duy nhất ở các huyện miền núi biên giới.",
+              "chỉ có tại hai tỉnh Quảng Ninh và Lạng Sơn.",
+              "chưa hình thành trung tâm chế biến thực phẩm nào ở miền Nam."
+            ],
+            ans: 0,
+            exp: "Các trung tâm lớn gắn với vùng nguyên liệu và thị trường lớn: TP.HCM, Hà Nội, Bình Dương, Đồng Nai, Hải Phòng, Đà Nẵng, Cần Thơ..."
+          },
+          {
+            q: "Công nghệ mới tiêu biểu được áp dụng gần đây trong ngành công nghiệp sản xuất đồ uống nước ta là",
+            opts: [
+              "công nghệ chiết lạnh vô trùng và tự động hoá.",
+              "công nghệ khai thác dầu trong đá móng.",
+              "công nghệ in 3D trong kéo sợi, dệt nhuộm.",
+              "công nghệ đóng tàu trọng tải lớn."
+            ],
+            ans: 0,
+            exp: "Ngành sản xuất đồ uống áp dụng công nghệ chiết lạnh vô trùng, tự động hoá giúp nâng cao chất lượng và giữ vững thị phần."
+          },
+          {
+            q: "Định hướng phát triển bền vững của ngành công nghiệp sản xuất đồ uống ở nước ta là",
+            opts: [
+              "sử dụng nguyên liệu hữu cơ, tái sử dụng và tái chế chất thải.",
+              "tăng cường sử dụng bao bì nhựa dùng một lần không tái chế.",
+              "xả trực tiếp nước thải sản xuất ra sông, hồ gần đô thị.",
+              "giảm chất lượng sản phẩm để hạ giá bán."
+            ],
+            ans: 0,
+            exp: "Ngành đồ uống hướng tới sử dụng nguyên liệu hữu cơ, tái sử dụng và tái chế chất thải để bảo vệ môi trường."
+          },
+          {
+            q: "Ngành công nghiệp sản xuất đồ uống phân bố tập trung chủ yếu ở",
+            opts: [
+              "các đô thị lớn có thị trường tiêu thụ mạnh (Hà Nội, TP. Hồ Chí Minh, Đà Nẵng, Hạ Long...).",
+              "các vùng núi cao thưa dân ở Tây Bắc.",
+              "các khu vực đảo xa bờ ngoài Biển Đông.",
+              "chỉ tập trung ở vùng đất phèn Đồng bằng sông Cửu Long."
+            ],
+            ans: 0,
+            exp: "Đồ uống gắn chặt với thị trường tiêu thụ lớn nên tập trung ở Hà Nội, TP. Hồ Chí Minh, Đà Nẵng, Hạ Long..."
+          },
+          {
+            q: "Điểm giống nhau trong phân bố giữa ngành chế biến thực phẩm và ngành sản xuất đồ uống là",
+            opts: [
+              "đều tập trung mạnh tại các đô thị lớn như Hà Nội, TP. Hồ Chí Minh, Đà Nẵng nơi có thị trường tiêu thụ rộng lớn.",
+              "đều chỉ phân bố ở khu vực có mỏ than antraxit.",
+              "đều không sử dụng nguyên liệu từ nông nghiệp trong nước.",
+              "đều mới chỉ hình thành từ sau năm 2015."
+            ],
+            ans: 0,
+            exp: "Cả hai ngành đều gắn chặt với thị trường tiêu thụ nên tập trung mạnh ở các đô thị lớn (Hà Nội, TP.HCM, Đà Nẵng...)."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu về công nghiệp sản xuất sản phẩm điện tử, máy vi tính sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Công nghiệp sản xuất sản phẩm điện tử, máy vi tính xuất hiện muộn hơn nhưng tăng trưởng rất nhanh, trở thành mặt hàng xuất khẩu chủ lực. Sản lượng tủ lạnh, tủ đông gia đình tăng từ 1,5 triệu cái (2010) lên 2,7 triệu cái (2021). Ngành tập trung ở Hà Nội, Bắc Ninh, Hải Phòng, Thái Nguyên, Bắc Giang, TP. Hồ Chí Minh, Đồng Nai, Bình Dương.”",
+            items: [
+              { text: "Sản phẩm điện tử, máy vi tính là một trong những mặt hàng xuất khẩu chủ lực của nước ta hiện nay.", ans: true, exp: "Đúng. Thông tin nêu trực tiếp trong tư liệu." },
+              { text: "Giai đoạn 2010 – 2021, sản lượng tủ lạnh, tủ đông gia đình của nước ta giảm mạnh.", ans: false, exp: "Sai. Tăng từ 1,5 triệu cái lên 2,7 triệu cái." },
+              { text: "Các tỉnh như Bắc Ninh, Thái Nguyên, Bắc Giang phát triển mạnh ngành điện tử nhờ lợi thế lao động, hạ tầng và thu hút FDI lớn.", ans: true, exp: "Đúng. Dòng vốn FDI vào điện tử đã thúc đẩy công nghiệp các tỉnh này tăng trưởng vượt bậc." },
+              { text: "Cơ cấu sản phẩm của ngành điện tử, máy vi tính ở nước ta ngày càng đa dạng, từ linh kiện đến thiết bị điện dân dụng.", ans: true, exp: "Đúng. Bao gồm linh kiện, máy vi tính, điện thoại, ti vi, tủ lạnh..." }
+            ]
+          },
+          {
+            stem: "Đọc đoạn tư liệu về công nghiệp chế biến thực phẩm và sản xuất đồ uống sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Công nghiệp chế biến thực phẩm phát triển lâu đời, phân bố rộng khắp cả nước gắn với nguồn nguyên liệu nông – lâm – thuỷ sản và thị trường. Công nghiệp sản xuất đồ uống áp dụng công nghệ chiết lạnh vô trùng, tự động hoá, hướng tới sử dụng nguyên liệu hữu cơ và tái chế chất thải, tập trung ở Hà Nội, TP. Hồ Chí Minh, Đà Nẵng, Hạ Long...”",
+            items: [
+              { text: "Công nghiệp chế biến thực phẩm phân bố rộng khắp cả nước gắn với nguồn nguyên liệu tại chỗ và thị trường.", ans: true, exp: "Đúng. Nêu trực tiếp trong tư liệu." },
+              { text: "Công nghệ chiết lạnh vô trùng giúp ngành sản xuất đồ uống nâng cao chất lượng và giữ vững thị phần.", ans: true, exp: "Đúng. Kết hợp với tự động hoá giúp sản phẩm đạt chuẩn trong nước và xuất khẩu." },
+              { text: "Ngành sản xuất đồ uống phân bố tập trung chủ yếu ở các vùng núi cao thưa dân.", ans: false, exp: "Sai. Tập trung ở các đô thị lớn có thị trường tiêu thụ mạnh như Hà Nội, TP.HCM, Đà Nẵng, Hạ Long..." },
+              { text: "Sử dụng nguyên liệu hữu cơ và tái chế chất thải là định hướng phát triển bền vững của ngành đồ uống.", ans: true, exp: "Đúng. Giúp giảm tác động môi trường và đáp ứng xu hướng tiêu dùng xanh." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Năm 2021, thuỷ điện chiếm 30,6% trong tổng sản lượng điện 244,9 tỉ kWh của nước ta. Tính sản lượng thuỷ điện năm 2021 (đơn vị: tỉ kWh, làm tròn đến 1 chữ số thập phân)?",
+            unit: "tỉ kWh",
+            ans: 74.9,
+            exp: "(244,9 × 30,6) ÷ 100 = 74,9394 → làm tròn là 74,9 (tỉ kWh)."
+          },
+          {
+            q: "Sản lượng tủ lạnh, tủ đông gia đình năm 2021 đạt 2,7 triệu cái, năm 2010 đạt 1,5 triệu cái. Tính sản lượng tăng thêm giai đoạn 2010 – 2021 (đơn vị: triệu cái, làm tròn đến 1 chữ số thập phân)?",
+            unit: "triệu cái",
+            ans: 1.2,
+            exp: "2,7 − 1,5 = 1,2 (triệu cái)."
+          },
+          {
+            q: "Sản lượng tủ lạnh, tủ đông gia đình năm 2021 (2,7 triệu cái) gấp bao nhiêu lần năm 2010 (1,5 triệu cái)? (làm tròn đến 1 chữ số thập phân)",
+            unit: "lần",
+            ans: 1.8,
+            exp: "2,7 ÷ 1,5 = 1,8 (lần)."
+          }
+        ]
+      },
+      {
+        id: "muc3",
+        num: 3,
+        mcq: [
+          {
+            q: "Sản phẩm chính của ngành công nghiệp dệt và sản xuất trang phục nước ta (có sản lượng tăng liên tục) là",
+            opts: [
+              "sợi, vải, quần áo.",
+              "giày thể thao và dép nhựa.",
+              "linh kiện điện tử và máy vi tính.",
+              "than antraxit và dầu thô."
+            ],
+            ans: 0,
+            exp: "Sản phẩm chính của ngành dệt và sản xuất trang phục gồm sợi, vải, quần áo."
+          },
+          {
+            q: "Công nghệ hiện đại đặc biệt nào đang được ứng dụng vào quy trình sản xuất (kéo sợi, dệt, nhuộm, may mặc, đóng gói) của ngành dệt và trang phục nước ta?",
+            opts: [
+              "Công nghệ in 3D.",
+              "Công nghệ khai thác dầu trong đá móng.",
+              "Công nghệ chiết lạnh vô trùng.",
+              "Công nghệ nhiệt điện than."
+            ],
+            ans: 0,
+            exp: "Ngành dệt và sản xuất trang phục ứng dụng công nghệ hiện đại, đặc biệt là công nghệ in 3D vào quy trình sản xuất."
+          },
+          {
+            q: "Công nghiệp dệt và sản xuất trang phục ở nước ta phân bố mạnh tại những địa phương nào sau đây?",
+            opts: [
+              "Hà Nội, Hải Phòng, TP. Hồ Chí Minh, Đồng Nai, Bà Rịa – Vũng Tàu, Cần Thơ, Thừa Thiên Huế, Đà Nẵng...",
+              "Chỉ tập trung ở hai tỉnh Quảng Ninh và Lạng Sơn.",
+              "Chỉ tập trung tại các tỉnh vùng núi Tây Nguyên.",
+              "Chỉ phân bố ở vùng bán hoang mạc Ninh Thuận."
+            ],
+            ans: 0,
+            exp: "Ngành dệt may phân bố mạnh ở các thành phố, tỉnh có lao động dồi dào và hạ tầng tốt như Hà Nội, Hải Phòng, TP.HCM, Đồng Nai, BR-VT, Cần Thơ, Huế, Đà Nẵng..."
+          },
+          {
+            q: "Ngành công nghiệp sản xuất giày, dép ở nước ta phát triển rất nhanh từ mốc thời gian nào?",
+            opts: ["Từ năm 2000 đến nay.", "Từ đầu thế kỉ XIX.", "Từ năm 1954.", "Chỉ mới từ năm 2020."],
+            ans: 0,
+            exp: "Từ năm 2000 đến nay, ngành sản xuất giày, dép phát triển rất nhanh và trở thành mặt hàng xuất khẩu chủ lực."
+          },
+          {
+            q: "Để tham gia sâu vào chuỗi cung ứng toàn cầu, ngành công nghiệp sản xuất giày, dép nước ta đang đẩy mạnh giải pháp nào?",
+            opts: [
+              "Tự động hoá, tích hợp hệ thống sản xuất và thay đổi phương thức cung ứng nguyên, phụ liệu.",
+              "Quay lại sản xuất hoàn toàn bằng phương pháp khâu tay thủ công.",
+              "Chỉ tiêu thụ sản phẩm ở thị trường nông thôn trong nước.",
+              "Giảm quy mô sản xuất tại các tỉnh phía Nam."
+            ],
+            ans: 0,
+            exp: "Ngành giày, dép đẩy mạnh tự động hoá, tích hợp hệ thống sản xuất và đổi mới phương thức cung ứng nguyên, phụ liệu."
+          },
+          {
+            q: "Ngành công nghiệp sản xuất giày, dép nước ta phân bố tập trung chủ yếu ở",
+            opts: [
+              "Hà Nội và các tỉnh phía Nam, đặc biệt là TP. Hồ Chí Minh, Bình Dương, Đồng Nai...",
+              "các tỉnh miền núi biên giới phía Bắc.",
+              "chỉ tập trung ở khu vực Tây Nguyên.",
+              "chỉ tập trung ở các tỉnh Bắc Trung Bộ."
+            ],
+            ans: 0,
+            exp: "Giày, dép tập trung ở Hà Nội và các tỉnh phía Nam, đặc biệt là TP. Hồ Chí Minh, Bình Dương, Đồng Nai..."
+          },
+          {
+            q: "Thế mạnh kinh tế – xã hội quan trọng nhất tạo điều kiện cho ngành dệt, trang phục và giày, dép phát triển mạnh ở nước ta là",
+            opts: [
+              "nguồn lao động dồi dào, khéo léo, chi phí hợp lí và thị trường xuất khẩu rộng lớn.",
+              "nguồn tài nguyên khoáng sản kim loại phong phú.",
+              "trữ năng thuỷ điện rất lớn trên các hệ thống sông.",
+              "điều kiện khí hậu ôn đới lạnh quanh năm."
+            ],
+            ans: 0,
+            exp: "Dệt may và giày dép là ngành sử dụng nhiều lao động, phát huy tốt lợi thế nguồn lao động dồi dào và thị trường xuất khẩu lớn."
+          },
+          {
+            q: "Điểm giống nhau nổi bật nhất giữa ngành sản xuất sản phẩm điện tử, dệt may và giày dép ở nước ta là",
+            opts: [
+              "đều là những ngành công nghiệp chế biến, chế tạo có sản phẩm xuất khẩu chủ lực của đất nước.",
+              "đều thuộc nhóm ngành công nghiệp khai khoáng.",
+              "đều chỉ phân bố duy nhất ở vùng Đồng bằng sông Hồng.",
+              "đều có sản lượng giảm liên tục từ năm 2000 đến nay."
+            ],
+            ans: 0,
+            exp: "Điện tử – máy vi tính, dệt may và giày dép đều là các mặt hàng xuất khẩu chủ lực thuộc công nghiệp chế biến, chế tạo."
+          },
+          {
+            q: "Việc ứng dụng công nghệ in 3D và tự động hoá trong ngành dệt may, giày dép mang lại lợi ích trực tiếp nào?",
+            opts: [
+              "Nâng cao năng suất, chất lượng, rút ngắn thời gian thiết kế – sản xuất và đáp ứng nhanh thị hiếu thị trường.",
+              "Làm tăng lượng nguyên liệu dư thừa và chi phí sản xuất.",
+              "Giảm khả năng cạnh tranh trên thị trường quốc tế.",
+              "Làm giảm chất lượng sản phẩm xuất khẩu."
+            ],
+            ans: 0,
+            exp: "Công nghệ mới giúp tối ưu quy trình sản xuất, tăng năng suất, chất lượng và đáp ứng thị hiếu đa dạng."
+          },
+          {
+            q: "Vì sao ngành giày, dép cần thay đổi phương thức cung ứng nguyên, phụ liệu?",
+            opts: [
+              "Để chủ động nguồn nguyên phụ liệu trong nước, nâng cao tỉ lệ nội địa hoá và tham gia sâu hơn vào chuỗi cung ứng toàn cầu.",
+              "Vì thị trường thế giới không còn nhu cầu nhập khẩu giày dép.",
+              "Để tăng sự phụ thuộc vào nguyên liệu nhập khẩu giá cao.",
+              "Nhằm thu hẹp quy mô xuất khẩu sang châu Âu và Hoa Kỳ."
+            ],
+            ans: 0,
+            exp: "Chủ động nguyên phụ liệu giúp nâng cao giá trị gia tăng và đáp ứng quy tắc xuất xứ của các hiệp định thương mại tự do."
+          },
+          {
+            q: "Ba địa phương ở phía Nam tập trung phát triển rất mạnh cả công nghiệp điện tử, chế biến thực phẩm, dệt may và giày dép là",
+            opts: [
+              "TP. Hồ Chí Minh, Bình Dương, Đồng Nai.",
+              "Cà Mau, Bạc Liêu, Kiên Giang.",
+              "Kon Tum, Gia Lai, Đắk Lắk.",
+              "Ninh Thuận, Bình Thuận, Phú Yên."
+            ],
+            ans: 0,
+            exp: "TP. Hồ Chí Minh, Bình Dương, Đồng Nai là tam giác công nghiệp lớn nhất phía Nam, hội tụ đầy đủ các ngành chế biến, chế tạo."
+          },
+          {
+            q: "Trong định hướng phát triển bền vững, các ngành công nghiệp nhẹ (dệt may, giày dép) nước ta cần chú trọng yếu tố nào?",
+            opts: [
+              "Sử dụng nguyên liệu thân thiện môi trường, xử lí tốt nước thải dệt nhuộm và nâng cao hàm lượng công nghệ.",
+              "Tăng cường xả nước thải nhuộm chưa qua xử lí để giảm chi phí.",
+              "Chỉ tập trung gia công giản đơn, không cần đổi mới thiết bị.",
+              "Chuyển toàn bộ nhà máy dệt may lên vùng núi cao trên 2 000 m."
+            ],
+            ans: 0,
+            exp: "Xanh hoá sản xuất, xử lí tốt nước thải dệt nhuộm và tự động hoá giúp ngành dệt may, giày dép phát triển bền vững."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu về công nghiệp dệt, sản xuất trang phục và giày, dép sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Công nghiệp dệt và sản xuất trang phục hình thành từ sớm, sản lượng sợi, vải, quần áo tăng liên tục; ứng dụng công nghệ hiện đại, đặc biệt công nghệ in 3D vào quy trình sản xuất. Công nghiệp sản xuất giày, dép phát triển rất nhanh từ năm 2000 đến nay, là mặt hàng xuất khẩu chủ lực, đẩy mạnh tự động hoá và tích hợp hệ thống sản xuất.”",
+            items: [
+              { text: "Ngành dệt và sản xuất trang phục nước ta ứng dụng công nghệ in 3D vào quy trình từ kéo sợi, dệt, nhuộm đến may mặc.", ans: true, exp: "Đúng. Thông tin nêu trực tiếp trong tư liệu." },
+              { text: "Công nghiệp sản xuất giày, dép mới bắt đầu phát triển từ năm 2021 và chưa phải là mặt hàng xuất khẩu chủ lực.", ans: false, exp: "Sai. Phát triển rất nhanh từ năm 2000 đến nay và là một trong những mặt hàng xuất khẩu chủ lực." },
+              { text: "Hà Nội, TP. Hồ Chí Minh, Bình Dương và Đồng Nai là những địa bàn phân bố trọng điểm của ngành sản xuất giày, dép.", ans: true, exp: "Đúng. Nơi có lao động đông, hạ tầng công nghiệp phát triển và cảng biển thuận lợi xuất khẩu." },
+              { text: "Đổi mới phương thức cung ứng nguyên, phụ liệu giúp ngành giày, dép tham gia sâu hơn vào chuỗi cung ứng toàn cầu.", ans: true, exp: "Đúng. Giúp chủ động nguồn cung và nâng cao giá trị gia tăng." }
+            ]
+          },
+          {
+            stem: "Đọc đoạn tư liệu tổng hợp về phân bố các ngành công nghiệp ở Việt Nam sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Phân bố công nghiệp nước ta gắn chặt với nguồn lực từng vùng: khai thác than tập trung ở Quảng Ninh; dầu khí ở thềm lục địa phía nam; điện tử – máy vi tính ở Hà Nội, Bắc Ninh, Thái Nguyên, TP.HCM, Đồng Nai, Bình Dương; dệt may và giày dép tập trung mạnh ở Hà Nội, TP.HCM, Bình Dương, Đồng Nai...”",
+            items: [
+              { text: "Công nghiệp khai thác than và dầu khí phân bố gắn chặt với nguồn tài nguyên khoáng sản.", ans: true, exp: "Đúng. Than gắn với Quảng Ninh, dầu khí gắn với thềm lục địa phía nam." },
+              { text: "Hà Nội và TP. Hồ Chí Minh là hai trung tâm công nghiệp đa ngành lớn, tập trung nhiều ngành như điện tử, thực phẩm, đồ uống, dệt may, giày dép.", ans: true, exp: "Đúng. Hai đô thị đặc biệt hội tụ đầy đủ lợi thế lao động, thị trường, hạ tầng và vốn đầu tư." },
+              { text: "Ngành sản xuất sản phẩm điện tử, máy vi tính chỉ phân bố ở miền Nam, chưa phát triển ở miền Bắc.", ans: false, exp: "Sai. Miền Bắc phát triển rất mạnh tại Hà Nội, Bắc Ninh, Hải Phòng, Thái Nguyên, Bắc Giang." },
+              { text: "Sự phân bố đa dạng của 7 ngành công nghiệp giúp phát huy hiệu quả thế mạnh riêng của từng vùng kinh tế.", ans: true, exp: "Đúng. Tạo nên cơ cấu công nghiệp theo lãnh thổ ngày càng hợp lí." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Sản lượng than khai thác năm 2021 (48,3 triệu tấn) tăng thêm bao nhiêu triệu tấn so với năm 2010 (44,8 triệu tấn)?",
+            unit: "triệu tấn",
+            ans: 3.5,
+            exp: "48,3 − 44,8 = 3,5 (triệu tấn)."
+          },
+          {
+            q: "Năm 2021, trong cơ cấu sản lượng điện nước ta, nhiệt điện chiếm 56,2% và thuỷ điện chiếm 30,6%. Tính tỉ trọng của năng lượng tái tạo và nguồn điện khác (đơn vị: %, làm tròn đến 1 chữ số thập phân)?",
+            unit: "%",
+            ans: 13.2,
+            exp: "100 − (56,2 + 30,6) = 13,2 (%)."
+          },
+          {
+            q: "Năm 2021, tỉ trọng nhiệt điện (56,2%) cao hơn tỉ trọng thuỷ điện (30,6%) bao nhiêu %?",
+            unit: "%",
+            ans: 25.6,
+            exp: "56,2 − 30,6 = 25,6 (%)."
+          }
+        ]
+      }
+    ];
+
+    const sectionState = {};
+    let examState = null;
+    let examTimerInterval = null;
+    let examRemainingSeconds = 50 * 60;
+
+    // ---------- TOAST NOTIFICATION ----------
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toastBox");
+      el.textContent = msg;
+      el.className = "toast-box show" + (isError ? " error" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.className = "toast-box"; }, 3400);
+    }
+
+    // ---------- FONT SIZE CONTROLS ----------
+    let fontScale = 1;
+    try { fontScale = parseFloat(localStorage.getItem("diali12_font_scale") || "1"); } catch (e) {}
+    function applyFont() {
+      fontScale = Math.min(1.4, Math.max(0.85, Math.round(fontScale * 10) / 10));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+      try { localStorage.setItem("diali12_font_scale", fontScale); } catch (e) {}
+    }
+    function changeFont(delta) { fontScale += delta; applyFont(); }
+    function resetFont() { fontScale = 1; applyFont(); }
+
+    // ---------- TAB SWITCHING ----------
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ---------- SVG ZOOM MODAL ----------
+    let currentZoom = 1;
+    function openZoom(svgId, title) {
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl) return;
+      document.getElementById("zoomTitle").textContent = title;
+      const container = document.getElementById("zoomContainer");
+      container.innerHTML = "";
+      const clone = svgEl.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.removeAttribute("onclick");
+      clone.style.cursor = "default";
+      container.appendChild(clone);
+      currentZoom = 1;
+      container.style.transform = "scale(1)";
+      document.getElementById("zoomModal").classList.add("open");
+    }
+    function zoomDiagram(delta) {
+      if (delta === 0) currentZoom = 1;
+      else currentZoom = Math.min(2.2, Math.max(0.6, Math.round((currentZoom + delta) * 10) / 10));
+      document.getElementById("zoomContainer").style.transform = `scale(${currentZoom})`;
+    }
+    function closeZoom() {
+      document.getElementById("zoomModal").classList.remove("open");
+    }
+
+    // ---------- STUDENT INFO ----------
+    function loadStudentInfo() {
+      let savedName = "";
+      let savedClass = "";
+      try {
+        savedName = localStorage.getItem("diali12_student_name") || "";
+        savedClass = localStorage.getItem("diali12_student_class") || "";
+      } catch (e) {}
+      document.getElementById("studentName").value = savedName;
+      document.getElementById("studentClass").value = savedClass;
+    }
+
+    function saveStudentInfo(showFeedback) {
+      const name = document.getElementById("studentName").value.trim();
+      const cls = document.getElementById("studentClass").value.trim();
+      if (!name || !cls) {
+        if (showFeedback) showToast("Vui lòng nhập đầy đủ Họ tên và Lớp!", true);
+        return false;
+      }
+      try {
+        localStorage.setItem("diali12_student_name", name);
+        localStorage.setItem("diali12_student_class", cls);
+      } catch (e) {}
+      if (showFeedback) showToast(`Đã lưu: ${name} – Lớp ${cls}`);
+      return true;
+    }
+
+    // ---------- UTILITIES ----------
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function cloneAndShuffleMcq(item) {
+      const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      return { q: item.q, opts: shuffleArray(indexed), exp: item.exp };
+    }
+
+    function cloneTf(item) {
+      return { stem: item.stem, quote: item.quote, items: item.items.map(it => ({ ...it })) };
+    }
+
+    function parseVNNumber(str) {
+      if (!str) return NaN;
+      const cleaned = str.trim().replace(/\s+/g, "").replace(",", ".");
+      if (!/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+      return parseFloat(cleaned);
+    }
+
+    // ---------- A. LUYỆN TẬP TỪNG MỤC (9 TN + 2 Đ/S + 3 TLN = 10Đ) ----------
+    function prepareSectionState(sec, shuffleQuestions) {
+      const mcqSource = shuffleQuestions ? shuffleArray(sec.mcq) : sec.mcq.slice();
+      const mcqList = mcqSource.slice(0, 9).map(cloneAndShuffleMcq);
+      const tfList = (shuffleQuestions ? shuffleArray(sec.tf) : sec.tf).map(cloneTf);
+      const saList = (shuffleQuestions ? shuffleArray(sec.sa) : sec.sa).map(item => ({ ...item }));
+      sectionState[sec.id] = { meta: sec, mcq: mcqList, tf: tfList, sa: saList, submitted: false };
+    }
+
+    function renderSectionQuiz(secId) {
+      const st = sectionState[secId];
+      const container = document.getElementById(`quiz-${secId}`);
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider">
+          <span>PHẦN I. Trắc nghiệm 4 lựa chọn (9 câu – 0,5đ/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      st.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="${secId}-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="${secId}_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="${secId}-mcq-exp-${idx}"><strong>Giải thích:</strong> ${item.exp}</div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN II. Đúng / Sai (2 câu – 1 ý: 0,2đ; 2 ý: 0,5đ; 3 ý: 1,0đ; 4 ý: 2,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      st.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            <div class="quote-box">${item.quote}</div>
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="${secId}-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice"><input type="radio" name="${secId}_tf_${idx}_${si}" value="true" /> Đúng</label>
+                    <label class="tf-choice"><input type="radio" name="${secId}_tf_${idx}_${si}" value="false" /> Sai</label>
+                  </div>
+                </div>
+                <div class="explain-box" id="${secId}-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN III. Trả lời ngắn (3 câu – 0,5đ/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập số (dùng dấu phẩy <strong>,</strong> hoặc dấu chấm <strong>.</strong> đều được chấm đúng), không ghi đơn vị.</div>
+      `;
+
+      st.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="${secId}-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="${secId}-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-primary" id="${secId}-btn-submit" onclick="submitSection('${secId}')">✅ Nộp bài &amp; Xem điểm</button>
+          <button type="button" class="btn-secondary" onclick="retrySection('${secId}')">🔄 Làm lại (Xáo trộn câu hỏi &amp; đáp án)</button>
+        </div>
+        <div class="result-box" id="${secId}-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitSection(secId) {
+      const st = sectionState[secId];
+      let mcqRight = 0;
+      st.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="${secId}_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`${secId}-mcq-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+        document.querySelectorAll(`input[name="${secId}_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`${secId}-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) document.getElementById(`${secId}-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+        }
+        document.getElementById(`${secId}-mcq-exp-${idx}`).classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.5 * 100) / 100;
+
+      const tfScale = [0, 0.2, 0.5, 1.0, 2.0];
+      let scoreP2 = 0, tfSubRight = 0;
+      st.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="${secId}_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`${secId}-tf-${idx}-sub-${si}`);
+          document.querySelectorAll(`input[name="${secId}_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRight++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          document.getElementById(`${secId}-tf-exp-${idx}-${si}`).classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScale[subRight]) * 100) / 100;
+        const card = document.getElementById(`${secId}-tf-${idx}`);
+        card.classList.add(subRight === 4 ? "correct" : subRight === 0 ? "wrong" : "partial");
+      });
+
+      let saRight = 0;
+      st.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`${secId}-sa-inp-${idx}`);
+        const card = document.getElementById(`${secId}-sa-${idx}`);
+        inp.disabled = true;
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.011) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        document.getElementById(`${secId}-sa-exp-${idx}`).classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.5 * 100) / 100;
+      const total = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+
+      st.submitted = true;
+      document.getElementById(`${secId}-btn-submit`).disabled = true;
+
+      const resBox = document.getElementById(`${secId}-result`);
+      resBox.innerHTML = `
+        <div class="result-score-big">🎯 Điểm Luyện Mục ${st.meta.num}: ${total.toFixed(2)} / 10 điểm</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/9 câu (${scoreP1.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRight}/8 ý (${scoreP2.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/3 câu (${scoreP3.toFixed(2)}đ)</span>
+        </div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      showToast(`Hoàn thành Luyện Mục ${st.meta.num}: ${total.toFixed(2)} / 10 điểm!`);
+    }
+
+    function retrySection(secId) {
+      const sec = QUIZ_DATA.find(s => s.id === secId);
+      if (!sec) return;
+      prepareSectionState(sec, true);
+      renderSectionQuiz(secId);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(`Đã xáo trộn lại đề Mục ${sec.num}!`);
+    }
+
+    // ---------- B. KIỂM TRA CHUNG 50 PHÚT (18 TN + 4 Đ/S + 6 TLN) ----------
+    function updateExamTimerUI() {
+      const mins = String(Math.floor(examRemainingSeconds / 60)).padStart(2, "0");
+      const secs = String(examRemainingSeconds % 60).padStart(2, "0");
+      const text = `⏱️ ${mins}:${secs}`;
+      const badge = document.getElementById("examTimerBadge");
+      const floatEl = document.getElementById("floatingTimer");
+      badge.textContent = text;
+      badge.classList.toggle("urgent", examRemainingSeconds <= 300);
+      floatEl.textContent = text;
+      floatEl.classList.toggle("urgent", examRemainingSeconds <= 300);
+    }
+
+    function startCountdown() {
+      clearInterval(examTimerInterval);
+      examRemainingSeconds = 50 * 60;
+      document.getElementById("floatingTimer").classList.add("show");
+      updateExamTimerUI();
+      examTimerInterval = setInterval(() => {
+        examRemainingSeconds--;
+        updateExamTimerUI();
+        if (examRemainingSeconds <= 0) {
+          clearInterval(examTimerInterval);
+          showToast("⏰ Hết 50 phút! Hệ thống tự động nộp bài.", true);
+          if (examState && !examState.submitted) submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function prepareExamState() {
+      let pickedMcq = [];
+      let allTf = [];
+      let pickedSa = [];
+      QUIZ_DATA.forEach(sec => {
+        pickedMcq = pickedMcq.concat(shuffleArray(sec.mcq).slice(0, 6).map(cloneAndShuffleMcq));
+        allTf = allTf.concat(sec.tf.map(cloneTf));
+        pickedSa = pickedSa.concat(shuffleArray(sec.sa).slice(0, 2).map(item => ({ ...item })));
+      });
+      examState = {
+        mcq: shuffleArray(pickedMcq),
+        tf: shuffleArray(allTf).slice(0, 4),
+        sa: shuffleArray(pickedSa),
+        submitted: false
+      };
+    }
+
+    function startExam() {
+      if (!saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp trước khi bắt đầu!", true);
+        document.getElementById("studentName").focus();
+        return;
+      }
+      prepareExamState();
+      document.getElementById("examStartScreen").classList.add("hidden");
+      const container = document.getElementById("quiz-exam");
+      container.classList.remove("hidden");
+      renderExamQuiz();
+      startCountdown();
+      showToast("Đã bắt đầu tính giờ 50 phút!");
+    }
+
+    function renderExamQuiz() {
+      const container = document.getElementById("quiz-exam");
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider navy">
+          <span>PHẦN I. Trắc nghiệm 4 lựa chọn (18 câu – 0,25đ/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      examState.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="exam-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="exam_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="exam-mcq-exp-${idx}"><strong>Giải thích:</strong> ${item.exp}</div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN II. Đúng / Sai (4 câu – 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      examState.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            <div class="quote-box">${item.quote}</div>
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="exam-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice"><input type="radio" name="exam_tf_${idx}_${si}" value="true" /> Đúng</label>
+                    <label class="tf-choice"><input type="radio" name="exam_tf_${idx}_${si}" value="false" /> Sai</label>
+                  </div>
+                </div>
+                <div class="explain-box" id="exam-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN III. Trả lời ngắn (6 câu – 0,25đ/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập số (dùng dấu phẩy <strong>,</strong> hoặc dấu chấm <strong>.</strong> đều được chấm đúng), không ghi đơn vị.</div>
+      `;
+
+      examState.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="exam-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="exam-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-navy" id="exam-btn-submit" onclick="submitExam(false)">✅ Nộp bài Kiểm tra chung</button>
+          <button type="button" class="btn-secondary" onclick="retryExam()">🔄 Làm đề mới (Xáo trộn lại)</button>
+        </div>
+        <div class="result-box" id="exam-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitExam(isAuto) {
+      if (!isAuto && !saveStudentInfo(false)) {
+        showToast("Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi nộp bài!", true);
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      clearInterval(examTimerInterval);
+      document.getElementById("floatingTimer").classList.remove("show");
+
+      const studentName = document.getElementById("studentName").value.trim() || "Chưa nhập tên";
+      const studentClass = document.getElementById("studentClass").value.trim() || "Chưa nhập lớp";
+
+      let mcqRight = 0;
+      examState.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="exam_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`exam-mcq-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+        document.querySelectorAll(`input[name="exam_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`exam-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) document.getElementById(`exam-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+        }
+        document.getElementById(`exam-mcq-exp-${idx}`).classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.25 * 100) / 100;
+
+      const tfScaleExam = [0, 0.1, 0.25, 0.5, 1.0];
+      let scoreP2 = 0, tfSubRight = 0;
+      examState.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="exam_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`exam-tf-${idx}-sub-${si}`);
+          document.querySelectorAll(`input[name="exam_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRight++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          document.getElementById(`exam-tf-exp-${idx}-${si}`).classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleExam[subRight]) * 100) / 100;
+        const card = document.getElementById(`exam-tf-${idx}`);
+        card.classList.add(subRight === 4 ? "correct" : subRight === 0 ? "wrong" : "partial");
+      });
+
+      let saRight = 0;
+      examState.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`exam-sa-inp-${idx}`);
+        const card = document.getElementById(`exam-sa-${idx}`);
+        inp.disabled = true;
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.011) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        document.getElementById(`exam-sa-exp-${idx}`).classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.25 * 100) / 100;
+      const totalScore = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+
+      examState.submitted = true;
+      document.getElementById("exam-btn-submit").disabled = true;
+
+      // Lưu điểm cao nhất về index.html
+      const scoreText = totalScore.toFixed(2).replace(/\.00$/, "");
+      try {
+        const prevHome = parseFloat((localStorage.getItem("diali12_score_bai17") || "").replace(",", "."));
+        if (isNaN(prevHome) || totalScore > prevHome) {
+          localStorage.setItem("diali12_score_bai17", scoreText.replace(".", ","));
+        }
+      } catch (e) {}
+
+      const elapsed = 50 * 60 - examRemainingSeconds;
+      const eMin = String(Math.floor(elapsed / 60)).padStart(2, "0");
+      const eSec = String(elapsed % 60).padStart(2, "0");
+
+      const resBox = document.getElementById("exam-result");
+      resBox.innerHTML = `
+        <div class="result-score-big" style="color: #0f294a;">🏆 Điểm Kiểm tra chung Bài 17: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/18 câu (${scoreP1.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRight}/16 ý (${scoreP2.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/6 câu (${scoreP3.toFixed(2)}đ)</span>
+          <span class="result-pill">Thời gian: ${eMin}:${eSec}</span>
+        </div>
+        <div class="sync-msg" id="exam-sync">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      showToast(`Đã nộp bài! Tổng điểm: ${totalScore.toFixed(2)} / 10`);
+
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sheetName: SHEET_NAME,
+          hoTen: studentName,
+          name: studentName,
+          lop: studentClass,
+          className: studentClass,
+          baiHoc: LESSON_NAME,
+          lesson: SHEET_NAME,
+          muc: "Kiểm tra chung (18 TN + 4 Đ/S + 6 TLN)",
+          diemP1: scoreP1.toFixed(2),
+          diemP2: scoreP2.toFixed(2),
+          diemP3: scoreP3.toFixed(2),
+          diem: totalScore.toFixed(2),
+          score: totalScore.toFixed(2),
+          chiTiet: `PI: ${mcqRight}/18 (${scoreP1.toFixed(2)}đ) | PII: ${tfSubRight}/16 ý (${scoreP2.toFixed(2)}đ) | PIII: ${saRight}/6 (${scoreP3.toFixed(2)}đ)`,
+          thoiGian: new Date().toLocaleString("vi-VN")
+        })
+      })
+      .then(() => {
+        const el = document.getElementById("exam-sync");
+        if (el) { el.style.color = "#15803d"; el.textContent = "✅ Đã gửi kết quả thành công lên hệ thống theo dõi!"; }
+      })
+      .catch(() => {
+        const el = document.getElementById("exam-sync");
+        if (el) { el.style.color = "#d97706"; el.textContent = "⚠️ Chưa gửi được trực tuyến, nhưng điểm đã lưu trên máy của em."; }
+      });
+    }
+
+    function retryExam() {
+      prepareExamState();
+      renderExamQuiz();
+      startCountdown();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("Đã tạo bộ đề mới (50 phút)!");
+    }
+
+    // ---------- INIT ----------
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFont();
+      loadStudentInfo();
+      QUIZ_DATA.forEach(sec => {
+        prepareSectionState(sec, false);
+        renderSectionQuiz(sec.id);
+      });
+    });
+  </script>
+</body>
+</html>

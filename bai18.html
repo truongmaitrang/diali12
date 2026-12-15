@@ -1,0 +1,2518 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Bài 18: Một số hình thức tổ chức lãnh thổ công nghiệp — Địa lí 12</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --primary-soft: #f0fdfa;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --accent-soft: #f0f9ff;
+      --navy: #0f294a;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --bg: #f0fdfa;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 4px 14px rgba(15, 118, 110, 0.08);
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       STICKY TOP BAR
+    ========================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9px;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-dark);
+    }
+
+    .topbar-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .btn-font {
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-font:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    /* =========================================================
+       HERO HEADER
+    ========================================================== */
+    header.hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
+      color: #ffffff;
+      padding: 22px 16px 26px;
+      text-align: center;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 6px 20px rgba(15, 118, 110, 0.22);
+      margin-bottom: 16px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin-bottom: 8px;
+    }
+
+    header.hero h1 {
+      margin: 0;
+      font-size: 1.44rem;
+      font-weight: 800;
+      line-height: 1.32;
+    }
+
+    @media (max-width: 640px) {
+      header.hero h1 {
+        font-size: 1.2rem;
+      }
+      .topbar-title {
+        font-size: 0.8rem;
+      }
+    }
+
+    /* =========================================================
+       CONTAINER & THANH 5 TAB CUỘN NGANG
+    ========================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 12px;
+    }
+
+    .tabs-bar-wrap {
+      position: sticky;
+      top: 49px;
+      z-index: 100;
+      background: rgba(240, 253, 250, 0.95);
+      backdrop-filter: blur(6px);
+      padding: 8px 0 10px;
+      margin-bottom: 12px;
+    }
+
+    .tabs-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .tabs-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+
+    .tab-btn.exam-tab.active {
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* =========================================================
+       CARDS, THEORY BOXES, TABLES
+    ========================================================== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sec-header {
+      background: linear-gradient(90deg, #0f766e, #0d9488);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 12px 12px 0 0;
+      font-size: 1.06rem;
+      font-weight: 800;
+    }
+
+    .sec-header.blue {
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+    }
+
+    .sec-header.green {
+      background: linear-gradient(90deg, #166534, #15803d);
+    }
+
+    .sec-header.navy {
+      background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 55%, #0f766e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sec-body {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 12px 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .theory-block {
+      background: var(--primary-soft);
+      border: 1px solid #99f6e4;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+    }
+
+    .theory-block h3 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+    }
+
+    .theory-list {
+      margin: 4px 0 0;
+      padding-left: 19px;
+    }
+
+    .theory-list li {
+      margin-bottom: 6px;
+    }
+
+    .keyword-box {
+      background: var(--amber-soft);
+      border: 1px dashed #f59e0b;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+
+    .keyword-box strong {
+      color: #b45309;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.92rem;
+    }
+
+    th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid #99f6e4;
+      border-right: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th.num-col, td.num-col {
+      text-align: center;
+    }
+
+    th:last-child, td:last-child {
+      border-right: none;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* =========================================================
+       SƠ ĐỒ SVG & MODAL PHÓNG TO
+    ========================================================== */
+    .diagram-box {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      max-width: 820px;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .btn-zoom {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-zoom:hover {
+      background: #e0f2fe;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.86);
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1020px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-close-modal {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      overflow: auto;
+      padding: 14px;
+      text-align: center;
+      background: #f8fafc;
+      flex: 1;
+    }
+
+    #zoomContainer {
+      display: inline-block;
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    #zoomContainer svg {
+      width: 820px;
+      max-width: none;
+      height: auto;
+    }
+
+    /* =========================================================
+       QUIZ & EXAM UI
+    ========================================================== */
+    .quiz-divider {
+      margin: 18px 0 12px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.94rem;
+    }
+
+    .quiz-divider.navy {
+      border-left-color: var(--navy);
+    }
+
+    .pts-tag {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.78rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .quiz-divider.navy .pts-tag {
+      background: var(--navy);
+    }
+
+    .q-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #ffffff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .q-card.correct { border-color: #22c55e; background: #f0fdf4; }
+    .q-card.wrong { border-color: #ef4444; background: #fef2f2; }
+    .q-card.partial { border-color: #f59e0b; background: #fffbeb; }
+
+    .q-text {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .q-num {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .quote-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 10px 13px;
+      border-radius: 8px;
+      margin: 0 0 10px;
+      font-style: italic;
+      color: #0c4a6e;
+      font-size: 0.93rem;
+    }
+
+    .opt-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #ffffff;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .opt-label:hover {
+      border-color: #5eead4;
+      background: var(--primary-soft);
+    }
+
+    .opt-label input[type="radio"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .opt-label.opt-correct {
+      border-color: #16a34a !important;
+      background: #dcfce7 !important;
+      font-weight: 600;
+    }
+
+    .opt-label.opt-wrong {
+      border-color: #dc2626 !important;
+      background: #fee2e2 !important;
+    }
+
+    .tf-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #ffffff;
+    }
+
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tf-text {
+      flex: 1 1 240px;
+    }
+
+    .tf-btns {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tf-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: #f8fafc;
+    }
+
+    .tf-choice input {
+      accent-color: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .tf-item.tf-right { border-color: #22c55e; background: #dcfce7; }
+    .tf-item.tf-wrong { border-color: #ef4444; background: #fee2e2; }
+
+    .sa-hint {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .sa-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .sa-input {
+      width: 190px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+    }
+
+    .sa-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .sa-input.sa-right { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .sa-input.sa-wrong { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+
+    .sa-unit {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .explain-box {
+      display: none;
+      margin-top: 9px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      font-size: 0.89rem;
+      color: #1e293b;
+    }
+
+    .explain-box.show {
+      display: block;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-navy:hover { background: var(--accent-dark); }
+    .btn-navy:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover { background: var(--primary-soft); }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+      border: 2px solid #93c5fd;
+    }
+
+    .result-box.show { display: block; }
+
+    .result-score-big {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .result-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+      font-size: 0.9rem;
+    }
+
+    .result-pill {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .sync-msg {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    /* Exam Form & Timer */
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.98rem;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--primary);
+    }
+
+    .timer-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #fef08a;
+    }
+
+    .timer-badge.urgent {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    .floating-timer {
+      position: fixed;
+      top: 58px;
+      right: 12px;
+      z-index: 150;
+      background: var(--navy);
+      color: #fef08a;
+      border: 2px solid #f59e0b;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.28);
+      display: none;
+    }
+
+    .floating-timer.show { display: inline-flex; }
+    .floating-timer.urgent { background: #dc2626; color: #ffffff; border-color: #fecaca; }
+
+    .exam-start-box {
+      text-align: center;
+      padding: 22px 14px;
+      border: 2px dashed #93c5fd;
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Toast */
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1200;
+      max-width: 92%;
+      width: 400px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      color: #ffffff;
+      background: #15803d;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      display: none;
+    }
+
+    .toast-box.show { display: block; }
+    .toast-box.error { background: #b91c1c; }
+
+    footer {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY TOP BAR -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="index.html" class="btn-home">← Trang chủ</a>
+        <span class="topbar-title">Bài 18: Tổ chức lãnh thổ công nghiệp</span>
+      </div>
+      <div class="font-controls" aria-label="Chỉnh cỡ chữ">
+        <button type="button" class="btn-font" onclick="changeFont(-0.1)" title="Giảm cỡ chữ">A-</button>
+        <button type="button" class="btn-font" onclick="resetFont()" title="Cỡ chữ mặc định">A</button>
+        <button type="button" class="btn-font" onclick="changeFont(0.1)" title="Tăng cỡ chữ">A+</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ĐỒNG HỒ NỔI KHI ĐANG THI -->
+  <div id="floatingTimer" class="floating-timer">⏱️ 50:00</div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="hero-badge">🌍 Địa lí 12 • Kết nối tri thức</div>
+    <h1>BÀI 18: MỘT SỐ HÌNH THỨC TỔ CHỨC LÃNH THỔ CÔNG NGHIỆP</h1>
+  </header>
+
+  <main class="container">
+    <!-- THANH 5 TAB CHUYỂN MỤC -->
+    <div class="tabs-bar-wrap">
+      <div class="tabs-scroll" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-theory" onclick="switchTab('tab-theory')">📖 Lý thuyết</button>
+        <button type="button" class="tab-btn" data-tab="tab-muc1" onclick="switchTab('tab-muc1')">✏️ Luyện Mục 1</button>
+        <button type="button" class="tab-btn" data-tab="tab-muc2" onclick="switchTab('tab-muc2')">✏️ Luyện Mục 2</button>
+        <button type="button" class="tab-btn" data-tab="tab-muc3" onclick="switchTab('tab-muc3')">✏️ Luyện Mục 3</button>
+        <button type="button" class="tab-btn exam-tab" data-tab="tab-exam" onclick="switchTab('tab-exam')">🎯 Kiểm tra 50 phút</button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TAB 1: LÝ THUYẾT (BÁM SÁT SGK TRANG 83–85)
+    ========================================================== -->
+    <section id="tab-theory" class="tab-panel active">
+      <!-- SƠ ĐỒ 1: TỔNG QUAN 3 HÌNH THỨC -->
+      <div class="card">
+        <h2 class="card-title">🗺️ Sơ đồ tổng quan 3 hình thức tổ chức lãnh thổ công nghiệp</h2>
+        <div class="diagram-box">
+          <svg id="svg-overview" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan 3 hình thức tổ chức lãnh thổ công nghiệp')">
+            <rect x="0" y="0" width="820" height="265" rx="12" fill="#f0fdfa"/>
+            <rect x="115" y="14" width="590" height="42" rx="10" fill="#0f766e"/>
+            <text x="410" y="40" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">BÀI 18: 3 HÌNH THỨC TỔ CHỨC LÃNH THỔ CÔNG NGHIỆP</text>
+
+            <line x1="255" y1="56" x2="145" y2="88" stroke="#0f766e" stroke-width="2.5"/>
+            <line x1="410" y1="56" x2="410" y2="88" stroke="#0284c7" stroke-width="2.5"/>
+            <line x1="565" y1="56" x2="675" y2="88" stroke="#15803d" stroke-width="2.5"/>
+
+            <!-- Khối 1: Khu công nghiệp -->
+            <rect x="18" y="88" width="254" height="162" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+            <text x="145" y="112" text-anchor="middle" font-size="13" font-weight="bold" fill="#115e59">1. KHU CÔNG NGHIỆP</text>
+            <text x="28" y="136" font-size="11.3" fill="#0f172a">• Ranh giới địa lí xác định, chuyên</text>
+            <text x="36" y="152" font-size="11" fill="#475569">SX hàng CN &amp; dịch vụ cho SX CN.</text>
+            <text x="28" y="176" font-size="11.3" font-weight="bold" fill="#0f766e">• 2021: 397 KCN (291 hoạt động)</text>
+            <text x="36" y="192" font-size="11" fill="#475569">thu hút 8 257 dự án hoạt động.</text>
+            <text x="28" y="216" font-size="11.3" fill="#0f172a">• Nhiều nhất: <tspan font-weight="bold">ĐNB &amp; ĐBSH</tspan>.</text>
+            <text x="28" y="236" font-size="11" font-weight="bold" fill="#15803d">→ KCN sinh thái, Chính phủ số.</text>
+
+            <!-- Khối 2: Khu công nghệ cao -->
+            <rect x="283" y="88" width="254" height="162" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+            <text x="410" y="112" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">2. KHU CÔNG NGHỆ CAO</text>
+            <text x="293" y="136" font-size="11.3" fill="#0f172a">• Liên kết nghiên cứu – ứng dụng,</text>
+            <text x="301" y="152" font-size="11" fill="#475569">ươm tạo DN, đào tạo, SX sản phẩm CNC.</text>
+            <text x="293" y="176" font-size="11.3" font-weight="bold" fill="#0369a1">• 4 khu hoạt động (3 835,4 ha):</text>
+            <text x="301" y="192" font-size="11" fill="#475569">Hoà Lạc (1998), TP.HCM (2002),</text>
+            <text x="301" y="208" font-size="11" fill="#475569">Đà Nẵng (2010), Đồng Nai (2016).</text>
+            <text x="293" y="236" font-size="11" font-weight="bold" fill="#0369a1">→ Động lực KT, việc làm chất lượng cao.</text>
+
+            <!-- Khối 3: Trung tâm công nghiệp -->
+            <rect x="548" y="88" width="254" height="162" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+            <text x="675" y="112" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d">3. TRUNG TÂM CÔNG NGHIỆP</text>
+            <text x="558" y="136" font-size="11.3" fill="#0f172a">• Trình độ cao, gắn đô thị lớn/vừa,</text>
+            <text x="566" y="152" font-size="11" fill="#475569">gồm nhiều KCN, điểm CN &amp; XN hạt nhân.</text>
+            <text x="558" y="176" font-size="11.3" font-weight="bold" fill="#15803d">• 4 cấp quy mô GTSX:</text>
+            <text x="566" y="192" font-size="11" fill="#475569">Rất lớn (TP.HCM, Hà Nội, Hải Phòng),</text>
+            <text x="566" y="208" font-size="11" fill="#475569">Lớn, Trung bình, Nhỏ (đa số).</text>
+            <text x="558" y="236" font-size="11" font-weight="bold" fill="#0f766e">→ Nhiều nhất ở ĐBSH &amp; ĐNB.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Bấm vào sơ đồ để phóng to rõ nét trên điện thoại.</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan 3 hình thức tổ chức lãnh thổ công nghiệp')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MỤC 1: KHU CÔNG NGHIỆP -->
+      <div class="sec-header">1. Khu công nghiệp</div>
+      <div class="sec-body">
+        <div class="theory-block">
+          <h3>📌 Kiến thức trọng tâm (SGK trang 83)</h3>
+          <ul class="theory-list">
+            <li><strong>Khái niệm:</strong> Khu vực có <strong>ranh giới địa lí xác định</strong>, chuyên sản xuất hàng công nghiệp và thực hiện dịch vụ cho sản xuất công nghiệp.</li>
+            <li><strong>Loại hình:</strong> Gồm nhiều loại hình như <strong>khu chế xuất, khu công nghiệp hỗ trợ, khu công nghiệp sinh thái</strong>...</li>
+            <li><strong>Tình hình phát triển:</strong> Đến năm 2021, cả nước có <strong>397 khu công nghiệp</strong> đã thành lập, trong đó <strong>291 khu công nghiệp đang hoạt động</strong>, thu hút <strong>8 257 dự án</strong> đi vào hoạt động.</li>
+            <li><strong>Phân bố:</strong> Không đồng đều giữa các vùng; tập trung nhiều nhất ở <strong>Đông Nam Bộ</strong> và <strong>Đồng bằng sông Hồng</strong>.</li>
+            <li><strong>Định hướng:</strong> Giảm tiêu hao năng lượng, hạn chế phát thải khí nhà kính (phát triển <strong>khu công nghiệp sinh thái</strong>), chú trọng trách nhiệm xã hội và quản trị theo mô hình <strong>Chính phủ số</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- SƠ ĐỒ 2: MỤC 1 -->
+        <div class="diagram-box">
+          <svg id="svg-muc1" viewBox="0 0 820 245" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: Khu công nghiệp ở nước ta')">
+            <rect x="0" y="0" width="820" height="245" rx="12" fill="#ffffff"/>
+            <rect x="165" y="12" width="490" height="40" rx="10" fill="#0f766e"/>
+            <text x="410" y="37" text-anchor="middle" font-size="13.8" font-weight="bold" fill="#ffffff">KHU CÔNG NGHIỆP Ở NƯỚC TA (SỐ LIỆU 2021)</text>
+
+            <rect x="16" y="70" width="186" height="160" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+            <text x="109" y="94" text-anchor="middle" font-size="12" font-weight="bold" fill="#115e59">LOẠI HÌNH CHÍNH</text>
+            <text x="26" y="120" font-size="11.2" fill="#0f172a">• Khu chế xuất.</text>
+            <text x="26" y="144" font-size="11.2" fill="#0f172a">• Khu công nghiệp hỗ trợ.</text>
+            <text x="26" y="168" font-size="11.2" fill="#0f172a">• Khu công nghiệp sinh thái.</text>
+            <text x="26" y="196" font-size="10.8" fill="#475569">Ranh giới địa lí xác định,</text>
+            <text x="26" y="212" font-size="10.8" fill="#475569">chuyên SX &amp; dịch vụ CN.</text>
+
+            <rect x="216" y="70" width="186" height="160" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+            <text x="309" y="94" text-anchor="middle" font-size="12" font-weight="bold" fill="#0369a1">QUY MÔ (2021)</text>
+            <text x="309" y="124" text-anchor="middle" font-size="15" font-weight="bold" fill="#0369a1">397 KCN</text>
+            <text x="309" y="140" text-anchor="middle" font-size="10.8" fill="#475569">đã thành lập</text>
+            <text x="309" y="168" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f766e">291 KCN</text>
+            <text x="309" y="184" text-anchor="middle" font-size="10.8" fill="#475569">đang hoạt động (73,3%)</text>
+            <text x="309" y="212" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b45309">8 257 dự án hoạt động</text>
+
+            <rect x="416" y="70" width="186" height="160" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="509" y="94" text-anchor="middle" font-size="12" font-weight="bold" fill="#b45309">PHÂN BỐ LÃNH THỔ</text>
+            <text x="426" y="122" font-size="11.2" fill="#0f172a">• Phân bố <tspan font-weight="bold" fill="#dc2626">không đồng đều</tspan></text>
+            <text x="434" y="138" font-size="11" fill="#475569">giữa các vùng KT – XH.</text>
+            <text x="426" y="166" font-size="11.3" font-weight="bold" fill="#0f766e">• Tập trung nhiều nhất:</text>
+            <text x="434" y="186" font-size="11.5" font-weight="bold" fill="#0f172a">1) Đông Nam Bộ</text>
+            <text x="434" y="206" font-size="11.5" font-weight="bold" fill="#0f172a">2) Đồng bằng sông Hồng</text>
+
+            <rect x="616" y="70" width="188" height="160" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+            <text x="710" y="94" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803d">ĐỊNH HƯỚNG BỀN VỮNG</text>
+            <text x="626" y="120" font-size="11.2" fill="#0f172a">• Giảm tiêu hao năng lượng,</text>
+            <text x="634" y="136" font-size="11" fill="#475569">giảm phát thải khí nhà kính.</text>
+            <text x="626" y="162" font-size="11.2" font-weight="bold" fill="#15803d">• Phát triển KCN sinh thái.</text>
+            <text x="626" y="186" font-size="11.2" fill="#0f172a">• Chú trọng trách nhiệm XH.</text>
+            <text x="626" y="210" font-size="11.2" font-weight="bold" fill="#0369a1">• Quản trị Chính phủ số.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ tóm tắt Mục 1: Khu công nghiệp.</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: Khu công nghiệp ở nước ta')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MỤC 2: KHU CÔNG NGHỆ CAO -->
+      <div class="sec-header blue">2. Khu công nghệ cao</div>
+      <div class="sec-body">
+        <div class="theory-block">
+          <h3>📌 Kiến thức trọng tâm (SGK trang 84)</h3>
+          <ul class="theory-list">
+            <li><strong>Khái niệm &amp; Vai trò:</strong> Là nơi tập trung, liên kết hoạt động <strong>nghiên cứu – phát triển, ứng dụng công nghệ cao, ươm tạo doanh nghiệp, đào tạo nhân lực</strong> và sản xuất kinh doanh sản phẩm công nghệ cao. Là <strong>động lực thúc đẩy kinh tế</strong>, thu hút nguồn lực trong và ngoài nước, tạo việc làm chất lượng cao.</li>
+            <li><strong>Tình hình phát triển:</strong> Cả nước có <strong>4 khu công nghệ cao</strong> đang hoạt động với tổng diện tích <strong>3 835,4 ha</strong>, trong đó Khu công nghệ cao Hoà Lạc (Hà Nội, thành lập năm 1998) là khu đầu tiên và có diện tích lớn nhất.</li>
+          </ul>
+        </div>
+
+        <!-- Bảng 18.1 SGK -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 24%;">Bảng 18.1 – Khu công nghệ cao</th>
+                <th class="num-col" style="width: 13%;">Năm thành lập</th>
+                <th class="num-col" style="width: 15%;">Diện tích (ha)</th>
+                <th style="width: 48%;">Hướng phát triển chính</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Khu CNC Hoà Lạc</strong> (Hà Nội)</td>
+                <td class="num-col"><strong>1998</strong><br/><em>(đầu tiên)</em></td>
+                <td class="num-col"><strong>1 586,0</strong></td>
+                <td>Điện thoại 5G, thiết bị mạng 5G, ra-đa cảnh giới biển 4G/5G, cấu kiện động cơ máy bay...</td>
+              </tr>
+              <tr>
+                <td><strong>Khu CNC TP. Hồ Chí Minh</strong></td>
+                <td class="num-col">2002</td>
+                <td class="num-col"><strong>913,2</strong></td>
+                <td>Vi điện tử – CNTT – viễn thông, cơ khí chính xác – tự động hoá, công nghệ sinh học, năng lượng mới – vật liệu mới – nano.</td>
+              </tr>
+              <tr>
+                <td><strong>Khu CNC Đà Nẵng</strong></td>
+                <td class="num-col">2010</td>
+                <td class="num-col"><strong>1 128,4</strong></td>
+                <td>CNTT – truyền thông, phần mềm, vật liệu mới, tự động hoá – cơ khí chính xác, công nghệ môi trường, hoá dầu, sinh học.</td>
+              </tr>
+              <tr>
+                <td><strong>Khu CN sinh học Đồng Nai</strong></td>
+                <td class="num-col">2016</td>
+                <td class="num-col"><strong>207,8</strong></td>
+                <td>Nghiên cứu, ươm tạo, chuyển giao, ứng dụng công nghệ sinh học.</td>
+              </tr>
+              <tr style="background:#f8fafc;">
+                <td><strong>Tổng cộng (4 khu)</strong></td>
+                <td class="num-col">—</td>
+                <td class="num-col"><strong>3 835,4</strong></td>
+                <td>Động lực đổi mới sáng tạo, thu hút nguồn lực và tạo việc làm chất lượng cao.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- SƠ ĐỒ 3: BIỂU ĐỒ CỘT NGANG DIỆN TÍCH 4 KCNC -->
+        <div class="diagram-box">
+          <svg id="svg-chart-kcnc" viewBox="0 0 820 250" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-chart-kcnc', 'Biểu đồ diện tích 4 khu công nghệ cao đang hoạt động ở nước ta (ha)')">
+            <rect x="0" y="0" width="820" height="250" rx="12" fill="#ffffff"/>
+            <text x="410" y="24" text-anchor="middle" font-size="13.8" font-weight="bold" fill="#0369a1">DIỆN TÍCH 4 KHU CÔNG NGHỆ CAO ĐANG HOẠT ĐỘNG Ở NƯỚC TA (ha)</text>
+            <text x="410" y="42" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#475569">(Tổng diện tích: 3 835,4 ha — Bảng 18.1 SGK)</text>
+
+            <!-- Scale: start x=230, 1600 ha = 440px => 1 ha = 0.275px -->
+            <!-- 1. Hoà Lạc: 1586.0 -> w = 436.15 -->
+            <text x="220" y="82" text-anchor="end" font-size="12.2" font-weight="bold" fill="#0f172a">Hoà Lạc (Hà Nội, 1998)</text>
+            <rect x="230" y="64" width="436.2" height="26" rx="5" fill="#0f766e"/>
+            <text x="674" y="82" font-size="12" font-weight="bold" fill="#0f766e">1 586,0 ha (41,4%)</text>
+
+            <!-- 2. Đà Nẵng: 1128.4 -> w = 310.3 -->
+            <text x="220" y="130" text-anchor="end" font-size="12.2" font-weight="bold" fill="#0f172a">Đà Nẵng (2010)</text>
+            <rect x="230" y="112" width="310.3" height="26" rx="5" fill="#0284c7"/>
+            <text x="548" y="130" font-size="12" font-weight="bold" fill="#0369a1">1 128,4 ha (29,4%)</text>
+
+            <!-- 3. TP. HCM: 913.2 -> w = 251.1 -->
+            <text x="220" y="178" text-anchor="end" font-size="12.2" font-weight="bold" fill="#0f172a">TP. Hồ Chí Minh (2002)</text>
+            <rect x="230" y="160" width="251.1" height="26" rx="5" fill="#15803d"/>
+            <text x="489" y="178" font-size="12" font-weight="bold" fill="#15803d">913,2 ha (23,8%)</text>
+
+            <!-- 4. Đồng Nai: 207.8 -> w = 57.1 -->
+            <text x="220" y="226" text-anchor="end" font-size="12.2" font-weight="bold" fill="#0f172a">CN sinh học Đồng Nai (2016)</text>
+            <rect x="230" y="208" width="57.1" height="26" rx="5" fill="#d97706"/>
+            <text x="295" y="226" font-size="12" font-weight="bold" fill="#b45309">207,8 ha (5,4%)</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Biểu đồ cột ngang so sánh diện tích 4 khu công nghệ cao (bấm để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-chart-kcnc', 'Biểu đồ diện tích 4 khu công nghệ cao đang hoạt động ở nước ta (ha)')">🔍 Phóng to biểu đồ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MỤC 3: TRUNG TÂM CÔNG NGHIỆP -->
+      <div class="sec-header green">3. Trung tâm công nghiệp</div>
+      <div class="sec-body">
+        <div class="theory-block">
+          <h3>📌 Kiến thức trọng tâm (SGK trang 85)</h3>
+          <ul class="theory-list">
+            <li><strong>Đặc điểm:</strong> Là hình thức tổ chức lãnh thổ công nghiệp ở <strong>trình độ cao</strong>, thường gắn liền với các <strong>đô thị lớn và vừa</strong>, có vị trí địa lí thuận lợi. Mỗi trung tâm công nghiệp có thể gồm nhiều <strong>khu công nghiệp, điểm công nghiệp</strong> với các <strong>xí nghiệp hạt nhân</strong> có sức thu hút các lãnh thổ lân cận.</li>
+            <li><strong>Phân loại theo quy mô (giá trị sản xuất công nghiệp):</strong>
+              <br/>• <em>Rất lớn:</em> <strong>TP. Hồ Chí Minh, Hà Nội, Hải Phòng</strong>.
+              <br/>• <em>Lớn:</em> <strong>Biên Hoà, Thủ Dầu Một, Bắc Ninh, Từ Sơn, Phổ Yên</strong>...
+              <br/>• <em>Trung bình:</em> <strong>Bắc Giang, Dung Quất, Cần Thơ</strong>...
+              <br/>• <em>Nhỏ:</em> Chiếm đa số, phân bố rộng khắp cả nước.
+            </li>
+            <li><strong>Phân bố:</strong> Trải dài từ Bắc vào Nam, tập trung nhiều nhất ở <strong>Đồng bằng sông Hồng</strong> và <strong>Đông Nam Bộ</strong>.</li>
+            <li><strong>Ý nghĩa:</strong> Cơ cấu ngành đa dạng, khai thác hiệu quả tiềm năng địa phương, thúc đẩy công nghiệp hoá – đô thị hoá.</li>
+          </ul>
+        </div>
+
+        <!-- SƠ ĐỒ 4: PHÂN CẤP 4 QUY MÔ TTCN & XÍ NGHIỆP HẠT NHÂN -->
+        <div class="diagram-box">
+          <svg id="svg-muc3" viewBox="0 0 820 250" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc3', 'Sơ đồ phân cấp 4 quy mô Trung tâm công nghiệp và cấu trúc xí nghiệp hạt nhân')">
+            <rect x="0" y="0" width="820" height="250" rx="12" fill="#ffffff"/>
+            <rect x="135" y="12" width="550" height="40" rx="10" fill="#15803d"/>
+            <text x="410" y="37" text-anchor="middle" font-size="13.8" font-weight="bold" fill="#ffffff">PHÂN CẤP 4 QUY MÔ TRUNG TÂM CÔNG NGHIỆP &amp; CẤU TRÚC HẠT NHÂN</text>
+
+            <!-- Nửa trái: 4 cấp quy mô -->
+            <rect x="18" y="68" width="430" height="36" rx="8" fill="#0f766e"/>
+            <text x="30" y="91" font-size="12" font-weight="bold" fill="#ffffff">1. RẤT LỚN: TP. Hồ Chí Minh, Hà Nội, Hải Phòng</text>
+
+            <rect x="18" y="112" width="430" height="36" rx="8" fill="#0284c7"/>
+            <text x="30" y="135" font-size="12" font-weight="bold" fill="#ffffff">2. LỚN: Biên Hoà, Thủ Dầu Một, Bắc Ninh, Từ Sơn, Phổ Yên...</text>
+
+            <rect x="18" y="156" width="430" height="36" rx="8" fill="#15803d"/>
+            <text x="30" y="179" font-size="12" font-weight="bold" fill="#ffffff">3. TRUNG BÌNH: Bắc Giang, Dung Quất, Cần Thơ...</text>
+
+            <rect x="18" y="200" width="430" height="36" rx="8" fill="#d97706"/>
+            <text x="30" y="223" font-size="12" font-weight="bold" fill="#ffffff">4. NHỎ: Chiếm đa số, phân bố rộng khắp cả nước</text>
+
+            <!-- Nửa phải: Cấu trúc xí nghiệp hạt nhân -->
+            <rect x="468" y="68" width="334" height="168" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+            <text x="635" y="90" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#166534">CẤU TRÚC TRUNG TÂM CÔNG NGHIỆP</text>
+            <!-- Vòng ngoài: Đô thị lớn/vừa -->
+            <ellipse cx="635" cy="164" rx="145" ry="60" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" stroke-dasharray="5,3"/>
+            <text x="635" y="120" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#166534">Đô thị lớn / vừa + KCN, Điểm CN</text>
+            <!-- Hạt nhân trung tâm -->
+            <ellipse cx="635" cy="166" rx="76" ry="28" fill="#0f766e"/>
+            <text x="635" y="164" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#ffffff">XÍ NGHIỆP</text>
+            <text x="635" y="179" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#ffffff">HẠT NHÂN</text>
+            <text x="635" y="212" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#0f766e">Sức thu hút mạnh các lãnh thổ lân cận</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ 4 cấp quy mô Trung tâm công nghiệp và cấu trúc xí nghiệp hạt nhân.</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc3', 'Sơ đồ phân cấp 4 quy mô Trung tâm công nghiệp và cấu trúc xí nghiệp hạt nhân')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BẢNG TỔNG KẾT SO SÁNH 3 HÌNH THỨC & 4 CÔNG THỨC -->
+      <div class="card">
+        <h2 class="card-title">📊 Bảng tổng kết so sánh 3 hình thức tổ chức lãnh thổ công nghiệp</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 19%;">Tiêu chí</th>
+                <th style="width: 27%;">1. Khu công nghiệp</th>
+                <th style="width: 27%;">2. Khu công nghệ cao</th>
+                <th style="width: 27%;">3. Trung tâm công nghiệp</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Bản chất / Đặc điểm</strong></td>
+                <td>Ranh giới địa lí xác định, chuyên SX hàng CN và dịch vụ cho SX CN.</td>
+                <td>Tập trung, liên kết nghiên cứu – ứng dụng, ươm tạo DN, đào tạo, SX sản phẩm CNC.</td>
+                <td>Trình độ cao, gắn đô thị lớn/vừa; gồm nhiều KCN, điểm CN và xí nghiệp hạt nhân.</td>
+              </tr>
+              <tr>
+                <td><strong>Loại hình / Quy mô</strong></td>
+                <td>KCX, KCN hỗ trợ, KCN sinh thái... (2021: 397 KCN, 291 hoạt động, 8 257 dự án).</td>
+                <td>4 khu đang hoạt động (tổng 3 835,4 ha): Hoà Lạc lớn nhất (1 586,0 ha).</td>
+                <td>4 cấp quy mô GTSX: Rất lớn (3), Lớn, Trung bình, Nhỏ (chiếm đa số).</td>
+              </tr>
+              <tr>
+                <td><strong>Phân bố nổi bật</strong></td>
+                <td>Không đồng đều; nhiều nhất ở <strong>Đông Nam Bộ</strong> và <strong>ĐB sông Hồng</strong>.</td>
+                <td>Hà Nội (Hoà Lạc), TP. Hồ Chí Minh, Đà Nẵng, Đồng Nai.</td>
+                <td>Trải dài Bắc – Nam; nhiều nhất ở <strong>ĐB sông Hồng</strong> và <strong>Đông Nam Bộ</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Vai trò / Định hướng</strong></td>
+                <td>Giảm tiêu hao năng lượng, giảm phát thải (KCN sinh thái), Chính phủ số.</td>
+                <td>Động lực thúc đẩy kinh tế, thu hút nguồn lực, tạo việc làm chất lượng cao.</td>
+                <td>Cơ cấu ngành đa dạng, khai thác tiềm năng địa phương, thúc đẩy CNH – đô thị hoá.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="keyword-box">
+          <strong>🧮 4 Công thức tính nhanh (Phần Trả lời ngắn):</strong><br/>
+          1) <strong>Tỉ trọng (%)</strong> = (Giá trị bộ phận ÷ Tổng giá trị) × 100<br/>
+          2) <strong>Chênh lệch tuyệt đối</strong> = Giá trị lớn − Giá trị nhỏ<br/>
+          3) <strong>Trung bình cộng</strong> = Tổng số lượng ÷ Số đơn vị<br/>
+          4) <strong>Số lần gấp nhau</strong> = Giá trị lớn ÷ Giá trị nhỏ
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2, 3, 4: LUYỆN TẬP TỪNG MỤC
+    ========================================================== -->
+    <section id="tab-muc1" class="tab-panel">
+      <div class="sec-header">✏️ Luyện tập Mục 1: Khu công nghiệp (Thang 10 điểm)</div>
+      <div class="sec-body"><div id="quiz-muc1"></div></div>
+    </section>
+
+    <section id="tab-muc2" class="tab-panel">
+      <div class="sec-header blue">✏️ Luyện tập Mục 2: Khu công nghệ cao (Thang 10 điểm)</div>
+      <div class="sec-body"><div id="quiz-muc2"></div></div>
+    </section>
+
+    <section id="tab-muc3" class="tab-panel">
+      <div class="sec-header green">✏️ Luyện tập Mục 3: Trung tâm công nghiệp (Thang 10 điểm)</div>
+      <div class="sec-body"><div id="quiz-muc3"></div></div>
+    </section>
+
+    <!-- =========================================================
+         TAB 5: KIỂM TRA 50 PHÚT
+    ========================================================== -->
+    <section id="tab-exam" class="tab-panel">
+      <div class="sec-header navy">
+        <span>🎯 KIỂM TRA 50 PHÚT — BÀI 18 (CHUẨN ĐỀ THI TN THPT 2025)</span>
+        <span class="timer-badge" id="examTimerBadge">⏱️ 50:00</span>
+      </div>
+      <div class="sec-body">
+        <div class="student-grid" id="examStudentForm">
+          <div class="field">
+            <label for="studentName">Họ và tên học sinh (*)</label>
+            <input type="text" id="studentName" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="studentClass">Lớp (*)</label>
+            <input type="text" id="studentClass" placeholder="Ví dụ: 12A1" />
+          </div>
+          <button type="button" class="btn-primary" onclick="saveStudentInfo(true)">Lưu thông tin</button>
+        </div>
+
+        <div class="keyword-box" style="margin-bottom: 14px; background: #eff6ff; border-color: #93c5fd;">
+          <strong style="color: #0f294a;">📌 Cấu trúc đề thi Tốt nghiệp THPT 2025 (28 câu — 10,0 điểm — 50 phút):</strong><br/>
+          • <strong>Phần I (18 câu TN – 4,5đ):</strong> 6 câu/mục × 3 mục (0,25đ/câu).<br/>
+          • <strong>Phần II (4 câu Đúng/Sai – 4,0đ):</strong> 1 ý đúng 0,1đ; 2 ý 0,25đ; 3 ý 0,5đ; 4 ý 1,0đ.<br/>
+          • <strong>Phần III (6 câu Trả lời ngắn – 1,5đ):</strong> 2 câu/mục × 3 mục (0,25đ/câu).
+        </div>
+
+        <div id="examStartScreen" class="exam-start-box">
+          <p style="margin: 0 0 14px; font-weight: 600; color: #334155;">
+            Nhập đầy đủ <strong>Họ và tên</strong> và <strong>Lớp</strong> ở trên, sau đó bấm nút bên dưới để bắt đầu tính giờ 50 phút.
+          </p>
+          <button type="button" class="btn-navy" onclick="startExam()">🚀 Bắt đầu làm bài (50 phút)</button>
+        </div>
+
+        <div id="quiz-exam" class="hidden"></div>
+      </div>
+    </section>
+
+    <footer>
+      Trường Trung cấp Kỹ thuật Vân Phong • Bài 18 – Địa lí 12 (Kết nối tri thức) • Chuẩn đề thi Tốt nghiệp THPT 2025
+    </footer>
+  </main>
+
+  <!-- MODAL PHÓNG TO SVG -->
+  <div class="modal-backdrop" id="zoomModal" onclick="if(event.target===this) closeZoom()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="zoomTitle">Sơ đồ minh họa</strong>
+        <div class="font-controls">
+          <button type="button" class="btn-font" onclick="zoomDiagram(-0.2)">➖ Thu nhỏ</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0)">100%</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0.2)">➕ Phóng to</button>
+          <button type="button" class="btn-close-modal" onclick="closeZoom()">× Đóng</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="zoomContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH GOOGLE SHEET (Đổi URL này nếu dùng Google Sheet riêng cho Địa 12)
+    // =========================================================================
+    const SHEET_URL = "https://script.google.com/macros/s/AKfycbxaPbm3T1Oo_lBM0-lbz_ess_wTcw6jXq2-sbiIOiGxSKzYg7s--xu485bi7j5f1GIwPA/exec";
+    const SHEET_NAME = "Địa 12 - Bài 18";
+
+    // =========================================================================
+    // NGÂN HÀNG 51 CÂU HỎI CHUẨN ĐỀ THI TN THPT 2024 & 2025 (36 TN + 6 Đ/S + 9 TLN)
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        id: "muc1",
+        num: 1,
+        mcq: [
+          {
+            q: "Khu công nghiệp ở nước ta có đặc điểm bản chất nào sau đây?",
+            opts: [
+              "Có ranh giới địa lí xác định, chuyên sản xuất hàng công nghiệp và thực hiện dịch vụ cho sản xuất công nghiệp.",
+              "Không có ranh giới địa lí xác định, phân bố rải rác xen kẽ hoàn toàn trong khu dân cư nông thôn.",
+              "Chỉ chuyên nghiên cứu khoa học cơ bản, không tổ chức sản xuất hàng công nghiệp.",
+              "Chỉ phục vụ duy nhất nhu cầu tiêu dùng tại chỗ của một xã hoặc một huyện."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Theo SGK, khu công nghiệp là khu vực có ranh giới địa lí xác định, chuyên sản xuất hàng công nghiệp và thực hiện dịch vụ cho sản xuất công nghiệp."
+          },
+          {
+            q: "Loại hình nào sau đây thuộc hệ thống các khu công nghiệp ở nước ta hiện nay?",
+            opts: [
+              "Khu chế xuất, khu công nghiệp hỗ trợ, khu công nghiệp sinh thái.",
+              "Vùng chuyên canh cây công nghiệp, trang trại chăn nuôi tập trung.",
+              "Vườn quốc gia, khu dự trữ sinh quyển thế giới.",
+              "Chợ đầu mối nông sản và hợp tác xã thủ công nghiệp."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Khu công nghiệp ở nước ta gồm nhiều loại hình như khu chế xuất, khu công nghiệp hỗ trợ, khu công nghiệp sinh thái..."
+          },
+          {
+            q: "Các khu công nghiệp của nước ta hiện nay phân bố tập trung nhiều nhất ở hai vùng nào sau đây?",
+            opts: [
+              "Đông Nam Bộ và Đồng bằng sông Hồng.",
+              "Tây Nguyên và Trung du và miền núi Bắc Bộ.",
+              "Bắc Trung Bộ và Đồng bằng sông Cửu Long.",
+              "Duyên hải Nam Trung Bộ và Tây Nguyên."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Phân bố khu công nghiệp không đồng đều giữa các vùng; tập trung nhiều nhất ở Đông Nam Bộ và Đồng bằng sông Hồng."
+          },
+          {
+            q: "Định hướng phát triển khu công nghiệp ở nước ta hiện nay chú trọng nội dung nào sau đây?",
+            opts: [
+              "Giảm tiêu hao năng lượng, hạn chế phát thải khí nhà kính và quản trị theo mô hình Chính phủ số.",
+              "Tăng tối đa tiêu hao năng lượng hoá thạch để hạ chi phí đầu tư ban đầu.",
+              "Mở rộng tràn lan khu công nghiệp ở mọi địa phương bất kể điều kiện môi trường.",
+              "Hạn chế thu hút các dự án đầu tư nước ngoài vào khu chế xuất."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Định hướng phát triển KCN: giảm tiêu hao năng lượng, hạn chế phát thải khí nhà kính (KCN sinh thái), chú trọng trách nhiệm xã hội và quản trị theo mô hình Chính phủ số."
+          },
+          {
+            q: "Phát biểu nào sau đây đúng với tình hình phát triển khu công nghiệp ở nước ta hiện nay?",
+            opts: [
+              "Số lượng khu công nghiệp tăng nhanh, thu hút hàng nghìn dự án đầu tư đi vào hoạt động.",
+              "Toàn bộ các khu công nghiệp đã thành lập đều đã đi vào hoạt động 100%.",
+              "Các khu công nghiệp phân bố hoàn toàn đồng đều giữa các vùng kinh tế – xã hội.",
+              "Chỉ tồn tại duy nhất một loại hình là khu chế xuất truyền thống."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Đến năm 2021 có 397 KCN thành lập (291 KCN đang hoạt động), thu hút 8 257 dự án đi vào hoạt động."
+          },
+          {
+            q: "Cho thông tin số liệu năm 2021: cả nước có 397 khu công nghiệp đã thành lập, trong đó 291 khu công nghiệp đang hoạt động, thu hút 8 257 dự án. Nhận xét nào sau đây đúng?",
+            opts: [
+              "Tỉ lệ khu công nghiệp đang hoạt động chiếm hơn 70% tổng số khu công nghiệp đã thành lập.",
+              "Số khu công nghiệp chưa hoạt động nhiều hơn số khu công nghiệp đang hoạt động.",
+              "Trung bình mỗi khu công nghiệp đang hoạt động thu hút dưới 10 dự án.",
+              "Tỉ lệ khu công nghiệp đang hoạt động chỉ đạt dưới 50% tổng số khu đã thành lập."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] 291 ÷ 397 × 100 ≈ 73,3% (> 70%); trung bình 8 257 ÷ 291 ≈ 28,4 dự án/KCN."
+          },
+          {
+            q: "Khu công nghiệp tập trung nhiều nhất ở Đông Nam Bộ và Đồng bằng sông Hồng chủ yếu do",
+            opts: [
+              "vị trí địa lí thuận lợi, cơ sở hạ tầng đồng bộ, nguồn lao động dồi dào và thu hút vốn đầu tư lớn.",
+              "diện tích đất nông nghiệp bỏ hoang lớn, địa hình đồi núi cao, nhiều khoáng sản kim loại quý.",
+              "khí hậu ôn hoà quanh năm, mật độ dân số thưa thớt, chi phí giải phóng mặt bằng rất thấp.",
+              "nguồn thuỷ năng lớn nhất cả nước, rừng tự nhiên rộng, giáp biên giới nhiều quốc gia."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn đề 2025] ĐNB và ĐBSH hội tụ vị trí thuận lợi, hạ tầng giao thông – cảng biển – điện đồng bộ, lao động trình độ cao và sức hút FDI mạnh."
+          },
+          {
+            q: "Ý nghĩa chủ yếu của việc phát triển mô hình khu công nghiệp sinh thái ở nước ta là",
+            opts: [
+              "sử dụng tiết kiệm tài nguyên – năng lượng, giảm phát thải khí nhà kính và phát triển công nghiệp bền vững.",
+              "tăng tốc độ khai thác khoáng sản thô, mở rộng diện tích đất công nghiệp và giảm xuất khẩu.",
+              "thay thế hoàn toàn vai trò của khu công nghệ cao, giảm nhu cầu đào tạo nhân lực chất lượng cao.",
+              "chỉ tập trung thu hút các ngành gia công giản đơn, sử dụng nhiều lao động phổ thông."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn đề 2024] KCN sinh thái thúc đẩy cộng sinh công nghiệp, tiết kiệm năng lượng, giảm phát thải và bảo vệ môi trường bền vững."
+          },
+          {
+            q: "Ý nghĩa chủ yếu của việc hình thành các khu công nghiệp hỗ trợ ở nước ta là",
+            opts: [
+              "cung cấp linh kiện – phụ tùng trong nước, nâng cao tỉ lệ nội địa hoá và tăng sức cạnh tranh sản phẩm.",
+              "giảm quy mô sản xuất của ngành công nghiệp chế biến, chế tạo và tăng nhập khẩu nguyên liệu thô.",
+              "tách biệt doanh nghiệp trong nước khỏi chuỗi cung ứng của các tập đoàn đa quốc gia.",
+              "chỉ phục vụ nhu cầu tiêu dùng thực phẩm và đồ uống tại thị trường nông thôn."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] KCN hỗ trợ giúp chủ động linh kiện, phụ tùng, tăng tỉ lệ nội địa hoá và giá trị gia tăng cho hàng công nghiệp Việt Nam."
+          },
+          {
+            q: "Giải pháp chủ yếu để nâng cao hiệu quả hoạt động và tỉ lệ lấp đầy các khu công nghiệp chưa đi vào hoạt động là",
+            opts: [
+              "hoàn thiện hạ tầng đồng bộ, cải cách thủ tục hành chính và đẩy mạnh xúc tiến đầu tư chọn lọc.",
+              "chuyển toàn bộ diện tích khu công nghiệp chưa hoạt động sang trồng cây công nghiệp lâu năm.",
+              "giảm yêu cầu về bảo vệ môi trường, miễn hoàn toàn quy định xử lí nước thải công nghiệp.",
+              "tăng thuế thu nhập doanh nghiệp đối với các nhà đầu tư mới vào khu công nghiệp."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn đề 2024] Hạ tầng đồng bộ, môi trường đầu tư thông thoáng (Chính phủ số) và xúc tiến đầu tư chất lượng cao giúp nâng tỉ lệ lấp đầy."
+          },
+          {
+            q: "Việc áp dụng mô hình quản trị theo “Chính phủ số” trong các khu công nghiệp mang lại thuận lợi chủ yếu nào?",
+            opts: [
+              "Minh bạch hoá thủ tục, rút ngắn thời gian cấp phép và nâng cao hiệu quả quản lí doanh nghiệp.",
+              "Tăng thêm nhiều khâu trung gian giấy tờ, kéo dài thời gian triển khai dự án đầu tư.",
+              "Làm giảm khả năng kết nối thông tin giữa ban quản lí khu công nghiệp và nhà đầu tư.",
+              "Chỉ áp dụng được cho các khu công nghiệp nhỏ ở vùng miền núi."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Quản trị theo mô hình Chính phủ số giúp tối ưu thủ tục hành chính, minh bạch dữ liệu và thu hút nhà đầu tư hiệu quả."
+          },
+          {
+            q: "Chuyển dịch cơ cấu lãnh thổ công nghiệp nước ta hiện nay biểu hiện rõ qua việc",
+            opts: [
+              "hình thành và mở rộng mạnh mẽ hệ thống các khu công nghiệp, khu chế xuất ở nhiều địa phương.",
+              "xoá bỏ hoàn toàn các khu công nghiệp tại vùng Đông Nam Bộ và Đồng bằng sông Hồng.",
+              "chỉ phát triển các xí nghiệp nhỏ lẻ phân tán trong khu dân cư.",
+              "thu hẹp diện tích các khu công nghiệp hỗ trợ và khu công nghiệp sinh thái."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu — chuẩn Câu 68 đề 2024 & Câu 17 đề 2025] Hình thành và phát triển KCN, KCX là biểu hiện tiêu biểu của chuyển dịch cơ cấu lãnh thổ công nghiệp."
+          }
+        ],
+        tf: [
+          {
+            stem: "Cho thông tin sau (SGK Địa lí 12 — Kết nối tri thức):",
+            quote: "“Khu công nghiệp là khu vực có ranh giới địa lí xác định, chuyên sản xuất hàng công nghiệp và thực hiện dịch vụ cho sản xuất công nghiệp. Đến năm 2021, cả nước có 397 khu công nghiệp đã thành lập, trong đó 291 khu công nghiệp đang hoạt động, thu hút 8 257 dự án đi vào hoạt động. Các khu công nghiệp phân bố không đồng đều giữa các vùng, tập trung nhiều nhất ở Đông Nam Bộ và Đồng bằng sông Hồng.”",
+            items: [
+              { text: "Khu công nghiệp có ranh giới địa lí xác định và chuyên sản xuất hàng công nghiệp cùng dịch vụ hỗ trợ.", ans: true, exp: "[Nhận biết] Đúng. Thông tin nêu trực tiếp trong ngữ liệu SGK." },
+              { text: "Đến năm 2021, hơn một nửa số khu công nghiệp đã thành lập ở nước ta vẫn chưa đi vào hoạt động.", ans: false, exp: "[Thông hiểu — bẫy số liệu] Sai. Có 291/397 KCN đang hoạt động (chiếm 73,3%), chỉ có 106 KCN (26,7%) chưa hoạt động." },
+              { text: "Đông Nam Bộ và Đồng bằng sông Hồng là hai vùng tập trung nhiều khu công nghiệp nhất cả nước.", ans: true, exp: "[Nhận biết] Đúng. Nêu trực tiếp trong đoạn thông tin." },
+              { text: "Giải pháp chủ yếu để phát triển khu công nghiệp bền vững hiện nay là giảm tiêu hao năng lượng, hạn chế phát thải và xây dựng khu công nghiệp sinh thái.", ans: true, exp: "[Vận dụng] Đúng. Phù hợp với định hướng phát triển bền vững của ngành công nghiệp nước ta." }
+            ]
+          },
+          {
+            stem: "Cho thông tin về định hướng phát triển khu công nghiệp ở Việt Nam sau đây:",
+            quote: "“Trong giai đoạn mới, nước ta đa dạng hoá các loại hình khu công nghiệp (khu chế xuất, khu công nghiệp hỗ trợ, khu công nghiệp sinh thái...); chú trọng giảm tiêu hao năng lượng, hạn chế phát thải khí nhà kính, đề cao trách nhiệm xã hội và đẩy mạnh quản trị theo mô hình Chính phủ số.”",
+            items: [
+              { text: "Khu chế xuất và khu công nghiệp sinh thái là những loại hình thuộc hệ thống khu công nghiệp nước ta.", ans: true, exp: "[Nhận biết] Đúng. Được nêu rõ trong đoạn thông tin." },
+              { text: "Phát triển khu công nghiệp hiện nay chỉ cần chú trọng tăng số lượng dự án mà không cần quan tâm trách nhiệm xã hội.", ans: false, exp: "[Thông hiểu — bẫy ngược xu hướng] Sai. Định hướng nêu rõ phải chú trọng trách nhiệm xã hội và bảo vệ môi trường." },
+              { text: "Quản trị khu công nghiệp theo mô hình Chính phủ số góp phần cải thiện môi trường đầu tư và nâng cao hiệu quả quản lí.", ans: true, exp: "[Thông hiểu] Đúng. Giúp đơn giản hoá thủ tục và tăng tính minh bạch." },
+              { text: "Việc mở rộng tràn lan các khu công nghiệp ở những nơi chưa có hạ tầng giao thông, điện nước sẽ giúp nâng cao hiệu quả sử dụng đất.", ans: false, exp: "[Vận dụng — bẫy giải pháp] Sai. Xây dựng tràn lan khi thiếu hạ tầng gây lãng phí đất đai và tỉ lệ lấp đầy thấp." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Đến năm 2021, cả nước có 397 khu công nghiệp đã thành lập, trong đó có 291 khu công nghiệp đang hoạt động. Tính tỉ lệ khu công nghiệp đang hoạt động trong tổng số khu công nghiệp đã thành lập (đơn vị: %, làm tròn kết quả đến một chữ số thập phân).",
+            unit: "%",
+            ans: 73.3,
+            exp: "Tỉ lệ KCN đang hoạt động = (291 ÷ 397) × 100 ≈ 73,2997% → làm tròn đến một chữ số thập phân là 73,3 (%)."
+          },
+          {
+            q: "Đến năm 2021, cả nước có 397 khu công nghiệp đã thành lập và 291 khu công nghiệp đang hoạt động. Hỏi còn bao nhiêu khu công nghiệp chưa đi vào hoạt động?",
+            unit: "khu công nghiệp",
+            ans: 106,
+            exp: "Số KCN chưa đi vào hoạt động = 397 − 291 = 106 (khu công nghiệp)."
+          },
+          {
+            q: "Đến năm 2021, 291 khu công nghiệp đang hoạt động thu hút được 8 257 dự án đi vào hoạt động. Tính số dự án trung bình trên mỗi khu công nghiệp đang hoạt động (đơn vị: dự án/KCN, làm tròn kết quả đến một chữ số thập phân).",
+            unit: "dự án/KCN",
+            ans: 28.4,
+            exp: "Số dự án trung bình = 8 257 ÷ 291 ≈ 28,3745 → làm tròn đến một chữ số thập phân là 28,4 (dự án/KCN)."
+          }
+        ]
+      },
+      {
+        id: "muc2",
+        num: 2,
+        mcq: [
+          {
+            q: "Đặc trưng cơ bản nhất của Khu công nghệ cao ở nước ta là",
+            opts: [
+              "nơi tập trung, liên kết nghiên cứu – phát triển, ứng dụng công nghệ cao, ươm tạo doanh nghiệp, đào tạo nhân lực và sản xuất sản phẩm công nghệ cao.",
+              "khu vực chuyên khai thác tài nguyên khoáng sản thô và sơ chế quặng kim loại.",
+              "nơi chỉ tập trung sản xuất các mặt hàng gia công dệt may và giày dép truyền thống.",
+              "khu vực chỉ thực hiện chức năng lưu trữ hàng hoá xuất nhập khẩu tại cảng biển."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Khu công nghệ cao là nơi tập trung, liên kết nghiên cứu – phát triển, ứng dụng CNC, ươm tạo doanh nghiệp, đào tạo nhân lực và sản xuất kinh doanh sản phẩm CNC."
+          },
+          {
+            q: "Khu công nghệ cao được thành lập ĐẦU TIÊN (năm 1998) và có diện tích LỚN NHẤT ở nước ta hiện nay là",
+            opts: [
+              "Khu công nghệ cao Hoà Lạc (Hà Nội).",
+              "Khu công nghệ cao TP. Hồ Chí Minh.",
+              "Khu công nghệ cao Đà Nẵng.",
+              "Khu công nghệ sinh học Đồng Nai."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Khu công nghệ cao Hoà Lạc (Hà Nội) thành lập năm 1998 (đầu tiên) và có diện tích lớn nhất (1 586,0 ha)."
+          },
+          {
+            q: "Căn cứ Bảng 18.1, nhận xét nào sau đây đúng về diện tích các khu công nghệ cao đang hoạt động ở nước ta?",
+            opts: [
+              "Khu công nghệ cao Đà Nẵng có diện tích lớn hơn Khu công nghệ cao TP. Hồ Chí Minh.",
+              "Khu công nghệ sinh học Đồng Nai có diện tích lớn nhất cả nước.",
+              "Khu công nghệ cao TP. Hồ Chí Minh có diện tích lớn hơn Khu công nghệ cao Hoà Lạc.",
+              "Bốn khu công nghệ cao có diện tích hoàn toàn bằng nhau."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu — đọc bảng số liệu chuẩn đề 2025] Đà Nẵng (1 128,4 ha) > TP. Hồ Chí Minh (913,2 ha)."
+          },
+          {
+            q: "Hướng phát triển nổi bật của Khu công nghệ cao Hoà Lạc (Hà Nội) là",
+            opts: [
+              "điện thoại 5G, thiết bị mạng 5G, ra-đa cảnh giới biển 4G/5G, cấu kiện động cơ máy bay...",
+              "chỉ tập trung duy nhất vào nghiên cứu và ứng dụng công nghệ sinh học.",
+              "khai thác than antraxit và luyện gang thép công suất lớn.",
+              "chế biến nông sản, xay xát lúa gạo và sản xuất đường mía."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Bảng 18.1: Hoà Lạc phát triển điện thoại 5G, thiết bị mạng 5G, ra-đa cảnh giới biển 4G/5G, cấu kiện động cơ máy bay..."
+          },
+          {
+            q: "Khu công nghệ cao tập trung chuyên sâu vào nghiên cứu, ươm tạo, chuyển giao và ứng dụng công nghệ sinh học là",
+            opts: [
+              "Khu công nghệ sinh học Đồng Nai (thành lập năm 2016).",
+              "Khu công nghệ cao Hoà Lạc (Hà Nội).",
+              "Khu công nghệ cao Đà Nẵng.",
+              "Khu công nghệ cao TP. Hồ Chí Minh."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Khu công nghệ sinh học Đồng Nai (2016, diện tích 207,8 ha) chuyên về nghiên cứu, ươm tạo, chuyển giao, ứng dụng công nghệ sinh học."
+          },
+          {
+            q: "Vi điện tử – CNTT – viễn thông, cơ khí chính xác – tự động hoá, công nghệ sinh học, năng lượng mới – vật liệu mới – nano là hướng phát triển chính của",
+            opts: [
+              "Khu công nghệ cao TP. Hồ Chí Minh.",
+              "Khu công nghệ sinh học Đồng Nai.",
+              "Các khu công nghiệp khai khoáng ở Quảng Ninh.",
+              "Các điểm công nghiệp chế biến thực phẩm ở Tây Nguyên."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Bảng 18.1 SGK: Đây là các lĩnh vực mũi nhọn của Khu công nghệ cao TP. Hồ Chí Minh (thành lập năm 2002)."
+          },
+          {
+            q: "Các khu công nghệ cao ở nước ta hiện nay phân bố tập trung ở Hà Nội, TP. Hồ Chí Minh, Đà Nẵng và Đồng Nai chủ yếu do",
+            opts: [
+              "tập trung nhiều viện nghiên cứu – trường đại học, nhân lực trình độ cao và hạ tầng hiện đại.",
+              "có trữ lượng khoáng sản dầu khí lớn nhất, diện tích rừng tự nhiên rộng và địa hình núi cao.",
+              "chi phí nhân công phổ thông rẻ nhất cả nước, ít chịu ảnh hưởng của quá trình đô thị hoá.",
+              "nằm cách xa các đầu mối giao thông quốc tế để bảo mật tuyệt đối hoạt động sản xuất."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn đề 2025] Khu CNC cần hệ sinh thái khoa học – công nghệ, nguồn nhân lực chất lượng cao (viện, trường đại học), hạ tầng và kết nối quốc tế tốt."
+          },
+          {
+            q: "Ý nghĩa chủ yếu của việc phát triển các khu công nghệ cao đối với nền kinh tế nước ta là",
+            opts: [
+              "tạo động lực thúc đẩy kinh tế, thu hút nguồn lực trong – ngoài nước và tạo việc làm chất lượng cao.",
+              "giải quyết việc làm cho toàn bộ lao động phổ thông chưa qua đào tạo ở khu vực nông thôn.",
+              "tăng mạnh tỉ trọng ngành công nghiệp khai khoáng và xuất khẩu nguyên liệu thô.",
+              "thay thế hoàn toàn vai trò của ngành nông nghiệp, lâm nghiệp và thuỷ sản."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn đề 2024] Khu CNC là động lực thúc đẩy kinh tế tri thức, thu hút vốn – công nghệ và tạo việc làm chất lượng cao."
+          },
+          {
+            q: "Điểm khác biệt căn bản giữa Khu công nghệ cao với Khu công nghiệp thông thường là",
+            opts: [
+              "Khu công nghệ cao gắn chặt sản xuất với nghiên cứu – phát triển (R&D), ươm tạo doanh nghiệp và đào tạo nhân lực công nghệ cao.",
+              "Khu công nghệ cao không có ranh giới địa lí xác định và không sản xuất hàng hoá.",
+              "Khu công nghiệp có trình độ công nghệ cao hơn và số lượng ít hơn khu công nghệ cao.",
+              "Khu công nghệ cao chỉ sử dụng nguồn vốn Nhà nước, không thu hút vốn đầu tư nước ngoài."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Khu CNC nhấn mạnh vai trò nghiên cứu – phát triển (R&D), ươm tạo doanh nghiệp công nghệ và sản xuất sản phẩm hàm lượng tri thức cao."
+          },
+          {
+            q: "Căn cứ Bảng 18.1, thứ tự giảm dần về diện tích của 4 khu công nghệ cao đang hoạt động ở nước ta là",
+            opts: [
+              "Hoà Lạc → Đà Nẵng → TP. Hồ Chí Minh → Đồng Nai.",
+              "Hoà Lạc → TP. Hồ Chí Minh → Đà Nẵng → Đồng Nai.",
+              "TP. Hồ Chí Minh → Hoà Lạc → Đà Nẵng → Đồng Nai.",
+              "Đà Nẵng → Hoà Lạc → TP. Hồ Chí Minh → Đồng Nai."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Hoà Lạc (1 586,0 ha) > Đà Nẵng (1 128,4 ha) > TP. HCM (913,2 ha) > Đồng Nai (207,8 ha)."
+          },
+          {
+            q: "Hoạt động “ươm tạo doanh nghiệp” trong Khu công nghệ cao có tác dụng chủ yếu nào sau đây?",
+            opts: [
+              "Hỗ trợ các doanh nghiệp khởi nghiệp đổi mới sáng tạo, thương mại hoá kết quả nghiên cứu công nghệ.",
+              "Tăng cường nhập khẩu máy móc cũ đã qua sử dụng từ nước ngoài.",
+              "Hạn chế sự tham gia của khu vực kinh tế tư nhân vào lĩnh vực công nghệ cao.",
+              "Chỉ phục vụ sản xuất nông sản thô chưa qua chế biến."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Ươm tạo doanh nghiệp giúp biến ý tưởng nghiên cứu khoa học thành doanh nghiệp và sản phẩm công nghệ thương mại."
+          },
+          {
+            q: "Giải pháp chủ yếu để phát huy tối đa vai trò của các khu công nghệ cao ở nước ta hiện nay là",
+            opts: [
+              "tăng cường liên kết viện – trường – doanh nghiệp, thu hút tập đoàn công nghệ lớn và hoàn thiện chính sách ưu đãi.",
+              "mở rộng diện tích xây dựng nhà xưởng gia công đơn giản, tăng sử dụng lao động phổ thông.",
+              "giảm đầu tư cho nghiên cứu – phát triển để tập trung hoàn toàn vào cho thuê mặt bằng.",
+              "hạn chế hợp tác quốc tế trong lĩnh vực chuyển giao công nghệ và đào tạo nhân lực."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn đề 2024] Liên kết 3 nhà (viện – trường – doanh nghiệp), hút tập đoàn công nghệ nguồn và cơ chế ưu đãi là chìa khoá thành công của Khu CNC."
+          }
+        ],
+        tf: [
+          {
+            stem: "Cho Bảng 18.1 về các khu công nghệ cao đang hoạt động ở nước ta:",
+            quote: "“• Khu CNC Hoà Lạc (Hà Nội): thành lập 1998, diện tích 1 586,0 ha. • Khu CNC TP. Hồ Chí Minh: thành lập 2002, diện tích 913,2 ha. • Khu CNC Đà Nẵng: thành lập 2010, diện tích 1 128,4 ha. • Khu CN sinh học Đồng Nai: thành lập 2016, diện tích 207,8 ha. (Tổng diện tích: 3 835,4 ha).”",
+            items: [
+              { text: "Khu công nghệ cao Hoà Lạc được thành lập sớm nhất và có diện tích lớn nhất trong 4 khu.", ans: true, exp: "[Nhận biết] Đúng. Thành lập năm 1998 (sớm nhất) và diện tích 1 586,0 ha (lớn nhất)." },
+              { text: "Khu công nghệ cao TP. Hồ Chí Minh được thành lập trước Khu công nghệ cao Đà Nẵng nhưng có diện tích nhỏ hơn.", ans: true, exp: "[Thông hiểu] Đúng. TP. HCM lập năm 2002 (913,2 ha), Đà Nẵng lập năm 2010 (1 128,4 ha)." },
+              { text: "Tổng diện tích của hai khu công nghệ cao ở miền Nam (TP. Hồ Chí Minh và Đồng Nai) lớn hơn diện tích Khu công nghệ cao Hoà Lạc.", ans: false, exp: "[Thông hiểu — tính toán] Sai. Miền Nam: 913,2 + 207,8 = 1 121,0 ha < Hoà Lạc (1 586,0 ha)." },
+              { text: "Sự phân bố 4 khu công nghệ cao tại Hà Nội, Đà Nẵng, TP. Hồ Chí Minh và Đồng Nai tạo hạt nhân lan toả công nghệ ở cả ba miền Bắc, Trung, Nam.", ans: true, exp: "[Vận dụng] Đúng. Tạo trục động lực đổi mới sáng tạo trải dài trên cả nước." }
+            ]
+          },
+          {
+            stem: "Cho thông tin sau về Khu công nghệ cao ở Việt Nam:",
+            quote: "“Khu công nghệ cao là nơi tập trung, liên kết hoạt động nghiên cứu – phát triển, ứng dụng công nghệ cao, ươm tạo doanh nghiệp, đào tạo nhân lực và sản xuất kinh doanh sản phẩm công nghệ cao. Khu công nghệ cao là động lực thúc đẩy kinh tế, thu hút nguồn lực trong và ngoài nước, tạo việc làm chất lượng cao.”",
+            items: [
+              { text: "Khu công nghệ cao có vai trò thu hút nguồn lực trong và ngoài nước, tạo việc làm chất lượng cao.", ans: true, exp: "[Nhận biết] Đúng. Thông tin nêu trực tiếp trong ngữ liệu." },
+              { text: "Khu công nghệ cao chỉ thực hiện chức năng nghiên cứu lí thuyết, không tổ chức sản xuất kinh doanh sản phẩm.", ans: false, exp: "[Nhận biết — bẫy ngược] Sai. Vừa nghiên cứu – phát triển, vừa sản xuất kinh doanh sản phẩm công nghệ cao." },
+              { text: "Định hướng phát triển của Khu công nghệ cao Hoà Lạc và TP. Hồ Chí Minh đều gắn với các lĩnh vực mũi nhọn như viễn thông, điện tử, công nghệ mới.", ans: true, exp: "[Thông hiểu] Đúng. Hoà Lạc có 5G, ra-đa; TP. HCM có vi điện tử, CNTT, tự động hoá, nano..." },
+              { text: "Để thu hút đầu tư vào khu công nghệ cao, giải pháp hiệu quả nhất là hạ thấp tiêu chuẩn công nghệ để tiếp nhận mọi loại dự án.", ans: false, exp: "[Vận dụng — bẫy giải pháp] Sai. Phải giữ tiêu chuẩn công nghệ cao, chọn lọc dự án có hàm lượng tri thức và giá trị gia tăng lớn." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Căn cứ Bảng 18.1 (Hoà Lạc 1 586,0 ha; TP. Hồ Chí Minh 913,2 ha; Đà Nẵng 1 128,4 ha; Đồng Nai 207,8 ha), tính tổng diện tích của 4 khu công nghệ cao đang hoạt động ở nước ta (đơn vị: ha, làm tròn kết quả đến một chữ số thập phân).",
+            unit: "ha",
+            ans: 3835.4,
+            exp: "Tổng diện tích = 1 586,0 + 913,2 + 1 128,4 + 207,8 = 3 835,4 (ha)."
+          },
+          {
+            q: "Căn cứ Bảng 18.1, diện tích Khu công nghệ cao Hoà Lạc (1 586,0 ha) chiếm bao nhiêu phần trăm tổng diện tích của 4 khu công nghệ cao (3 835,4 ha)? (làm tròn kết quả đến một chữ số thập phân).",
+            unit: "%",
+            ans: 41.4,
+            exp: "Tỉ trọng = (1 586,0 ÷ 3 835,4) × 100 ≈ 41,3516% → làm tròn đến một chữ số thập phân là 41,4 (%)."
+          },
+          {
+            q: "Căn cứ Bảng 18.1, diện tích Khu công nghệ cao Hoà Lạc (1 586,0 ha) gấp bao nhiêu lần diện tích Khu công nghệ sinh học Đồng Nai (207,8 ha)? (làm tròn kết quả đến một chữ số thập phân).",
+            unit: "lần",
+            ans: 7.6,
+            exp: "Số lần gấp = 1 586,0 ÷ 207,8 ≈ 7,6323 → làm tròn đến một chữ số thập phân là 7,6 (lần)."
+          }
+        ]
+      },
+      {
+        id: "muc3",
+        num: 3,
+        mcq: [
+          {
+            q: "Trung tâm công nghiệp ở nước ta có đặc điểm nổi bật nào sau đây?",
+            opts: [
+              "Là hình thức tổ chức lãnh thổ công nghiệp ở trình độ cao, thường gắn liền với các đô thị lớn và vừa.",
+              "Là hình thức tổ chức lãnh thổ công nghiệp đơn giản nhất, chỉ gồm một xí nghiệp đơn lẻ.",
+              "Chỉ hình thành ở các vùng núi cao thưa dân, tách biệt hoàn toàn với hệ thống đô thị.",
+              "Không bao gồm các khu công nghiệp hay điểm công nghiệp bên trong."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Trung tâm công nghiệp là hình thức tổ chức lãnh thổ công nghiệp ở trình độ cao, thường gắn với đô thị lớn và vừa, có vị trí địa lí thuận lợi."
+          },
+          {
+            q: "Cấu trúc bên trong của một trung tâm công nghiệp thường bao gồm",
+            opts: [
+              "nhiều khu công nghiệp, điểm công nghiệp với các xí nghiệp hạt nhân có sức thu hút lãnh thổ lân cận.",
+              "chỉ có duy nhất một nhà máy sản xuất hàng tiêu dùng quy mô nhỏ.",
+              "chỉ gồm các khu du lịch sinh thái và vùng chuyên canh cây lương thực.",
+              "các cơ sở sản xuất hoàn toàn không có mối liên hệ về kĩ thuật hay hạ tầng."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Mỗi trung tâm công nghiệp có thể gồm nhiều KCN, điểm CN với các xí nghiệp hạt nhân có sức thu hút các lãnh thổ lân cận."
+          },
+          {
+            q: "Dựa vào quy mô giá trị sản xuất công nghiệp, ba trung tâm công nghiệp có quy mô RẤT LỚN ở nước ta hiện nay là",
+            opts: [
+              "TP. Hồ Chí Minh, Hà Nội, Hải Phòng.",
+              "Biên Hoà, Thủ Dầu Một, Bắc Ninh.",
+              "Bắc Giang, Dung Quất, Cần Thơ.",
+              "Đà Nẵng, Nha Trang, Vũng Tàu."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] 3 trung tâm công nghiệp quy mô Rất lớn của nước ta là TP. Hồ Chí Minh, Hà Nội và Hải Phòng."
+          },
+          {
+            q: "Các trung tâm công nghiệp Biên Hoà, Thủ Dầu Một, Bắc Ninh, Từ Sơn, Phổ Yên thuộc nhóm quy mô nào sau đây?",
+            opts: [
+              "Quy mô lớn.",
+              "Quy mô rất lớn.",
+              "Quy mô trung bình.",
+              "Quy mô nhỏ."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Biên Hoà, Thủ Dầu Một, Bắc Ninh, Từ Sơn, Phổ Yên... là các trung tâm công nghiệp quy mô lớn."
+          },
+          {
+            q: "Các trung tâm công nghiệp Bắc Giang, Dung Quất, Cần Thơ thuộc nhóm quy mô nào sau đây?",
+            opts: [
+              "Quy mô trung bình.",
+              "Quy mô rất lớn.",
+              "Quy mô lớn.",
+              "Quy mô nhỏ."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Bắc Giang, Dung Quất, Cần Thơ... là các trung tâm công nghiệp quy mô trung bình."
+          },
+          {
+            q: "Trong hệ thống các trung tâm công nghiệp ở nước ta, loại có số lượng chiếm đa số và phân bố rộng khắp là",
+            opts: [
+              "trung tâm công nghiệp quy mô nhỏ.",
+              "trung tâm công nghiệp quy mô rất lớn.",
+              "trung tâm công nghiệp quy mô lớn.",
+              "trung tâm công nghiệp quy mô trung bình."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Trung tâm công nghiệp quy mô nhỏ chiếm đa số và phân bố rộng khắp cả nước."
+          },
+          {
+            q: "Hai vùng tập trung nhiều trung tâm công nghiệp nhất ở nước ta hiện nay là",
+            opts: [
+              "Đồng bằng sông Hồng và Đông Nam Bộ.",
+              "Tây Nguyên và Bắc Trung Bộ.",
+              "Trung du và miền núi Bắc Bộ và Tây Nguyên.",
+              "Duyên hải Nam Trung Bộ và Đồng bằng sông Cửu Long."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Trung tâm công nghiệp trải dài từ Bắc vào Nam, tập trung nhiều nhất ở Đồng bằng sông Hồng và Đông Nam Bộ."
+          },
+          {
+            q: "Trung tâm công nghiệp thường gắn liền với các đô thị lớn và vừa chủ yếu do",
+            opts: [
+              "vị trí địa lí thuận lợi, cơ sở hạ tầng đồng bộ, nguồn lao động dồi dào và thị trường tiêu thụ lớn.",
+              "có diện tích đất trồng rừng phòng hộ lớn, nhiều mỏ than đá và khí hậu ôn đới.",
+              "mật độ dân số thấp, ít chịu sức ép về giao thông và không cần hệ thống cấp điện.",
+              "chỉ có các đô thị lớn mới được phép thành lập cơ sở sản xuất công nghiệp."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn đề 2025] Đô thị lớn/vừa hội tụ đủ lợi thế vị trí, giao thông, hạ tầng, lao động có tay nghề và thị trường tiêu thụ rộng."
+          },
+          {
+            q: "Ý nghĩa chủ yếu của hệ thống trung tâm công nghiệp đối với sự phát triển kinh tế – xã hội nước ta là",
+            opts: [
+              "tạo cơ cấu ngành đa dạng, khai thác hiệu quả tiềm năng địa phương và thúc đẩy công nghiệp hoá – đô thị hoá.",
+              "thu hẹp quá trình đô thị hoá, giữ nguyên cơ cấu lao động thuần nông ở các tỉnh.",
+              "tập trung toàn bộ dân cư nông thôn vào duy nhất ba thành phố rất lớn.",
+              "làm giảm sự liên kết kinh tế giữa các địa phương trong cùng một vùng."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn đề 2024] Trung tâm công nghiệp giúp đa dạng cơ cấu ngành, khai thác tiềm năng địa phương và thúc đẩy CNH – đô thị hoá."
+          },
+          {
+            q: "Vai trò của các “xí nghiệp hạt nhân” trong một trung tâm công nghiệp là",
+            opts: [
+              "quyết định hướng chuyên môn hoá và có sức thu hút, liên kết các xí nghiệp, lãnh thổ lân cận cùng phát triển.",
+              "hoạt động tách biệt hoàn toàn, không liên kết sản xuất với các doanh nghiệp xung quanh.",
+              "chỉ làm nhiệm vụ cung cấp dịch vụ ăn uống cho công nhân trong khu công nghiệp.",
+              "hạn chế sự hình thành của các ngành công nghiệp phụ trợ."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Xí nghiệp hạt nhân là trụ cột chuyên môn hoá, tạo sức lan toả và thu hút các ngành bổ trợ, lãnh thổ lân cận."
+          },
+          {
+            q: "So sánh ba hình thức tổ chức lãnh thổ công nghiệp (Khu công nghiệp, Khu công nghệ cao, Trung tâm công nghiệp), hình thức nào có quy mô không gian rộng và trình độ tổ chức tổng hợp cao nhất?",
+            opts: [
+              "Trung tâm công nghiệp.",
+              "Khu công nghiệp.",
+              "Khu công nghệ cao.",
+              "Ba hình thức có quy mô không gian hoàn toàn giống nhau."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Trung tâm công nghiệp là hình thức ở trình độ cao, có thể bao gồm nhiều KCN, điểm CN bên trong gắn với đô thị lớn/vừa."
+          },
+          {
+            q: "Giải pháp chủ yếu để các trung tâm công nghiệp lớn ở nước ta phát triển bền vững và giảm áp lực quá tải hạ tầng – môi trường là",
+            opts: [
+              "tái cơ cấu sang ngành công nghệ cao, di dời cơ sở gây ô nhiễm ra ngoại thành và đầu tư hạ tầng xanh.",
+              "tiếp tục xây dựng thêm nhiều nhà máy khai khoáng và luyện kim ngay trong khu vực nội đô.",
+              "ngừng thu hút vốn đầu tư vào các ngành công nghiệp chế biến, chế tạo.",
+              "thu hẹp diện tích không gian xanh để mở rộng nhà xưởng sản xuất."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn đề 2024] Chuyển sang công nghệ cao ít ô nhiễm, giãn cơ sở sản xuất cũ ra ngoại thành và đầu tư hạ tầng xanh giúp phát triển bền vững."
+          }
+        ],
+        tf: [
+          {
+            stem: "Cho thông tin sau (SGK Địa lí 12 — Kết nối tri thức):",
+            quote: "“Trung tâm công nghiệp là hình thức tổ chức lãnh thổ công nghiệp ở trình độ cao, thường gắn liền với các đô thị lớn và vừa, có vị trí địa lí thuận lợi. Dựa vào quy mô giá trị sản xuất công nghiệp, nước ta có các trung tâm quy mô rất lớn (TP. Hồ Chí Minh, Hà Nội, Hải Phòng), lớn (Biên Hoà, Thủ Dầu Một, Bắc Ninh, Từ Sơn, Phổ Yên...), trung bình (Bắc Giang, Dung Quất, Cần Thơ...) và nhỏ (chiếm đa số).”",
+            items: [
+              { text: "Trung tâm công nghiệp thường gắn liền với các đô thị lớn và vừa có vị trí địa lí thuận lợi.", ans: true, exp: "[Nhận biết] Đúng. Thông tin nêu trực tiếp trong ngữ liệu." },
+              { text: "TP. Hồ Chí Minh, Hà Nội và Đà Nẵng là ba trung tâm công nghiệp có quy mô rất lớn ở nước ta.", ans: false, exp: "[Nhận biết — bẫy địa danh] Sai. Ba trung tâm công nghiệp quy mô rất lớn là TP. Hồ Chí Minh, Hà Nội và HẢI PHÒNG." },
+              { text: "Các trung tâm công nghiệp quy mô nhỏ có số lượng chiếm đa số và phân bố rộng khắp cả nước.", ans: true, exp: "[Nhận biết] Đúng. Nêu trực tiếp trong đoạn thông tin." },
+              { text: "Sự tập trung dày đặc các trung tâm công nghiệp ở Đồng bằng sông Hồng và Đông Nam Bộ phản ánh trình độ công nghiệp hoá cao của hai vùng này.", ans: true, exp: "[Vận dụng] Đúng. Đây là hai vùng có giá trị sản xuất công nghiệp cao nhất cả nước." }
+            ]
+          },
+          {
+            stem: "Cho thông tin tổng hợp về 3 hình thức tổ chức lãnh thổ công nghiệp ở nước ta:",
+            quote: "“Hệ thống tổ chức lãnh thổ công nghiệp nước ta gồm các khu công nghiệp (397 KCN năm 2021), 4 khu công nghệ cao đang hoạt động (tổng diện tích 3 835,4 ha) và mạng lưới trung tâm công nghiệp trải dài từ Bắc vào Nam. Sự kết hợp hài hoà ba hình thức này góp phần khai thác hiệu quả tiềm năng địa phương và thúc đẩy công nghiệp hoá – đô thị hoá.”",
+            items: [
+              { text: "Cả khu công nghiệp và trung tâm công nghiệp ở nước ta đều tập trung nhiều nhất ở Đông Nam Bộ và Đồng bằng sông Hồng.", ans: true, exp: "[Nhận biết] Đúng. Hai vùng công nghiệp phát triển nhất cả nước." },
+              { text: "Mỗi trung tâm công nghiệp có thể bao gồm nhiều khu công nghiệp và điểm công nghiệp với các xí nghiệp hạt nhân.", ans: true, exp: "[Nhận biết] Đúng. Thể hiện tính tổng hợp và trình độ tổ chức cao của trung tâm công nghiệp." },
+              { text: "Phát triển các hình thức tổ chức lãnh thổ công nghiệp chỉ có ý nghĩa về mặt kinh tế, không tác động đến quá trình đô thị hoá.", ans: false, exp: "[Thông hiểu — bẫy phủ định] Sai. Thúc đẩy mạnh mẽ quá trình đô thị hoá, mở rộng đô thị và chuyển dịch lao động." },
+              { text: "Gắn kết chặt chẽ giữa khu công nghệ cao, khu công nghiệp và trung tâm công nghiệp giúp nâng cao năng lực đổi mới sáng tạo và sức cạnh tranh của công nghiệp Việt Nam.", ans: true, exp: "[Vận dụng] Đúng. Ba hình thức bổ trợ lẫn nhau tạo hệ sinh thái công nghiệp hiện đại." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Căn cứ Bảng 18.1, chênh lệch diện tích giữa Khu công nghệ cao Đà Nẵng (1 128,4 ha) và Khu công nghệ cao TP. Hồ Chí Minh (913,2 ha) là bao nhiêu ha (làm tròn kết quả đến một chữ số thập phân)?",
+            unit: "ha",
+            ans: 215.2,
+            exp: "Chênh lệch diện tích = 1 128,4 − 913,2 = 215,2 (ha)."
+          },
+          {
+            q: "Căn cứ Bảng 18.1, tỉ trọng diện tích của Khu công nghệ cao Đà Nẵng (1 128,4 ha) trong tổng diện tích 4 khu công nghệ cao (3 835,4 ha) là bao nhiêu phần trăm (làm tròn kết quả đến một chữ số thập phân)?",
+            unit: "%",
+            ans: 29.4,
+            exp: "Tỉ trọng = (1 128,4 ÷ 3 835,4) × 100 ≈ 29,4206% → làm tròn đến một chữ số thập phân là 29,4 (%)."
+          },
+          {
+            q: "Căn cứ Bảng 18.1, tổng diện tích của hai khu công nghệ cao ở miền Bắc và miền Trung (Hoà Lạc 1 586,0 ha và Đà Nẵng 1 128,4 ha) nhiều hơn tổng diện tích của hai khu ở miền Nam (TP. Hồ Chí Minh 913,2 ha và Đồng Nai 207,8 ha) bao nhiêu ha (làm tròn kết quả đến một chữ số thập phân)?",
+            unit: "ha",
+            ans: 1593.4,
+            exp: "Miền Bắc & Trung = 1 586,0 + 1 128,4 = 2 714,4 ha; Miền Nam = 913,2 + 207,8 = 1 121,0 ha → Chênh lệch = 2 714,4 − 1 121,0 = 1 593,4 (ha)."
+          }
+        ]
+      }
+    ];
+
+    const sectionState = {};
+    let examState = null;
+    let examTimerInterval = null;
+    let examRemainingSeconds = 50 * 60;
+
+    // ---------- TOAST NOTIFICATION ----------
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toastBox");
+      el.textContent = msg;
+      el.className = "toast-box show" + (isError ? " error" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.className = "toast-box"; }, 3400);
+    }
+
+    // ---------- FONT SIZE CONTROLS ----------
+    let fontScale = 1;
+    try { fontScale = parseFloat(localStorage.getItem("diali12_font_scale") || "1"); } catch (e) {}
+    function applyFont() {
+      fontScale = Math.min(1.4, Math.max(0.85, Math.round(fontScale * 10) / 10));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+      try { localStorage.setItem("diali12_font_scale", fontScale); } catch (e) {}
+    }
+    function changeFont(delta) { fontScale += delta; applyFont(); }
+    function resetFont() { fontScale = 1; applyFont(); }
+
+    // ---------- TAB SWITCHING ----------
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ---------- SVG ZOOM MODAL ----------
+    let currentZoom = 1;
+    function openZoom(svgId, title) {
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl) return;
+      document.getElementById("zoomTitle").textContent = title;
+      const container = document.getElementById("zoomContainer");
+      container.innerHTML = "";
+      const clone = svgEl.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.removeAttribute("onclick");
+      clone.style.cursor = "default";
+      container.appendChild(clone);
+      currentZoom = 1;
+      container.style.transform = "scale(1)";
+      document.getElementById("zoomModal").classList.add("open");
+    }
+    function zoomDiagram(delta) {
+      if (delta === 0) currentZoom = 1;
+      else currentZoom = Math.min(2.2, Math.max(0.6, Math.round((currentZoom + delta) * 10) / 10));
+      document.getElementById("zoomContainer").style.transform = `scale(${currentZoom})`;
+    }
+    function closeZoom() {
+      document.getElementById("zoomModal").classList.remove("open");
+    }
+
+    // ---------- STUDENT INFO ----------
+    function loadStudentInfo() {
+      let savedName = "";
+      let savedClass = "";
+      try {
+        savedName = localStorage.getItem("diali12_student_name") || "";
+        savedClass = localStorage.getItem("diali12_student_class") || "";
+      } catch (e) {}
+      document.getElementById("studentName").value = savedName;
+      document.getElementById("studentClass").value = savedClass;
+    }
+
+    function saveStudentInfo(showFeedback) {
+      const name = document.getElementById("studentName").value.trim();
+      const cls = document.getElementById("studentClass").value.trim();
+      if (!name || !cls) {
+        if (showFeedback) showToast("Vui lòng nhập đầy đủ Họ tên và Lớp!", true);
+        return false;
+      }
+      try {
+        localStorage.setItem("diali12_student_name", name);
+        localStorage.setItem("diali12_student_class", cls);
+      } catch (e) {}
+      if (showFeedback) showToast(`Đã lưu: ${name} – Lớp ${cls}`);
+      return true;
+    }
+
+    // ---------- UTILITIES ----------
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function cloneAndShuffleMcq(item) {
+      const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      return { q: item.q, opts: shuffleArray(indexed), exp: item.exp };
+    }
+
+    function cloneTf(item) {
+      return { stem: item.stem, quote: item.quote, items: item.items.map(it => ({ ...it })) };
+    }
+
+    function parseVNNumber(str) {
+      if (!str) return NaN;
+      const cleaned = str.trim().replace(/\s+/g, "").replace(",", ".");
+      if (!/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+      return parseFloat(cleaned);
+    }
+
+    // ---------- A. LUYỆN TẬP TỪNG MỤC (9 TN + 2 Đ/S + 3 TLN = 10Đ) ----------
+    function prepareSectionState(sec, shuffleQuestions) {
+      const mcqSource = shuffleQuestions ? shuffleArray(sec.mcq) : sec.mcq.slice();
+      const mcqList = mcqSource.slice(0, 9).map(cloneAndShuffleMcq);
+      const tfList = (shuffleQuestions ? shuffleArray(sec.tf) : sec.tf).map(cloneTf);
+      const saList = (shuffleQuestions ? shuffleArray(sec.sa) : sec.sa).map(item => ({ ...item }));
+      sectionState[sec.id] = { meta: sec, mcq: mcqList, tf: tfList, sa: saList, submitted: false };
+    }
+
+    function renderSectionQuiz(secId) {
+      const st = sectionState[secId];
+      const container = document.getElementById(`quiz-${secId}`);
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider">
+          <span>PHẦN I. Trắc nghiệm 4 lựa chọn (9 câu – 0,5đ/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      st.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="${secId}-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="${secId}_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="${secId}-mcq-exp-${idx}"><strong>Giải thích:</strong> ${item.exp}</div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN II. Đúng / Sai (2 câu – 1 ý: 0,2đ; 2 ý: 0,5đ; 3 ý: 1,0đ; 4 ý: 2,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      st.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            <div class="quote-box">${item.quote}</div>
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="${secId}-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice"><input type="radio" name="${secId}_tf_${idx}_${si}" value="true" /> Đúng</label>
+                    <label class="tf-choice"><input type="radio" name="${secId}_tf_${idx}_${si}" value="false" /> Sai</label>
+                  </div>
+                </div>
+                <div class="explain-box" id="${secId}-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN III. Trả lời ngắn (3 câu – 0,5đ/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập số (dùng dấu phẩy <strong>,</strong> hoặc dấu chấm <strong>.</strong> đều được chấm đúng), không ghi đơn vị.</div>
+      `;
+
+      st.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="${secId}-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="${secId}-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-primary" id="${secId}-btn-submit" onclick="submitSection('${secId}')">✅ Nộp bài &amp; Xem điểm</button>
+          <button type="button" class="btn-secondary" onclick="retrySection('${secId}')">🔄 Làm lại (Xáo trộn câu hỏi &amp; đáp án)</button>
+        </div>
+        <div class="result-box" id="${secId}-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitSection(secId) {
+      const st = sectionState[secId];
+      let mcqRight = 0;
+      st.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="${secId}_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`${secId}-mcq-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+        document.querySelectorAll(`input[name="${secId}_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`${secId}-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) document.getElementById(`${secId}-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+        }
+        document.getElementById(`${secId}-mcq-exp-${idx}`).classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.5 * 100) / 100;
+
+      const tfScale = [0, 0.2, 0.5, 1.0, 2.0];
+      let scoreP2 = 0, tfSubRight = 0;
+      st.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="${secId}_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`${secId}-tf-${idx}-sub-${si}`);
+          document.querySelectorAll(`input[name="${secId}_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRight++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          document.getElementById(`${secId}-tf-exp-${idx}-${si}`).classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScale[subRight]) * 100) / 100;
+        const card = document.getElementById(`${secId}-tf-${idx}`);
+        card.classList.add(subRight === 4 ? "correct" : subRight === 0 ? "wrong" : "partial");
+      });
+
+      let saRight = 0;
+      st.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`${secId}-sa-inp-${idx}`);
+        const card = document.getElementById(`${secId}-sa-${idx}`);
+        inp.disabled = true;
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.011) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        document.getElementById(`${secId}-sa-exp-${idx}`).classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.5 * 100) / 100;
+      const total = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+
+      st.submitted = true;
+      document.getElementById(`${secId}-btn-submit`).disabled = true;
+
+      let remark = "Em hãy xem lại phần giải thích và bấm Làm lại để rèn luyện thêm nhé!";
+      if (total >= 8.5) remark = "Xuất sắc! Em đã nắm rất chắc kiến thức mục này.";
+      else if (total >= 6.5) remark = "Khá tốt! Xem lại các câu sai để đạt điểm tối đa nhé.";
+      else if (total >= 5) remark = "Đạt yêu cầu! Ôn lại các từ khoá và công thức rồi thử lại nhé.";
+
+      const resBox = document.getElementById(`${secId}-result`);
+      resBox.innerHTML = `
+        <div class="result-score-big">🎯 Điểm Luyện Mục ${st.meta.num}: ${total.toFixed(2)} / 10 điểm</div>
+        <div>${remark}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/9 câu (${scoreP1.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRight}/8 ý (${scoreP2.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/3 câu (${scoreP3.toFixed(2)}đ)</span>
+        </div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      showToast(`Hoàn thành Luyện Mục ${st.meta.num}: ${total.toFixed(2)} / 10 điểm!`);
+    }
+
+    function retrySection(secId) {
+      const sec = QUIZ_DATA.find(s => s.id === secId);
+      if (!sec) return;
+      prepareSectionState(sec, true);
+      renderSectionQuiz(secId);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(`Đã xáo trộn lại đề Mục ${sec.num}!`);
+    }
+
+    // ---------- B. KIỂM TRA 50 PHÚT (18 TN + 4 Đ/S + 6 TLN) ----------
+    function updateExamTimerUI() {
+      const mins = String(Math.floor(examRemainingSeconds / 60)).padStart(2, "0");
+      const secs = String(examRemainingSeconds % 60).padStart(2, "0");
+      const text = `⏱️ ${mins}:${secs}`;
+      const badge = document.getElementById("examTimerBadge");
+      const floatEl = document.getElementById("floatingTimer");
+      badge.textContent = text;
+      badge.classList.toggle("urgent", examRemainingSeconds <= 300);
+      floatEl.textContent = text;
+      floatEl.classList.toggle("urgent", examRemainingSeconds <= 300);
+    }
+
+    function startCountdown() {
+      clearInterval(examTimerInterval);
+      examRemainingSeconds = 50 * 60;
+      document.getElementById("floatingTimer").classList.add("show");
+      updateExamTimerUI();
+      examTimerInterval = setInterval(() => {
+        examRemainingSeconds--;
+        updateExamTimerUI();
+        if (examRemainingSeconds <= 0) {
+          clearInterval(examTimerInterval);
+          showToast("⏰ Hết 50 phút! Hệ thống tự động nộp bài.", true);
+          if (examState && !examState.submitted) submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function prepareExamState() {
+      let pickedMcq = [];
+      let allTf = [];
+      let pickedSa = [];
+      QUIZ_DATA.forEach(sec => {
+        pickedMcq = pickedMcq.concat(shuffleArray(sec.mcq).slice(0, 6).map(cloneAndShuffleMcq));
+        allTf = allTf.concat(sec.tf.map(cloneTf));
+        pickedSa = pickedSa.concat(shuffleArray(sec.sa).slice(0, 2).map(item => ({ ...item })));
+      });
+      examState = {
+        mcq: shuffleArray(pickedMcq),
+        tf: shuffleArray(allTf).slice(0, 4),
+        sa: shuffleArray(pickedSa),
+        submitted: false
+      };
+    }
+
+    function startExam() {
+      if (!saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp trước khi bắt đầu!", true);
+        document.getElementById("studentName").focus();
+        return;
+      }
+      prepareExamState();
+      document.getElementById("examStartScreen").classList.add("hidden");
+      const container = document.getElementById("quiz-exam");
+      container.classList.remove("hidden");
+      renderExamQuiz();
+      startCountdown();
+      showToast("Đã bắt đầu tính giờ 50 phút!");
+    }
+
+    function renderExamQuiz() {
+      const container = document.getElementById("quiz-exam");
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider navy">
+          <span>PHẦN I. Trắc nghiệm 4 lựa chọn (18 câu – 0,25đ/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      examState.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="exam-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="exam_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="exam-mcq-exp-${idx}"><strong>Giải thích:</strong> ${item.exp}</div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN II. Đúng / Sai (4 câu – 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      examState.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            <div class="quote-box">${item.quote}</div>
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="exam-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice"><input type="radio" name="exam_tf_${idx}_${si}" value="true" /> Đúng</label>
+                    <label class="tf-choice"><input type="radio" name="exam_tf_${idx}_${si}" value="false" /> Sai</label>
+                  </div>
+                </div>
+                <div class="explain-box" id="exam-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN III. Trả lời ngắn (6 câu – 0,25đ/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập số (dùng dấu phẩy <strong>,</strong> hoặc dấu chấm <strong>.</strong> đều được chấm đúng), không ghi đơn vị.</div>
+      `;
+
+      examState.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="exam-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="exam-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-navy" id="exam-btn-submit" onclick="submitExam(false)">✅ Nộp bài Kiểm tra 50 phút</button>
+          <button type="button" class="btn-secondary" onclick="retryExam()">🔄 Làm đề mới (xáo trộn)</button>
+        </div>
+        <div class="result-box" id="exam-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitExam(isAuto) {
+      if (!isAuto && !saveStudentInfo(false)) {
+        showToast("Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi nộp bài!", true);
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      clearInterval(examTimerInterval);
+      document.getElementById("floatingTimer").classList.remove("show");
+
+      const studentName = document.getElementById("studentName").value.trim() || "Chưa nhập tên";
+      const studentClass = document.getElementById("studentClass").value.trim() || "Chưa nhập lớp";
+
+      let mcqRight = 0;
+      examState.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="exam_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`exam-mcq-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+        document.querySelectorAll(`input[name="exam_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`exam-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) document.getElementById(`exam-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+        }
+        document.getElementById(`exam-mcq-exp-${idx}`).classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.25 * 100) / 100;
+
+      const tfScaleExam = [0, 0.1, 0.25, 0.5, 1.0];
+      let scoreP2 = 0, tfSubRight = 0;
+      examState.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="exam_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`exam-tf-${idx}-sub-${si}`);
+          document.querySelectorAll(`input[name="exam_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRight++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          document.getElementById(`exam-tf-exp-${idx}-${si}`).classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleExam[subRight]) * 100) / 100;
+        const card = document.getElementById(`exam-tf-${idx}`);
+        card.classList.add(subRight === 4 ? "correct" : subRight === 0 ? "wrong" : "partial");
+      });
+
+      let saRight = 0;
+      examState.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`exam-sa-inp-${idx}`);
+        const card = document.getElementById(`exam-sa-${idx}`);
+        inp.disabled = true;
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.011) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        document.getElementById(`exam-sa-exp-${idx}`).classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.25 * 100) / 100;
+      const totalScore = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+
+      examState.submitted = true;
+      document.getElementById("exam-btn-submit").disabled = true;
+
+      // Lưu điểm cao nhất về index.html
+      const scoreText = totalScore.toFixed(2).replace(/\.00$/, "");
+      try {
+        const prevHome = parseFloat((localStorage.getItem("diali12_score_bai18") || "").replace(",", "."));
+        if (isNaN(prevHome) || totalScore > prevHome) {
+          localStorage.setItem("diali12_score_bai18", scoreText.replace(".", ","));
+        }
+      } catch (e) {}
+
+      const elapsed = 50 * 60 - examRemainingSeconds;
+      const eMin = String(Math.floor(elapsed / 60)).padStart(2, "0");
+      const eSec = String(elapsed % 60).padStart(2, "0");
+      const timeStr = `${eMin}:${eSec}`;
+      const nowStr = new Date().toLocaleString("vi-VN");
+
+      const resBox = document.getElementById("exam-result");
+      resBox.innerHTML = `
+        <div class="result-score-big" style="color: #0f294a;">🏆 Điểm Kiểm tra 50 phút Bài 18: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/18 câu (${scoreP1.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRight}/16 ý (${scoreP2.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/6 câu (${scoreP3.toFixed(2)}đ)</span>
+          <span class="result-pill">Thời gian: ${timeStr}</span>
+        </div>
+        <div class="sync-msg" id="exam-sync">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      showToast(`Đã nộp bài! Tổng điểm: ${totalScore.toFixed(2)} / 10`);
+
+      fetch(SHEET_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sheetName: SHEET_NAME,
+          hoTen: studentName,
+          lop: studentClass,
+          diem: totalScore.toFixed(2),
+          p1: scoreP1.toFixed(2),
+          p2: scoreP2.toFixed(2),
+          p3: scoreP3.toFixed(2),
+          thoiGian: timeStr,
+          ngayGio: nowStr
+        })
+      })
+      .then(() => {
+        const el = document.getElementById("exam-sync");
+        if (el) { el.style.color = "#15803d"; el.textContent = "✅ Đã gửi kết quả thành công lên hệ thống theo dõi!"; }
+      })
+      .catch(() => {
+        const el = document.getElementById("exam-sync");
+        if (el) { el.style.color = "#d97706"; el.textContent = "⚠️ Chưa gửi được trực tuyến, nhưng điểm đã lưu trên máy của em."; }
+      });
+    }
+
+    function retryExam() {
+      prepareExamState();
+      renderExamQuiz();
+      startCountdown();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("Đã tạo bộ đề mới (50 phút)!");
+    }
+
+    // ---------- INIT ----------
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFont();
+      loadStudentInfo();
+      QUIZ_DATA.forEach(sec => {
+        prepareSectionState(sec, false);
+        renderSectionQuiz(sec.id);
+      });
+    });
+  </script>
+</body>
+</html>
