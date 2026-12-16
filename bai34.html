@@ -1,0 +1,2261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Bài 34: Thực hành: Viết báo cáo tuyên truyền về bảo vệ chủ quyền biển, đảo của Việt Nam — Địa lí 12</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #0a365c;
+      --primary-soft: #eff6ff;
+      --secondary: #0284c7;
+      --secondary-soft: #f0f9ff;
+      --accent: #0d9488;
+      --accent-soft: #f0fdfa;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 4px 14px rgba(15, 76, 129, 0.08);
+      --fs-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--fs-scale));
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       TOPBAR CỐ ĐỊNH (STICKY)
+    ========================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9px;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-dark);
+    }
+
+    .topbar-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .btn-font {
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: #f8fafc;
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-font:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* =========================================================
+       CONTAINER & HERO HEADER
+    ========================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 12px 0;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #0f4c81 0%, #0284c7 58%, #0d9488 100%);
+      color: #ffffff;
+      padding: 22px 18px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(15, 76, 129, 0.22);
+      margin-bottom: 14px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 8px;
+    }
+
+    header.hero h1 {
+      margin: 0 0 6px;
+      font-size: 1.36rem;
+      font-weight: 800;
+      line-height: 1.34;
+    }
+
+    .hero-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: #e0f2fe;
+    }
+
+    @media (max-width: 640px) {
+      header.hero h1 {
+        font-size: 1.14rem;
+      }
+      .topbar-title {
+        font-size: 0.82rem;
+      }
+    }
+
+    /* =========================================================
+       THANH 4 TAB CUỘN NGANG (STICKY)
+    ========================================================== */
+    .tabs-bar-wrap {
+      position: sticky;
+      top: 49px;
+      z-index: 100;
+      background: rgba(244, 247, 251, 0.95);
+      backdrop-filter: blur(6px);
+      padding: 8px 0 10px;
+      margin-bottom: 10px;
+    }
+
+    .tabs-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .tabs-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--secondary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(15, 76, 129, 0.25);
+    }
+
+    .tab-btn.quiz-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* =========================================================
+       SECTIONS, CARDS, TABLES
+    ========================================================== */
+    .sec-header {
+      background: linear-gradient(90deg, #0f4c81, #0284c7);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 14px 14px 0 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+    }
+
+    .sec-header.teal {
+      background: linear-gradient(90deg, #0d9488, #0284c7);
+    }
+
+    .sec-header.amber {
+      background: linear-gradient(90deg, #b45309, #d97706);
+    }
+
+    .sec-body {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .intro-box {
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .intro-box ul {
+      margin: 6px 0 0;
+      padding-left: 19px;
+    }
+
+    .intro-box li {
+      margin-bottom: 6px;
+    }
+
+    .sub-heading {
+      margin: 18px 0 10px;
+      color: var(--primary);
+      font-size: 1.02rem;
+      font-weight: 800;
+    }
+
+    .note-box {
+      background: var(--warning-bg);
+      border: 1.5px dashed #f59e0b;
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin: 10px 0 14px;
+      font-size: 0.91rem;
+    }
+
+    .note-box strong {
+      color: #b45309;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 10px 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 0.91rem;
+    }
+
+    th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid #93c5fd;
+      border-right: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th:last-child, td:last-child { border-right: none; }
+    tr:last-child td { border-bottom: none; }
+
+    /* =========================================================
+       SƠ ĐỒ SVG & MODAL PHÓNG TO (#svgModal)
+    ========================================================== */
+    .diagram-box {
+      background: #ffffff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      max-width: 860px;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .btn-zoom {
+      background: var(--secondary-soft);
+      color: var(--primary);
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-zoom:hover {
+      background: #e0f2fe;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.9);
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1060px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-close-modal {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .modal-body {
+      overflow: auto;
+      padding: 14px;
+      text-align: center;
+      background: #f8fafc;
+      flex: 1;
+    }
+
+    #zoomContainer {
+      display: inline-block;
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    #zoomContainer svg {
+      width: 860px;
+      max-width: none;
+      height: auto;
+    }
+
+    /* =========================================================
+       TAB 2: BÁO CÁO MẪU (SUB-TABS)
+    ========================================================== */
+    .sample-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    @media (max-width: 600px) {
+      .sample-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sample-tab-btn {
+      padding: 11px 14px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .sample-tab-btn.active {
+      background: var(--secondary);
+      color: #ffffff;
+      border-color: var(--secondary);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.22);
+    }
+
+    .sample-panel {
+      display: none;
+      background: #ffffff;
+      border: 1.5px solid #bae6fd;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .sample-panel.active { display: block; }
+
+    .sample-title {
+      margin: 0 0 12px;
+      font-size: 1.03rem;
+      color: var(--primary-dark);
+      text-align: center;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .sample-part {
+      margin-bottom: 10px;
+      padding: 11px 13px;
+      border-radius: 9px;
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    .sp-1 { background: #eff6ff; border-left: 4px solid #0f4c81; }
+    .sp-2 { background: #f0f9ff; border-left: 4px solid #0284c7; }
+    .sp-3 { background: #f0fdfa; border-left: 4px solid #0d9488; }
+    .sp-4 { background: #dcfce7; border-left: 4px solid #16a34a; }
+
+    .sp-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+      color: #ffffff;
+    }
+
+    .sp-1 .sp-badge { background: #0f4c81; }
+    .sp-2 .sp-badge { background: #0284c7; }
+    .sp-3 .sp-badge { background: #0d9488; }
+    .sp-4 .sp-badge { background: #16a34a; }
+
+    /* =========================================================
+       TAB 3: THỰC HÀNH VIẾT
+    ========================================================== */
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+    }
+
+    .picker-box {
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+    }
+
+    .step-builder {
+      background: #f8fafc;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .draft-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .checklist-box {
+      background: var(--warning-bg);
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .checklist-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .word-count-pill {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .checklist-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chk-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #fde68a;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .chk-status.ok {
+      border-color: #86efac;
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .preview-box {
+      background: #ffffff;
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+
+    .preview-box textarea {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--text);
+      outline: none;
+    }
+
+    /* =========================================================
+       TAB 4: CỦNG CỐ (10 ĐIỂM)
+    ========================================================== */
+    .quiz-divider {
+      margin: 18px 0 12px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.93rem;
+    }
+
+    .pts-tag {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.78rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .q-card {
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #ffffff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .q-card.correct { border-color: var(--success); background: #f0fdf4; }
+    .q-card.wrong { border-color: var(--danger); background: #fef2f2; }
+    .q-card.partial { border-color: var(--warning); background: #fffbeb; }
+
+    .q-text {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .q-num {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .quote-box {
+      background: var(--secondary-soft);
+      border-left: 4px solid var(--secondary);
+      padding: 10px 13px;
+      border-radius: 8px;
+      margin: 0 0 10px;
+      font-style: italic;
+      color: #0c4a6e;
+      font-size: 0.92rem;
+    }
+
+    .opt-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      cursor: pointer;
+      background: #ffffff;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .opt-label:hover {
+      border-color: var(--secondary);
+      background: var(--secondary-soft);
+    }
+
+    .opt-label input[type="radio"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .opt-label.opt-correct {
+      border-color: var(--success) !important;
+      background: var(--success-bg) !important;
+      font-weight: 600;
+    }
+
+    .opt-label.opt-wrong {
+      border-color: var(--danger) !important;
+      background: var(--danger-bg) !important;
+    }
+
+    .tf-item {
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #ffffff;
+    }
+
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tf-text { flex: 1 1 240px; }
+    .tf-btns { display: flex; gap: 8px; flex-shrink: 0; }
+
+    .tf-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: #f8fafc;
+    }
+
+    .tf-choice input {
+      accent-color: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .tf-item.tf-right { border-color: var(--success); background: var(--success-bg); }
+    .tf-item.tf-wrong { border-color: var(--danger); background: var(--danger-bg); }
+
+    .sa-hint {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      background: #f8fafc;
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .sa-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .sa-input {
+      width: 190px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--text);
+      outline: none;
+    }
+
+    .sa-input:focus {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+    }
+
+    .sa-input.sa-right { border-color: var(--success); background: var(--success-bg); color: #14532d; }
+    .sa-input.sa-wrong { border-color: var(--danger); background: var(--danger-bg); color: #7f1d1d; }
+
+    .sa-unit { font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+
+    .explain-box {
+      display: none;
+      margin-top: 9px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--secondary);
+      font-size: 0.89rem;
+      color: var(--text);
+    }
+
+    .explain-box.show { display: block; }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-teal {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-teal:hover { background: #0f766e; }
+    .btn-teal:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover { background: var(--primary-soft); }
+
+    .btn-danger-outline {
+      background: #ffffff;
+      color: var(--danger);
+      border: 1.5px solid #fca5a5;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-danger-outline:hover { background: var(--danger-bg); border-color: var(--danger); }
+
+    .btn-retry-sync {
+      margin-top: 8px;
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1.5px solid var(--warning);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+      border: 2px solid #93c5fd;
+    }
+
+    .result-box.show { display: block; }
+
+    .result-score-big {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .result-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+      font-size: 0.9rem;
+    }
+
+    .result-pill {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .sync-msg {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Toast (#toast) */
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1200;
+      max-width: 92%;
+      width: 410px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      color: #ffffff;
+      background: var(--success);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      display: none;
+    }
+
+    .toast-box.show { display: block; }
+    .toast-box.error { background: var(--danger); }
+
+    footer {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR CỐ ĐỊNH -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="btn-home">← Trang chủ</a>
+      <span class="topbar-title">Địa lí 12 • Bài 34</span>
+      <div class="font-controls" aria-label="Điều chỉnh cỡ chữ">
+        <button type="button" class="btn-font" onclick="changeFont(-0.1)" title="Giảm cỡ chữ">A-</button>
+        <button type="button" class="btn-font" onclick="resetFont()" title="Cỡ chữ mặc định">A</button>
+        <button type="button" class="btn-font" onclick="changeFont(0.1)" title="Tăng cỡ chữ">A+</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- TOAST THÔNG BÁO (#toast) -->
+  <div id="toast" class="toast-box" role="status" aria-live="polite"></div>
+
+  <main class="container">
+    <!-- HERO HEADER -->
+    <header class="hero">
+      <div class="hero-badge">PHẦN 4 • BÀI THỰC HÀNH</div>
+      <h1>Bài 34: Thực hành: Viết báo cáo tuyên truyền về bảo vệ chủ quyền biển, đảo của Việt Nam</h1>
+      <p class="hero-desc">SGK Kết nối tri thức với cuộc sống (cập nhật 2025–2026) • Chuẩn Đề thi Tốt nghiệp THPT 2024–2025</p>
+    </header>
+
+    <!-- THANH 4 TAB CUỘN NGANG -->
+    <div class="tabs-bar-wrap">
+      <div class="tabs-scroll" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-guide" onclick="switchTab('tab-guide')">📘 Hướng dẫn</button>
+        <button type="button" class="tab-btn" data-tab="tab-sample" onclick="switchTab('tab-sample')">📄 Báo cáo mẫu</button>
+        <button type="button" class="tab-btn" data-tab="tab-write" onclick="switchTab('tab-write')">✍️ Thực hành viết</button>
+        <button type="button" class="tab-btn quiz-tab" data-tab="tab-quiz" onclick="switchTab('tab-quiz')">🎯 Củng cố (10đ)</button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TAB 1: 📘 HƯỚNG DẪN
+    ========================================================== -->
+    <section id="tab-guide" class="tab-panel active">
+      <div class="sec-header">📘 Hướng dẫn thực hành &amp; Tra cứu kiến thức pháp lí</div>
+      <div class="sec-body">
+        <div class="intro-box">
+          <strong>🎯 Yêu cầu thực hành theo SGK Địa lí 12:</strong> Thu thập tài liệu, tranh ảnh, video,… viết báo cáo tuyên truyền về bảo vệ chủ quyền biển, đảo của Việt Nam. Học sinh chọn <strong>1 trong 2 nội dung trọng tâm</strong>:
+          <ul>
+            <li><strong>Nội dung 1:</strong> Tuyên truyền về chủ quyền của Việt Nam ở quần đảo <strong>Hoàng Sa</strong> (<em>Đặc khu Hoàng Sa — TP. Đà Nẵng</em>) và quần đảo <strong>Trường Sa</strong> (<em>Đặc khu Trường Sa — tỉnh Khánh Hoà</em>).</li>
+            <li><strong>Nội dung 2:</strong> Tuyên truyền về <strong>Luật Biển Việt Nam năm 2012</strong> (Luật số <strong>18/2012/QH13</strong>, Quốc hội khoá XIII thông qua ngày <strong>21/6/2012</strong>, có hiệu lực từ <strong>01/01/2013</strong>).</li>
+          </ul>
+        </div>
+
+        <!-- SƠ ĐỒ SVG #svg-quytrinh (viewBox 0 0 820 210) -->
+        <div class="diagram-box">
+          <svg id="svg-quytrinh" viewBox="0 0 820 210" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-quytrinh', 'Sơ đồ quy trình 4 bước viết báo cáo tuyên truyền — Bài 34')">
+            <rect x="0" y="0" width="820" height="210" rx="12" fill="#f8fafc"/>
+            <rect x="135" y="10" width="550" height="36" rx="9" fill="#0f4c81"/>
+            <text x="410" y="33" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">QUY TRÌNH 4 BƯỚC VIẾT BÁO CÁO TUYÊN TRUYỀN BIỂN, ĐẢO</text>
+
+            <!-- Mũi tên nối -->
+            <line x1="200" y1="128" x2="216" y2="128" stroke="#0f4c81" stroke-width="2.8"/>
+            <polygon points="216,123 225,128 216,133" fill="#0f4c81"/>
+            <line x1="400" y1="128" x2="416" y2="128" stroke="#0284c7" stroke-width="2.8"/>
+            <polygon points="416,123 425,128 416,133" fill="#0284c7"/>
+            <line x1="600" y1="128" x2="616" y2="128" stroke="#0d9488" stroke-width="2.8"/>
+            <polygon points="616,123 625,128 616,133" fill="#0d9488"/>
+
+            <!-- Bước 1 -->
+            <rect x="14" y="60" width="186" height="136" rx="10" fill="#eff6ff" stroke="#0f4c81" stroke-width="1.8"/>
+            <rect x="14" y="60" width="186" height="28" rx="8" fill="#0f4c81"/>
+            <text x="107" y="79" text-anchor="middle" font-size="11.2" font-weight="700" fill="#ffffff">BƯỚC 1: CHỌN CHỦ ĐỀ</text>
+            <text x="24" y="108" font-size="11" fill="#0f172a">• Chọn 1 trong 2 nội dung</text>
+            <text x="32" y="124" font-size="10.8" fill="#475569">(Hoàng Sa – Trường Sa</text>
+            <text x="32" y="140" font-size="10.8" fill="#475569">hoặc Luật Biển 2012).</text>
+            <text x="24" y="164" font-size="11" fill="#0f172a">• Xác định đối tượng</text>
+            <text x="32" y="180" font-size="10.8" font-weight="700" fill="#0f4c81">tuyên truyền (học sinh).</text>
+
+            <!-- Bước 2 -->
+            <rect x="225" y="60" width="175" height="136" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>
+            <rect x="225" y="60" width="175" height="28" rx="8" fill="#0284c7"/>
+            <text x="312" y="79" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">BƯỚC 2: SƯU TẦM TƯ LIỆU</text>
+            <text x="235" y="108" font-size="11" fill="#0f172a">• Chứng cứ lịch sử:</text>
+            <text x="243" y="124" font-size="10.8" fill="#475569">Châu bản, bản đồ cổ.</text>
+            <text x="235" y="146" font-size="11" fill="#0f172a">• Cơ sở pháp lí:</text>
+            <text x="243" y="162" font-size="10.8" fill="#475569">UNCLOS 1982, Luật Biển.</text>
+            <text x="235" y="182" font-size="10.8" font-weight="700" fill="#0284c7">→ Hình ảnh chính thống</text>
+
+            <!-- Bước 3 -->
+            <rect x="425" y="60" width="175" height="136" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+            <rect x="425" y="60" width="175" height="28" rx="8" fill="#0d9488"/>
+            <text x="512" y="79" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">BƯỚC 3: ĐỀ CƯƠNG &amp; VIẾT</text>
+            <text x="435" y="108" font-size="11" fill="#0f172a">• Lập đề cương 4 phần</text>
+            <text x="443" y="124" font-size="10.8" fill="#475569">rõ ràng, chặt chẽ.</text>
+            <text x="435" y="146" font-size="11" fill="#0f172a">• Viết súc tích, chuẩn xác,</text>
+            <text x="443" y="162" font-size="10.8" fill="#475569">giàu cảm xúc tuyên truyền.</text>
+            <text x="435" y="182" font-size="10.8" font-weight="700" fill="#0d9488">→ Kiểm tra checklist</text>
+
+            <!-- Bước 4 -->
+            <rect x="625" y="60" width="181" height="136" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+            <rect x="625" y="60" width="181" height="28" rx="8" fill="#16a34a"/>
+            <text x="715" y="79" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">BƯỚC 4: THIẾT KẾ &amp; TRÌNH BÀY</text>
+            <text x="635" y="108" font-size="11" fill="#0f172a">• Hoàn thiện sản phẩm</text>
+            <text x="643" y="124" font-size="10.8" fill="#475569">(bài viết / infographic /</text>
+            <text x="643" y="140" font-size="10.8" fill="#475569">slide trình chiếu).</text>
+            <text x="635" y="164" font-size="11" fill="#0f172a">• Nộp bài cho cô &amp;</text>
+            <text x="643" y="180" font-size="10.8" font-weight="700" fill="#16a34a">tuyên truyền trước lớp.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ quy trình 4 bước viết báo cáo tuyên truyền (bấm vào hình để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-quytrinh', 'Sơ đồ quy trình 4 bước viết báo cáo tuyên truyền — Bài 34')">🔍 Phóng to</button>
+          </div>
+        </div>
+
+        <div class="sub-heading">📚 Bảng nguồn tư liệu chính thống</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 34%;">Nhóm nguồn tư liệu</th>
+                <th style="width: 66%;">Tài liệu / Cổng thông tin tiêu biểu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Sách giáo khoa</strong></td>
+                <td>SGK Địa lí 12 — Bộ sách Kết nối tri thức với cuộc sống (Bài 33, Bài 34).</td>
+              </tr>
+              <tr>
+                <td><strong>Văn bản pháp lí quốc gia &amp; quốc tế</strong></td>
+                <td>Luật Biển Việt Nam (Luật số 18/2012/QH13 ngày 21/6/2012) &amp; Công ước Liên Hợp Quốc về Luật Biển năm 1982 (UNCLOS 1982).</td>
+              </tr>
+              <tr>
+                <td><strong>Tư liệu lịch sử khẳng định chủ quyền</strong></td>
+                <td>Châu bản triều Nguyễn, Phủ biên tạp lục (Lê Quý Đôn, 1776), Đại Nam thực lục, Đại Nam nhất thống toàn đồ, bản đồ cổ phương Tây.</td>
+              </tr>
+              <tr>
+                <td><strong>Cổng thông tin chính thống</strong></td>
+                <td>Cổng thông tin Điện tử Chính phủ, Bộ Ngoại giao, Bộ Tài nguyên và Môi trường, Tạp chí Quốc phòng toàn dân.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sub-heading">⚖️ Bảng tra cứu nhanh 5 bộ phận vùng biển Việt Nam (Luật Biển 2012 &amp; UNCLOS 1982)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 24%;">Bộ phận vùng biển</th>
+                <th style="width: 30%;">Phạm vi xác định</th>
+                <th style="width: 46%;">Chế độ pháp lí cơ bản</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Nội thuỷ</strong></td>
+                <td>Vùng nước tiếp giáp bờ biển, ở phía trong đường cơ sở.</td>
+                <td>Chủ quyền hoàn toàn, tuyệt đối và đầy đủ như lãnh thổ đất liền.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Lãnh hải</strong></td>
+                <td>Rộng <strong>12 hải lí</strong> (≈ 22,2 km) tính từ đường cơ sở ra phía biển.</td>
+                <td>Chủ quyền đầy đủ và toàn vẹn (ranh giới ngoài là biên giới quốc gia trên biển; tàu thuyền nước ngoài có quyền đi qua không gây hại).</td>
+              </tr>
+              <tr>
+                <td><strong>3. Vùng tiếp giáp lãnh hải</strong></td>
+                <td>Rộng <strong>12 hải lí</strong> tiếp liền ngoài lãnh hải (tới 24 hải lí từ đường cơ sở).</td>
+                <td>Quyền kiểm soát về hải quan, thuế khoá, y tế, xuất nhập cảnh và ngăn ngừa vi phạm pháp luật.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Vùng đặc quyền kinh tế (EEZ)</strong></td>
+                <td>Rộng <strong>200 hải lí</strong> (≈ 370 km) tính từ đường cơ sở.</td>
+                <td>Quyền chủ quyền về thăm dò, khai thác, quản lí, bảo tồn tài nguyên và quyền tài phán về nghiên cứu khoa học, bảo vệ môi trường biển.</td>
+              </tr>
+              <tr>
+                <td><strong>5. Thềm lục địa</strong></td>
+                <td>Đáy biển và lòng đất dưới đáy biển kéo dài tự nhiên của đất liền (tối thiểu 200 hải lí, tối đa 350 hải lí từ đường cơ sở).</td>
+                <td>Quyền chủ quyền về thăm dò và khai thác tài nguyên thiên nhiên.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note-box">
+          <strong>📌 Ghi chú quy đổi &amp; số liệu nền (cập nhật 2025):</strong> <strong>1 hải lí = 1,852 km</strong> • Vùng biển Việt Nam rộng khoảng <strong>1 triệu km²</strong> (gấp ~3 lần đất liền 331,3 nghìn km²) • Đường bờ biển dài <strong>3 260 km</strong> • Sau sắp xếp hành chính năm 2025 có <strong>21/34 tỉnh, TP giáp biển</strong> và <strong>13 đặc khu biển đảo</strong>.
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: 📄 BÁO CÁO MẪU
+    ========================================================== -->
+    <section id="tab-sample" class="tab-panel">
+      <div class="sec-header teal">📄 Sơ đồ 5 bộ phận vùng biển &amp; 2 Báo cáo tuyên truyền mẫu</div>
+      <div class="sec-body">
+        <!-- SƠ ĐỒ MẶT CẮT 5 BỘ PHẬN VÙNG BIỂN (#svg-luatbien, viewBox 0 0 860 320) -->
+        <div class="diagram-box">
+          <svg id="svg-luatbien" viewBox="0 0 860 320" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-luatbien', 'Sơ đồ mặt cắt 5 bộ phận vùng biển Việt Nam theo Luật Biển 2012 & UNCLOS 1982')">
+            <rect x="0" y="0" width="860" height="320" rx="12" fill="#ffffff"/>
+            <text x="430" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#0f4c81">SƠ ĐỒ MẶT CẮT 5 BỘ PHẬN VÙNG BIỂN VIỆT NAM (LUẬT BIỂN 2012 &amp; UNCLOS 1982)</text>
+
+            <!-- Đất liền -->
+            <path d="M 18 286 L 18 112 L 82 112 L 112 162 L 112 286 Z" fill="#16a34a" opacity="0.25"/>
+            <path d="M 18 112 L 82 112 L 112 162" fill="none" stroke="#16a34a" stroke-width="2.6"/>
+            <text x="58" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">ĐẤT LIỀN</text>
+            <text x="112" y="102" text-anchor="middle" font-size="10.2" font-weight="700" fill="#475569">Đường bờ biển</text>
+            <line x1="112" y1="108" x2="112" y2="162" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3,3"/>
+
+            <!-- Mặt nước biển -->
+            <line x1="112" y1="162" x2="840" y2="162" stroke="#0284c7" stroke-width="3"/>
+            <rect x="112" y="162" width="728" height="72" fill="#0284c7" opacity="0.14"/>
+
+            <!-- Đáy biển & Thềm lục địa -->
+            <path d="M 112 162 L 175 190 L 560 225 L 700 264 L 840 270 L 840 286 L 112 286 Z" fill="#d97706" opacity="0.24"/>
+            <path d="M 112 162 L 175 190 L 560 225 L 700 264 L 840 270" fill="none" stroke="#b45309" stroke-width="2.6"/>
+
+            <!-- Vạch Đường cơ sở (đỏ nét đứt) -->
+            <line x1="210" y1="54" x2="210" y2="236" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="6,3"/>
+            <text x="210" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">Đường cơ sở</text>
+
+            <!-- Ranh giới Lãnh hải (x=340) -->
+            <line x1="340" y1="68" x2="340" y2="225" stroke="#0f4c81" stroke-width="2" stroke-dasharray="4,3"/>
+            <text x="340" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#0f4c81">Biên giới quốc gia trên biển</text>
+
+            <!-- Ranh giới Tiếp giáp LH (x=465) -->
+            <line x1="465" y1="78" x2="465" y2="225" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="4,4"/>
+
+            <!-- Ranh giới Vùng ĐQKT (x=700) -->
+            <line x1="700" y1="78" x2="700" y2="264" stroke="#0d9488" stroke-width="2" stroke-dasharray="4,3"/>
+
+            <!-- 4 Khối trên mặt biển -->
+            <rect x="118" y="108" width="84" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.3"/>
+            <text x="160" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">1. Nội thuỷ</text>
+            <text x="160" y="142" text-anchor="middle" font-size="9.6" fill="#475569">Như đất liền</text>
+
+            <rect x="218" y="108" width="114" height="44" rx="6" fill="#eff6ff" stroke="#0f4c81" stroke-width="1.3"/>
+            <text x="275" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#0f4c81">2. Lãnh hải</text>
+            <text x="275" y="142" text-anchor="middle" font-size="10" font-weight="700" fill="#0f4c81">12 hải lí</text>
+
+            <rect x="348" y="108" width="110" height="44" rx="6" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.3"/>
+            <text x="403" y="125" text-anchor="middle" font-size="10.4" font-weight="700" fill="#0284c7">3. Tiếp giáp LH</text>
+            <text x="403" y="142" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0369a1">+12 hl (24 hl)</text>
+
+            <rect x="475" y="108" width="215" height="44" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.3"/>
+            <text x="582" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#0d9488">4. Vùng đặc quyền kinh tế (EEZ)</text>
+            <text x="582" y="142" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">200 hải lí từ đường cơ sở</text>
+
+            <!-- Biển cả -->
+            <rect x="712" y="114" width="122" height="34" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+            <text x="773" y="135" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Biển cả (Quốc tế)</text>
+
+            <!-- Thanh đo 200 hải lí -->
+            <line x1="210" y1="88" x2="700" y2="88" stroke="#0d9488" stroke-width="1.8"/>
+            <polygon points="210,84 218,88 210,92" fill="#0d9488"/>
+            <polygon points="700,84 692,88 700,92" fill="#0d9488"/>
+            <rect x="405" y="77" width="102" height="20" rx="5" fill="#ffffff"/>
+            <text x="456" y="91" text-anchor="middle" font-size="10.4" font-weight="700" fill="#0d9488">200 hải lí</text>
+
+            <!-- Nhãn Thềm lục địa -->
+            <text x="455" y="256" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">5. THỀM LỤC ĐỊA (Đáy biển &amp; lòng đất dưới đáy biển ≥ 200 hải lí)</text>
+
+            <!-- Chú thích quy đổi -->
+            <text x="430" y="308" text-anchor="middle" font-size="11" fill="#475569">Quy đổi: 1 hải lí = 1,852 km • 12 hải lí ≈ 22,2 km • 200 hải lí ≈ 370 km</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ mặt cắt 5 bộ phận vùng biển Việt Nam (bấm vào hình để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-luatbien', 'Sơ đồ mặt cắt 5 bộ phận vùng biển Việt Nam theo Luật Biển 2012 & UNCLOS 1982')">🔍 Phóng to</button>
+          </div>
+        </div>
+
+        <!-- 2 Sub-tabs Báo cáo mẫu -->
+        <div class="sample-tabs">
+          <button type="button" class="sample-tab-btn active" id="sub-btn-1" onclick="switchSample(1)">🏝️ Mẫu 1: Chủ quyền Hoàng Sa &amp; Trường Sa</button>
+          <button type="button" class="sample-tab-btn" id="sub-btn-2" onclick="switchSample(2)">⚖️ Mẫu 2: Luật Biển Việt Nam năm 2012</button>
+        </div>
+
+        <!-- Mẫu 1 -->
+        <div class="sample-panel active" id="sample-panel-1">
+          <h3 class="sample-title">BÁO CÁO TUYÊN TRUYỀN: CHỦ QUYỀN KHÔNG THỂ TRANH CÃI CỦA VIỆT NAM ĐỐI VỚI QUẦN ĐẢO HOÀNG SA VÀ QUẦN ĐẢO TRƯỜNG SA</h3>
+          <div class="sample-part sp-1">
+            <span class="sp-badge">1. Đặt vấn đề</span><br/>
+            Biển Đông và hai quần đảo <strong>Hoàng Sa</strong> (Đặc khu Hoàng Sa — TP. Đà Nẵng) và <strong>Trường Sa</strong> (Đặc khu Trường Sa — tỉnh Khánh Hoà) là một phần lãnh thổ thiêng liêng không thể tách rời của Tổ quốc Việt Nam. Việc tuyên truyền sâu rộng về chủ quyền biển, đảo giúp mỗi người dân, đặc biệt là thế hệ trẻ, nhận thức đúng đắn và nâng cao trách nhiệm bảo vệ Tổ quốc.
+          </div>
+          <div class="sample-part sp-2">
+            <span class="sp-badge">2. Nội dung cốt lõi</span><br/>
+            • <strong>Chứng cứ lịch sử vững chắc:</strong> Ít nhất từ thế kỉ XVII, các chúa Nguyễn và Nhà nước phong kiến Việt Nam đã lập <em>đội Hoàng Sa, đội Bắc Hải</em> để khai thác, đo đạc, cắm mốc và thực thi chủ quyền liên tục, hoà bình. Điều này được ghi chép rõ trong <em>Phủ biên tạp lục</em> (Lê Quý Đôn, 1776), <em>Châu bản triều Nguyễn</em>, <em>Đại Nam thực lục</em>, <em>Đại Nam nhất thống toàn đồ</em> cùng nhiều bản đồ cổ phương Tây. Tại <strong>Hội nghị San Francisco năm 1951</strong>, đại diện Việt Nam đã khẳng định chủ quyền đối với hai quần đảo mà không gặp bất kì sự phản đối nào.<br/>
+            • <strong>Cơ sở pháp lí hiện đại:</strong> Công ước Liên Hợp Quốc về Luật Biển năm 1982 (<strong>UNCLOS 1982</strong>) và <strong>Luật Biển Việt Nam năm 2012</strong> khẳng định đầy đủ chủ quyền, quyền chủ quyền và quyền tài phán của Việt Nam.
+          </div>
+          <div class="sample-part sp-3">
+            <span class="sp-badge">3. Ý nghĩa &amp; Trách nhiệm</span><br/>
+            Đặc khu Hoàng Sa (TP. Đà Nẵng) và Đặc khu Trường Sa (Khánh Hoà) giữ vị trí chiến lược đặc biệt về kinh tế biển (hàng hải, thuỷ sản, dầu khí) và là phòng tuyến hướng đông bảo vệ an ninh đất liền. Mỗi học sinh THPT cần tích cực học tập, tìm hiểu đúng kiến thức lịch sử – pháp lí, đấu tranh phản bác thông tin sai lệch và tham gia các hoạt động hướng về biển, đảo quê hương.
+          </div>
+          <div class="sample-part sp-4">
+            <span class="sp-badge">4. Thông điệp &amp; Kết luận</span><br/>
+            Việt Nam kiên trì giải quyết tranh chấp bằng biện pháp hoà bình trên cơ sở luật pháp quốc tế. <em>"Hoàng Sa, Trường Sa là của Việt Nam — Tuổi trẻ Việt Nam chung tay gìn giữ từng tấc đất, sải biển thiêng liêng của Tổ quốc!"</em>
+          </div>
+        </div>
+
+        <!-- Mẫu 2 -->
+        <div class="sample-panel" id="sample-panel-2">
+          <h3 class="sample-title">BÁO CÁO TUYÊN TRUYỀN: LUẬT BIỂN VIỆT NAM NĂM 2012 — HÀNH LANG PHÁP LÍ VỮNG CHẮC BẢO VỆ CHỦ QUYỀN BIỂN, ĐẢO</h3>
+          <div class="sample-part sp-1">
+            <span class="sp-badge">1. Đặt vấn đề</span><br/>
+            Với đường bờ biển dài <strong>3 260 km</strong>, vùng biển rộng khoảng <strong>1 triệu km²</strong> (gấp ~3 lần đất liền), <strong>21/34 tỉnh, TP giáp biển</strong> và <strong>13 đặc khu biển đảo</strong> (cập nhật 2025), Việt Nam là một quốc gia biển. Ngày <strong>21/6/2012</strong>, Quốc hội khoá XIII đã thông qua <strong>Luật Biển Việt Nam</strong> (Luật số <strong>18/2012/QH13</strong>, hiệu lực từ 01/01/2013), đánh dấu bước ngoặt quan trọng trong hoàn thiện pháp luật về biển.
+          </div>
+          <div class="sample-part sp-2">
+            <span class="sp-badge">2. Nội dung cốt lõi</span><br/>
+            • <strong>Cấu trúc:</strong> Luật gồm <strong>7 chương, 55 điều</strong>, quy định toàn diện về quản lí, sử dụng, bảo vệ biển, đảo phù hợp với <strong>UNCLOS 1982</strong>.<br/>
+            • <strong>5 bộ phận vùng biển Việt Nam:</strong> <em>Nội thuỷ</em> (chủ quyền như đất liền); <em>Lãnh hải</em> rộng 12 hải lí (ranh giới ngoài là biên giới quốc gia trên biển); <em>Vùng tiếp giáp lãnh hải</em> rộng 12 hải lí tiếp theo; <em>Vùng đặc quyền kinh tế</em> rộng 200 hải lí từ đường cơ sở; và <em>Thềm lục địa</em>.<br/>
+            • <strong>Nguyên tắc giải quyết tranh chấp:</strong> Giải quyết mọi bất đồng liên quan đến biển, đảo bằng biện pháp hoà bình, phù hợp với Hiến chương Liên Hợp Quốc và UNCLOS 1982.
+          </div>
+          <div class="sample-part sp-3">
+            <span class="sp-badge">3. Ý nghĩa &amp; Trách nhiệm</span><br/>
+            Luật Biển Việt Nam 2012 tạo hành lang pháp lí minh bạch để phát triển kinh tế biển bền vững (thuỷ sản, cảng biển, du lịch, điện gió ngoài khơi) gắn chặt với bảo vệ quốc phòng, an ninh và môi trường biển. Mọi công dân cần nắm vững quy định của Luật Biển, tôn trọng pháp luật khi tham gia các hoạt động kinh tế – du lịch biển.
+          </div>
+          <div class="sample-part sp-4">
+            <span class="sp-badge">4. Thông điệp &amp; Kết luận</span><br/>
+            Hiểu và thực thi nghiêm Luật Biển Việt Nam năm 2012 là nền tảng để xây dựng nước ta mạnh về biển, giàu từ biển. <em>"Thượng tôn pháp luật quốc tế và Luật Biển Việt Nam — Chung sức xây dựng Biển Đông hoà bình, ổn định và phát triển bền vững!"</em>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 3: ✍️ THỰC HÀNH VIẾT
+    ========================================================== -->
+    <section id="tab-write" class="tab-panel">
+      <div class="sec-header amber">✍️ Góc thực hành — Viết báo cáo tuyên truyền &amp; Nộp bài</div>
+      <div class="sec-body">
+        <div class="student-grid">
+          <div class="field">
+            <label for="writeName">Họ và tên học sinh (*)</label>
+            <input type="text" id="writeName" placeholder="Ví dụ: Nguyễn Văn An" oninput="syncStudent('write')" />
+          </div>
+          <div class="field">
+            <label for="writeClass">Lớp (*)</label>
+            <input type="text" id="writeClass" placeholder="Ví dụ: 12A1" oninput="syncStudent('write')" />
+          </div>
+          <button type="button" class="btn-primary" onclick="saveStudentInfo(true, 'write')">Lưu thông tin</button>
+        </div>
+
+        <div class="picker-box">
+          <div class="field">
+            <label for="topicSelect">Bước 1: Chọn chủ đề báo cáo tuyên truyền:</label>
+            <select id="topicSelect" onchange="onTopicChange()">
+              <option value="t1">Chủ đề 1: Tuyên truyền về chủ quyền của Việt Nam ở quần đảo Hoàng Sa và quần đảo Trường Sa</option>
+              <option value="t2">Chủ đề 2: Tuyên truyền về Luật Biển Việt Nam năm 2012 (Luật số 18/2012/QH13)</option>
+              <option value="t3">Chủ đề 3: Tuổi trẻ THPT với nhiệm vụ tuyên truyền và bảo vệ chủ quyền biển, đảo quê hương</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="step-builder">
+          <div class="draft-meta">
+            <strong style="color: var(--primary);">Bước 2: Điền 4 phần đề cương báo cáo:</strong>
+            <span id="draftSavedTime">💾 Tự động lưu nháp trên máy</span>
+          </div>
+          <div class="field">
+            <label for="inpP1">1. Mở đầu / Đặt vấn đề:</label>
+            <textarea id="inpP1" rows="2" oninput="onDraftInput()"></textarea>
+          </div>
+          <div class="field">
+            <label for="inpP2">2. Cơ sở lịch sử – pháp lí / Nội dung trọng tâm:</label>
+            <textarea id="inpP2" rows="4" oninput="onDraftInput()"></textarea>
+          </div>
+          <div class="field">
+            <label for="inpP3">3. Ý nghĩa chiến lược &amp; Trách nhiệm công dân:</label>
+            <textarea id="inpP3" rows="3" oninput="onDraftInput()"></textarea>
+          </div>
+          <div class="field">
+            <label for="inpP4">4. Thông điệp tuyên truyền &amp; Kết luận:</label>
+            <textarea id="inpP4" rows="2" oninput="onDraftInput()"></textarea>
+          </div>
+        </div>
+
+        <div class="checklist-box">
+          <div class="checklist-head">
+            <strong style="color: var(--warning);">✅ Checklist 4 tiêu chí tự động kiểm tra:</strong>
+            <span class="word-count-pill" id="wordCountBadge">0 từ</span>
+          </div>
+          <div class="checklist-grid">
+            <div class="chk-status" id="chk1">⬜ 1. Đủ 4 phần đề cương</div>
+            <div class="chk-status" id="chk2">⬜ 2. Có dẫn chứng lịch sử / pháp lí hoặc số liệu</div>
+            <div class="chk-status" id="chk3">⬜ 3. Tổng độ dài ≥ 120 từ</div>
+            <div class="chk-status" id="chk4">⬜ 4. Có thông điệp tuyên truyền rõ ràng</div>
+          </div>
+        </div>
+
+        <div class="quiz-actions">
+          <button type="button" class="btn-primary" onclick="mergeReport()">🧩 Ghép báo cáo hoàn chỉnh</button>
+          <button type="button" class="btn-secondary" onclick="copyReport()">📋 Sao chép báo cáo</button>
+          <button type="button" class="btn-danger-outline" onclick="clearDraft()">🗑️ Xoá nháp</button>
+        </div>
+
+        <div class="preview-box hidden" id="previewWrap">
+          <div style="font-weight: 800; color: var(--primary); margin-bottom: 8px;">📄 Bản xem trước báo cáo hoàn chỉnh (em có thể chỉnh sửa trực tiếp):</div>
+          <textarea id="finalReport" rows="10" oninput="saveDraft()"></textarea>
+          <div class="quiz-actions">
+            <button type="button" class="btn-teal" onclick="submitReport()">☁️ Nộp báo cáo lên Google Sheet</button>
+          </div>
+          <div class="sync-msg" id="report-sync"></div>
+          <button type="button" id="retry-report-btn" class="btn-retry-sync hidden" onclick="sendReportToSheet()">🔁 Thử gửi lại báo cáo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 4: 🎯 CỦNG CỐ (10Đ)
+    ========================================================== -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="sec-header teal">🎯 Củng cố kiến thức &amp; kĩ năng (10,0 điểm — Chuẩn Đề TN THPT 2024–2025)</div>
+      <div class="sec-body">
+        <div class="student-grid">
+          <div class="field">
+            <label for="quizName">Họ và tên học sinh (*)</label>
+            <input type="text" id="quizName" placeholder="Ví dụ: Nguyễn Văn An" oninput="syncStudent('quiz')" />
+          </div>
+          <div class="field">
+            <label for="quizClass">Lớp (*)</label>
+            <input type="text" id="quizClass" placeholder="Ví dụ: 12A1" oninput="syncStudent('quiz')" />
+          </div>
+          <button type="button" class="btn-primary" onclick="saveStudentInfo(true, 'quiz')">Lưu thông tin</button>
+        </div>
+
+        <div id="quiz-container"></div>
+      </div>
+    </section>
+
+    <footer>
+      Trường Trung cấp Kỹ thuật Vân Phong • Bài 34 – Địa lí 12 (Kết nối tri thức) • Chuẩn đề thi Tốt nghiệp THPT
+    </footer>
+  </main>
+
+  <!-- MODAL PHÓNG TO SVG (#svgModal) -->
+  <div class="modal-backdrop" id="svgModal" onclick="if(event.target===this) closeZoom()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="zoomTitle">Sơ đồ minh họa</strong>
+        <div class="font-controls">
+          <button type="button" class="btn-font" onclick="zoomDiagram(-0.2)">➖ Thu nhỏ</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0)">100%</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0.2)">➕ Phóng to</button>
+          <button type="button" class="btn-close-modal" onclick="closeZoom()">✕ Đóng</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="zoomContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH GOOGLE APPS SCRIPT
+    // =========================================================================
+    const SHEET_URL = "https://script.google.com/macros/s/AKfycbxaPbm3T1Oo_lBM0-lbz_ess_wTcw6jXq2-sbiIOiGxSKzYg7s--xu485bi7j5f1GIwPA/exec";
+    const SHEET_NAME = "Địa 12 - Bài 34";
+
+    // =========================================================================
+    // NGÂN HÀNG CÂU HỎI CỦNG CỐ TAB 4 (9 TN = 4,5đ + 2 Đ/S = 4,0đ + 3 TLN = 1,5đ)
+    // =========================================================================
+    const QUIZ_RAW = {
+      mcq: [
+        {
+          q: "(Đề TN THPT 2025 — Mã đề 0904, Câu 11) Vùng biển của nước ta có đặc điểm nào sau đây?",
+          opts: [
+            "Có diện tích lớn hơn vùng đất.",
+            "Ở phía tây của Ấn Độ Dương.",
+            "Giáp với vùng biển Mi-an-ma.",
+            "Có khí hậu ôn đới hải dương."
+          ],
+          ans: 0,
+          exp: "[Nhận biết — Đề TN 2025] Vùng biển Việt Nam rộng khoảng 1 triệu km², gấp ~3 lần diện tích phần đất liền (331,3 nghìn km²)."
+        },
+        {
+          q: "Luật Biển Việt Nam (Luật số 18/2012/QH13) được Quốc hội nước Cộng hoà xã hội chủ nghĩa Việt Nam thông qua vào năm nào?",
+          opts: ["Năm 2012.", "Năm 1982.", "Năm 1994.", "Năm 2018."],
+          ans: 0,
+          exp: "[Nhận biết] Quốc hội khoá XIII thông qua Luật Biển Việt Nam ngày 21/6/2012, có hiệu lực từ ngày 01/01/2013."
+        },
+        {
+          q: "Theo Luật Biển Việt Nam năm 2012, vùng biển nước ta bao gồm 5 bộ phận theo thứ tự từ đất liền ra khơi là",
+          opts: [
+            "Nội thuỷ, lãnh hải, vùng tiếp giáp lãnh hải, vùng đặc quyền kinh tế và thềm lục địa.",
+            "Lãnh hải, nội thuỷ, vùng tiếp giáp lãnh hải, thềm lục địa và vùng đặc quyền kinh tế.",
+            "Vùng đặc quyền kinh tế, lãnh hải, nội thuỷ, vùng tiếp giáp lãnh hải và thềm lục địa.",
+            "Nội thuỷ, vùng tiếp giáp lãnh hải, lãnh hải, thềm lục địa và vùng đặc quyền kinh tế."
+          ],
+          ans: 0,
+          exp: "[Nhận biết] 5 bộ phận theo thứ tự từ đất liền ra khơi: Nội thuỷ → Lãnh hải → Vùng tiếp giáp lãnh hải → Vùng đặc quyền kinh tế → Thềm lục địa."
+        },
+        {
+          q: "Trong các bộ phận vùng biển Việt Nam, ranh giới phía ngoài của bộ phận nào được xác định là đường biên giới quốc gia trên biển?",
+          opts: ["Lãnh hải.", "Nội thuỷ.", "Vùng tiếp giáp lãnh hải.", "Vùng đặc quyền kinh tế."],
+          ans: 0,
+          exp: "[Nhận biết] Ranh giới phía ngoài của lãnh hải (cách đường cơ sở 12 hải lí) chính là đường biên giới quốc gia trên biển của Việt Nam."
+        },
+        {
+          q: "Sau sắp xếp đơn vị hành chính năm 2025, hai quần đảo ngoài khơi Hoàng Sa và Trường Sa lần lượt thuộc đơn vị hành chính cấp tỉnh nào của nước ta?",
+          opts: [
+            "TP. Đà Nẵng (Đặc khu Hoàng Sa) và tỉnh Khánh Hoà (Đặc khu Trường Sa).",
+            "Tỉnh Quảng Ngãi và tỉnh Lâm Đồng.",
+            "TP. Hải Phòng và tỉnh Quảng Ninh.",
+            "TP. Hồ Chí Minh và tỉnh An Giang."
+          ],
+          ans: 0,
+          exp: "[Nhận biết — cập nhật 2025] Đặc khu Hoàng Sa trực thuộc TP. Đà Nẵng; Đặc khu Trường Sa trực thuộc tỉnh Khánh Hoà."
+        },
+        {
+          q: "Văn bản hành chính chính thức của triều đình nhà Nguyễn có dấu son của vua, khẳng định hoạt động xác lập và thực thi chủ quyền liên tục của Việt Nam đối với hai quần đảo Hoàng Sa, Trường Sa là",
+          opts: [
+            "Châu bản triều Nguyễn.",
+            "Hiệp định Giơ-ne-vơ.",
+            "Hiến chương Liên Hợp Quốc.",
+            "Tuyên bố DOC."
+          ],
+          ans: 0,
+          exp: "[Nhận biết] Châu bản triều Nguyễn là nguồn sử liệu gốc cực kì quý giá khẳng định chủ quyền liên tục của Việt Nam đối với Hoàng Sa, Trường Sa."
+        },
+        {
+          q: "Công ước quốc tế đóng vai trò là cơ sở pháp lí quan trọng hàng đầu để xác định các vùng biển và giải quyết tranh chấp trên Biển Đông hiện nay là",
+          opts: [
+            "Công ước Liên Hợp Quốc về Luật Biển năm 1982 (UNCLOS 1982).",
+            "Công ước khung về Biến đổi khí hậu (UNFCCC).",
+            "Công ước Ramsar về các vùng đất ngập nước.",
+            "Công ước quốc tế về bảo vệ di sản văn hoá."
+          ],
+          ans: 0,
+          exp: "[Nhận biết] UNCLOS 1982 được ví như 'Hiến pháp của đại dương', là cơ sở pháp lí quốc tế quan trọng nhất về biển."
+        },
+        {
+          q: "Ý nghĩa chủ yếu của việc đẩy mạnh tuyên truyền về chủ quyền biển, đảo Việt Nam trong giai đoạn hiện nay là",
+          opts: [
+            "nâng cao nhận thức cộng đồng, củng cố khối đại đoàn kết và tạo đồng thuận quốc tế.",
+            "tăng nhanh diện tích đất liền, thu hẹp đường bờ biển và giảm nhu cầu giao thương.",
+            "chỉ phục vụ khách du lịch quốc tế, giảm vai trò ngư dân và hạn chế hợp tác biển.",
+            "thay thế hoàn toàn vai trò của luật pháp quốc tế, ngừng đánh bắt xa bờ và đóng cửa cảng."
+          ],
+          ans: 0,
+          exp: "[Vận dụng — chuẩn Đề 2024–2025] Tuyên truyền đúng đắn giúp nâng cao nhận thức toàn dân, củng cố đại đoàn kết và tranh thủ sự ủng hộ của cộng đồng quốc tế."
+        },
+        {
+          q: "Giải pháp chủ yếu để bảo vệ vững chắc chủ quyền biển, đảo của nước ta trong bối cảnh hiện nay là",
+          opts: [
+            "kết hợp chặt chẽ phát triển kinh tế biển với tăng cường quốc phòng – an ninh và đấu tranh ngoại giao, pháp lí.",
+            "chỉ tập trung khai thác dầu khí, giảm đầu tư giáo dục biển đảo và thu hẹp diện tích bảo tồn.",
+            "ngừng hợp tác quốc tế trên biển, hạn chế ngư dân vươn khơi và giảm quy mô cảng nước sâu.",
+            "chuyển toàn bộ dân cư đất liền ra đảo xa, ngừng du lịch biển và tăng đánh bắt ven bờ."
+          ],
+          ans: 0,
+          exp: "[Vận dụng — chuẩn Đề 2024–2025] Bảo vệ chủ quyền bền vững đòi hỏi kết hợp đồng bộ kinh tế biển, thế trận QP–AN và đấu tranh ngoại giao – pháp lí hoà bình."
+        }
+      ],
+      tf: [
+        {
+          stem: "Cho thông tin sau về cơ sở lịch sử và pháp lí đối với hai quần đảo Hoàng Sa và Trường Sa:",
+          quote: "“Ít nhất từ thế kỉ XVII, Nhà nước phong kiến Việt Nam đã xác lập và thực thi chủ quyền liên tục, hoà bình đối với hai quần đảo Hoàng Sa và Trường Sa thông qua hoạt động của đội Hoàng Sa, đội Bắc Hải. Nhiều tư liệu quý như Phủ biên tạp lục, Châu bản triều Nguyễn, bản đồ cổ Việt Nam và phương Tây cùng Công ước Liên Hợp Quốc về Luật Biển năm 1982 (UNCLOS 1982) là cơ sở vững chắc khẳng định chủ quyền thiêng liêng của Việt Nam.”",
+          items: [
+            { text: "Việt Nam có đầy đủ bằng chứng lịch sử và cơ sở pháp lí khẳng định chủ quyền đối với hai quần đảo Hoàng Sa và Trường Sa.", ans: true, exp: "Đúng. Thông tin nêu trực tiếp trong ngữ liệu." },
+            { text: "Các hoạt động xác lập chủ quyền của Nhà nước phong kiến Việt Nam tại Hoàng Sa, Trường Sa chỉ mới bắt đầu từ cuối thế kỉ XX.", ans: false, exp: "Sai. Ít nhất từ thế kỉ XVII, Nhà nước phong kiến Việt Nam đã xác lập và thực thi chủ quyền liên tục, hoà bình." },
+            { text: "Chủ trương nhất quán của Việt Nam là giải quyết mọi tranh chấp trên Biển Đông bằng biện pháp hoà bình, trên cơ sở luật pháp quốc tế và UNCLOS 1982.", ans: true, exp: "Đúng. Đây là đường lối nhất quán, đúng đắn của Đảng và Nhà nước ta." },
+            { text: "Việc tuyên truyền bảo vệ chủ quyền biển, đảo chỉ là nhiệm vụ riêng của lực lượng hải quân và các tỉnh ven biển.", ans: false, exp: "Sai. Bảo vệ chủ quyền biển, đảo là trách nhiệm thiêng liêng của toàn Đảng, toàn dân và mọi công dân Việt Nam." }
+          ]
+        },
+        {
+          stem: "Cho thông tin sau về Luật Biển Việt Nam năm 2012:",
+          quote: "“Luật Biển Việt Nam năm 2012 (Luật số 18/2012/QH13) quy định chi tiết phạm vi và chế độ pháp lí của 5 bộ phận vùng biển Việt Nam phù hợp với UNCLOS 1982: nội thuỷ ở phía trong đường cơ sở; lãnh hải rộng 12 hải lí tính từ đường cơ sở; vùng tiếp giáp lãnh hải rộng 12 hải lí tiếp theo; vùng đặc quyền kinh tế rộng 200 hải lí tính từ đường cơ sở và thềm lục địa.”",
+          items: [
+            { text: "Nội thuỷ là vùng nước tiếp giáp bờ biển, nằm phía trong đường cơ sở và có chế độ pháp lí như lãnh thổ đất liền.", ans: true, exp: "Đúng. Nước ta có chủ quyền hoàn toàn, tuyệt đối và đầy đủ ở nội thuỷ như trên đất liền." },
+            { text: "Trong vùng đặc quyền kinh tế rộng 200 hải lí, Việt Nam có quyền chủ quyền về thăm dò, khai thác, quản lí và bảo tồn tài nguyên thiên nhiên.", ans: true, exp: "Đúng. Phù hợp với quy định của Luật Biển Việt Nam 2012 và UNCLOS 1982." },
+            { text: "Ranh giới phía ngoài của vùng tiếp giáp lãnh hải cách đường cơ sở 12 hải lí và là biên giới quốc gia trên biển.", ans: false, exp: "Sai. Ranh giới ngoài của vùng tiếp giáp lãnh hải cách đường cơ sở 24 hải lí; còn biên giới quốc gia trên biển là ranh giới ngoài của lãnh hải (12 hải lí)." },
+            { text: "Việc ban hành Luật Biển Việt Nam năm 2012 tạo hành lang pháp lí quan trọng để phát triển kinh tế biển bền vững gắn với bảo vệ chủ quyền quốc gia.", ans: true, exp: "Đúng. Là cơ sở pháp lí vững chắc cho quản lí, khai thác và bảo vệ biển, đảo." }
+          ]
+        }
+      ],
+      sa: [
+        {
+          q: "Theo Luật Biển Việt Nam năm 2012, lãnh hải nước ta có chiều rộng 12 hải lí tính từ đường cơ sở ra phía biển (biết 1 hải lí = 1,852 km). Hãy cho biết chiều rộng lãnh hải nước ta là bao nhiêu km (làm tròn kết quả đến một chữ số thập phân)?",
+          unit: "km",
+          ans: 22.2,
+          exp: "12 × 1,852 = 22,224 → làm tròn đến một chữ số thập phân là 22,2 (km)."
+        },
+        {
+          q: "Theo Luật Biển Việt Nam năm 2012, vùng đặc quyền kinh tế có chiều rộng 200 hải lí tính từ đường cơ sở (biết 1 hải lí = 1,852 km). Hãy cho biết chiều rộng vùng đặc quyền kinh tế nước ta là bao nhiêu km (làm tròn kết quả đến hàng đơn vị)?",
+          unit: "km",
+          ans: 370,
+          exp: "200 × 1,852 = 370,4 → làm tròn đến hàng đơn vị là 370 (km)."
+        },
+        {
+          q: "Diện tích vùng biển thuộc chủ quyền, quyền chủ quyền và quyền tài phán của nước ta khoảng 1 000 nghìn km², diện tích phần đất liền khoảng 331,3 nghìn km². Hãy cho biết diện tích phần đất liền bằng bao nhiêu phần trăm diện tích vùng biển nước ta (làm tròn kết quả đến một chữ số thập phân)?",
+          unit: "%",
+          ans: 33.1,
+          exp: "(331,3 ÷ 1 000) × 100 = 33,13% → làm tròn đến một chữ số thập phân là 33,1 (%)."
+        }
+      ]
+    };
+
+    let quizState = null;
+    let lastReportPayload = null;
+    let lastQuizPayload = null;
+
+    // ---------- TOAST (#toast) ----------
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = "toast-box show" + (isError ? " error" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.className = "toast-box"; }, 3400);
+    }
+
+    // ---------- FONT SIZE CONTROLS (diali12_fontsize) ----------
+    let fontScale = 1;
+    try { fontScale = parseFloat(localStorage.getItem("diali12_fontsize") || "1"); } catch (e) {}
+    function applyFont() {
+      fontScale = Math.min(1.25, Math.max(0.85, Math.round(fontScale * 100) / 100));
+      document.documentElement.style.setProperty("--fs-scale", fontScale);
+      try { localStorage.setItem("diali12_fontsize", String(fontScale)); } catch (e) {}
+    }
+    function changeFont(delta) { fontScale += delta; applyFont(); }
+    function resetFont() { fontScale = 1; applyFont(); }
+
+    // ---------- TAB SWITCHING ----------
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function switchSample(num) {
+      document.getElementById("sub-btn-1").classList.toggle("active", num === 1);
+      document.getElementById("sub-btn-2").classList.toggle("active", num === 2);
+      document.getElementById("sample-panel-1").classList.toggle("active", num === 1);
+      document.getElementById("sample-panel-2").classList.toggle("active", num === 2);
+    }
+
+    // ---------- SVG ZOOM MODAL (#svgModal) ----------
+    let currentZoom = 1;
+    function openZoom(svgId, title) {
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl) return;
+      document.getElementById("zoomTitle").textContent = title;
+      const container = document.getElementById("zoomContainer");
+      container.innerHTML = "";
+      const clone = svgEl.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.removeAttribute("onclick");
+      clone.style.cursor = "default";
+      container.appendChild(clone);
+      currentZoom = 1;
+      container.style.transform = "scale(1)";
+      document.getElementById("svgModal").classList.add("open");
+    }
+    function zoomDiagram(delta) {
+      if (delta === 0) currentZoom = 1;
+      else currentZoom = Math.min(2.2, Math.max(0.6, Math.round((currentZoom + delta) * 10) / 10));
+      document.getElementById("zoomContainer").style.transform = `scale(${currentZoom})`;
+    }
+    function closeZoom() {
+      document.getElementById("svgModal").classList.remove("open");
+    }
+
+    // ---------- STUDENT INFO (ĐỒNG BỘ 2 CHIỀU TAB 3 & TAB 4) ----------
+    function loadStudentInfo() {
+      let savedName = "", savedClass = "";
+      try {
+        const infoRaw = localStorage.getItem("diali12_student_info");
+        if (infoRaw) {
+          const parsed = JSON.parse(infoRaw);
+          savedName = parsed.name || "";
+          savedClass = parsed.cls || "";
+        }
+        if (!savedName) savedName = localStorage.getItem("diali12_student_name") || "";
+        if (!savedClass) savedClass = localStorage.getItem("diali12_student_class") || "";
+      } catch (e) {}
+      document.getElementById("writeName").value = savedName;
+      document.getElementById("writeClass").value = savedClass;
+      document.getElementById("quizName").value = savedName;
+      document.getElementById("quizClass").value = savedClass;
+    }
+
+    function syncStudent(source) {
+      const name = document.getElementById(source + "Name").value;
+      const cls = document.getElementById(source + "Class").value;
+      const other = source === "write" ? "quiz" : "write";
+      document.getElementById(other + "Name").value = name;
+      document.getElementById(other + "Class").value = cls;
+    }
+
+    function saveStudentInfo(showFeedback, source = "write") {
+      syncStudent(source);
+      const name = document.getElementById(source + "Name").value.trim();
+      const cls = document.getElementById(source + "Class").value.trim();
+      if (!name || !cls) {
+        if (showFeedback) showToast("Vui lòng nhập đầy đủ Họ và tên và Lớp!", true);
+        return false;
+      }
+      try {
+        localStorage.setItem("diali12_student_info", JSON.stringify({ name, cls }));
+        localStorage.setItem("diali12_student_name", name);
+        localStorage.setItem("diali12_student_class", cls);
+      } catch (e) {}
+      if (showFeedback) showToast(`Đã lưu: ${name} – Lớp ${cls}`);
+      return true;
+    }
+
+    // ---------- TAB 3: THỰC HÀNH VIẾT & LƯU NHÁP ----------
+    const TOPIC_HINTS = {
+      t1: {
+        title: "TUYÊN TRUYỀN VỀ CHỦ QUYỀN CỦA VIỆT NAM Ở QUẦN ĐẢO HOÀNG SA VÀ QUẦN ĐẢO TRƯỜNG SA",
+        p1: "VD: Khẳng định Hoàng Sa (Đặc khu Hoàng Sa – TP. Đà Nẵng) và Trường Sa (Đặc khu Trường Sa – Khánh Hoà) là lãnh thổ thiêng liêng của Việt Nam...",
+        p2: "VD: Chứng cứ lịch sử từ thế kỉ XVII (đội Hoàng Sa, đội Bắc Hải, Châu bản triều Nguyễn, Phủ biên tạp lục 1776, Hội nghị San Francisco 1951) và cơ sở pháp lí UNCLOS 1982, Luật Biển 2012...",
+        p3: "VD: Vị trí chiến lược về kinh tế biển, phòng tuyến hướng đông; trách nhiệm học tập, tuyên truyền đúng sự thật của học sinh THPT...",
+        p4: "VD: Kiên trì giải quyết tranh chấp bằng biện pháp hoà bình; thông điệp kêu gọi tuổi trẻ chung tay bảo vệ chủ quyền biển, đảo..."
+      },
+      t2: {
+        title: "TUYÊN TRUYỀN VỀ LUẬT BIỂN VIỆT NAM NĂM 2012 (LUẬT SỐ 18/2012/QH13)",
+        p1: "VD: Bối cảnh ban hành Luật Biển Việt Nam ngày 21/6/2012 (hiệu lực 01/01/2013), gồm 7 chương, 55 điều; đặc điểm nước ta có 3 260 km bờ biển, 21/34 tỉnh giáp biển, 13 đặc khu...",
+        p2: "VD: Quy định 5 bộ phận vùng biển (nội thuỷ, lãnh hải 12 hải lí, tiếp giáp lãnh hải, vùng đặc quyền kinh tế 200 hải lí, thềm lục địa) phù hợp UNCLOS 1982...",
+        p3: "VD: Tạo hành lang pháp lí phát triển kinh tế biển bền vững gắn QP–AN; trách nhiệm tìm hiểu và thượng tôn pháp luật biển của công dân...",
+        p4: "VD: Thông điệp xây dựng Biển Đông hoà bình, ổn định, hợp tác và phát triển bền vững..."
+      },
+      t3: {
+        title: "TUỔI TRẺ THPT VỚI NHIỆM VỤ TUYÊN TRUYỀN VÀ BẢO VỆ CHỦ QUYỀN BIỂN, ĐẢO QUÊ HƯƠNG",
+        p1: "VD: Vai trò xung kích của đoàn viên, học sinh THPT trong công cuộc tuyên truyền, bảo vệ chủ quyền biển, đảo thời đại số...",
+        p2: "VD: Nắm chắc chứng cứ lịch sử (Châu bản triều Nguyễn, đội Hoàng Sa – Bắc Hải) và pháp lí (UNCLOS 1982, Luật Biển Việt Nam 2012) để lan toả thông tin chính xác...",
+        p3: "VD: Hành động thiết thực: học tốt, bảo vệ môi trường biển, giảm rác nhựa, đấu tranh phản bác luận điệu sai trái trên mạng xã hội...",
+        p4: "VD: Khẳng định quyết tâm và gửi gắm thông điệp tự hào về biển, đảo thiêng liêng của Tổ quốc..."
+      }
+    };
+
+    function getTopicTitle() {
+      const sel = document.getElementById("topicSelect").value;
+      return TOPIC_HINTS[sel] ? TOPIC_HINTS[sel].title : TOPIC_HINTS.t1.title;
+    }
+
+    function onTopicChange() {
+      const sel = document.getElementById("topicSelect").value;
+      const h = TOPIC_HINTS[sel] || TOPIC_HINTS.t1;
+      document.getElementById("inpP1").placeholder = h.p1;
+      document.getElementById("inpP2").placeholder = h.p2;
+      document.getElementById("inpP3").placeholder = h.p3;
+      document.getElementById("inpP4").placeholder = h.p4;
+      saveDraft();
+    }
+
+    function countWords(text) {
+      const c = text.trim();
+      return c ? c.split(/\s+/).length : 0;
+    }
+
+    function setChk(id, ok, text) {
+      const el = document.getElementById(id);
+      el.classList.toggle("ok", ok);
+      el.textContent = (ok ? "✅ " : "⬜ ") + text;
+    }
+
+    function updateChecklist() {
+      const p1 = document.getElementById("inpP1").value.trim();
+      const p2 = document.getElementById("inpP2").value.trim();
+      const p3 = document.getElementById("inpP3").value.trim();
+      const p4 = document.getElementById("inpP4").value.trim();
+      const combined = [p1, p2, p3, p4].filter(Boolean).join(" ");
+      const words = countWords(combined);
+      document.getElementById("wordCountBadge").textContent = `${words} từ`;
+
+      const ok4Parts = !!(p1 && p2 && p3 && p4);
+      const okEvidence = /\d|unclos|luật biển|châu bản|hoàng sa|trường sa|hải lí|phủ biên|san francisco|đà nẵng|khánh hoà/i.test(combined);
+      const okWords = words >= 120;
+      const okMsg = countWords(p4) >= 10;
+
+      setChk("chk1", ok4Parts, "1. Đủ 4 phần đề cương");
+      setChk("chk2", okEvidence, "2. Có dẫn chứng lịch sử / pháp lí hoặc số liệu");
+      setChk("chk3", okWords, "3. Tổng độ dài ≥ 120 từ");
+      setChk("chk4", okMsg, "4. Có thông điệp tuyên truyền rõ ràng");
+    }
+
+    function onDraftInput() {
+      updateChecklist();
+      saveDraft();
+    }
+
+    function mergeReport() {
+      const p1 = document.getElementById("inpP1").value.trim();
+      const p2 = document.getElementById("inpP2").value.trim();
+      const p3 = document.getElementById("inpP3").value.trim();
+      const p4 = document.getElementById("inpP4").value.trim();
+
+      if (!p1 && !p2 && !p3 && !p4) {
+        showToast("Em hãy viết nội dung vào các ô đề cương trước khi ghép nhé!", true);
+        document.getElementById("inpP1").focus();
+        return;
+      }
+
+      const lines = [`BÁO CÁO TUYÊN TRUYỀN: ${getTopicTitle()}`, ""];
+      if (p1) { lines.push("1. Mở đầu / Đặt vấn đề:"); lines.push(p1); lines.push(""); }
+      if (p2) { lines.push("2. Cơ sở lịch sử – pháp lí / Nội dung trọng tâm:"); lines.push(p2); lines.push(""); }
+      if (p3) { lines.push("3. Ý nghĩa chiến lược & Trách nhiệm công dân:"); lines.push(p3); lines.push(""); }
+      if (p4) { lines.push("4. Thông điệp tuyên truyền & Kết luận:"); lines.push(p4); }
+
+      document.getElementById("finalReport").value = lines.join("\n").trim();
+      document.getElementById("previewWrap").classList.remove("hidden");
+      document.getElementById("previewWrap").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      saveDraft();
+      showToast("🧩 Đã ghép thành báo cáo hoàn chỉnh!");
+    }
+
+    function copyReport() {
+      if (document.getElementById("previewWrap").classList.contains("hidden")) {
+        mergeReport();
+      }
+      const ta = document.getElementById("finalReport");
+      if (!ta.value.trim()) {
+        showToast("Chưa có nội dung báo cáo để sao chép!", true);
+        return;
+      }
+      ta.select();
+      ta.setSelectionRange(0, 99999);
+      try {
+        document.execCommand("copy");
+        showToast("📋 Đã sao chép báo cáo vào bộ nhớ tạm!");
+      } catch (e) {
+        showToast("Không thể sao chép tự động, em hãy bôi đen và copy thủ công nhé!", true);
+      }
+    }
+
+    function saveDraft() {
+      const nowStr = new Date().toLocaleTimeString("vi-VN");
+      try {
+        localStorage.setItem("diali12_bai34_draft", JSON.stringify({
+          topic: document.getElementById("topicSelect").value,
+          p1: document.getElementById("inpP1").value,
+          p2: document.getElementById("inpP2").value,
+          p3: document.getElementById("inpP3").value,
+          p4: document.getElementById("inpP4").value,
+          finalText: document.getElementById("finalReport").value,
+          savedAt: nowStr
+        }));
+        const metaEl = document.getElementById("draftSavedTime");
+        if (metaEl) metaEl.textContent = `💾 Đã lưu nháp lúc ${nowStr}`;
+      } catch (e) {}
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem("diali12_bai34_draft");
+        if (!raw) { onTopicChange(); updateChecklist(); return; }
+        const d = JSON.parse(raw);
+        if (d.topic) document.getElementById("topicSelect").value = d.topic;
+        document.getElementById("inpP1").value = d.p1 || "";
+        document.getElementById("inpP2").value = d.p2 || "";
+        document.getElementById("inpP3").value = d.p3 || "";
+        document.getElementById("inpP4").value = d.p4 || "";
+        if (d.finalText) {
+          document.getElementById("finalReport").value = d.finalText;
+          document.getElementById("previewWrap").classList.remove("hidden");
+        }
+        if (d.savedAt) {
+          document.getElementById("draftSavedTime").textContent = `💾 Đã khôi phục nháp (${d.savedAt})`;
+        }
+      } catch (e) {}
+      onTopicChange();
+      updateChecklist();
+    }
+
+    function clearDraft() {
+      ["inpP1", "inpP2", "inpP3", "inpP4", "finalReport"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      document.getElementById("previewWrap").classList.add("hidden");
+      document.getElementById("draftSavedTime").textContent = "💾 Tự động lưu nháp trên máy";
+      try { localStorage.removeItem("diali12_bai34_draft"); } catch (e) {}
+      updateChecklist();
+      showToast("🗑️ Đã xoá bản nháp báo cáo!");
+    }
+
+    function sendReportToSheet() {
+      if (!lastReportPayload) return;
+      const syncEl = document.getElementById("report-sync");
+      const retryBtn = document.getElementById("retry-report-btn");
+      syncEl.style.color = "#0284c7";
+      syncEl.textContent = "⏳ Đang gửi báo cáo lên Google Sheet của giáo viên...";
+      retryBtn.classList.add("hidden");
+
+      fetch(SHEET_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(lastReportPayload)
+      })
+      .then(() => {
+        syncEl.style.color = "#16a34a";
+        syncEl.textContent = "✅ Đã gửi báo cáo thành công lên Google Sheet!";
+      })
+      .catch(() => {
+        syncEl.style.color = "#d97706";
+        syncEl.textContent = "⚠️ Chưa gửi được trực tuyến (mạng yếu), bài đã lưu trên máy của em.";
+        retryBtn.classList.remove("hidden");
+      });
+    }
+
+    function submitReport() {
+      if (!saveStudentInfo(false, "write")) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp trước khi nộp báo cáo nhé!", true);
+        document.getElementById("writeName").focus();
+        return;
+      }
+      const content = document.getElementById("finalReport").value.trim();
+      const words = countWords(content);
+      if (words < 20) {
+        showToast("Báo cáo còn quá ngắn (cần ít nhất 20 từ). Em hãy hoàn thiện rồi nộp nhé!", true);
+        return;
+      }
+
+      lastReportPayload = {
+        sheet: SHEET_NAME,
+        section: "Thực hành viết báo cáo",
+        name: document.getElementById("writeName").value.trim(),
+        cls: document.getElementById("writeClass").value.trim(),
+        score: "Đã nộp",
+        detail: `[${getTopicTitle()} | ${words} từ] ${content}`,
+        time: new Date().toLocaleString("vi-VN")
+      };
+      showToast("☁️ Đang nộp báo cáo lên Google Sheet!");
+      sendReportToSheet();
+    }
+
+    // ---------- TAB 4: CỦNG CỐ (10Đ) ----------
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function parseVNNumber(str) {
+      if (!str) return NaN;
+      const cleaned = str.trim().replace(/\s+/g, "").replace(",", ".");
+      if (!/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+      return parseFloat(cleaned);
+    }
+
+    function prepareQuiz() {
+      const mcqList = QUIZ_RAW.mcq.map(item => {
+        const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+        return { q: item.q, opts: shuffleArray(indexed), exp: item.exp };
+      });
+      const tfList = QUIZ_RAW.tf.map(item => ({
+        stem: item.stem,
+        quote: item.quote,
+        items: item.items.map(it => ({ ...it }))
+      }));
+      const saList = QUIZ_RAW.sa.map(item => ({ ...item }));
+      quizState = { mcq: mcqList, tf: tfList, sa: saList, submitted: false };
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider">
+          <span>PHẦN I. Trắc nghiệm 4 lựa chọn (9 câu – 0,5đ/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      quizState.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="q-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="q-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="q_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="q-mcq-exp-${idx}"><strong>Giải thích:</strong> ${item.exp}</div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN II. Trắc nghiệm Đúng / Sai (2 câu – 1 ý: 0,2đ; 2 ý: 0,5đ; 3 ý: 1,0đ; 4 ý: 2,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      quizState.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="q-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            <div class="quote-box">${item.quote}</div>
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="q-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice"><input type="radio" name="q_tf_${idx}_${si}" value="true" /> Đúng</label>
+                    <label class="tf-choice"><input type="radio" name="q_tf_${idx}_${si}" value="false" /> Sai</label>
+                  </div>
+                </div>
+                <div class="explain-box" id="q-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN III. Trắc nghiệm Trả lời ngắn (3 câu – 0,5đ/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập số (chấp nhận cả dấu chấm <strong>.</strong> và dấu phẩy <strong>,</strong>), không ghi đơn vị.</div>
+      `;
+
+      quizState.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="q-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="q-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="q-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-teal" id="btn-submit-quiz" onclick="submitQuiz()">✅ Nộp bài &amp; Chấm điểm</button>
+          <button type="button" class="btn-secondary" onclick="retryQuiz()">🔄 Làm lại bài củng cố</button>
+        </div>
+        <div class="result-box" id="quiz-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function sendQuizToSheet() {
+      if (!lastQuizPayload) return;
+      const syncEl = document.getElementById("quiz-sync");
+      const retryBtn = document.getElementById("retry-quiz-btn");
+      if (syncEl) {
+        syncEl.style.color = "#0284c7";
+        syncEl.textContent = "⏳ Đang gửi điểm lên Google Sheet của giáo viên...";
+      }
+      if (retryBtn) retryBtn.classList.add("hidden");
+
+      fetch(SHEET_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(lastQuizPayload)
+      })
+      .then(() => {
+        if (syncEl) {
+          syncEl.style.color = "#16a34a";
+          syncEl.textContent = "✅ Đã gửi điểm thành công lên Google Sheet!";
+        }
+      })
+      .catch(() => {
+        if (syncEl) {
+          syncEl.style.color = "#d97706";
+          syncEl.textContent = "⚠️ Chưa gửi được trực tuyến (mạng yếu), điểm đã lưu trên máy của em.";
+        }
+        if (retryBtn) retryBtn.classList.remove("hidden");
+      });
+    }
+
+    function submitQuiz() {
+      if (!saveStudentInfo(false, "quiz")) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp trước khi nộp bài nhé!", true);
+        document.getElementById("quizName").focus();
+        return;
+      }
+
+      let mcqRight = 0;
+      quizState.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="q_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`q-mcq-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+        document.querySelectorAll(`input[name="q_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`q-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) document.getElementById(`q-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+        }
+        document.getElementById(`q-mcq-exp-${idx}`).classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.5 * 100) / 100;
+
+      const tfScale = [0, 0.2, 0.5, 1.0, 2.0];
+      let scoreP2 = 0, tfSubRight = 0;
+      quizState.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="q_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`q-tf-${idx}-sub-${si}`);
+          document.querySelectorAll(`input[name="q_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRight++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          document.getElementById(`q-tf-exp-${idx}-${si}`).classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScale[subRight]) * 100) / 100;
+        const card = document.getElementById(`q-tf-${idx}`);
+        card.classList.add(subRight === 4 ? "correct" : subRight === 0 ? "wrong" : "partial");
+      });
+
+      let saRight = 0;
+      quizState.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`q-sa-inp-${idx}`);
+        const card = document.getElementById(`q-sa-${idx}`);
+        inp.disabled = true;
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.051) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        document.getElementById(`q-sa-exp-${idx}`).classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.5 * 100) / 100;
+      const total = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+
+      quizState.submitted = true;
+      document.getElementById("btn-submit-quiz").disabled = true;
+
+      // Lưu điểm cao nhất về index.html
+      const scoreText = total.toFixed(2).replace(/\.00$/, "");
+      try {
+        const prevHome = parseFloat((localStorage.getItem("diali12_score_bai34") || "").replace(",", "."));
+        if (isNaN(prevHome) || total > prevHome) {
+          localStorage.setItem("diali12_score_bai34", scoreText.replace(".", ","));
+        }
+      } catch (e) {}
+
+      let remark = "Em hãy xem lại phần giải thích từng câu và bấm Làm lại để nắm chắc kiến thức nhé!";
+      if (total >= 8.5) remark = "Xuất sắc! Em đã nắm rất vững kiến thức lịch sử, pháp lí về chủ quyền biển, đảo Việt Nam.";
+      else if (total >= 6.5) remark = "Khá tốt! Xem lại các câu sai để đạt điểm tối đa nhé.";
+      else if (total >= 5) remark = "Đạt yêu cầu! Ôn lại bảng 5 bộ phận vùng biển và công thức quy đổi hải lí rồi thử lại nhé.";
+
+      const resBox = document.getElementById("quiz-result");
+      resBox.innerHTML = `
+        <div class="result-score-big">🏆 Điểm Củng cố Bài 34: ${total.toFixed(2)} / 10,0 điểm</div>
+        <div>${remark}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/9 câu (${scoreP1.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRight}/8 ý (${scoreP2.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/3 câu (${scoreP3.toFixed(2)}đ)</span>
+        </div>
+        <div class="sync-msg" id="quiz-sync"></div>
+        <button type="button" id="retry-quiz-btn" class="btn-retry-sync hidden" onclick="sendQuizToSheet()">🔁 Gửi lại điểm</button>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      showToast(`Hoàn thành Củng cố Bài 34: ${total.toFixed(2)} / 10 điểm!`);
+
+      lastQuizPayload = {
+        sheet: SHEET_NAME,
+        lesson: "Bài 34",
+        section: "Củng cố (10đ)",
+        name: document.getElementById("quizName").value.trim(),
+        cls: document.getElementById("quizClass").value.trim(),
+        score: total.toFixed(2),
+        detail: `PI: ${mcqRight}/9 (${scoreP1.toFixed(2)}đ) | PII: ${tfSubRight}/8 ý (${scoreP2.toFixed(2)}đ) | PIII: ${saRight}/3 (${scoreP3.toFixed(2)}đ)`,
+        time: new Date().toLocaleString("vi-VN")
+      };
+      sendQuizToSheet();
+    }
+
+    function retryQuiz() {
+      prepareQuiz();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("🔄 Đã reset và xáo trộn lại đáp án Phần I!");
+    }
+
+    // ---------- INIT ----------
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFont();
+      loadStudentInfo();
+      loadDraft();
+      prepareQuiz();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>

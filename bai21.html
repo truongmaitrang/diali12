@@ -1,0 +1,2351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Bài 21: Giao thông vận tải và bưu chính viễn thông — Địa lí 12</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --primary-soft: #f0fdfa;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --accent-soft: #f0f9ff;
+      --navy: #0f294a;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --bg: #f0fdfa;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 4px 14px rgba(15, 118, 110, 0.08);
+      --fs-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--fs-scale));
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       STICKY TOP BAR
+    ========================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9px;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-dark);
+    }
+
+    .topbar-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .btn-font {
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-font:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    /* =========================================================
+       HERO HEADER
+    ========================================================== */
+    header.hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
+      color: #ffffff;
+      padding: 22px 16px 26px;
+      text-align: center;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 6px 20px rgba(15, 118, 110, 0.22);
+      margin-bottom: 16px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin-bottom: 8px;
+    }
+
+    header.hero h1 {
+      margin: 0;
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.32;
+    }
+
+    @media (max-width: 640px) {
+      header.hero h1 {
+        font-size: 1.2rem;
+      }
+      .topbar-title {
+        font-size: 0.8rem;
+      }
+    }
+
+    /* =========================================================
+       CONTAINER & THANH 4 TAB CUỘN NGANG
+    ========================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 12px;
+    }
+
+    .tabs-bar-wrap {
+      position: sticky;
+      top: 49px;
+      z-index: 100;
+      background: rgba(240, 253, 250, 0.95);
+      backdrop-filter: blur(6px);
+      padding: 8px 0 10px;
+      margin-bottom: 12px;
+    }
+
+    .tabs-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .tabs-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+
+    .tab-btn.exam-tab.active {
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* =========================================================
+       CARDS, THEORY BOXES, TABLES
+    ========================================================== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sec-header {
+      background: linear-gradient(90deg, #0f766e, #0d9488);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 12px 12px 0 0;
+      font-size: 1.06rem;
+      font-weight: 800;
+    }
+
+    .sec-header.blue {
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+    }
+
+    .sec-header.navy {
+      background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 55%, #0f766e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sec-body {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 12px 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .theory-block {
+      background: var(--primary-soft);
+      border: 1px solid #99f6e4;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+    }
+
+    .theory-block h3 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+    }
+
+    .theory-list {
+      margin: 4px 0 0;
+      padding-left: 19px;
+    }
+
+    .theory-list li {
+      margin-bottom: 7px;
+    }
+
+    .keyword-box {
+      background: var(--amber-soft);
+      border: 1px dashed #f59e0b;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+
+    .keyword-box strong {
+      color: #b45309;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.92rem;
+    }
+
+    th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid #99f6e4;
+      border-right: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th.num-col, td.num-col {
+      text-align: center;
+    }
+
+    th:last-child, td:last-child {
+      border-right: none;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* =========================================================
+       SƠ ĐỒ SVG & MODAL PHÓNG TO (#svgModal)
+    ========================================================== */
+    .diagram-box {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      max-width: 820px;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .btn-zoom {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-zoom:hover {
+      background: #e0f2fe;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.86);
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1020px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-close-modal {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      overflow: auto;
+      padding: 14px;
+      text-align: center;
+      background: #f8fafc;
+      flex: 1;
+    }
+
+    #zoomContainer {
+      display: inline-block;
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    #zoomContainer svg {
+      width: 820px;
+      max-width: none;
+      height: auto;
+    }
+
+    /* =========================================================
+       QUIZ & EXAM UI
+    ========================================================== */
+    .quiz-divider {
+      margin: 18px 0 12px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.94rem;
+    }
+
+    .quiz-divider.navy {
+      border-left-color: var(--navy);
+    }
+
+    .pts-tag {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.78rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .quiz-divider.navy .pts-tag {
+      background: var(--navy);
+    }
+
+    .q-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #ffffff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .q-card.correct { border-color: #22c55e; background: #f0fdf4; }
+    .q-card.wrong { border-color: #ef4444; background: #fef2f2; }
+    .q-card.partial { border-color: #f59e0b; background: #fffbeb; }
+
+    .q-text {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .q-num {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .quote-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 10px 13px;
+      border-radius: 8px;
+      margin: 0 0 10px;
+      font-style: italic;
+      color: #0c4a6e;
+      font-size: 0.93rem;
+    }
+
+    .opt-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #ffffff;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .opt-label:hover {
+      border-color: #5eead4;
+      background: var(--primary-soft);
+    }
+
+    .opt-label input[type="radio"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .opt-label.opt-correct {
+      border-color: #16a34a !important;
+      background: #dcfce7 !important;
+      font-weight: 600;
+    }
+
+    .opt-label.opt-wrong {
+      border-color: #dc2626 !important;
+      background: #fee2e2 !important;
+    }
+
+    .tf-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #ffffff;
+    }
+
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tf-text {
+      flex: 1 1 240px;
+    }
+
+    .tf-btns {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tf-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: #f8fafc;
+    }
+
+    .tf-choice input {
+      accent-color: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .tf-item.tf-right { border-color: #22c55e; background: #dcfce7; }
+    .tf-item.tf-wrong { border-color: #ef4444; background: #fee2e2; }
+
+    .sa-hint {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .sa-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .sa-input {
+      width: 190px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+    }
+
+    .sa-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .sa-input.sa-right { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .sa-input.sa-wrong { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+
+    .sa-unit {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .explain-box {
+      display: none;
+      margin-top: 9px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      font-size: 0.89rem;
+      color: #1e293b;
+    }
+
+    .explain-box.show {
+      display: block;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-navy:hover { background: var(--accent-dark); }
+    .btn-navy:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover { background: var(--primary-soft); }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+      border: 2px solid #93c5fd;
+    }
+
+    .result-box.show { display: block; }
+
+    .result-score-big {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .result-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+      font-size: 0.9rem;
+    }
+
+    .result-pill {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .sync-msg {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    /* Exam Form & Timer */
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.98rem;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--primary);
+    }
+
+    .timer-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #fef08a;
+    }
+
+    .timer-badge.urgent {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    .floating-timer {
+      position: fixed;
+      top: 58px;
+      right: 12px;
+      z-index: 150;
+      background: var(--navy);
+      color: #fef08a;
+      border: 2px solid #f59e0b;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.28);
+      display: none;
+    }
+
+    .floating-timer.show { display: inline-flex; }
+    .floating-timer.urgent { background: #dc2626; color: #ffffff; border-color: #fecaca; }
+
+    .exam-start-box {
+      text-align: center;
+      padding: 22px 14px;
+      border: 2px dashed #93c5fd;
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Toast */
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1200;
+      max-width: 92%;
+      width: 400px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      color: #ffffff;
+      background: #15803d;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      display: none;
+    }
+
+    .toast-box.show { display: block; }
+    .toast-box.error { background: #b91c1c; }
+
+    footer {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY TOP BAR -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="index.html" class="btn-home">← Trang chủ</a>
+        <span class="topbar-title">Bài 21: GTVT &amp; Bưu chính viễn thông</span>
+      </div>
+      <div class="font-controls" aria-label="Chỉnh cỡ chữ">
+        <button type="button" class="btn-font" onclick="changeFont(-0.1)" title="Giảm cỡ chữ">A-</button>
+        <button type="button" class="btn-font" onclick="resetFont()" title="Cỡ chữ mặc định">A</button>
+        <button type="button" class="btn-font" onclick="changeFont(0.1)" title="Tăng cỡ chữ">A+</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ĐỒNG HỒ NỔI KHI ĐANG THI -->
+  <div id="floatingTimer" class="floating-timer">⏱️ 50:00</div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="hero-badge">🌍 Địa lí 12 • Kết nối tri thức</div>
+    <h1>Bài 21: Giao thông vận tải và bưu chính viễn thông</h1>
+  </header>
+
+  <main class="container">
+    <!-- THANH 4 TAB CUỘN NGANG -->
+    <div class="tabs-bar-wrap">
+      <div class="tabs-scroll" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-theory" onclick="switchTab('tab-theory')">📖 Lý thuyết</button>
+        <button type="button" class="tab-btn" data-tab="tab-muc1" onclick="switchTab('tab-muc1')">📝 Luyện Mục 1 (GTVT)</button>
+        <button type="button" class="tab-btn" data-tab="tab-muc2" onclick="switchTab('tab-muc2')">📝 Luyện Mục 2 (BCVT)</button>
+        <button type="button" class="tab-btn exam-tab" data-tab="tab-exam" onclick="switchTab('tab-exam')">⏱️ Kiểm tra 50 phút</button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TAB 1: LÝ THUYẾT (BÁM SÁT 100% SGK KNTT, CẬP NHẬT 2024)
+    ========================================================== -->
+    <section id="tab-theory" class="tab-panel active">
+      <!-- SƠ ĐỒ 1: TỔNG QUAN BÀI 21 -->
+      <div class="card">
+        <h2 class="card-title">🗺️ Sơ đồ tổng quan Bài 21: Giao thông vận tải &amp; Bưu chính viễn thông</h2>
+        <div class="diagram-box">
+          <svg id="svg-overview" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan Bài 21: Giao thông vận tải và bưu chính viễn thông')">
+            <rect x="0" y="0" width="820" height="265" rx="12" fill="#f0fdfa"/>
+            <rect x="115" y="14" width="590" height="42" rx="10" fill="#0f766e"/>
+            <text x="410" y="40" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">BÀI 21: GIAO THÔNG VẬN TẢI &amp; BƯU CHÍNH VIỄN THÔNG</text>
+
+            <line x1="290" y1="56" x2="210" y2="88" stroke="#0f766e" stroke-width="2.5"/>
+            <line x1="530" y1="56" x2="610" y2="88" stroke="#0284c7" stroke-width="2.5"/>
+
+            <!-- Khối trái: I. Giao thông vận tải -->
+            <rect x="18" y="88" width="382" height="162" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+            <text x="209" y="112" text-anchor="middle" font-size="13" font-weight="bold" fill="#115e59">I. GIAO THÔNG VẬN TẢI (6 LOẠI HÌNH)</text>
+            <text x="30" y="136" font-size="11.3" fill="#0f172a">• <tspan font-weight="bold" fill="#0f766e">3 đầu mối cửa ngõ quốc tế:</tspan> Hà Nội, Đà Nẵng, TP.HCM.</text>
+            <text x="30" y="158" font-size="11.3" fill="#0f172a">• <tspan font-weight="bold">Đường bộ:</tspan> Quan trọng nhất, KL hàng cao nhất (QL1, cao tốc).</text>
+            <text x="30" y="178" font-size="11.3" fill="#0f172a">• <tspan font-weight="bold">Đường sắt:</tspan> Bắc–Nam (Thống Nhất), ĐS đô thị, tốc độ cao.</text>
+            <text x="30" y="198" font-size="11.3" fill="#0f172a">• <tspan font-weight="bold">Đường thuỷ nội địa:</tspan> Sông Hồng, Thái Bình, Đồng Nai, Cửu Long.</text>
+            <text x="30" y="218" font-size="11.3" fill="#0f172a">• <tspan font-weight="bold">Đường biển:</tspan> 34 cảng (2 đặc biệt: Hải Phòng, BR–VT).</text>
+            <text x="30" y="238" font-size="11.3" fill="#0f172a">• <tspan font-weight="bold">Hàng không</tspan> (22 cảng, 10 QT) &amp; <tspan font-weight="bold">Đường ống</tspan> (B12, dẫn khí).</text>
+
+            <!-- Khối phải: II. Bưu chính viễn thông -->
+            <rect x="420" y="88" width="382" height="162" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+            <text x="611" y="112" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">II. BƯU CHÍNH VIỄN THÔNG (CẬP NHẬT 2024)</text>
+            <text x="432" y="136" font-size="11.3" fill="#0f172a">• <tspan font-weight="bold" fill="#b45309">Bưu chính:</tspan> Doanh thu tăng rất nhanh (6,0 → <tspan font-weight="bold">38,9</tspan></text>
+            <text x="442" y="152" font-size="11" fill="#475569">nghìn tỉ đồng, gấp 6,5 lần); chuyển sang dịch vụ số, TMĐT.</text>
+            <text x="432" y="176" font-size="11.3" fill="#0f172a">• <tspan font-weight="bold" fill="#0369a1">Viễn thông:</tspan> Doanh thu rất cao (177,8 → <tspan font-weight="bold">358,4</tspan></text>
+            <text x="442" y="192" font-size="11" fill="#475569">nghìn tỉ đồng); internet băng rộng tăng mạnh (3,7 → 23,9 tr).</text>
+            <text x="432" y="216" font-size="11.3" fill="#0f172a">• <tspan font-weight="bold" fill="#15803d">Xu hướng chung:</tspan> Chuyển đổi số, 5G, an ninh mạng,</text>
+            <text x="442" y="232" font-size="11" fill="#475569">liên kết chặt với thương mại, GTVT, ngân hàng, logistics.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Bấm vào sơ đồ để phóng to rõ nét trên điện thoại.</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan Bài 21: Giao thông vận tải và bưu chính viễn thông')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MỤC 1: GIAO THÔNG VẬN TẢI -->
+      <div class="sec-header">1. Giao thông vận tải</div>
+      <div class="sec-body">
+        <div class="theory-block">
+          <h3>📌 Khái quát &amp; 6 loại hình giao thông vận tải</h3>
+          <ul class="theory-list">
+            <li><strong>Khái quát:</strong> Nước ta có đầy đủ <strong>6 loại hình giao thông vận tải</strong>; mạng lưới phân bố rộng khắp, kết nối quốc tế (đường bộ, đường sắt xuyên Á); <strong>3 đầu mối giao thông lớn và cửa ngõ quốc tế</strong> là <strong>Hà Nội, Đà Nẵng, TP. Hồ Chí Minh</strong>; khối lượng vận chuyển tăng, dịch vụ đa dạng, cự li vận chuyển ngày càng xa hơn.</li>
+            <li><strong>1. Đường bộ:</strong> Loại hình <strong>quan trọng nhất</strong>, khối lượng hàng hoá vận chuyển cao nhất và tăng nhanh; trục Bắc – Nam (Quốc lộ 1, đường Hồ Chí Minh, cao tốc Bắc – Nam); tuyến Đông – Tây (QL 7, 8, 9, 19, 24...); các tuyến cao tốc (Hà Nội – Lào Cai, Hà Nội – Hải Phòng, TP.HCM – Trung Lương...) và đường xuyên Á.</li>
+            <li><strong>2. Đường sắt:</strong> Chủ yếu vận chuyển hàng hoá; đang cải tạo nâng cấp hạ tầng, tốc độ, an toàn; tuyến dài và quan trọng nhất là <strong>Bắc – Nam (Thống Nhất)</strong>; phía Bắc tập trung các tuyến Hà Nội – Hải Phòng, Hà Nội – Lào Cai, Hà Nội – Lạng Sơn; phát triển <strong>đường sắt đô thị</strong> (Hà Nội, TP.HCM), định hướng <strong>đường sắt tốc độ cao</strong>, kết nối mạng lưới đường sắt Á – Âu.</li>
+            <li><strong>3. Đường thuỷ nội địa:</strong> Chuyên chở hàng hoá nội địa, kết nối cảng biển vận chuyển công-te-nơ và hàng xuất nhập khẩu; phát triển trên các hệ thống sông lớn (<strong>sông Hồng, Thái Bình, Đồng Nai, Cửu Long</strong>); tuyến liên vùng lớn (Quảng Ninh – Hải Phòng – Việt Trì, TP.HCM – Cà Mau); cảng quan trọng: <em>Khuyến Lương (Hà Nội), Ninh Phúc (Ninh Bình), Việt Trì, Tân Châu (An Giang)</em>.</li>
+            <li><strong>4. Đường biển:</strong> Đảm nhiệm vận chuyển hàng hoá cho KCN, KCX, xuất nhập khẩu và trung chuyển quốc tế; phát triển vận tải đa phương thức và logistics; có <strong>34 cảng biển với 296 bến cảng (2021)</strong>, <strong>2 cảng loại đặc biệt</strong> là <strong>Hải Phòng</strong> và <strong>Bà Rịa – Vũng Tàu</strong> (bến cảng quan trọng: Đình Vũ, Cái Mép, Vân Phong...); tuyến nội địa Bắc – Nam (Hải Phòng – Đà Nẵng – TP.HCM), tuyến quốc tế đi Tô-ky-ô, Hồng Công, Xin-ga-po, Bắc Mỹ, châu Âu.</li>
+            <li><strong>5. Đường hàng không:</strong> Tốc độ phát triển và hiện đại hoá nhanh, ứng dụng KHCN, tăng đội tàu bay; <strong>22 cảng hàng không</strong> trong đó <strong>10 cảng quốc tế (2021)</strong>; 3 đầu mối cửa ngõ quốc tế lớn: <strong>Nội Bài, Đà Nẵng, Tân Sơn Nhất</strong>; mở rộng bay nội địa và bay thẳng quốc tế đi Bắc Mỹ, châu Âu, châu Phi, đáp ứng thương mại điện tử xuyên biên giới.</li>
+            <li><strong>6. Đường ống:</strong> Chủ yếu vận chuyển xăng dầu và khí, phục vụ khai thác, chế biến, phân phối dầu khí; hệ thống chính: <strong>tuyến xăng dầu B12</strong> (Bãi Cháy – Hạ Long tới các tỉnh ĐBSH), hệ thống <strong>đường ống dẫn khí Nam Côn Sơn, Cà Mau – Phú Mỹ</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- Bảng 21.1 -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 18%;">Bảng 21.1 – Loại hình</th>
+                <th style="width: 30%;">Đặc điểm nổi bật</th>
+                <th style="width: 30%;">Tuyến, cảng, đầu mối chính</th>
+                <th style="width: 22%;">Xu hướng phát triển</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Đường bộ</strong></td>
+                <td>Quan trọng nhất, khối lượng hàng hoá vận chuyển cao nhất, tăng nhanh.</td>
+                <td>QL1, đường HCM, cao tốc Bắc–Nam, QL 7, 8, 9, 19, 24; cao tốc HN–LC, HN–HP, TP.HCM–TL.</td>
+                <td>Mở rộng cao tốc, kết nối đường xuyên Á.</td>
+              </tr>
+              <tr>
+                <td><strong>Đường sắt</strong></td>
+                <td>Chủ yếu vận chuyển hàng hoá; đang cải tạo hạ tầng, nâng tốc độ, an toàn.</td>
+                <td>ĐS Bắc–Nam (Thống Nhất); HN–HP, HN–LC, HN–LS; ĐS đô thị HN, TP.HCM.</td>
+                <td>Đường sắt tốc độ cao, ĐS đô thị, kết nối Á – Âu.</td>
+              </tr>
+              <tr>
+                <td><strong>Đường thuỷ nội địa</strong></td>
+                <td>Chở hàng nội địa, kết nối cảng biển chở công-te-nơ và hàng XNK.</td>
+                <td>Sông Hồng, Thái Bình, Đồng Nai, Cửu Long; cảng Khuyến Lương, Ninh Phúc, Việt Trì, Tân Châu.</td>
+                <td>Phát triển tuyến liên vùng, kết nối cảng biển.</td>
+              </tr>
+              <tr>
+                <td><strong>Đường biển</strong></td>
+                <td>Vận chuyển hàng cho KCN, KCX, XNK và trung chuyển quốc tế; 34 cảng, 296 bến (2021).</td>
+                <td>2 cảng đặc biệt: Hải Phòng, BR–VT (Đình Vũ, Cái Mép, Vân Phong); tuyến HP–ĐN–TP.HCM &amp; QT.</td>
+                <td>Vận tải đa phương thức, dịch vụ logistics.</td>
+              </tr>
+              <tr>
+                <td><strong>Đường hàng không</strong></td>
+                <td>Tốc độ phát triển và hiện đại hoá nhanh; 22 cảng (10 cảng quốc tế năm 2021).</td>
+                <td>3 cửa ngõ quốc tế lớn: Nội Bài, Đà Nẵng, Tân Sơn Nhất.</td>
+                <td>Bay thẳng Bắc Mỹ, châu Âu, châu Phi; phục vụ TMĐT.</td>
+              </tr>
+              <tr>
+                <td><strong>Đường ống</strong></td>
+                <td>Chủ yếu vận chuyển xăng dầu và khí, phục vụ khai thác – chế biến – phân phối dầu khí.</td>
+                <td>Tuyến xăng dầu B12 (Bãi Cháy – ĐBSH); dẫn khí Nam Côn Sơn, Cà Mau – Phú Mỹ.</td>
+                <td>Gắn với công nghiệp lọc – hoá dầu, điện khí.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- SƠ ĐỒ 2: 6 LOẠI HÌNH GTVT (#svg-muc1) -->
+        <div class="diagram-box">
+          <svg id="svg-muc1" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: 6 loại hình giao thông vận tải và 3 đầu mối cửa ngõ quốc tế')">
+            <rect x="0" y="0" width="820" height="265" rx="12" fill="#ffffff"/>
+            <rect x="125" y="12" width="570" height="38" rx="10" fill="#0f766e"/>
+            <text x="410" y="36" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#ffffff">6 LOẠI HÌNH GTVT • 3 ĐẦU MỐI CỬA NGÕ: HÀ NỘI – ĐÀ NẴNG – TP.HCM</text>
+
+            <!-- Hàng 1: 3 ô -->
+            <rect x="16" y="64" width="254" height="88" rx="9" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
+            <text x="143" y="85" text-anchor="middle" font-size="12" font-weight="bold" fill="#115e59">1. ĐƯỜNG BỘ</text>
+            <text x="26" y="105" font-size="11" fill="#0f172a">• Quan trọng nhất, KL hàng cao nhất.</text>
+            <text x="26" y="123" font-size="11" fill="#475569">• QL1, đường HCM, cao tốc B–N,</text>
+            <text x="26" y="139" font-size="11" fill="#475569">QL 7, 8, 9, 19, 24 &amp; đường xuyên Á.</text>
+
+            <rect x="283" y="64" width="254" height="88" rx="9" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>
+            <text x="410" y="85" text-anchor="middle" font-size="12" font-weight="bold" fill="#0369a1">2. ĐƯỜNG SẮT</text>
+            <text x="293" y="105" font-size="11" fill="#0f172a">• Chủ yếu chở hàng; ĐS Thống Nhất.</text>
+            <text x="293" y="123" font-size="11" fill="#475569">• Phía Bắc: HN–HP, HN–LC, HN–LS.</text>
+            <text x="293" y="139" font-size="11" fill="#475569">• ĐS đô thị, tốc độ cao, kết nối Á–Âu.</text>
+
+            <rect x="550" y="64" width="254" height="88" rx="9" fill="#f0fdf4" stroke="#15803d" stroke-width="1.8"/>
+            <text x="677" y="85" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803d">3. ĐƯỜNG THUỶ NỘI ĐỊA</text>
+            <text x="560" y="105" font-size="11" fill="#0f172a">• Sông Hồng, Thái Bình, ĐN, Cửu Long.</text>
+            <text x="560" y="123" font-size="11" fill="#475569">• Kết nối cảng biển chở công-te-nơ.</text>
+            <text x="560" y="139" font-size="11" fill="#475569">• Khuyến Lương, Ninh Phúc, Tân Châu.</text>
+
+            <!-- Hàng 2: 3 ô -->
+            <rect x="16" y="164" width="254" height="88" rx="9" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>
+            <text x="143" y="185" text-anchor="middle" font-size="12" font-weight="bold" fill="#0369a1">4. ĐƯỜNG BIỂN</text>
+            <text x="26" y="205" font-size="11" fill="#0f172a">• 34 cảng, 296 bến (2021); logistics.</text>
+            <text x="26" y="223" font-size="11" fill="#0369a1"><tspan font-weight="bold">• 2 cảng đặc biệt:</tspan> Hải Phòng, BR–VT.</text>
+            <text x="26" y="239" font-size="11" fill="#475569">• Tuyến HP–ĐN–TP.HCM &amp; quốc tế.</text>
+
+            <rect x="283" y="164" width="254" height="88" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+            <text x="410" y="185" text-anchor="middle" font-size="12" font-weight="bold" fill="#b45309">5. ĐƯỜNG HÀNG KHÔNG</text>
+            <text x="293" y="205" font-size="11" fill="#0f172a">• Hiện đại hoá nhanh; 22 cảng (10 QT).</text>
+            <text x="293" y="223" font-size="11" fill="#b45309"><tspan font-weight="bold">• 3 cửa ngõ:</tspan> Nội Bài, Đà Nẵng, TSN.</text>
+            <text x="293" y="239" font-size="11" fill="#475569">• Bay thẳng Bắc Mỹ, Âu, Phi; TMĐT.</text>
+
+            <rect x="550" y="164" width="254" height="88" rx="9" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
+            <text x="677" y="185" text-anchor="middle" font-size="12" font-weight="bold" fill="#115e59">6. ĐƯỜNG ỐNG</text>
+            <text x="560" y="205" font-size="11" fill="#0f172a">• Vận chuyển xăng dầu và khí.</text>
+            <text x="560" y="223" font-size="11" fill="#475569">• Tuyến xăng dầu B12 (Bãi Cháy–ĐBSH).</text>
+            <text x="560" y="239" font-size="11" fill="#475569">• Dẫn khí Nam Côn Sơn, Cà Mau–Phú Mỹ.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ 6 loại hình giao thông vận tải và 3 đầu mối cửa ngõ quốc tế.</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: 6 loại hình giao thông vận tải và 3 đầu mối cửa ngõ quốc tế')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MỤC 2: BƯU CHÍNH VIỄN THÔNG -->
+      <div class="sec-header blue">2. Bưu chính viễn thông</div>
+      <div class="sec-body">
+        <div class="theory-block">
+          <h3>📌 Xu hướng chung, Bưu chính và Viễn thông (Cập nhật số liệu 2024)</h3>
+          <ul class="theory-list">
+            <li><strong>Xu hướng chung:</strong> Đẩy mạnh <strong>chuyển đổi số</strong>, liên kết chặt chẽ với thương mại, giao thông vận tải, ngân hàng và logistics.</li>
+            <li><strong>1. Bưu chính:</strong> Doanh thu còn thấp nhưng <strong>tăng trưởng rất nhanh</strong> (từ <strong>6,0 nghìn tỉ đồng</strong> năm 2010 lên <strong>38,9 nghìn tỉ đồng</strong> năm 2024, gấp <strong>6,5 lần</strong>); dịch vụ truyền thống (<em>thư, bưu kiện, phát hành báo chí</em>) từng bước chuyển sang <strong>dịch vụ số, thương mại điện tử</strong>, hỗ trợ sản xuất kinh doanh; mạng lưới rộng khắp, trung tâm hiện đại tại <strong>Hà Nội, Đà Nẵng, TP. Hồ Chí Minh</strong>.</li>
+            <li><strong>2. Viễn thông:</strong> Doanh thu rất cao và tăng liên tục (từ <strong>177,8 nghìn tỉ đồng</strong> năm 2010 lên <strong>358,4 nghìn tỉ đồng</strong> năm 2024); dịch vụ đa dạng (<em>điện thoại, kết nối internet, mạng và khai thác công nghệ</em>); số thuê bao điện thoại khá ổn định/giảm nhẹ (<strong>121,3 triệu</strong> năm 2024, di động chiếm áp đảo <strong>118,6 triệu</strong>), thuê bao <strong>internet băng rộng cố định tăng rất nhanh</strong> (<strong>3,7 → 23,9 triệu</strong>); hạ tầng phủ khắp, kết nối qua <strong>vệ tinh viễn thông và cáp quang biển quốc tế</strong>; định hướng <strong>chuyển đổi số, 5G, đảm bảo an ninh mạng</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- Bảng 21.2 -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bảng 21.2 – Doanh thu dịch vụ BCVT và số thuê bao (2010 – 2024)</th>
+                <th class="num-col">2010</th>
+                <th class="num-col">2015</th>
+                <th class="num-col">2020</th>
+                <th class="num-col">2024</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Doanh thu dịch vụ bưu chính</strong> (nghìn tỉ đồng)</td>
+                <td class="num-col">6,0</td>
+                <td class="num-col">11,0</td>
+                <td class="num-col">25,0</td>
+                <td class="num-col"><strong>38,9</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Doanh thu dịch vụ viễn thông</strong> (nghìn tỉ đồng)</td>
+                <td class="num-col">177,8</td>
+                <td class="num-col">284,0</td>
+                <td class="num-col">321,2</td>
+                <td class="num-col"><strong>358,4</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Số thuê bao điện thoại</strong> (triệu thuê bao)<br/><em>— Trong đó: Di động</em></td>
+                <td class="num-col">125,9<br/><em>111,6</em></td>
+                <td class="num-col">129,4<br/><em>123,9</em></td>
+                <td class="num-col">126,8<br/><em>123,6</em></td>
+                <td class="num-col"><strong>121,3</strong><br/><em><strong>118,6</strong></em></td>
+              </tr>
+              <tr style="background:#f0fdfa;">
+                <td><strong>Thuê bao internet băng rộng cố định</strong> (triệu thuê bao)</td>
+                <td class="num-col">3,7</td>
+                <td class="num-col">7,6</td>
+                <td class="num-col">16,6</td>
+                <td class="num-col"><strong>23,9</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- BIỂU ĐỒ SVG 3 (#svg-chart-bcvt) -->
+        <div class="diagram-box">
+          <svg id="svg-chart-bcvt" viewBox="0 0 820 275" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-chart-bcvt', 'Biểu đồ doanh thu dịch vụ bưu chính và viễn thông giai đoạn 2010 – 2024 (nghìn tỉ đồng)')">
+            <rect x="0" y="0" width="820" height="275" rx="12" fill="#ffffff"/>
+            <text x="410" y="22" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0369a1">DOANH THU DỊCH VỤ BƯU CHÍNH VÀ VIỄN THÔNG 2010 – 2024 (nghìn tỉ đồng)</text>
+
+            <!-- Chú giải -->
+            <rect x="240" y="34" width="16" height="12" rx="3" fill="#d97706"/>
+            <text x="262" y="44" font-size="12" font-weight="bold" fill="#b45309">Dịch vụ bưu chính</text>
+            <rect x="425" y="34" width="16" height="12" rx="3" fill="#0284c7"/>
+            <text x="447" y="44" font-size="12" font-weight="bold" fill="#0369a1">Dịch vụ viễn thông</text>
+
+            <!-- Trục: đáy y=225, 400 nghìn tỉ = 152px => 1 = 0.38px -->
+            <line x1="75" y1="225" x2="770" y2="225" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="75" y1="65" x2="75" y2="225" stroke="#94a3b8" stroke-width="1.5"/>
+
+            <line x1="75" y1="149" x2="770" y2="149" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+            <text x="66" y="153" text-anchor="end" font-size="11" fill="#64748b">200</text>
+            <line x1="75" y1="73" x2="770" y2="73" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+            <text x="66" y="77" text-anchor="end" font-size="11" fill="#64748b">400</text>
+            <text x="66" y="229" text-anchor="end" font-size="11" fill="#64748b">0</text>
+
+            <!-- 2010: BC 6.0 (h=3) | VT 177.8 (h=67.6) -->
+            <rect x="115" y="222" width="44" height="3" rx="1" fill="#d97706"/>
+            <text x="137" y="216" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#b45309">6,0</text>
+            <rect x="165" y="157.4" width="44" height="67.6" rx="4" fill="#0284c7"/>
+            <text x="187" y="151" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#0369a1">177,8</text>
+            <text x="162" y="248" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f172a">2010</text>
+
+            <!-- 2015: BC 11.0 (h=4.2) | VT 284.0 (h=107.9) -->
+            <rect x="285" y="220.8" width="44" height="4.2" rx="2" fill="#d97706"/>
+            <text x="307" y="214" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#b45309">11,0</text>
+            <rect x="335" y="117.1" width="44" height="107.9" rx="4" fill="#0284c7"/>
+            <text x="357" y="110" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#0369a1">284,0</text>
+            <text x="332" y="248" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f172a">2015</text>
+
+            <!-- 2020: BC 25.0 (h=9.5) | VT 321.2 (h=122.1) -->
+            <rect x="455" y="215.5" width="44" height="9.5" rx="3" fill="#d97706"/>
+            <text x="477" y="209" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#b45309">25,0</text>
+            <rect x="505" y="102.9" width="44" height="122.1" rx="4" fill="#0284c7"/>
+            <text x="527" y="96" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#0369a1">321,2</text>
+            <text x="502" y="248" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f172a">2020</text>
+
+            <!-- 2024: BC 38.9 (h=14.8) | VT 358.4 (h=136.2) -->
+            <rect x="625" y="210.2" width="44" height="14.8" rx="3" fill="#d97706"/>
+            <text x="647" y="203" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#b45309">38,9</text>
+            <rect x="675" y="88.8" width="44" height="136.2" rx="4" fill="#0284c7"/>
+            <text x="697" y="82" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0369a1">358,4</text>
+            <text x="672" y="248" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f172a">2024</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Biểu đồ cột ghép doanh thu dịch vụ bưu chính và viễn thông 2010 – 2024 (bấm để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-chart-bcvt', 'Biểu đồ doanh thu dịch vụ bưu chính và viễn thông giai đoạn 2010 – 2024 (nghìn tỉ đồng)')">🔍 Phóng to biểu đồ</button>
+          </div>
+        </div>
+
+        <!-- SƠ ĐỒ 4: SO SÁNH BƯU CHÍNH VS VIỄN THÔNG (#svg-muc2) -->
+        <div class="diagram-box">
+          <svg id="svg-muc2" viewBox="0 0 820 240" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc2', 'Sơ đồ Mục 2: So sánh Bưu chính và Viễn thông cùng xu hướng chuyển đổi số')">
+            <rect x="0" y="0" width="820" height="240" rx="12" fill="#ffffff"/>
+            <rect x="145" y="12" width="530" height="38" rx="10" fill="#0369a1"/>
+            <text x="410" y="36" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#ffffff">SO SÁNH BƯU CHÍNH – VIỄN THÔNG &amp; XU HƯỚNG CHUYỂN ĐỔI SỐ</text>
+
+            <rect x="18" y="66" width="382" height="158" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="209" y="90" text-anchor="middle" font-size="12.8" font-weight="bold" fill="#b45309">1. NGÀNH BƯU CHÍNH</text>
+            <text x="30" y="114" font-size="11.2" fill="#0f172a">• <tspan font-weight="bold">Doanh thu:</tspan> 6,0 → 38,9 nghìn tỉ (gấp 6,5 lần).</text>
+            <text x="30" y="136" font-size="11.2" fill="#0f172a">• <tspan font-weight="bold">Dịch vụ truyền thống:</tspan> Thư, bưu kiện, báo chí.</text>
+            <text x="30" y="158" font-size="11.2" fill="#0f172a">• <tspan font-weight="bold" fill="#b45309">Chuyển dịch:</tspan> Dịch vụ số, thương mại điện tử,</text>
+            <text x="38" y="174" font-size="11" fill="#475569">chuyển phát nhanh, hỗ trợ sản xuất kinh doanh.</text>
+            <text x="30" y="198" font-size="11.2" fill="#0f172a">• <tspan font-weight="bold">Trung tâm hiện đại:</tspan> Hà Nội, Đà Nẵng, TP.HCM.</text>
+
+            <rect x="420" y="66" width="382" height="158" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+            <text x="611" y="90" text-anchor="middle" font-size="12.8" font-weight="bold" fill="#0369a1">2. NGÀNH VIỄN THÔNG</text>
+            <text x="432" y="114" font-size="11.2" fill="#0f172a">• <tspan font-weight="bold">Doanh thu:</tspan> 177,8 → 358,4 nghìn tỉ (rất cao).</text>
+            <text x="432" y="136" font-size="11.2" fill="#0f172a">• <tspan font-weight="bold">Dịch vụ:</tspan> Điện thoại, kết nối internet, mạng.</text>
+            <text x="432" y="158" font-size="11.2" fill="#0f172a">• <tspan font-weight="bold" fill="#0369a1">Thuê bao 2024:</tspan> Điện thoại 121,3 tr (di động</text>
+            <text x="440" y="174" font-size="11" fill="#475569">118,6 tr); internet băng rộng tăng mạnh (23,9 tr).</text>
+            <text x="432" y="198" font-size="11.2" fill="#0f172a">• <tspan font-weight="bold">Hạ tầng &amp; ĐH:</tspan> Vệ tinh, cáp quang biển, 5G, ANM.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ so sánh Bưu chính và Viễn thông (bấm để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc2', 'Sơ đồ Mục 2: So sánh Bưu chính và Viễn thông cùng xu hướng chuyển đổi số')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BẢNG 4 CÔNG THỨC TÍNH NHANH -->
+      <div class="card">
+        <h2 class="card-title">🧮 Bảng 4 công thức tính nhanh cho Phần Trả lời ngắn</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 34%;">Dạng toán Trả lời ngắn</th>
+                <th style="width: 46%;">Công thức tính nhanh</th>
+                <th style="width: 20%;">Đơn vị</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Cự li vận chuyển trung bình</strong></td>
+                <td>Khối lượng luân chuyển ÷ Khối lượng vận chuyển<br/><em>(Lưu ý đổi tỉ tấn.km sang triệu tấn.km bằng cách × 1 000)</em></td>
+                <td>km</td>
+              </tr>
+              <tr>
+                <td><strong>2. Tính Tỉ trọng (%)</strong></td>
+                <td>(Giá trị thành phần ÷ Tổng giá trị) × 100</td>
+                <td>%</td>
+              </tr>
+              <tr>
+                <td><strong>3. Mức tăng thêm</strong></td>
+                <td>Giá trị năm sau − Giá trị năm đầu</td>
+                <td>nghìn tỉ đồng, triệu</td>
+              </tr>
+              <tr>
+                <td><strong>4. Tốc độ tăng / Gấp mấy lần</strong></td>
+                <td>Giá trị năm sau ÷ Giá trị năm đầu</td>
+                <td>lần</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2 & TAB 3: LUYỆN TẬP TỪNG MỤC
+    ========================================================== -->
+    <section id="tab-muc1" class="tab-panel">
+      <div class="sec-header">📝 Luyện Mục 1: Giao thông vận tải (Thang 10 điểm)</div>
+      <div class="sec-body"><div id="quiz-muc1"></div></div>
+    </section>
+
+    <section id="tab-muc2" class="tab-panel">
+      <div class="sec-header blue">📝 Luyện Mục 2: Bưu chính viễn thông (Thang 10 điểm)</div>
+      <div class="sec-body"><div id="quiz-muc2"></div></div>
+    </section>
+
+    <!-- =========================================================
+         TAB 4: KIỂM TRA 50 PHÚT
+    ========================================================== -->
+    <section id="tab-exam" class="tab-panel">
+      <div class="sec-header navy">
+        <span>⏱️ KIỂM TRA 50 PHÚT — BÀI 21 (CHUẨN ĐỀ THI TN THPT)</span>
+        <span class="timer-badge" id="examTimerBadge">⏱️ 50:00</span>
+      </div>
+      <div class="sec-body">
+        <div class="student-grid" id="examStudentForm">
+          <div class="field">
+            <label for="studentName">Họ và tên học sinh (*)</label>
+            <input type="text" id="studentName" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="studentClass">Lớp (*)</label>
+            <input type="text" id="studentClass" placeholder="Ví dụ: 12A1" />
+          </div>
+          <button type="button" class="btn-primary" onclick="saveStudentInfo(true)">Lưu thông tin</button>
+        </div>
+
+        <div class="keyword-box" style="margin-bottom: 14px; background: #eff6ff; border-color: #93c5fd;">
+          <strong style="color: #0f294a;">📌 Cấu trúc đề thi chuẩn Bộ GD&amp;ĐT (28 câu — 10,0 điểm — 50 phút):</strong><br/>
+          • <strong>Phần I (18 câu TN – 4,5đ):</strong> 9 câu Mục 1 + 9 câu Mục 2 (0,25đ/câu).<br/>
+          • <strong>Phần II (4 câu Đúng/Sai – 4,0đ):</strong> 2 câu Mục 1 + 2 câu Mục 2 (1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ).<br/>
+          • <strong>Phần III (6 câu Trả lời ngắn – 1,5đ):</strong> 3 câu Mục 1 + 3 câu Mục 2 (0,25đ/câu).
+        </div>
+
+        <div id="examStartScreen" class="exam-start-box">
+          <p style="margin: 0 0 14px; font-weight: 600; color: #334155;">
+            Nhập đầy đủ <strong>Họ và tên</strong> và <strong>Lớp</strong> ở trên, sau đó bấm nút bên dưới để bắt đầu làm bài 50 phút.
+          </p>
+          <button type="button" class="btn-navy" onclick="startExam()">🚀 Bắt đầu làm bài (50 phút)</button>
+        </div>
+
+        <div id="quiz-exam" class="hidden"></div>
+      </div>
+    </section>
+
+    <footer>
+      Trường Trung cấp Kỹ thuật Vân Phong • Bài 21 – Địa lí 12 (Kết nối tri thức) • Chuẩn đề thi Tốt nghiệp THPT
+    </footer>
+  </main>
+
+  <!-- MODAL PHÓNG TO SVG (#svgModal) -->
+  <div class="modal-backdrop" id="svgModal" onclick="if(event.target===this) closeZoom()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="zoomTitle">Sơ đồ minh họa</strong>
+        <div class="font-controls">
+          <button type="button" class="btn-font" onclick="zoomDiagram(-0.2)">➖ Thu nhỏ</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0)">100%</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0.2)">➕ Phóng to</button>
+          <button type="button" class="btn-close-modal" onclick="closeZoom()">× Đóng</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="zoomContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH GOOGLE SHEET
+    // =========================================================================
+    const SHEET_URL = "https://script.google.com/macros/s/AKfycbxaPbm3T1Oo_lBM0-lbz_ess_wTcw6jXq2-sbiIOiGxSKzYg7s--xu485bi7j5f1GIwPA/exec";
+    const SHEET_NAME = "Địa 12 - Bài 21";
+
+    // =========================================================================
+    // NGÂN HÀNG 34 CÂU HỎI CHUẨN ĐỀ THI TN THPT 2024 & 2025
+    // (24 TN + 4 Đúng/Sai + 6 Trả lời ngắn)
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        id: "muc1",
+        num: 1,
+        mcq: [
+          {
+            q: "Ba đầu mối giao thông vận tải lớn và cửa ngõ quốc tế quan trọng nhất của nước ta là",
+            opts: [
+              "Hà Nội, Đà Nẵng và TP. Hồ Chí Minh.",
+              "Hải Phòng, Vinh và Cần Thơ.",
+              "Quảng Ninh, Nha Trang và Cà Mau.",
+              "Lào Cai, Huế và Vũng Tàu."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Hà Nội, Đà Nẵng và TP. Hồ Chí Minh là 3 đầu mối giao thông lớn và cửa ngõ quốc tế của nước ta."
+          },
+          {
+            q: "Loại hình giao thông vận tải quan trọng nhất, có khối lượng hàng hoá vận chuyển cao nhất và tăng nhanh ở nước ta hiện nay là",
+            opts: ["Đường bộ.", "Đường sắt.", "Đường ống.", "Đường hàng không."],
+            ans: 0,
+            exp: "[Nhận biết] Đường bộ là loại hình quan trọng nhất, đảm nhận khối lượng hàng hoá vận chuyển cao nhất và tăng nhanh."
+          },
+          {
+            q: "Hai cảng biển loại đặc biệt của nước ta hiện nay là",
+            opts: [
+              "Hải Phòng và Bà Rịa – Vũng Tàu.",
+              "Đà Nẵng và Khánh Hoà.",
+              "Quảng Ninh và Nghệ An.",
+              "TP. Hồ Chí Minh và Kiên Giang."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Đến năm 2021 nước ta có 34 cảng biển (296 bến cảng), trong đó 2 cảng loại đặc biệt là Hải Phòng và Bà Rịa – Vũng Tàu."
+          },
+          {
+            q: "Giao thông vận tải đường biển ở nước ta hiện nay có đặc điểm nào sau đây?",
+            opts: [
+              "Mạng lưới ngày càng được mở rộng, phát triển vận tải đa phương thức và logistics.",
+              "Chỉ tập trung phát triển ở phía nam, chưa có cảng biển ở miền Bắc.",
+              "Chưa hiện đại hoá về phương tiện và chỉ phục vụ cho ngành du lịch.",
+              "Không tham gia vận chuyển hàng hoá xuất nhập khẩu và trung chuyển quốc tế."
+            ],
+            ans: 0,
+            exp: "[Nhận biết — chuẩn Câu 16 Đề TN 2025] Đường biển có mạng lưới ngày càng mở rộng (34 cảng, 296 bến), phát triển vận tải đa phương thức và logistics."
+          },
+          {
+            q: "Ngành hàng không nước ta hiện nay có đặc điểm nào sau đây?",
+            opts: [
+              "Được đầu tư về cơ sở vật chất, tốc độ hiện đại hoá nhanh và mở rộng bay thẳng quốc tế.",
+              "Chủ yếu vận chuyển hàng hoá cồng kềnh với chi phí rẻ nhất.",
+              "Chỉ phục vụ duy nhất mục đích du lịch nội địa trong nước.",
+              "Hoàn toàn do tư nhân quản lí và chưa có cảng hàng không quốc tế."
+            ],
+            ans: 0,
+            exp: "[Nhận biết — chuẩn Câu 69 Đề TN 2024] Hàng không phát triển và hiện đại hoá nhanh, đầu tư cơ sở vật chất (22 cảng, 10 quốc tế) và mở rộng đường bay quốc tế."
+          },
+          {
+            q: "Tuyến đường ống vận chuyển xăng dầu B12 ở nước ta nối từ",
+            opts: [
+              "Bãi Cháy (Hạ Long) tới các tỉnh Đồng bằng sông Hồng.",
+              "mỏ khí Nam Côn Sơn tới tỉnh Cà Mau.",
+              "cảng Cái Mép tới TP. Hồ Chí Minh.",
+              "Hà Nội tới các tỉnh Tây Nguyên."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Tuyến xăng dầu B12 nối Bãi Cháy – Hạ Long tới các tỉnh Đồng bằng sông Hồng; còn phía Nam có hệ thống dẫn khí Nam Côn Sơn, Cà Mau – Phú Mỹ."
+          },
+          {
+            q: "Tuyến đường sắt dài và quan trọng nhất của nước ta hiện nay là",
+            opts: [
+              "đường sắt Bắc – Nam (Thống Nhất).",
+              "đường sắt Hà Nội – Lào Cai.",
+              "đường sắt Hà Nội – Hải Phòng.",
+              "đường sắt Hà Nội – Lạng Sơn."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Tuyến đường sắt Bắc – Nam (Thống Nhất) là trục xương sống dài và quan trọng nhất của mạng lưới đường sắt Việt Nam."
+          },
+          {
+            q: "Đường thuỷ nội địa nước ta phát triển mạnh trên các hệ thống sông lớn nào sau đây?",
+            opts: [
+              "Sông Hồng, sông Thái Bình, sông Đồng Nai và sông Cửu Long.",
+              "Chỉ tập trung trên các con sông ngắn, dốc ở Nam Trung Bộ.",
+              "Chỉ phát triển trên các hồ thuỷ điện ở vùng núi Tây Bắc.",
+              "Không có tuyến vận tải liên vùng kết nối với cảng biển."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Đường thuỷ nội địa phát triển mạnh trên hệ thống sông Hồng, Thái Bình, Đồng Nai, Cửu Long với các cảng Khuyến Lương, Ninh Phúc, Việt Trì, Tân Châu."
+          },
+          {
+            q: "Ba cảng hàng không quốc tế đóng vai trò là đầu mối cửa ngõ quốc tế lớn nhất nước ta là",
+            opts: [
+              "Nội Bài, Đà Nẵng và Tân Sơn Nhất.",
+              "Cát Bi, Phú Bài và Cần Thơ.",
+              "Cam Ranh, Liên Khương và Phú Quốc.",
+              "Vân Đồn, Vinh và Chu Lai."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Nội Bài (Hà Nội), Đà Nẵng và Tân Sơn Nhất (TP. Hồ Chí Minh) là 3 cửa ngõ hàng không quốc tế lớn nhất."
+          },
+          {
+            q: "Các tuyến quốc lộ theo hướng Đông – Tây (QL 7, 8, 9, 19, 24...) ở nước ta có ý nghĩa chủ yếu nào sau đây?",
+            opts: [
+              "Thúc đẩy giao lưu giữa miền núi với đồng bằng – cảng biển và tăng cường hợp tác kinh tế với các nước láng giềng.",
+              "Thay thế hoàn toàn vai trò của Quốc lộ 1 và đường cao tốc Bắc – Nam.",
+              "Chỉ phục vụ nhu cầu đi lại của khách du lịch tại khu vực đồng bằng ven biển.",
+              "Làm giảm vai trò của các khu kinh tế cửa khẩu và cảng biển miền Trung."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn đề 2024] Các tuyến Đông – Tây kết nối miền núi, Tây Nguyên, nước bạn Lào – Cam-pu-chia với đồng bằng và hệ thống cảng biển."
+          },
+          {
+            q: "Ngành giao thông vận tải đường hàng không nước ta có tốc độ phát triển rất nhanh hiện nay chủ yếu do",
+            opts: [
+              "kinh tế tăng trưởng, mức sống dân cư nâng cao, hội nhập quốc tế sâu rộng và đầu tư hiện đại hoá đội bay – sân bay.",
+              "chi phí vận chuyển hàng hoá bằng máy bay rẻ nhất, cự li vận chuyển ngắn và ít phụ thuộc thời tiết.",
+              "địa hình nước ta chủ yếu là đồng bằng rộng lớn, ít chịu ảnh hưởng của bão và áp thấp nhiệt đới.",
+              "mạng lưới đường bộ và đường biển bị thu hẹp nên hành khách chuyển hoàn toàn sang đi máy bay."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn đề 2025] Kinh tế phát triển, thu nhập tăng, nhu cầu du lịch – thương mại điện tử xuyên biên giới và đầu tư hiện đại hoá thúc đẩy hàng không tăng nhanh."
+          },
+          {
+            q: "Giải pháp chủ yếu để nâng cao hiệu quả và sức cạnh tranh của ngành giao thông vận tải đường biển nước ta là",
+            opts: [
+              "đầu tư cảng nước sâu, phát triển vận tải đa phương thức và hoàn thiện dịch vụ logistics.",
+              "chỉ tập trung đóng tàu trọng tải nhỏ, phục vụ vận chuyển hàng hoá trên các tuyến sông nội địa.",
+              "hạn chế kết nối cảng biển với hệ thống đường bộ cao tốc và đường thuỷ nội địa.",
+              "giảm số lượng bến cảng chuyên dùng tại khu vực Hải Phòng và Bà Rịa – Vũng Tàu."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn đề 2024] Đầu tư cảng nước sâu, kết nối đa phương thức và logistics hiện đại là chìa khoá nâng sức cạnh tranh đường biển."
+          }
+        ],
+        tf: [
+          {
+            stem: "Cho thông tin sau về giao thông đường bộ và đường biển nước ta:",
+            quote: "“Đường bộ là loại hình quan trọng nhất, có khối lượng hàng hoá vận chuyển cao nhất và tăng nhanh, nổi bật với trục Bắc – Nam (Quốc lộ 1, đường Hồ Chí Minh, cao tốc Bắc – Nam) và các tuyến Đông – Tây. Đường biển có 34 cảng biển với 296 bến cảng (2021), trong đó 2 cảng loại đặc biệt là Hải Phòng và Bà Rịa – Vũng Tàu, đảm nhiệm vận chuyển hàng cho KCN, KCX, xuất nhập khẩu và trung chuyển quốc tế.”",
+            items: [
+              { text: "Đường bộ là loại hình giao thông vận tải có khối lượng hàng hoá vận chuyển cao nhất nước ta.", ans: true, exp: "[Nhận biết] Đúng. Thông tin nêu trực tiếp trong ngữ liệu." },
+              { text: "Hải Phòng và Đà Nẵng là hai cảng biển loại đặc biệt của nước ta.", ans: false, exp: "[Nhận biết — bẫy địa danh] Sai. Hai cảng loại đặc biệt là Hải Phòng và BÀ RỊA – VŨNG TÀU." },
+              { text: "Phát triển đường cao tốc Bắc – Nam và các tuyến xuyên Á giúp rút ngắn thời gian vận chuyển và tăng cường liên kết vùng.", ans: true, exp: "[Thông hiểu] Đúng. Tạo trục giao thông hiện đại, năng lực thông hành lớn." },
+              { text: "Việc kết nối đồng bộ giữa đường bộ cao tốc, đường thuỷ nội địa và cảng biển nước sâu là giải pháp quan trọng để giảm chi phí logistics.", ans: true, exp: "[Vận dụng] Đúng. Vận tải đa phương thức giúp tối ưu chi phí và nâng cao năng lực xuất nhập khẩu." }
+            ]
+          },
+          {
+            stem: "Cho thông tin sau về giao thông đường sắt và đường hàng không nước ta:",
+            quote: "“Đường sắt nước ta chủ yếu vận chuyển hàng hoá, đang được cải tạo nâng cấp hạ tầng, phát triển đường sắt đô thị (Hà Nội, TP. Hồ Chí Minh) và định hướng đường sắt tốc độ cao. Đường hàng không có tốc độ phát triển và hiện đại hoá nhanh với 22 cảng hàng không (10 cảng quốc tế năm 2021), 3 cửa ngõ quốc tế lớn là Nội Bài, Đà Nẵng, Tân Sơn Nhất.”",
+            items: [
+              { text: "Hà Nội và TP. Hồ Chí Minh là hai địa phương đang phát triển hệ thống đường sắt đô thị.", ans: true, exp: "[Nhận biết] Đúng. Nêu trực tiếp trong đoạn thông tin." },
+              { text: "Trong tổng số 22 cảng hàng không nước ta năm 2021, số cảng hàng không quốc tế chiếm hơn một nửa.", ans: false, exp: "[Thông hiểu — bẫy số liệu] Sai. Có 10/22 cảng quốc tế (chiếm 45,5% < 50%)." },
+              { text: "Đường hàng không mở rộng bay thẳng quốc tế góp phần thúc đẩy du lịch, hội nhập và đáp ứng thương mại điện tử xuyên biên giới.", ans: true, exp: "[Thông hiểu] Đúng. Đáp ứng nhu cầu giao thương nhanh trên phạm vi toàn cầu." },
+              { text: "Đầu tư xây dựng đường sắt tốc độ cao Bắc – Nam sẽ góp phần giảm tải cho đường bộ và thúc đẩy phát triển kinh tế – xã hội bền vững.", ans: true, exp: "[Vận dụng] Đúng. Tăng năng lực vận tải khối lượng lớn, an toàn và giảm phát thải." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Năm 2022, vận tải đường hàng không nước ta có số lượt hành khách vận chuyển là 49,0 triệu lượt người; số lượt hành khách luân chuyển là 54 918,3 triệu lượt người.km. Hãy cho biết cự li vận chuyển hành khách trung bình của đường hàng không nước ta năm 2022 là bao nhiêu km (làm tròn kết quả đến hàng đơn vị)?",
+            unit: "km",
+            ans: 1121,
+            exp: "[Chuẩn Câu 5 Đề TN 2025] Cự li trung bình = 54 918,3 ÷ 49,0 ≈ 1 120,78 → làm tròn đến hàng đơn vị là 1121 (km)."
+          },
+          {
+            q: "Năm 2022, vận tải đường thuỷ nội địa có khối lượng hàng hoá vận chuyển là 302,6 triệu tấn và khối lượng luân chuyển là 31,6 tỉ tấn.km. Tính cự li vận chuyển hàng hoá trung bình của đường thuỷ nội địa năm 2022 (đơn vị: km, làm tròn kết quả đến một chữ số thập phân)?",
+            unit: "km",
+            ans: 104.4,
+            exp: "Đổi 31,6 tỉ tấn.km = 31 600 triệu tấn.km → Cự li trung bình = 31 600 ÷ 302,6 ≈ 104,428 → làm tròn là 104,4 (km)."
+          },
+          {
+            q: "Đến năm 2021, cả nước có 22 cảng hàng không, trong đó có 10 cảng hàng không quốc tế. Tính tỉ lệ cảng hàng không quốc tế trong tổng số cảng hàng không nước ta năm 2021 (đơn vị: %, làm tròn kết quả đến một chữ số thập phân)?",
+            unit: "%",
+            ans: 45.5,
+            exp: "Tỉ lệ = (10 ÷ 22) × 100 ≈ 45,4545% → làm tròn đến một chữ số thập phân là 45,5 (%)."
+          }
+        ]
+      },
+      {
+        id: "muc2",
+        num: 2,
+        mcq: [
+          {
+            q: "Dịch vụ nào sau đây thuộc ngành viễn thông ở nước ta hiện nay?",
+            opts: [
+              "Kết nối internet.",
+              "Phát hành báo chí.",
+              "Chuyển phát nhanh.",
+              "Chuyển bưu kiện."
+            ],
+            ans: 0,
+            exp: "[Nhận biết — chuẩn Câu 3 Đề TN 2025] Kết nối internet thuộc ngành viễn thông; còn phát hành báo chí, chuyển phát nhanh, chuyển bưu kiện thuộc ngành bưu chính."
+          },
+          {
+            q: "Nhóm dịch vụ truyền thống của ngành bưu chính nước ta bao gồm",
+            opts: [
+              "chuyển phát thư, bưu kiện và phát hành báo chí.",
+              "kết nối internet băng rộng cố định và mạng 5G.",
+              "vệ tinh viễn thông và cáp quang biển quốc tế.",
+              "vận tải công-te-nơ bằng tàu biển trọng tải lớn."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Dịch vụ truyền thống của bưu chính là thư, bưu kiện, phát hành báo chí — hiện đang từng bước chuyển sang dịch vụ số, thương mại điện tử."
+          },
+          {
+            q: "Ba trung tâm bưu chính hiện đại, quy mô lớn nhất cả nước hiện nay đặt tại",
+            opts: [
+              "Hà Nội, Đà Nẵng và TP. Hồ Chí Minh.",
+              "Hải Phòng, Cần Thơ và Huế.",
+              "Quảng Ninh, Nha Trang và Biên Hoà.",
+              "Việt Trì, Vinh và Cà Mau."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Mạng lưới bưu chính rộng khắp với các trung tâm hiện đại tại Hà Nội, Đà Nẵng và TP. Hồ Chí Minh."
+          },
+          {
+            q: "Hạ tầng viễn thông nước ta kết nối với thế giới chủ yếu thông qua hệ thống nào?",
+            opts: [
+              "Vệ tinh viễn thông và cáp quang biển quốc tế.",
+              "Chỉ thông qua đường dây điện thoại cố định trên đất liền.",
+              "Chỉ thông qua các tuyến đường sắt xuyên Á.",
+              "Chưa có kết nối hạ tầng viễn thông trực tiếp với quốc tế."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Hạ tầng viễn thông phủ khắp và kết nối quốc tế qua vệ tinh viễn thông và hệ thống cáp quang biển quốc tế."
+          },
+          {
+            q: "Định hướng phát triển trọng tâm của ngành viễn thông nước ta hiện nay là",
+            opts: [
+              "đẩy mạnh chuyển đổi số, phát triển mạng 5G và bảo đảm an ninh mạng.",
+              "tập trung phát triển mạng điện thoại cố định có dây truyền thống.",
+              "thu hẹp độ phủ sóng internet băng rộng ở khu vực nông thôn.",
+              "tách biệt ngành viễn thông khỏi ngành thương mại và ngân hàng."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Viễn thông định hướng chuyển đổi số, phát triển mạng 5G và bảo đảm an ninh mạng."
+          },
+          {
+            q: "Căn cứ Bảng 21.2 (2010 – 2024), nhận xét nào sau đây đúng về doanh thu dịch vụ bưu chính và viễn thông nước ta?",
+            opts: [
+              "Doanh thu viễn thông luôn cao hơn nhiều nhưng doanh thu bưu chính có tốc độ tăng nhanh hơn.",
+              "Doanh thu bưu chính luôn cao hơn doanh thu viễn thông qua tất cả các năm.",
+              "Doanh thu viễn thông có xu hướng giảm liên tục từ năm 2010 đến năm 2024.",
+              "Doanh thu bưu chính và viễn thông có tốc độ tăng hoàn toàn bằng nhau."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu — đọc bảng số liệu] Viễn thông cao hơn nhiều (358,4 vs 38,9 nghìn tỉ năm 2024), nhưng bưu chính tăng gấp 6,5 lần, nhanh hơn viễn thông (gấp 2,0 lần)."
+          },
+          {
+            q: "Căn cứ Bảng 21.2 (2010 – 2024), nhận xét nào sau đây đúng về số thuê bao điện thoại và internet băng rộng cố định ở nước ta?",
+            opts: [
+              "Thuê bao điện thoại khá ổn định/giảm nhẹ (di động chiếm áp đảo), còn thuê bao internet băng rộng cố định tăng rất nhanh.",
+              "Thuê bao điện thoại cố định luôn chiếm tỉ trọng cao hơn thuê bao di động.",
+              "Thuê bao internet băng rộng cố định giảm mạnh từ năm 2010 đến năm 2024.",
+              "Tổng số thuê bao điện thoại năm 2024 tăng gấp 6 lần so với năm 2010."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Điện thoại: 125,9 → 121,3 triệu (di động 118,6 triệu); Internet băng rộng cố định tăng rất nhanh từ 3,7 lên 23,9 triệu."
+          },
+          {
+            q: "Doanh thu dịch vụ bưu chính nước ta tăng trưởng rất nhanh (gấp 6,5 lần giai đoạn 2010 – 2024) chủ yếu do",
+            opts: [
+              "sự bùng nổ của thương mại điện tử, dịch vụ chuyển phát nhanh và chuyển đổi số trong kinh doanh.",
+              "nhu cầu gửi thư viết tay truyền thống của người dân tăng đột biến.",
+              "số lượng báo in giấy phát hành tăng gấp 10 lần trong thập kỉ qua.",
+              "người dân ngừng sử dụng internet và điện thoại di động."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn đề 2025] Thương mại điện tử phát triển bùng nổ kéo theo nhu cầu chuyển phát nhanh, dịch vụ số tăng rất mạnh."
+          },
+          {
+            q: "Số thuê bao internet băng rộng cố định tăng rất nhanh (từ 3,7 lên 23,9 triệu giai đoạn 2010 – 2024) chủ yếu do",
+            opts: [
+              "hạ tầng cáp quang phủ rộng, mức sống tăng và nhu cầu học tập, làm việc, giải trí trực tuyến mở rộng.",
+              "giá cước internet ngày càng tăng cao nên người dân đăng kí nhiều hơn.",
+              "người dân không còn sử dụng điện thoại di động thông minh.",
+              "chỉ có các cơ quan Nhà nước ở đô thị mới được lắp đặt internet."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn đề 2025] Hạ tầng cáp quang hiện đại, thu nhập nâng cao và quá trình chuyển đổi số đời sống – sản xuất thúc đẩy internet băng rộng tăng mạnh."
+          },
+          {
+            q: "Xu hướng liên kết chặt chẽ giữa bưu chính viễn thông với thương mại, giao thông vận tải, ngân hàng và logistics mang lại ý nghĩa chủ yếu nào?",
+            opts: [
+              "Thúc đẩy thương mại điện tử, thanh toán số, tối ưu chuỗi cung ứng và phát triển kinh tế số.",
+              "Làm tăng thời gian giao nhận hàng hoá và chi phí giao dịch của doanh nghiệp.",
+              "Thu hẹp phạm vi hoạt động của các doanh nghiệp vận tải và ngân hàng.",
+              "Chỉ phục vụ nhu cầu trao đổi thông tin nội bộ của ngành bưu chính."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn đề 2024] Sự liên kết này tạo hệ sinh thái hoàn chỉnh cho thương mại điện tử, logistics thông minh và kinh tế số."
+          },
+          {
+            q: "Việc đảm bảo an ninh mạng trong quá trình phát triển viễn thông và chuyển đổi số có vai trò quan trọng nhất nào?",
+            opts: [
+              "Bảo vệ dữ liệu cá nhân – doanh nghiệp, duy trì ổn định hạ tầng số và an ninh quốc gia.",
+              "Làm giảm tốc độ kết nối của mạng 5G và internet băng rộng.",
+              "Hạn chế người dân tham gia các dịch vụ công trực tuyến.",
+              "Chỉ có ý nghĩa đối với các doanh nghiệp nước ngoài."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] An ninh mạng là điều kiện tiên quyết để bảo vệ dữ liệu, tài sản số và chủ quyền quốc gia trên không gian mạng."
+          },
+          {
+            q: "Sự phát triển mạnh của mạng lưới bưu chính viễn thông ở vùng miền núi, biên giới và hải đảo có ý nghĩa xã hội chủ yếu nào?",
+            opts: [
+              "Thu hẹp khoảng cách số, nâng cao dân trí, hỗ trợ tiêu thụ nông sản và bảo đảm an ninh – quốc phòng.",
+              "Làm tăng mật độ dân số ở vùng đồng bằng sông Hồng.",
+              "Thay thế hoàn toàn nhu cầu xây dựng đường giao thông bộ.",
+              "Chỉ giúp tăng số lượng thuê bao điện thoại cố định có dây."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Phủ sóng viễn thông và bưu chính đến vùng sâu, vùng xa giúp thu hẹp khoảng cách số, mở rộng thị trường nông sản và giữ vững an ninh quốc phòng."
+          }
+        ],
+        tf: [
+          {
+            stem: "Cho Bảng 21.2 về doanh thu dịch vụ bưu chính, viễn thông và số thuê bao giai đoạn 2010 – 2024:",
+            quote: "“• Doanh thu bưu chính (nghìn tỉ đồng): 6,0 (2010) → 11,0 (2015) → 25,0 (2020) → 38,9 (2024). • Doanh thu viễn thông (nghìn tỉ đồng): 177,8 (2010) → 284,0 (2015) → 321,2 (2020) → 358,4 (2024). • Thuê bao điện thoại (triệu): 125,9 (di động 111,6) năm 2010 → 121,3 (di động 118,6) năm 2024. • Internet băng rộng cố định (triệu): 3,7 (2010) → 23,9 (2024).”",
+            items: [
+              { text: "Giai đoạn 2010 – 2024, doanh thu của cả dịch vụ bưu chính và dịch vụ viễn thông đều tăng liên tục.", ans: true, exp: "[Nhận biết] Đúng. Bưu chính tăng 6,0 → 38,9; Viễn thông tăng 177,8 → 358,4 nghìn tỉ đồng." },
+              { text: "Giai đoạn 2010 – 2024, doanh thu dịch vụ viễn thông có tốc độ tăng nhanh hơn doanh thu dịch vụ bưu chính.", ans: false, exp: "[Thông hiểu — bẫy tốc độ tăng] Sai. Bưu chính tăng gấp 6,5 lần (38,9 ÷ 6,0), nhanh hơn nhiều so với viễn thông (358,4 ÷ 177,8 ≈ 2,0 lần)." },
+              { text: "Năm 2024, thuê bao điện thoại di động chiếm tỉ trọng áp đảo trong tổng số thuê bao điện thoại.", ans: true, exp: "[Thông hiểu] Đúng. 118,6 ÷ 121,3 × 100 ≈ 97,8%." },
+              { text: "Số thuê bao internet băng rộng cố định tăng gấp hơn 6 lần phản ánh sự mở rộng nhanh của hạ tầng số và nhu cầu kết nối internet.", ans: true, exp: "[Vận dụng] Đúng. 23,9 ÷ 3,7 ≈ 6,46 lần (> 6 lần)." }
+            ]
+          },
+          {
+            stem: "Cho thông tin sau về ngành bưu chính viễn thông và chuyển đổi số ở nước ta:",
+            quote: "“Ngành bưu chính viễn thông nước ta đẩy mạnh chuyển đổi số, liên kết chặt chẽ với thương mại, giao thông vận tải, ngân hàng, logistics. Bưu chính chuyển dịch mạnh sang dịch vụ số, thương mại điện tử; viễn thông phủ khắp hạ tầng, kết nối quốc tế qua vệ tinh và cáp quang biển, định hướng phát triển 5G và bảo đảm an ninh mạng.”",
+            items: [
+              { text: "Ngành bưu chính viễn thông đang liên kết chặt chẽ với thương mại, giao thông vận tải, ngân hàng và logistics.", ans: true, exp: "[Nhận biết] Đúng. Nêu trực tiếp trong đoạn thông tin." },
+              { text: "Dịch vụ bưu chính hiện nay chỉ duy trì chuyển phát thư truyền thống, chưa tham gia hỗ trợ thương mại điện tử.", ans: false, exp: "[Nhận biết — bẫy phủ định] Sai. Bưu chính chuyển dịch mạnh sang dịch vụ số và thương mại điện tử." },
+              { text: "Phát triển mạng 5G và bảo đảm an ninh mạng là định hướng quan trọng của ngành viễn thông nước ta.", ans: true, exp: "[Nhận biết] Đúng. Nêu trực tiếp trong ngữ liệu." },
+              { text: "Đầu tư đồng bộ hạ tầng cáp quang biển quốc tế giúp tăng độ ổn định kết nối internet và thúc đẩy hội nhập kinh tế số toàn cầu.", ans: true, exp: "[Vận dụng] Đúng. Đảm bảo băng thông lớn, kết nối liên tục cho nền kinh tế số." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Năm 2024, doanh thu dịch vụ bưu chính đạt 38,9 nghìn tỉ đồng và doanh thu dịch vụ viễn thông đạt 358,4 nghìn tỉ đồng. Tính tỉ trọng doanh thu dịch vụ bưu chính trong tổng doanh thu bưu chính viễn thông năm 2024 (đơn vị: %, làm tròn kết quả đến một chữ số thập phân)?",
+            unit: "%",
+            ans: 9.8,
+            exp: "Tổng doanh thu = 38,9 + 358,4 = 397,3 nghìn tỉ đồng → Tỉ trọng bưu chính = (38,9 ÷ 397,3) × 100 ≈ 9,791% → làm tròn là 9,8 (%)."
+          },
+          {
+            q: "Giai đoạn 2010 – 2024, doanh thu dịch vụ bưu chính tăng từ 6,0 nghìn tỉ đồng lên 38,9 nghìn tỉ đồng. Hỏi doanh thu dịch vụ bưu chính năm 2024 gấp bao nhiêu lần năm 2010 (làm tròn kết quả đến một chữ số thập phân)?",
+            unit: "lần",
+            ans: 6.5,
+            exp: "38,9 ÷ 6,0 ≈ 6,4833 → làm tròn đến một chữ số thập phân là 6,5 (lần)."
+          },
+          {
+            q: "Giai đoạn 2010 – 2024, doanh thu dịch vụ viễn thông tăng từ 177,8 nghìn tỉ đồng lên 358,4 nghìn tỉ đồng. Tính mức tăng thêm doanh thu dịch vụ viễn thông giai đoạn này (đơn vị: nghìn tỉ đồng, làm tròn kết quả đến một chữ số thập phân)?",
+            unit: "nghìn tỉ đồng",
+            ans: 180.6,
+            exp: "358,4 − 177,8 = 180,6 (nghìn tỉ đồng)."
+          }
+        ]
+      }
+    ];
+
+    const sectionState = {};
+    let examState = null;
+    let examTimerInterval = null;
+    let examRemainingSeconds = 50 * 60;
+
+    // ---------- TOAST NOTIFICATION ----------
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toastBox");
+      el.textContent = msg;
+      el.className = "toast-box show" + (isError ? " error" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.className = "toast-box"; }, 3400);
+    }
+
+    // ---------- FONT SIZE CONTROLS ----------
+    let fontScale = 1;
+    try { fontScale = parseFloat(localStorage.getItem("diali12_font_scale") || "1"); } catch (e) {}
+    function applyFont() {
+      fontScale = Math.min(1.4, Math.max(0.85, Math.round(fontScale * 10) / 10));
+      document.documentElement.style.setProperty("--fs-scale", fontScale);
+      try { localStorage.setItem("diali12_font_scale", fontScale); } catch (e) {}
+    }
+    function changeFont(delta) { fontScale += delta; applyFont(); }
+    function resetFont() { fontScale = 1; applyFont(); }
+
+    // ---------- TAB SWITCHING ----------
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ---------- SVG ZOOM MODAL (#svgModal) ----------
+    let currentZoom = 1;
+    function openZoom(svgId, title) {
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl) return;
+      document.getElementById("zoomTitle").textContent = title;
+      const container = document.getElementById("zoomContainer");
+      container.innerHTML = "";
+      const clone = svgEl.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.removeAttribute("onclick");
+      clone.style.cursor = "default";
+      container.appendChild(clone);
+      currentZoom = 1;
+      container.style.transform = "scale(1)";
+      document.getElementById("svgModal").classList.add("open");
+    }
+    function zoomDiagram(delta) {
+      if (delta === 0) currentZoom = 1;
+      else currentZoom = Math.min(2.2, Math.max(0.6, Math.round((currentZoom + delta) * 10) / 10));
+      document.getElementById("zoomContainer").style.transform = `scale(${currentZoom})`;
+    }
+    function closeZoom() {
+      document.getElementById("svgModal").classList.remove("open");
+    }
+
+    // ---------- STUDENT INFO ----------
+    function loadStudentInfo() {
+      let savedName = "";
+      let savedClass = "";
+      try {
+        savedName = localStorage.getItem("diali12_student_name") || "";
+        savedClass = localStorage.getItem("diali12_student_class") || "";
+      } catch (e) {}
+      document.getElementById("studentName").value = savedName;
+      document.getElementById("studentClass").value = savedClass;
+    }
+
+    function saveStudentInfo(showFeedback) {
+      const name = document.getElementById("studentName").value.trim();
+      const cls = document.getElementById("studentClass").value.trim();
+      if (!name || !cls) {
+        if (showFeedback) showToast("Vui lòng nhập đầy đủ Họ tên và Lớp!", true);
+        return false;
+      }
+      try {
+        localStorage.setItem("diali12_student_name", name);
+        localStorage.setItem("diali12_student_class", cls);
+      } catch (e) {}
+      if (showFeedback) showToast(`Đã lưu: ${name} – Lớp ${cls}`);
+      return true;
+    }
+
+    // ---------- UTILITIES ----------
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function cloneAndShuffleMcq(item) {
+      const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      return { q: item.q, opts: shuffleArray(indexed), exp: item.exp };
+    }
+
+    function cloneTf(item) {
+      return { stem: item.stem, quote: item.quote, items: item.items.map(it => ({ ...it })) };
+    }
+
+    function parseVNNumber(str) {
+      if (!str) return NaN;
+      const cleaned = str.trim().replace(/\s+/g, "").replace(",", ".");
+      if (!/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+      return parseFloat(cleaned);
+    }
+
+    // ---------- A. LUYỆN TẬP TỪNG MỤC (9 TN + 2 Đ/S + 3 TLN = 10Đ) ----------
+    function prepareSectionState(sec, shuffleQuestions) {
+      const mcqSource = shuffleQuestions ? shuffleArray(sec.mcq) : sec.mcq.slice();
+      const mcqList = mcqSource.slice(0, 9).map(cloneAndShuffleMcq);
+      const tfList = (shuffleQuestions ? shuffleArray(sec.tf) : sec.tf).map(cloneTf);
+      const saList = (shuffleQuestions ? shuffleArray(sec.sa) : sec.sa).map(item => ({ ...item }));
+      sectionState[sec.id] = { meta: sec, mcq: mcqList, tf: tfList, sa: saList, submitted: false };
+    }
+
+    function renderSectionQuiz(secId) {
+      const st = sectionState[secId];
+      const container = document.getElementById(`quiz-${secId}`);
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider">
+          <span>PHẦN I. Trắc nghiệm 4 lựa chọn (9 câu – 0,5đ/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      st.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="${secId}-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="${secId}_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="${secId}-mcq-exp-${idx}"><strong>Giải thích:</strong> ${item.exp}</div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN II. Đúng / Sai (2 câu – 1 ý: 0,2đ; 2 ý: 0,5đ; 3 ý: 1,0đ; 4 ý: 2,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      st.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            <div class="quote-box">${item.quote}</div>
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="${secId}-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice"><input type="radio" name="${secId}_tf_${idx}_${si}" value="true" /> Đúng</label>
+                    <label class="tf-choice"><input type="radio" name="${secId}_tf_${idx}_${si}" value="false" /> Sai</label>
+                  </div>
+                </div>
+                <div class="explain-box" id="${secId}-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN III. Trả lời ngắn (3 câu – 0,5đ/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập số (dùng dấu phẩy <strong>,</strong> hoặc dấu chấm <strong>.</strong> đều được chấm đúng), không ghi đơn vị.</div>
+      `;
+
+      st.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="${secId}-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="${secId}-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-primary" id="${secId}-btn-submit" onclick="submitSection('${secId}')">✅ Chấm điểm</button>
+          <button type="button" class="btn-secondary" onclick="retrySection('${secId}')">🔄 Làm lại (Trộn đề)</button>
+        </div>
+        <div class="result-box" id="${secId}-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitSection(secId) {
+      const st = sectionState[secId];
+      let mcqRight = 0;
+      st.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="${secId}_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`${secId}-mcq-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+        document.querySelectorAll(`input[name="${secId}_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`${secId}-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) document.getElementById(`${secId}-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+        }
+        document.getElementById(`${secId}-mcq-exp-${idx}`).classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.5 * 100) / 100;
+
+      const tfScale = [0, 0.2, 0.5, 1.0, 2.0];
+      let scoreP2 = 0, tfSubRight = 0;
+      st.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="${secId}_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`${secId}-tf-${idx}-sub-${si}`);
+          document.querySelectorAll(`input[name="${secId}_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRight++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          document.getElementById(`${secId}-tf-exp-${idx}-${si}`).classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScale[subRight]) * 100) / 100;
+        const card = document.getElementById(`${secId}-tf-${idx}`);
+        card.classList.add(subRight === 4 ? "correct" : subRight === 0 ? "wrong" : "partial");
+      });
+
+      let saRight = 0;
+      st.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`${secId}-sa-inp-${idx}`);
+        const card = document.getElementById(`${secId}-sa-${idx}`);
+        inp.disabled = true;
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.011) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        document.getElementById(`${secId}-sa-exp-${idx}`).classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.5 * 100) / 100;
+      const total = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+
+      st.submitted = true;
+      document.getElementById(`${secId}-btn-submit`).disabled = true;
+
+      let remark = "Em hãy xem lại phần giải thích và bấm Làm lại để rèn luyện thêm nhé!";
+      if (total >= 8.5) remark = "Xuất sắc! Em đã nắm rất chắc kiến thức mục này.";
+      else if (total >= 6.5) remark = "Khá tốt! Xem lại các câu sai để đạt điểm tối đa nhé.";
+      else if (total >= 5) remark = "Đạt yêu cầu! Ôn lại các từ khoá và công thức rồi thử lại nhé.";
+
+      const resBox = document.getElementById(`${secId}-result`);
+      resBox.innerHTML = `
+        <div class="result-score-big">🎯 Điểm Luyện Mục ${st.meta.num}: ${total.toFixed(2)} / 10 điểm</div>
+        <div>${remark}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/9 câu (${scoreP1.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRight}/8 ý (${scoreP2.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/3 câu (${scoreP3.toFixed(2)}đ)</span>
+        </div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      showToast(`Hoàn thành Luyện Mục ${st.meta.num}: ${total.toFixed(2)} / 10 điểm!`);
+    }
+
+    function retrySection(secId) {
+      const sec = QUIZ_DATA.find(s => s.id === secId);
+      if (!sec) return;
+      prepareSectionState(sec, true);
+      renderSectionQuiz(secId);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(`Đã xáo trộn lại đề Mục ${sec.num}!`);
+    }
+
+    // ---------- B. KIỂM TRA 50 PHÚT (18 TN + 4 Đ/S + 6 TLN) ----------
+    function updateExamTimerUI() {
+      const mins = String(Math.floor(examRemainingSeconds / 60)).padStart(2, "0");
+      const secs = String(examRemainingSeconds % 60).padStart(2, "0");
+      const text = `⏱️ ${mins}:${secs}`;
+      const badge = document.getElementById("examTimerBadge");
+      const floatEl = document.getElementById("floatingTimer");
+      badge.textContent = text;
+      badge.classList.toggle("urgent", examRemainingSeconds <= 300);
+      floatEl.textContent = text;
+      floatEl.classList.toggle("urgent", examRemainingSeconds <= 300);
+    }
+
+    function startCountdown() {
+      clearInterval(examTimerInterval);
+      examRemainingSeconds = 50 * 60;
+      document.getElementById("floatingTimer").classList.add("show");
+      updateExamTimerUI();
+      examTimerInterval = setInterval(() => {
+        examRemainingSeconds--;
+        updateExamTimerUI();
+        if (examRemainingSeconds <= 0) {
+          clearInterval(examTimerInterval);
+          showToast("⏰ Hết 50 phút! Hệ thống tự động nộp bài.", true);
+          if (examState && !examState.submitted) submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function prepareExamState() {
+      let pickedMcq = [];
+      let pickedTf = [];
+      let pickedSa = [];
+      QUIZ_DATA.forEach(sec => {
+        pickedMcq = pickedMcq.concat(shuffleArray(sec.mcq).slice(0, 9).map(cloneAndShuffleMcq));
+        pickedTf = pickedTf.concat(sec.tf.map(cloneTf));
+        pickedSa = pickedSa.concat(sec.sa.map(item => ({ ...item })));
+      });
+      examState = {
+        mcq: shuffleArray(pickedMcq),
+        tf: shuffleArray(pickedTf),
+        sa: shuffleArray(pickedSa),
+        submitted: false
+      };
+    }
+
+    function startExam() {
+      if (!saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp trước khi bắt đầu!", true);
+        document.getElementById("studentName").focus();
+        return;
+      }
+      prepareExamState();
+      document.getElementById("examStartScreen").classList.add("hidden");
+      const container = document.getElementById("quiz-exam");
+      container.classList.remove("hidden");
+      renderExamQuiz();
+      startCountdown();
+      showToast("Đã bắt đầu tính giờ 50 phút!");
+    }
+
+    function renderExamQuiz() {
+      const container = document.getElementById("quiz-exam");
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider navy">
+          <span>PHẦN I. Trắc nghiệm 4 lựa chọn (18 câu – 0,25đ/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      examState.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="exam-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="exam_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="exam-mcq-exp-${idx}"><strong>Giải thích:</strong> ${item.exp}</div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN II. Đúng / Sai (4 câu – 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      examState.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            <div class="quote-box">${item.quote}</div>
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="exam-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice"><input type="radio" name="exam_tf_${idx}_${si}" value="true" /> Đúng</label>
+                    <label class="tf-choice"><input type="radio" name="exam_tf_${idx}_${si}" value="false" /> Sai</label>
+                  </div>
+                </div>
+                <div class="explain-box" id="exam-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN III. Trả lời ngắn (6 câu – 0,25đ/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập số (dùng dấu phẩy <strong>,</strong> hoặc dấu chấm <strong>.</strong> đều được chấm đúng), không ghi đơn vị.</div>
+      `;
+
+      examState.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="exam-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="exam-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-navy" id="exam-btn-submit" onclick="submitExam(false)">✅ Nộp bài Kiểm tra 50 phút</button>
+          <button type="button" class="btn-secondary" onclick="retryExam()">🔄 Làm đề mới (Trộn đề)</button>
+        </div>
+        <div class="result-box" id="exam-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitExam(isAuto) {
+      if (!isAuto && !saveStudentInfo(false)) {
+        showToast("Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi nộp bài!", true);
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      clearInterval(examTimerInterval);
+      document.getElementById("floatingTimer").classList.remove("show");
+
+      const studentName = document.getElementById("studentName").value.trim() || "Chưa nhập tên";
+      const studentClass = document.getElementById("studentClass").value.trim() || "Chưa nhập lớp";
+
+      let mcqRight = 0;
+      examState.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="exam_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`exam-mcq-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+        document.querySelectorAll(`input[name="exam_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`exam-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) document.getElementById(`exam-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+        }
+        document.getElementById(`exam-mcq-exp-${idx}`).classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.25 * 100) / 100;
+
+      const tfScaleExam = [0, 0.1, 0.25, 0.5, 1.0];
+      let scoreP2 = 0, tfSubRight = 0;
+      examState.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="exam_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`exam-tf-${idx}-sub-${si}`);
+          document.querySelectorAll(`input[name="exam_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRight++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          document.getElementById(`exam-tf-exp-${idx}-${si}`).classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleExam[subRight]) * 100) / 100;
+        const card = document.getElementById(`exam-tf-${idx}`);
+        card.classList.add(subRight === 4 ? "correct" : subRight === 0 ? "wrong" : "partial");
+      });
+
+      let saRight = 0;
+      examState.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`exam-sa-inp-${idx}`);
+        const card = document.getElementById(`exam-sa-${idx}`);
+        inp.disabled = true;
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.011) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        document.getElementById(`exam-sa-exp-${idx}`).classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.25 * 100) / 100;
+      const totalScore = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+
+      examState.submitted = true;
+      document.getElementById("exam-btn-submit").disabled = true;
+
+      // Lưu điểm cao nhất về index.html
+      const scoreText = totalScore.toFixed(2).replace(/\.00$/, "");
+      try {
+        const prevHome = parseFloat((localStorage.getItem("diali12_score_bai21") || "").replace(",", "."));
+        if (isNaN(prevHome) || totalScore > prevHome) {
+          localStorage.setItem("diali12_score_bai21", scoreText.replace(".", ","));
+        }
+      } catch (e) {}
+
+      const elapsed = 50 * 60 - examRemainingSeconds;
+      const eMin = String(Math.floor(elapsed / 60)).padStart(2, "0");
+      const eSec = String(elapsed % 60).padStart(2, "0");
+      const timeStr = `${eMin}:${eSec}`;
+      const detailStr = `PI: ${mcqRight}/18 (${scoreP1.toFixed(2)}đ) | PII: ${tfSubRight}/16 ý (${scoreP2.toFixed(2)}đ) | PIII: ${saRight}/6 (${scoreP3.toFixed(2)}đ)`;
+
+      const resBox = document.getElementById("exam-result");
+      resBox.innerHTML = `
+        <div class="result-score-big" style="color: #0f294a;">🏆 Điểm Kiểm tra 50 phút Bài 21: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/18 câu (${scoreP1.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRight}/16 ý (${scoreP2.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/6 câu (${scoreP3.toFixed(2)}đ)</span>
+          <span class="result-pill">Thời gian: ${timeStr}</span>
+        </div>
+        <div class="sync-msg" id="exam-sync">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      showToast(`Đã nộp bài! Tổng điểm: ${totalScore.toFixed(2)} / 10`);
+
+      fetch(SHEET_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sheetName: SHEET_NAME,
+          hoTen: studentName,
+          lop: studentClass,
+          diem: totalScore.toFixed(2),
+          thoiGian: timeStr,
+          chiTiet: detailStr
+        })
+      })
+      .then(() => {
+        const el = document.getElementById("exam-sync");
+        if (el) { el.style.color = "#15803d"; el.textContent = "✅ Đã gửi kết quả thành công lên hệ thống theo dõi!"; }
+      })
+      .catch(() => {
+        const el = document.getElementById("exam-sync");
+        if (el) { el.style.color = "#d97706"; el.textContent = "⚠️ Chưa gửi được trực tuyến, nhưng điểm đã lưu trên máy của em."; }
+      });
+    }
+
+    function retryExam() {
+      prepareExamState();
+      renderExamQuiz();
+      startCountdown();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("Đã tạo bộ đề mới (50 phút)!");
+    }
+
+    // ---------- INIT ----------
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFont();
+      loadStudentInfo();
+      QUIZ_DATA.forEach(sec => {
+        prepareSectionState(sec, false);
+        renderSectionQuiz(sec.id);
+      });
+    });
+  </script>
+</body>
+</html>

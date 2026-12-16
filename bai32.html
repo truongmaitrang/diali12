@@ -1,0 +1,2261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Bài 32: Thực hành: Viết báo cáo về biến đổi khí hậu ở Đồng bằng sông Cửu Long — Địa lí 12</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --primary-light: #0284c7;
+      --primary-soft: #eff6ff;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 4px 14px rgba(29, 78, 216, 0.07);
+      --fs-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--fs-scale));
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       TOPBAR CỐ ĐỊNH (STICKY)
+    ========================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9px;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-dark);
+    }
+
+    .topbar-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .btn-font {
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: #f8fafc;
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-font:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* =========================================================
+       CONTAINER & HERO BANNER
+    ========================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 12px 0;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 52%, #0d9488 100%);
+      color: #ffffff;
+      padding: 22px 18px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(29, 78, 216, 0.22);
+      margin-bottom: 14px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 8px;
+    }
+
+    header.hero h1 {
+      margin: 0;
+      font-size: 1.38rem;
+      font-weight: 800;
+      line-height: 1.34;
+    }
+
+    @media (max-width: 640px) {
+      header.hero h1 {
+        font-size: 1.15rem;
+      }
+      .topbar-title {
+        font-size: 0.82rem;
+      }
+    }
+
+    /* =========================================================
+       THANH 4 TAB CUỘN NGANG (STICKY)
+    ========================================================== */
+    .tabs-bar-wrap {
+      position: sticky;
+      top: 49px;
+      z-index: 100;
+      background: rgba(248, 250, 252, 0.95);
+      backdrop-filter: blur(6px);
+      padding: 8px 0 10px;
+      margin-bottom: 10px;
+    }
+
+    .tabs-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .tabs-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+    }
+
+    .tab-btn.quiz-tab.active {
+      background: var(--teal);
+      border-color: var(--teal);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* =========================================================
+       SECTIONS, CARDS, GRIDS, TABLES
+    ========================================================== */
+    .sec-header {
+      background: linear-gradient(90deg, #1d4ed8, #0284c7);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 14px 14px 0 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+    }
+
+    .sec-header.teal {
+      background: linear-gradient(90deg, #0d9488, #0284c7);
+    }
+
+    .sec-header.amber {
+      background: linear-gradient(90deg, #b45309, #d97706);
+    }
+
+    .sec-body {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .intro-box {
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .sub-heading {
+      margin: 18px 0 10px;
+      color: var(--primary-dark);
+      font-size: 1.02rem;
+      font-weight: 800;
+    }
+
+    /* Lưới 2 trụ cột nội dung */
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .pillar-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pillar-card {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .pillar-card.impact {
+      border-top: 4px solid var(--danger);
+      background: #fffafa;
+    }
+
+    .pillar-card.solution {
+      border-top: 4px solid var(--teal);
+      background: var(--teal-soft);
+    }
+
+    .pillar-card h4 {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+      line-height: 1.38;
+    }
+
+    .pillar-card.impact h4 { color: var(--danger); }
+    .pillar-card.solution h4 { color: var(--teal); }
+
+    .pillar-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.91rem;
+    }
+
+    .pillar-list li {
+      margin-bottom: 7px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 10px 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 0.91rem;
+    }
+
+    th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid #93c5fd;
+      border-right: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th.num-col, td.num-col {
+      text-align: center;
+    }
+
+    th:last-child, td:last-child { border-right: none; }
+    tr:last-child td { border-bottom: none; }
+
+    .source-link {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    /* =========================================================
+       SƠ ĐỒ & BIỂU ĐỒ SVG + MODAL PHÓNG TO (#svgModal)
+    ========================================================== */
+    .diagram-box {
+      background: #ffffff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      max-width: 820px;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .btn-zoom {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-zoom:hover {
+      background: #dbeafe;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.88);
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1040px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-close-modal {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .modal-body {
+      overflow: auto;
+      padding: 14px;
+      text-align: center;
+      background: #f8fafc;
+      flex: 1;
+    }
+
+    #zoomContainer {
+      display: inline-block;
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    #zoomContainer svg {
+      width: 820px;
+      max-width: none;
+      height: auto;
+    }
+
+    /* =========================================================
+       TAB 2: BÁO CÁO MẪU (SUB-TABS)
+    ========================================================== */
+    .sample-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    @media (max-width: 600px) {
+      .sample-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sample-tab-btn {
+      padding: 11px 14px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .sample-tab-btn.active {
+      background: var(--primary-light);
+      color: #ffffff;
+      border-color: var(--primary-light);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.22);
+    }
+
+    .sample-panel {
+      display: none;
+      background: #ffffff;
+      border: 1.5px solid #bae6fd;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .sample-panel.active { display: block; }
+
+    .sample-title {
+      margin: 0 0 12px;
+      font-size: 1.03rem;
+      color: var(--primary-dark);
+      text-align: center;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .sample-part {
+      margin-bottom: 10px;
+      padding: 11px 13px;
+      border-radius: 9px;
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    .sp-1 { background: #eff6ff; border-left: 4px solid #1d4ed8; }
+    .sp-2 { background: #fef2f2; border-left: 4px solid #dc2626; }
+    .sp-3 { background: #f0fdfa; border-left: 4px solid #0d9488; }
+    .sp-4 { background: #dcfce7; border-left: 4px solid #16a34a; }
+
+    .sp-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+      color: #ffffff;
+    }
+
+    .sp-1 .sp-badge { background: #1d4ed8; }
+    .sp-2 .sp-badge { background: #dc2626; }
+    .sp-3 .sp-badge { background: #0d9488; }
+    .sp-4 .sp-badge { background: #16a34a; }
+
+    /* =========================================================
+       TAB 3: THỰC HÀNH VIẾT
+    ========================================================== */
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .picker-box {
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .step-builder {
+      background: #f8fafc;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .checklist-box {
+      background: var(--amber-soft);
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .checklist-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .word-count-pill {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .checklist-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chk-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #fde68a;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .chk-status.ok {
+      border-color: #86efac;
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .preview-box {
+      background: #ffffff;
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+
+    .preview-box textarea {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--text);
+      outline: none;
+    }
+
+    /* =========================================================
+       TAB 4: CỦNG CỐ (10 ĐIỂM)
+    ========================================================== */
+    .quiz-divider {
+      margin: 18px 0 12px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.93rem;
+    }
+
+    .pts-tag {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.78rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .q-card {
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #ffffff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .q-card.correct { border-color: var(--success); background: #f0fdf4; }
+    .q-card.wrong { border-color: var(--danger); background: #fef2f2; }
+    .q-card.partial { border-color: var(--amber); background: #fffbeb; }
+
+    .q-text {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .q-num {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .quote-box {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary-light);
+      padding: 10px 13px;
+      border-radius: 8px;
+      margin: 0 0 10px;
+      font-style: italic;
+      color: #0c4a6e;
+      font-size: 0.92rem;
+    }
+
+    .opt-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      cursor: pointer;
+      background: #ffffff;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .opt-label:hover {
+      border-color: var(--primary-light);
+      background: var(--primary-soft);
+    }
+
+    .opt-label input[type="radio"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .opt-label.opt-correct {
+      border-color: var(--success) !important;
+      background: var(--success-bg) !important;
+      font-weight: 600;
+    }
+
+    .opt-label.opt-wrong {
+      border-color: var(--danger) !important;
+      background: var(--danger-bg) !important;
+    }
+
+    .tf-item {
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #ffffff;
+    }
+
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tf-text { flex: 1 1 240px; }
+    .tf-btns { display: flex; gap: 8px; flex-shrink: 0; }
+
+    .tf-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: #f8fafc;
+    }
+
+    .tf-choice input {
+      accent-color: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .tf-item.tf-right { border-color: var(--success); background: var(--success-bg); }
+    .tf-item.tf-wrong { border-color: var(--danger); background: var(--danger-bg); }
+
+    .sa-hint {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      background: #f8fafc;
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .sa-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .sa-input {
+      width: 190px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--text);
+      outline: none;
+    }
+
+    .sa-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .sa-input.sa-right { border-color: var(--success); background: var(--success-bg); color: #14532d; }
+    .sa-input.sa-wrong { border-color: var(--danger); background: var(--danger-bg); color: #7f1d1d; }
+
+    .sa-unit { font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+
+    .explain-box {
+      display: none;
+      margin-top: 9px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary-light);
+      font-size: 0.89rem;
+      color: var(--text);
+    }
+
+    .explain-box.show { display: block; }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-teal:hover { background: #0f766e; }
+    .btn-teal:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover { background: var(--primary-soft); }
+
+    .btn-danger-outline {
+      background: #ffffff;
+      color: var(--danger);
+      border: 1.5px solid #fca5a5;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-danger-outline:hover { background: var(--danger-bg); border-color: var(--danger); }
+
+    .btn-retry-sync {
+      margin-top: 8px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1.5px solid var(--amber);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+      border: 2px solid #93c5fd;
+    }
+
+    .result-box.show { display: block; }
+
+    .result-score-big {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .result-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+      font-size: 0.9rem;
+    }
+
+    .result-pill {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .sync-msg {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary-light);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Toast (#toast) */
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1200;
+      max-width: 92%;
+      width: 410px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      color: #ffffff;
+      background: var(--success);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      display: none;
+    }
+
+    .toast-box.show { display: block; }
+    .toast-box.error { background: var(--danger); }
+
+    footer {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR CỐ ĐỊNH -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="btn-home">← Trang chủ</a>
+      <span class="topbar-title">Địa lí 12 · Bài 32</span>
+      <div class="font-controls" aria-label="Điều chỉnh cỡ chữ">
+        <button type="button" class="btn-font" onclick="changeFont(-0.1)" title="Giảm cỡ chữ">A-</button>
+        <button type="button" class="btn-font" onclick="resetFont()" title="Cỡ chữ mặc định">A</button>
+        <button type="button" class="btn-font" onclick="changeFont(0.1)" title="Tăng cỡ chữ">A+</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- TOAST THÔNG BÁO (#toast) -->
+  <div id="toast" class="toast-box" role="status" aria-live="polite"></div>
+
+  <main class="container">
+    <!-- HERO BANNER -->
+    <header class="hero">
+      <div class="hero-badge">PHẦN 4 · ĐỊA LÍ CÁC VÙNG KINH TẾ · THỰC HÀNH</div>
+      <h1>Bài 32: Thực hành: Viết báo cáo về biến đổi khí hậu ở Đồng bằng sông Cửu Long</h1>
+    </header>
+
+    <!-- THANH 4 TAB CUỘN NGANG -->
+    <div class="tabs-bar-wrap">
+      <div class="tabs-scroll" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-guide" onclick="switchTab('tab-guide')">📘 Hướng dẫn</button>
+        <button type="button" class="tab-btn" data-tab="tab-sample" onclick="switchTab('tab-sample')">📄 Báo cáo mẫu</button>
+        <button type="button" class="tab-btn" data-tab="tab-write" onclick="switchTab('tab-write')">✍️ Thực hành viết</button>
+        <button type="button" class="tab-btn quiz-tab" data-tab="tab-quiz" onclick="switchTab('tab-quiz')">🎯 Củng cố (10đ)</button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TAB 1: 📘 HƯỚNG DẪN
+    ========================================================== -->
+    <section id="tab-guide" class="tab-panel active">
+      <div class="sec-header">📘 Hướng dẫn thực hành &amp; Nội dung cốt lõi (SGK trang 162)</div>
+      <div class="sec-body">
+        <div class="intro-box">
+          <strong>🎯 Yêu cầu thực hành (SGK trang 162):</strong> Tìm hiểu và viết báo cáo về <strong>ảnh hưởng của biến đổi khí hậu</strong> và <strong>giải pháp ứng phó với biến đổi khí hậu</strong> ở vùng Đồng bằng sông Cửu Long (gồm <strong>5 tỉnh, thành phố</strong> theo Nghị quyết 202/2025/QH15: <em>TP. Cần Thơ, Vĩnh Long, Đồng Tháp, An Giang, Cà Mau</em>).
+        </div>
+
+        <!-- SƠ ĐỒ SVG 1: QUY TRÌNH 4 BƯỚC (#svg-quytrinh) -->
+        <div class="diagram-box">
+          <svg id="svg-quytrinh" viewBox="0 0 820 215" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-quytrinh', 'Sơ đồ quy trình 4 bước viết báo cáo khoa học — Bài 32')">
+            <rect x="0" y="0" width="820" height="215" rx="12" fill="#f8fafc"/>
+            <rect x="135" y="12" width="550" height="36" rx="9" fill="#1d4ed8"/>
+            <text x="410" y="35" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">QUY TRÌNH 4 BƯỚC VIẾT BÁO CÁO KHOA HỌC VỀ BIẾN ĐỔI KHÍ HẬU</text>
+
+            <!-- Mũi tên nối -->
+            <line x1="200" y1="130" x2="216" y2="130" stroke="#1d4ed8" stroke-width="2.8"/>
+            <polygon points="216,125 225,130 216,135" fill="#1d4ed8"/>
+            <line x1="400" y1="130" x2="416" y2="130" stroke="#0284c7" stroke-width="2.8"/>
+            <polygon points="416,125 425,130 416,135" fill="#0284c7"/>
+            <line x1="600" y1="130" x2="616" y2="130" stroke="#0d9488" stroke-width="2.8"/>
+            <polygon points="616,125 625,130 616,135" fill="#0d9488"/>
+
+            <!-- Bước 1 -->
+            <rect x="14" y="62" width="186" height="138" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+            <rect x="14" y="62" width="186" height="28" rx="8" fill="#1d4ed8"/>
+            <text x="107" y="81" text-anchor="middle" font-size="11.2" font-weight="700" fill="#ffffff">BƯỚC 1: MỤC TIÊU &amp; PHẠM VI</text>
+            <text x="24" y="110" font-size="11" fill="#1e293b">• Xác định rõ chủ đề</text>
+            <text x="32" y="126" font-size="10.8" fill="#475569">(tổng quan hay chuyên sâu).</text>
+            <text x="24" y="148" font-size="11" fill="#1e293b">• Phạm vi: 5 tỉnh/TP mới</text>
+            <text x="32" y="164" font-size="10.8" fill="#475569">của vùng ĐBSCL.</text>
+            <text x="24" y="186" font-size="10.8" font-weight="700" fill="#1d4ed8">→ Định hướng rõ nội dung</text>
+
+            <!-- Bước 2 -->
+            <rect x="225" y="62" width="175" height="138" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>
+            <rect x="225" y="62" width="175" height="28" rx="8" fill="#0284c7"/>
+            <text x="312" y="81" text-anchor="middle" font-size="11.2" font-weight="700" fill="#ffffff">BƯỚC 2: THU THẬP TƯ LIỆU</text>
+            <text x="235" y="110" font-size="11" fill="#1e293b">• Tra cứu nguồn uy tín:</text>
+            <text x="243" y="128" font-size="10.8" fill="#475569">monre.gov.vn, nso.gov.vn,</text>
+            <text x="243" y="144" font-size="10.8" fill="#475569">siwrr.org.vn, NQ 120.</text>
+            <text x="235" y="166" font-size="11" fill="#1e293b">• Chọn lọc số liệu ngập,</text>
+            <text x="243" y="182" font-size="10.8" font-weight="700" fill="#0284c7">mưa, đất phèn – mặn.</text>
+
+            <!-- Bước 3 -->
+            <rect x="425" y="62" width="175" height="138" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+            <rect x="425" y="62" width="175" height="28" rx="8" fill="#0d9488"/>
+            <text x="512" y="81" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">BƯỚC 3: ĐỀ CƯƠNG 4 PHẦN</text>
+            <text x="435" y="110" font-size="11" fill="#1e293b">1. Mở đầu &amp; bối cảnh</text>
+            <text x="435" y="130" font-size="11" fill="#1e293b">2. Ảnh hưởng (TN &amp; KT–XH)</text>
+            <text x="435" y="150" font-size="11" fill="#1e293b">3. Giải pháp (Thích ứng,</text>
+            <text x="443" y="166" font-size="10.8" fill="#475569">giảm nhẹ &amp; hợp tác)</text>
+            <text x="435" y="186" font-size="10.8" font-weight="700" fill="#0d9488">4. Kết luận &amp; thông điệp</text>
+
+            <!-- Bước 4 -->
+            <rect x="625" y="62" width="181" height="138" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+            <rect x="625" y="62" width="181" height="28" rx="8" fill="#16a34a"/>
+            <text x="715" y="81" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">BƯỚC 4: RÀ SOÁT &amp; TRÌNH BÀY</text>
+            <text x="635" y="110" font-size="11" fill="#1e293b">• Viết mạch lạc, trích dẫn</text>
+            <text x="643" y="126" font-size="10.8" fill="#475569">số liệu chính xác.</text>
+            <text x="635" y="148" font-size="11" fill="#1e293b">• Kiểm tra 4 tiêu chí</text>
+            <text x="643" y="164" font-size="10.8" fill="#475569">checklist tự động.</text>
+            <text x="635" y="186" font-size="10.8" font-weight="700" fill="#16a34a">→ Nộp bài &amp; trình bày</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ quy trình 4 bước viết báo cáo khoa học (bấm vào hình để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-quytrinh', 'Sơ đồ quy trình 4 bước viết báo cáo khoa học — Bài 32')">🔍 Phóng to</button>
+          </div>
+        </div>
+
+        <div class="sub-heading">📌 Hai trụ cột nội dung cốt lõi cần phân tích</div>
+        <div class="pillar-grid">
+          <div class="pillar-card impact">
+            <h4>⚠️ Trụ cột 1 — Ảnh hưởng của biến đổi khí hậu</h4>
+            <ul class="pillar-list">
+              <li><strong>1. Đối với tự nhiên:</strong> Nhiệt độ trung bình tăng, nắng nóng kéo dài; mực nước biển dâng (kịch bản <strong>+100 cm</strong> gây nguy cơ ngập <strong>~47,3%</strong> diện tích vùng); <strong>xâm nhập mặn</strong> lấn sâu vào nội đồng mùa khô; sạt lở bờ sông, bờ biển gia tăng; suy giảm đa dạng sinh học rừng ngập mặn, đất phèn/mặn mở rộng.</li>
+              <li><strong>2. Đối với kinh tế – xã hội:</strong> Ảnh hưởng trực tiếp đến sản xuất lúa gạo, cây ăn quả và nuôi trồng thuỷ sản (thiếu nước ngọt mùa khô, độ mặn tăng); hư hại cơ sở hạ tầng giao thông – thuỷ lợi; đe doạ sinh kế, gây thiếu nước sinh hoạt và gia tăng di cư lao động khỏi vùng.</li>
+            </ul>
+          </div>
+
+          <div class="pillar-card solution">
+            <h4>🌱 Trụ cột 2 — Giải pháp ứng phó (Nghị quyết 120/NQ-CP "Thuận thiên")</h4>
+            <ul class="pillar-list">
+              <li><strong>1. Giải pháp thích ứng (chủ động sống chung):</strong> Chuyển đổi cơ cấu nông nghiệp thích ứng mặn – lợ – ngọt theo 3 vùng sinh thái; lai tạo giống lúa/cây trồng chịu mặn, chịu hạn; hoàn thiện hệ thống thuỷ lợi kiểm soát mặn, trữ nước ngọt; bảo vệ và phát triển rừng ngập mặn ven biển; quy hoạch đô thị và dân cư chống ngập.</li>
+              <li><strong>2. Giải pháp giảm nhẹ &amp; hợp tác:</strong> Tiết kiệm năng lượng, phát triển điện gió, điện mặt trời ven biển; giảm phát thải khí nhà kính trong trồng lúa (<em>Đề án 1 triệu ha lúa chất lượng cao, phát thải thấp</em>); tăng cường hợp tác quốc tế trong <strong>Uỷ hội sông Mê Công (MRC)</strong> quản lí nguồn nước thượng nguồn.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sub-heading">🌐 Bảng nguồn tư liệu chính thống</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 30%;">Cơ quan / Nguồn tư liệu</th>
+                <th style="width: 28%;">Địa chỉ tra cứu</th>
+                <th style="width: 42%;">Nội dung chính cần khai thác</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Bộ Tài nguyên và Môi trường</strong></td>
+                <td><a class="source-link" href="https://monre.gov.vn" target="_blank" rel="noopener noreferrer">monre.gov.vn</a></td>
+                <td>Kịch bản biến đổi khí hậu và nước biển dâng cho Việt Nam (tỉ lệ ngập ĐBSCL).</td>
+              </tr>
+              <tr>
+                <td><strong>Tổng cục / Cục Thống kê</strong></td>
+                <td><a class="source-link" href="https://nso.gov.vn" target="_blank" rel="noopener noreferrer">nso.gov.vn</a></td>
+                <td>Niên giám thống kê về diện tích, dân số, lượng mưa, sản lượng lúa và thuỷ sản.</td>
+              </tr>
+              <tr>
+                <td><strong>Viện Khoa học Thuỷ lợi Miền Nam</strong></td>
+                <td><a class="source-link" href="https://siwrr.org.vn" target="_blank" rel="noopener noreferrer">siwrr.org.vn</a></td>
+                <td>Dự báo nguồn nước sông Mê Công, diễn biến xâm nhập mặn và giải pháp thuỷ lợi.</td>
+              </tr>
+              <tr>
+                <td><strong>Cổng thông tin Chính phủ</strong></td>
+                <td><a class="source-link" href="https://vanban.chinhphu.vn" target="_blank" rel="noopener noreferrer">vanban.chinhphu.vn</a></td>
+                <td>Nghị quyết 120/NQ-CP về phát triển bền vững ĐBSCL thích ứng biến đổi khí hậu.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sub-heading">📊 Bảng số liệu nền tham khảo (cập nhật 2024–2025)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 36%;">Chỉ tiêu trọng tâm</th>
+                <th style="width: 64%;">Số liệu chuẩn dùng làm dẫn chứng báo cáo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Diện tích &amp; Dân số vùng (5 tỉnh/TP mới)</strong></td>
+                <td>Diện tích <strong>36 426,9 km²</strong> (~3,64 triệu ha); Dân số <strong>20,39 triệu người</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Tỉ lệ đất phèn, đất mặn</strong></td>
+                <td>Chiếm khoảng <strong>65,4%</strong> diện tích tự nhiên của vùng (~2,4 triệu ha).</td>
+              </tr>
+              <tr style="background:#fef2f2;">
+                <td><strong>Kịch bản nước biển dâng +100 cm</strong></td>
+                <td>Nguy cơ ngập <strong>47,3%</strong> diện tích vùng (~<strong>17,2 nghìn km²</strong>, nguồn Bộ TN&amp;MT).</td>
+              </tr>
+              <tr>
+                <td><strong>Lượng mưa năm 2022 tại trạm Cà Mau</strong><br/><em>(Số liệu Đề thi TN THPT 2025)</em></td>
+                <td>Tổng <strong>2 918,5 mm</strong>; tháng cao nhất <strong>565,0 mm</strong> (T7); tháng thấp nhất <strong>0,1 mm</strong> (T1); 3 tháng ít mưa nhất (T12, T1, T2) chỉ <strong>72,9 mm</strong> (<strong>2,5%</strong>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: 📄 BÁO CÁO MẪU
+    ========================================================== -->
+    <section id="tab-sample" class="tab-panel">
+      <div class="sec-header teal">📄 Biểu đồ nguy cơ ngập nước biển dâng &amp; 2 Báo cáo mẫu tham khảo</div>
+      <div class="sec-body">
+        <!-- BIỂU ĐỒ SVG 2: NGUY CƠ NGẬP NƯỚC BIỂN DÂNG (#svg-chart-bdkh) -->
+        <div class="diagram-box">
+          <svg id="svg-chart-bdkh" viewBox="0 0 820 275" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-chart-bdkh', 'Tỉ lệ diện tích có nguy cơ ngập của ĐBSCL theo các mức nước biển dâng (%)')">
+            <rect x="0" y="0" width="820" height="275" rx="12" fill="#ffffff"/>
+            <text x="410" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e40af">TỈ LỆ DIỆN TÍCH CÓ NGUY CƠ NGẬP CỦA ĐBSCL THEO CÁC MỨC NƯỚC BIỂN DÂNG (%)</text>
+            <text x="410" y="42" text-anchor="middle" font-size="11.2" fill="#64748b">(Nguồn: Kịch bản biến đổi khí hậu — Bộ Tài nguyên và Môi trường)</text>
+
+            <!-- Scale: start x=175, 50% = 540px => 1% = 10.8px -->
+            <!-- +50 cm: 4.5% -> 48.6px -->
+            <text x="162" y="88" text-anchor="end" font-size="12.5" font-weight="700" fill="#1e293b">Mức +50 cm</text>
+            <rect x="175" y="70" width="48.6" height="26" rx="5" fill="#0284c7"/>
+            <text x="232" y="88" font-size="12.2" font-weight="700" fill="#0284c7">4,5%</text>
+
+            <!-- +70 cm: 16.5% -> 178.2px -->
+            <text x="162" y="138" text-anchor="end" font-size="12.5" font-weight="700" fill="#1e293b">Mức +70 cm</text>
+            <rect x="175" y="120" width="178.2" height="26" rx="5" fill="#0d9488"/>
+            <text x="362" y="138" font-size="12.2" font-weight="700" fill="#0d9488">16,5%</text>
+
+            <!-- +80 cm: 27.3% -> 294.8px -->
+            <text x="162" y="188" text-anchor="end" font-size="12.5" font-weight="700" fill="#1e293b">Mức +80 cm</text>
+            <rect x="175" y="170" width="294.8" height="26" rx="5" fill="#d97706"/>
+            <text x="478" y="188" font-size="12.2" font-weight="700" fill="#d97706">27,3%</text>
+
+            <!-- +100 cm: 47.3% -> 510.8px -->
+            <text x="162" y="238" text-anchor="end" font-size="12.5" font-weight="700" fill="#dc2626">Mức +100 cm</text>
+            <rect x="175" y="220" width="510.8" height="26" rx="5" fill="#dc2626"/>
+            <text x="694" y="238" font-size="12.5" font-weight="700" fill="#dc2626">47,3% (~17,2 nghìn km²)</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Biểu đồ nguy cơ ngập của ĐBSCL theo các mức nước biển dâng (bấm vào hình để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-chart-bdkh', 'Tỉ lệ diện tích có nguy cơ ngập của ĐBSCL theo các mức nước biển dâng (%)')">🔍 Phóng to</button>
+          </div>
+        </div>
+
+        <!-- 2 Sub-tabs Báo cáo mẫu -->
+        <div class="sample-tabs">
+          <button type="button" class="sample-tab-btn active" id="sub-btn-1" onclick="switchSample(1)">🌍 Mẫu 1: Báo cáo tổng quan "Thuận thiên"</button>
+          <button type="button" class="sample-tab-btn" id="sub-btn-2" onclick="switchSample(2)">🌾 Mẫu 2: Chuyên sâu Xâm nhập mặn &amp; Lúa – Tôm</button>
+        </div>
+
+        <!-- Mẫu 1 -->
+        <div class="sample-panel active" id="sample-panel-1">
+          <h3 class="sample-title">BÁO CÁO TỔNG QUAN: BIẾN ĐỔI KHÍ HẬU VÀ GIẢI PHÁP PHÁT TRIỂN BỀN VỮNG "THUẬN THIÊN" Ở ĐỒNG BẰNG SÔNG CỬU LONG</h3>
+          <div class="sample-part sp-1">
+            <span class="sp-badge">1. Mở đầu</span><br/>
+            Đồng bằng sông Cửu Long (gồm 5 tỉnh, thành phố: TP. Cần Thơ, Vĩnh Long, Đồng Tháp, An Giang, Cà Mau; diện tích <strong>36 426,9 km²</strong>, dân số <strong>20,39 triệu người</strong>) là vùng trọng điểm lương thực – thực phẩm số 1 cả nước. Tuy nhiên, do địa hình thấp phẳng và ba mặt giáp biển, đây cũng là một trong những đồng bằng chịu tác động nặng nề nhất của biến đổi khí hậu (BĐKH) và nước biển dâng.
+          </div>
+          <div class="sample-part sp-2">
+            <span class="sp-badge">2. Ảnh hưởng</span><br/>
+            • <strong>Đối với tự nhiên:</strong> Nhiệt độ trung bình tăng, mùa khô nắng nóng gay gắt (tại trạm Cà Mau năm 2022, 3 tháng ít mưa nhất chỉ chiếm <strong>2,5%</strong> tổng lượng mưa năm); mực nước biển dâng +100 cm có nguy cơ làm ngập tới <strong>47,3%</strong> diện tích vùng (~17,2 nghìn km²); xâm nhập mặn lấn sâu vào nội đồng, đất phèn – mặn chiếm tới <strong>65,4%</strong> diện tích tự nhiên; sạt lở bờ sông, bờ biển gia tăng.<br/>
+            • <strong>Đối với kinh tế – xã hội:</strong> Thiếu nước ngọt và độ mặn tăng đe doạ trực tiếp năng suất lúa gạo, vườn cây ăn quả và nuôi trồng thuỷ sản; gây hư hại hạ tầng giao thông – thuỷ lợi, thiếu nước sinh hoạt mùa khô và làm gia tăng làn sóng di cư lao động khỏi vùng.
+          </div>
+          <div class="sample-part sp-3">
+            <span class="sp-badge">3. Giải pháp</span><br/>
+            Thực hiện <strong>Nghị quyết 120/NQ-CP</strong> theo tư duy <strong>"thuận thiên"</strong>, vùng triển khai đồng bộ hai nhóm giải pháp: (1) <em>Thích ứng:</em> quy hoạch sản xuất theo 3 vùng sinh thái mặn – lợ – ngọt, lai tạo giống chịu mặn/hạn, hoàn thiện thuỷ lợi kiểm soát mặn – trữ nước ngọt, bảo vệ rừng ngập mặn ven biển và quy hoạch đô thị chống ngập; (2) <em>Giảm nhẹ &amp; hợp tác:</em> phát triển điện gió, điện mặt trời ven biển, thực hiện Đề án 1 triệu ha lúa chất lượng cao – phát thải thấp và tăng cường hợp tác trong Uỷ hội sông Mê Công (MRC).
+          </div>
+          <div class="sample-part sp-4">
+            <span class="sp-badge">4. Kết luận</span><br/>
+            Biến đổi khí hậu vừa là thách thức sống còn, vừa là động lực thúc đẩy Đồng bằng sông Cửu Long chuyển đổi mô hình tăng trưởng xanh, bền vững. Mỗi học sinh cần nâng cao ý thức tiết kiệm nước, tiết kiệm năng lượng và bảo vệ môi trường sinh thái.
+          </div>
+        </div>
+
+        <!-- Mẫu 2 -->
+        <div class="sample-panel" id="sample-panel-2">
+          <h3 class="sample-title">BÁO CÁO CHUYÊN SÂU: TÁC ĐỘNG CỦA HẠN HÁN, XÂM NHẬP MẶN ĐẾN NÔNG NGHIỆP VEN BIỂN ĐBSCL (CÀ MAU, VĨNH LONG) VÀ MÔ HÌNH LÚA – TÔM</h3>
+          <div class="sample-part sp-1">
+            <span class="sp-badge">1. Mở đầu</span><br/>
+            Các tỉnh ven biển Đồng bằng sông Cửu Long như <strong>Cà Mau</strong> và <strong>Vĩnh Long</strong> là tuyến đầu chịu ảnh hưởng trực tiếp của hạn hán và xâm nhập mặn mùa khô. Việc đánh giá đúng tác động và nhân rộng mô hình sản xuất thích ứng như <strong>lúa – tôm</strong> có ý nghĩa quyết định đối với sinh kế hàng triệu hộ nông dân.
+          </div>
+          <div class="sample-part sp-2">
+            <span class="sp-badge">2. Ảnh hưởng</span><br/>
+            Vào mùa khô (tháng 12 đến tháng 4 năm sau), lượng mưa giảm rất thấp (tháng 1 tại Cà Mau năm 2022 chỉ đạt <strong>0,1 mm</strong>) kết hợp lưu lượng nước thượng nguồn sông Mê Công suy giảm khiến nước mặn xâm nhập sâu hàng chục km vào nội đồng. Hậu quả là nhiều diện tích lúa đông xuân và vườn cây ăn trái (bưởi, sầu riêng, dừa) bị thiếu nước ngọt, giảm năng suất, thậm chí mất trắng; đất nhiễm mặn gia tăng và người dân thiếu nước sạch sinh hoạt.
+          </div>
+          <div class="sample-part sp-3">
+            <span class="sp-badge">3. Giải pháp</span><br/>
+            • <strong>Phát triển thuỷ lợi:</strong> Xây dựng cống ngăn mặn, đê bao kết hợp nạo vét kênh mương trữ nước ngọt.<br/>
+            • <strong>Chuyển đổi cơ cấu cây trồng – vật nuôi:</strong> Thay vì cố trồng lúa 3 vụ kém hiệu quả ở vùng ven biển, nông dân Cà Mau và Vĩnh Long đã chuyển mạnh sang <strong>mô hình lúa – tôm</strong> (mùa mưa trồng lúa chất lượng cao chịu mặn, mùa khô nuôi tôm nước lợ) và <strong>tôm – rừng ngập mặn</strong>, kết hợp áp dụng công nghệ quan trắc độ mặn tự động.
+          </div>
+          <div class="sample-part sp-4">
+            <span class="sp-badge">4. Kết luận</span><br/>
+            Mô hình lúa – tôm và tôm – rừng ngập mặn là minh chứng sống động cho tư duy "thuận thiên", vừa giúp thích ứng linh hoạt với xâm nhập mặn, vừa tạo ra nông – thuỷ sản sạch giá trị cao và nâng cao thu nhập bền vững cho người dân ven biển ĐBSCL.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 3: ✍️ THỰC HÀNH VIẾT
+    ========================================================== -->
+    <section id="tab-write" class="tab-panel">
+      <div class="sec-header amber">✍️ Góc thực hành — Tự viết, ghép báo cáo &amp; nộp bài</div>
+      <div class="sec-body">
+        <div class="student-grid">
+          <div class="field">
+            <label for="writeName">Họ và tên học sinh (*)</label>
+            <input type="text" id="writeName" placeholder="Ví dụ: Nguyễn Văn An" oninput="syncStudent('write')" />
+          </div>
+          <div class="field">
+            <label for="writeClass">Lớp (*)</label>
+            <input type="text" id="writeClass" placeholder="Ví dụ: 12A1" oninput="syncStudent('write')" />
+          </div>
+          <button type="button" class="btn-primary" onclick="saveStudentInfo(true, 'write')">Lưu thông tin</button>
+        </div>
+
+        <div class="picker-box">
+          <div class="field">
+            <label for="topicSelect">Bước 1: Chọn chủ đề báo cáo:</label>
+            <select id="topicSelect" onchange="onTopicChange()">
+              <option value="t1">1. Báo cáo tổng quan về biến đổi khí hậu ở Đồng bằng sông Cửu Long</option>
+              <option value="t2">2. Tác động của xâm nhập mặn đến nông nghiệp &amp; giải pháp thích ứng ở ĐBSCL</option>
+              <option value="custom">3. Chủ đề tự chọn về biến đổi khí hậu ở ĐBSCL (tự nhập tiêu đề riêng)</option>
+            </select>
+          </div>
+          <div class="field hidden" id="customTopicWrap">
+            <label for="customTopicInput">Nhập tiêu đề báo cáo riêng của em:</label>
+            <input type="text" id="customTopicInput" placeholder="VD: Vai trò của rừng ngập mặn Cà Mau trong ứng phó biến đổi khí hậu..." oninput="saveDraft()" />
+          </div>
+        </div>
+
+        <div class="step-builder">
+          <div style="font-weight: 800; color: var(--primary-dark);">Bước 2: Điền 4 phần đề cương (tự động lưu nháp trên máy mỗi khi gõ):</div>
+          <div class="field">
+            <label for="inpP1">(1) Mở đầu &amp; bối cảnh:</label>
+            <textarea id="inpP1" rows="2" oninput="onDraftInput()"></textarea>
+          </div>
+          <div class="field">
+            <label for="inpP2">(2) Ảnh hưởng đến tự nhiên &amp; kinh tế – xã hội:</label>
+            <textarea id="inpP2" rows="4" oninput="onDraftInput()"></textarea>
+          </div>
+          <div class="field">
+            <label for="inpP3">(3) Giải pháp ứng phó (thích ứng &amp; giảm nhẹ):</label>
+            <textarea id="inpP3" rows="4" oninput="onDraftInput()"></textarea>
+          </div>
+          <div class="field">
+            <label for="inpP4">(4) Kết luận &amp; thông điệp:</label>
+            <textarea id="inpP4" rows="2" oninput="onDraftInput()"></textarea>
+          </div>
+        </div>
+
+        <div class="checklist-box">
+          <div class="checklist-head">
+            <strong style="color: var(--amber);">✅ Checklist 4 tiêu chí tự động kiểm tra:</strong>
+            <span class="word-count-pill" id="wordCountBadge">0 từ</span>
+          </div>
+          <div class="checklist-grid">
+            <div class="chk-status" id="chk1">⬜ 1. Đủ Phần 1 (Mở đầu &amp; bối cảnh)</div>
+            <div class="chk-status" id="chk2">⬜ 2. Đủ Phần 2 (Ảnh hưởng + có dẫn chứng)</div>
+            <div class="chk-status" id="chk3">⬜ 3. Đủ Phần 3 (Giải pháp thích ứng &amp; giảm nhẹ)</div>
+            <div class="chk-status" id="chk4">⬜ 4. Đủ Phần 4 (Kết luận &amp; thông điệp)</div>
+          </div>
+        </div>
+
+        <div class="quiz-actions">
+          <button type="button" class="btn-primary" onclick="mergeReport()">🧩 Ghép thành báo cáo hoàn chỉnh</button>
+          <button type="button" class="btn-secondary" onclick="copyReport()">📋 Sao chép báo cáo</button>
+          <button type="button" class="btn-danger-outline" onclick="clearDraft()">🗑️ Xoá nháp</button>
+        </div>
+
+        <div class="preview-box hidden" id="previewWrap">
+          <div style="font-weight: 800; color: var(--primary-dark); margin-bottom: 8px;">📄 Khung xem trước báo cáo hoàn chỉnh (em có thể chỉnh sửa trực tiếp):</div>
+          <textarea id="finalReport" rows="10" oninput="saveDraft()"></textarea>
+          <div class="quiz-actions">
+            <button type="button" class="btn-teal" onclick="submitReport()">📤 Nộp báo cáo cho giáo viên</button>
+          </div>
+          <div class="sync-msg" id="report-sync"></div>
+          <button type="button" id="retry-report-btn" class="btn-retry-sync hidden" onclick="sendReportToSheet()">🔄 Gửi lại báo cáo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 4: 🎯 CỦNG CỐ (10Đ)
+    ========================================================== -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="sec-header teal">🎯 Củng cố kiến thức &amp; kĩ năng (Thang 10 điểm — Chuẩn Đề TN THPT 2024–2025)</div>
+      <div class="sec-body">
+        <div class="student-grid">
+          <div class="field">
+            <label for="quizName">Họ và tên học sinh (*)</label>
+            <input type="text" id="quizName" placeholder="Ví dụ: Nguyễn Văn An" oninput="syncStudent('quiz')" />
+          </div>
+          <div class="field">
+            <label for="quizClass">Lớp (*)</label>
+            <input type="text" id="quizClass" placeholder="Ví dụ: 12A1" oninput="syncStudent('quiz')" />
+          </div>
+          <button type="button" class="btn-primary" onclick="saveStudentInfo(true, 'quiz')">Lưu thông tin</button>
+        </div>
+
+        <div id="quiz-container"></div>
+      </div>
+    </section>
+
+    <footer>
+      Trường Trung cấp Kỹ thuật Vân Phong • Bài 32 – Địa lí 12 (Kết nối tri thức) • Chuẩn đề thi Tốt nghiệp THPT
+    </footer>
+  </main>
+
+  <!-- MODAL PHÓNG TO SVG (#svgModal) -->
+  <div class="modal-backdrop" id="svgModal" onclick="if(event.target===this) closeZoom()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="zoomTitle">Sơ đồ minh họa</strong>
+        <div class="font-controls">
+          <button type="button" class="btn-font" onclick="zoomDiagram(-0.2)">➖ Thu nhỏ</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0)">100%</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0.2)">➕ Phóng to</button>
+          <button type="button" class="btn-close-modal" onclick="closeZoom()">✕ Đóng</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="zoomContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH GOOGLE APPS SCRIPT
+    // =========================================================================
+    const SHEET_URL = "https://script.google.com/macros/s/AKfycbxaPbm3T1Oo_lBM0-lbz_ess_wTcw6jXq2-sbiIOiGxSKzYg7s--xu485bi7j5f1GIwPA/exec";
+    const SHEET_NAME = "Địa 12 - Bài 32";
+
+    // =========================================================================
+    // NGÂN HÀNG CÂU HỎI CỦNG CỐ TAB 4 (9 TN = 4,5đ + 2 Đ/S = 4,0đ + 3 TLN = 1,5đ)
+    // =========================================================================
+    const QUIZ_RAW = {
+      mcq: [
+        {
+          q: "(Đề TN THPT 2024 — Câu 76) Giải pháp chủ yếu để ứng phó với tình trạng xâm nhập mặn trong ngành trồng trọt ở Đồng bằng sông Cửu Long hiện nay là",
+          opts: [
+            "phát triển thuỷ lợi, chuyển đổi cơ cấu cây trồng.",
+            "giảm diện tích lúa, chủ động sống chung với lũ.",
+            "đa dạng hoá sản xuất, tăng diện tích cây ăn quả.",
+            "mở rộng đất nông nghiệp, trồng rừng ngập mặn."
+          ],
+          ans: 0,
+          exp: "[Vận dụng — Đề TN 2024] Phát triển thuỷ lợi (ngăn mặn, giữ ngọt) và chuyển đổi cơ cấu cây trồng (giống chịu phèn mặn, mô hình lúa – tôm) là giải pháp chủ yếu."
+        },
+        {
+          q: "(Đề TN THPT 2025 — Câu 13) Loại thiên tai nào sau đây thường xảy ra vào mùa khô ở phần lãnh thổ phía Nam (trong đó có Đồng bằng sông Cửu Long)?",
+          opts: ["Hạn hán.", "Sương muối.", "Động đất.", "Sạt lở tuyết."],
+          ans: 0,
+          exp: "[Nhận biết — Đề TN 2025] Mùa khô sâu sắc kéo dài ở phía Nam thường gây ra hạn hán, thiếu nước ngọt và xâm nhập mặn."
+        },
+        {
+          q: "Theo kịch bản biến đổi khí hậu của Bộ Tài nguyên và Môi trường, nếu mực nước biển dâng +100 cm thì khoảng bao nhiêu phần trăm diện tích vùng Đồng bằng sông Cửu Long có nguy cơ bị ngập?",
+          opts: ["Khoảng 47,3%.", "Khoảng 4,5%.", "Khoảng 16,5%.", "Khoảng 27,3%."],
+          ans: 0,
+          exp: "[Nhận biết] Mức +50 cm: 4,5%; +70 cm: 16,5%; +80 cm: 27,3%; +100 cm: 47,3% diện tích vùng có nguy cơ ngập."
+        },
+        {
+          q: "Nghị quyết 120/NQ-CP của Chính phủ về phát triển bền vững Đồng bằng sông Cửu Long thích ứng với biến đổi khí hậu nhấn mạnh phương châm cốt lõi nào?",
+          opts: [
+            "Phát triển 'thuận thiên', chủ động sống chung và thích ứng linh hoạt với biến đổi khí hậu.",
+            "Ngăn chặn tuyệt đối nước lũ bằng hệ thống đê bê tông khép kín toàn vùng.",
+            "Chuyển toàn bộ vùng sang phát triển công nghiệp khai khoáng và nhiệt điện than.",
+            "Chỉ tập trung trồng lúa 3 vụ trên toàn bộ diện tích đất phèn và đất mặn."
+          ],
+          ans: 0,
+          exp: "[Nhận biết] Nghị quyết 120/NQ-CP đề cao tư duy 'thuận thiên', tôn trọng quy luật tự nhiên và chuyển đổi mô hình phát triển bền vững."
+        },
+        {
+          q: "Mô hình sản xuất nông – ngư nghiệp nào sau đây thể hiện rõ nhất giải pháp thích ứng linh hoạt với xâm nhập mặn ở vùng ven biển ĐBSCL (Cà Mau, Vĩnh Long)?",
+          opts: [
+            "Mô hình lúa – tôm và mô hình tôm – rừng ngập mặn.",
+            "Mô hình trồng cây công nghiệp ôn đới trên đất cát.",
+            "Mô hình chăn nuôi trâu bò du mục trên vùng đất ngập mặn.",
+            "Mô hình trồng lúa nước 3 vụ quanh năm ở vùng cửa biển."
+          ],
+          ans: 0,
+          exp: "[Thông hiểu] Mô hình lúa – tôm (mùa mưa trồng lúa, mùa khô nuôi tôm) và tôm – rừng ngập mặn vừa thuận thiên vừa cho hiệu quả kinh tế cao."
+        },
+        {
+          q: "Giải pháp nào sau đây thuộc nhóm giải pháp GIẢM NHẸ biến đổi khí hậu đang được triển khai mạnh ở Đồng bằng sông Cửu Long?",
+          opts: [
+            "Phát triển điện gió, điện mặt trời ven biển và thực hiện Đề án 1 triệu ha lúa chất lượng cao, phát thải thấp.",
+            "Xây dựng cống ngăn mặn ở các cửa sông lớn.",
+            "Lai tạo giống lúa ngắn ngày chịu mặn và chịu hạn.",
+            "Quy hoạch nâng cốt nền các khu đô thị ven sông để chống ngập."
+          ],
+          ans: 0,
+          exp: "[Thông hiểu] Giảm nhẹ BĐKH là giảm phát thải khí nhà kính (năng lượng tái tạo, lúa phát thải thấp); các phương án còn lại thuộc nhóm giải pháp thích ứng."
+        },
+        {
+          q: "Vai trò trực tiếp của việc bảo vệ và phát triển hệ thống rừng ngập mặn ven biển ở Đồng bằng sông Cửu Long trước biến đổi khí hậu là",
+          opts: [
+            "chắn sóng, hạn chế sạt lở bờ biển, bảo vệ đê biển và duy trì đa dạng sinh học.",
+            "làm tăng nhanh diện tích đất phèn ở khu vực Đồng Tháp Mười.",
+            "cung cấp nguồn than bùn lớn nhất cho các nhà máy nhiệt điện.",
+            "ngăn chặn hoàn toàn lượng mưa rơi xuống vùng ven biển."
+          ],
+          ans: 0,
+          exp: "[Thông hiểu] Rừng ngập mặn là 'lá chắn xanh' bảo vệ bờ biển trước sóng lớn, triều cường, nước biển dâng và giữ cân bằng sinh thái."
+        },
+        {
+          q: "Tác động xã hội đáng lo ngại nhất của hạn hán, xâm nhập mặn và sạt lở đất kéo dài ở Đồng bằng sông Cửu Long hiện nay là",
+          opts: [
+            "đe doạ sinh kế nông nghiệp, gây thiếu nước sinh hoạt mùa khô và gia tăng di cư lao động khỏi vùng.",
+            "làm tăng mạnh tỉ lệ lao động nhập cư từ Đông Nam Bộ về ĐBSCL.",
+            "làm giảm hoàn toàn nhu cầu sử dụng nước ngọt của người dân.",
+            "khiến tỉ lệ dân thành thị của vùng vượt lên cao nhất cả nước."
+          ],
+          ans: 0,
+          exp: "[Thông hiểu] Ảnh hưởng trực tiếp đến sinh kế, nước sạch sinh hoạt và là một trong những nguyên nhân đẩy mạnh di cư lao động."
+        },
+        {
+          q: "Vì sao việc tăng cường hợp tác quốc tế trong Uỷ hội sông Mê Công (MRC) có ý nghĩa chiến lược đối với ứng phó biến đổi khí hậu ở Đồng bằng sông Cửu Long?",
+          opts: [
+            "Giúp chia sẻ dữ liệu, quản lí và sử dụng bền vững nguồn nước thượng nguồn sông Mê Công, giảm thiểu hạn hán và xâm nhập mặn ở hạ lưu.",
+            "Giúp tăng số lượng đập thuỷ điện ngăn dòng ở thượng nguồn sông Mê Công.",
+            "Thay thế hoàn toàn vai trò của hệ thống thuỷ lợi nội đồng trong nước.",
+            "Chỉ nhằm mục đích phát triển du lịch đường sông sang Trung Quốc."
+          ],
+          ans: 0,
+          exp: "[Vận dụng] ĐBSCL nằm ở hạ lưu sông Mê Công nên hợp tác quốc tế qua MRC là chìa khoá bảo đảm an ninh nguồn nước và lượng phù sa về đồng bằng."
+        }
+      ],
+      tf: [
+        {
+          stem: "Cho thông tin sau về biến đổi khí hậu và giải pháp ứng phó ở Đồng bằng sông Cửu Long:",
+          quote: "“Đồng bằng sông Cửu Long là vùng chịu ảnh hưởng nặng nề nhất của biến đổi khí hậu và nước biển dâng ở nước ta. Mùa khô kéo dài gây hạn hán, xâm nhập mặn lấn sâu vào nội đồng; sạt lở bờ sông, bờ biển gia tăng. Thực hiện Nghị quyết 120/NQ-CP, vùng đang chuyển đổi cơ cấu nông nghiệp thích ứng theo 3 vùng sinh thái mặn – lợ – ngọt, phát triển năng lượng tái tạo và bảo vệ rừng ngập mặn.”",
+          items: [
+            { text: "Hạn hán, xâm nhập mặn và sạt lở bờ sông, bờ biển là những biểu hiện rõ rệt của biến đổi khí hậu tại Đồng bằng sông Cửu Long.", ans: true, exp: "[Nhận biết] Đúng. Thông tin nêu trực tiếp trong ngữ liệu." },
+            { text: "Để khắc phục tình trạng thiếu nước ngọt vào mùa khô, giải pháp bền vững nhất là đẩy mạnh khai thác nước ngầm ồ ạt trên toàn vùng.", ans: false, exp: "[Vận dụng — bẫy giải pháp] Sai. Khai thác nước ngầm ồ ạt gây sụt lún mặt đất nghiêm trọng, làm trầm trọng thêm nguy cơ ngập và xâm nhập mặn." },
+            { text: "Mở rộng tối đa diện tích trồng lúa 3 vụ ở vùng ngập mặn ven biển là hướng đi phù hợp với phương châm 'thuận thiên'.", ans: false, exp: "[Vận dụng — bẫy giải pháp] Sai. Vùng ngập mặn ven biển cần chuyển sang mô hình lúa – tôm, tôm – rừng ngập mặn thay vì cố trồng lúa 3 vụ." },
+            { text: "Phát triển điện gió, điện mặt trời ven biển kết hợp Đề án 1 triệu ha lúa chất lượng cao, phát thải thấp vừa tăng hiệu quả kinh tế vừa giảm nhẹ biến đổi khí hậu.", ans: true, exp: "[Vận dụng] Đúng. Giúp giảm phát thải khí nhà kính và thúc đẩy tăng trưởng xanh." }
+          ]
+        },
+        {
+          stem: "Cho bảng số liệu lượng mưa các tháng năm 2022 tại trạm quan trắc Cà Mau (Đề thi TN THPT 2025 — Đơn vị: mm):",
+          tableHtml: `
+            <div class="table-wrap" style="margin: 8px 0 10px;">
+              <table style="min-width: 620px;">
+                <thead>
+                  <tr>
+                    <th>Tháng</th>
+                    <th class="num-col">1</th><th class="num-col">2</th><th class="num-col">3</th><th class="num-col">4</th>
+                    <th class="num-col">5</th><th class="num-col">6</th><th class="num-col">7</th><th class="num-col">8</th>
+                    <th class="num-col">9</th><th class="num-col">10</th><th class="num-col">11</th><th class="num-col">12</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Lượng mưa (mm)</strong></td>
+                    <td class="num-col">0,1</td><td class="num-col">0,9</td><td class="num-col">105,2</td><td class="num-col">327,0</td>
+                    <td class="num-col">319,5</td><td class="num-col">225,4</td><td class="num-col"><strong>565,0</strong></td><td class="num-col">228,3</td>
+                    <td class="num-col">409,2</td><td class="num-col">352,7</td><td class="num-col">313,3</td><td class="num-col">71,9</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          `,
+          items: [
+            { text: "Năm 2022, lượng mưa tại trạm Cà Mau đạt cao nhất vào tháng 7 (565,0 mm) và thấp nhất vào tháng 1 (0,1 mm).", ans: true, exp: "[Nhận biết] Đúng. Đọc trực tiếp từ bảng số liệu." },
+            { text: "Lượng mưa tại Cà Mau phân bố rất đồng đều giữa các tháng trong năm, không có sự phân mùa mưa – khô.", ans: false, exp: "[Thông hiểu] Sai. Phân mùa cực kì rõ rệt: mùa mưa lớn từ tháng 3–11, mùa khô rất ít mưa vào các tháng 12, 1, 2." },
+            { text: "Lượng mưa quá nhỏ vào tháng 1 và tháng 2 (dưới 1 mm/tháng) là một nguyên nhân trực tiếp gây thiếu nước ngọt và gia tăng xâm nhập mặn ở Cà Mau.", ans: true, exp: "[Thông hiểu] Đúng. Mưa ít làm cạn kiệt nguồn nước ngọt mặt, tạo điều kiện cho nước biển lấn sâu vào sông rạch." },
+            { text: "Để ứng phó với sự phân hoá mùa mưa – mùa khô sâu sắc như trên, cần xây dựng hệ thống thuỷ lợi trữ nước ngọt vào mùa mưa để sử dụng cho mùa khô.", ans: true, exp: "[Vận dụng] Đúng. Trữ ngọt mùa mưa, điều tiết mùa khô là giải pháp thuỷ lợi then chốt." }
+          ]
+        }
+      ],
+      sa: [
+        {
+          q: "Năm 2022, tổng lượng mưa cả năm tại trạm quan trắc Cà Mau là 2 918,5 mm, trong đó tổng lượng mưa của 3 tháng ít mưa nhất (tháng 12, tháng 1, tháng 2) đạt 72,9 mm. Tính tỉ trọng lượng mưa của 3 tháng ít mưa nhất trong tổng lượng mưa cả năm tại trạm Cà Mau (đơn vị: %, làm tròn kết quả đến một chữ số thập phân).",
+          unit: "%",
+          ans: 2.5,
+          exp: "Tỉ trọng = (72,9 ÷ 2 918,5) × 100 ≈ 2,4978% → làm tròn đến một chữ số thập phân là 2,5 (%)."
+        },
+        {
+          q: "Theo kịch bản biến đổi khí hậu của Bộ Tài nguyên và Môi trường, nếu mực nước biển dâng 100 cm thì khoảng 47,3% diện tích vùng Đồng bằng sông Cửu Long có nguy cơ bị ngập. Với diện tích toàn vùng là 36,4 nghìn km², hãy tính diện tích có nguy cơ bị ngập của vùng (đơn vị: nghìn km², làm tròn kết quả đến một chữ số thập phân).",
+          unit: "nghìn km²",
+          ans: 17.2,
+          exp: "Diện tích có nguy cơ ngập = 36,4 × 47,3 ÷ 100 = 17,2172 → làm tròn đến một chữ số thập phân là 17,2 (nghìn km²)."
+        },
+        {
+          q: "Trong tổng diện tích tự nhiên khoảng 3,64 triệu ha của Đồng bằng sông Cửu Long, đất phèn và đất mặn chiếm khoảng 65,4%. Tính diện tích đất phèn và đất mặn của vùng (đơn vị: triệu ha, làm tròn kết quả đến một chữ số thập phân).",
+          unit: "triệu ha",
+          ans: 2.4,
+          exp: "Diện tích đất phèn, đất mặn = 3,64 × 65,4 ÷ 100 = 2,38056 → làm tròn đến một chữ số thập phân là 2,4 (triệu ha)."
+        }
+      ]
+    };
+
+    let quizState = null;
+    let lastReportPayload = null;
+    let lastQuizPayload = null;
+
+    // ---------- TOAST (#toast) ----------
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = "toast-box show" + (isError ? " error" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.className = "toast-box"; }, 3400);
+    }
+
+    // ---------- FONT SIZE CONTROLS ----------
+    let fontScale = 1;
+    try { fontScale = parseFloat(localStorage.getItem("diali12_fontsize") || "1"); } catch (e) {}
+    function applyFont() {
+      fontScale = Math.min(1.25, Math.max(0.85, Math.round(fontScale * 100) / 100));
+      document.documentElement.style.setProperty("--fs-scale", fontScale);
+      try { localStorage.setItem("diali12_fontsize", String(fontScale)); } catch (e) {}
+    }
+    function changeFont(delta) { fontScale += delta; applyFont(); }
+    function resetFont() { fontScale = 1; applyFont(); }
+
+    // ---------- TAB SWITCHING ----------
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function switchSample(num) {
+      document.getElementById("sub-btn-1").classList.toggle("active", num === 1);
+      document.getElementById("sub-btn-2").classList.toggle("active", num === 2);
+      document.getElementById("sample-panel-1").classList.toggle("active", num === 1);
+      document.getElementById("sample-panel-2").classList.toggle("active", num === 2);
+    }
+
+    // ---------- SVG ZOOM MODAL (#svgModal) ----------
+    let currentZoom = 1;
+    function openZoom(svgId, title) {
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl) return;
+      document.getElementById("zoomTitle").textContent = title;
+      const container = document.getElementById("zoomContainer");
+      container.innerHTML = "";
+      const clone = svgEl.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.removeAttribute("onclick");
+      clone.style.cursor = "default";
+      container.appendChild(clone);
+      currentZoom = 1;
+      container.style.transform = "scale(1)";
+      document.getElementById("svgModal").classList.add("open");
+    }
+    function zoomDiagram(delta) {
+      if (delta === 0) currentZoom = 1;
+      else currentZoom = Math.min(2.2, Math.max(0.6, Math.round((currentZoom + delta) * 10) / 10));
+      document.getElementById("zoomContainer").style.transform = `scale(${currentZoom})`;
+    }
+    function closeZoom() {
+      document.getElementById("svgModal").classList.remove("open");
+    }
+
+    // ---------- STUDENT INFO (ĐỒNG BỘ 2 CHIỀU TAB 3 & TAB 4) ----------
+    function loadStudentInfo() {
+      let savedName = "", savedClass = "";
+      try {
+        savedName = localStorage.getItem("diali12_student_name") || "";
+        savedClass = localStorage.getItem("diali12_student_class") || "";
+      } catch (e) {}
+      document.getElementById("writeName").value = savedName;
+      document.getElementById("writeClass").value = savedClass;
+      document.getElementById("quizName").value = savedName;
+      document.getElementById("quizClass").value = savedClass;
+    }
+
+    function syncStudent(source) {
+      const name = document.getElementById(source + "Name").value;
+      const cls = document.getElementById(source + "Class").value;
+      const other = source === "write" ? "quiz" : "write";
+      document.getElementById(other + "Name").value = name;
+      document.getElementById(other + "Class").value = cls;
+    }
+
+    function saveStudentInfo(showFeedback, source = "write") {
+      syncStudent(source);
+      const name = document.getElementById(source + "Name").value.trim();
+      const cls = document.getElementById(source + "Class").value.trim();
+      if (!name || !cls) {
+        if (showFeedback) showToast("Vui lòng nhập đầy đủ Họ và tên và Lớp!", true);
+        return false;
+      }
+      try {
+        localStorage.setItem("diali12_student_name", name);
+        localStorage.setItem("diali12_student_class", cls);
+      } catch (e) {}
+      if (showFeedback) showToast(`Đã lưu: ${name} – Lớp ${cls}`);
+      return true;
+    }
+
+    // ---------- TAB 3: THỰC HÀNH VIẾT & LƯU NHÁP ----------
+    const TOPIC_HINTS = {
+      t1: {
+        title: "BIẾN ĐỔI KHÍ HẬU VÀ GIẢI PHÁP ỨNG PHÓ Ở ĐỒNG BẰNG SÔNG CỬU LONG",
+        p1: "VD: Giới thiệu ĐBSCL (5 tỉnh/TP mới, 36 426,9 km², 20,39 triệu dân) là vựa lúa số 1 nhưng chịu tác động nặng nhất của BĐKH...",
+        p2: "VD: Nhiệt độ tăng, nước biển dâng +100 cm nguy cơ ngập 47,3% diện tích, xâm nhập mặn sâu mùa khô, sạt lở bờ sông – biển; ảnh hưởng lúa, thuỷ sản, nước sinh hoạt và di cư...",
+        p3: "VD: Thực hiện NQ 120/NQ-CP 'thuận thiên': chuyển đổi 3 vùng sinh thái (lúa – tôm, tôm – rừng), thuỷ lợi trữ ngọt, bảo vệ rừng ngập mặn; giảm nhẹ bằng điện gió, lúa phát thải thấp và hợp tác MRC...",
+        p4: "VD: Khẳng định ý nghĩa phát triển bền vững và thông điệp hành động bảo vệ môi trường của học sinh..."
+      },
+      t2: {
+        title: "TÁC ĐỘNG CỦA XÂM NHẬP MẶN ĐẾN NÔNG NGHIỆP VÀ GIẢI PHÁP THÍCH ỨNG Ở ĐBSCL",
+        p1: "VD: Giới thiệu thực trạng hạn hán và xâm nhập mặn mùa khô tại các tỉnh ven biển ĐBSCL (Cà Mau, Vĩnh Long...)...",
+        p2: "VD: Mùa khô ít mưa (tháng 1 Cà Mau chỉ 0,1 mm), nước mặn lấn sâu làm thiếu nước tưới lúa đông xuân, cây ăn quả, đất phèn – mặn chiếm 65,4%...",
+        p3: "VD: Xây dựng cống ngăn mặn, trữ nước ngọt; lai tạo giống chịu mặn; nhân rộng mô hình lúa – tôm và tôm – rừng ngập mặn thích ứng linh hoạt...",
+        p4: "VD: Khẳng định hiệu quả của chuyển đổi nông nghiệp thuận thiên giúp ổn định sinh kế bền vững cho nông dân..."
+      },
+      custom: {
+        title: "BÁO CÁO VỀ BIẾN ĐỔI KHÍ HẬU Ở ĐỒNG BẰNG SÔNG CỬU LONG",
+        p1: "Nhập phần mở đầu và bối cảnh cho chủ đề riêng của em...",
+        p2: "Nhập các ảnh hưởng đến tự nhiên & kinh tế – xã hội kèm số liệu dẫn chứng...",
+        p3: "Nhập các giải pháp thích ứng, giảm nhẹ và hợp tác...",
+        p4: "Nhập kết luận và thông điệp bảo vệ môi trường..."
+      }
+    };
+
+    function getTopicTitle() {
+      const sel = document.getElementById("topicSelect").value;
+      if (sel === "custom") {
+        const custom = document.getElementById("customTopicInput").value.trim();
+        return custom ? custom.toUpperCase() : TOPIC_HINTS.custom.title;
+      }
+      return TOPIC_HINTS[sel].title;
+    }
+
+    function onTopicChange() {
+      const sel = document.getElementById("topicSelect").value;
+      document.getElementById("customTopicWrap").classList.toggle("hidden", sel !== "custom");
+      const h = TOPIC_HINTS[sel];
+      document.getElementById("inpP1").placeholder = h.p1;
+      document.getElementById("inpP2").placeholder = h.p2;
+      document.getElementById("inpP3").placeholder = h.p3;
+      document.getElementById("inpP4").placeholder = h.p4;
+      saveDraft();
+    }
+
+    function countWords(text) {
+      const c = text.trim();
+      return c ? c.split(/\s+/).length : 0;
+    }
+
+    function setChk(id, ok, text) {
+      const el = document.getElementById(id);
+      el.classList.toggle("ok", ok);
+      el.textContent = (ok ? "✅ " : "⬜ ") + text;
+    }
+
+    function updateChecklist() {
+      const p1 = document.getElementById("inpP1").value.trim();
+      const p2 = document.getElementById("inpP2").value.trim();
+      const p3 = document.getElementById("inpP3").value.trim();
+      const p4 = document.getElementById("inpP4").value.trim();
+      const totalWords = countWords([p1, p2, p3, p4].filter(Boolean).join(" "));
+      document.getElementById("wordCountBadge").textContent = `${totalWords} từ`;
+
+      setChk("chk1", countWords(p1) >= 10, "1. Đủ Phần 1 (Mở đầu & bối cảnh)");
+      setChk("chk2", countWords(p2) >= 20, "2. Đủ Phần 2 (Ảnh hưởng + có dẫn chứng)");
+      setChk("chk3", countWords(p3) >= 20, "3. Đủ Phần 3 (Giải pháp thích ứng & giảm nhẹ)");
+      setChk("chk4", countWords(p4) >= 10, "4. Đủ Phần 4 (Kết luận & thông điệp)");
+    }
+
+    function onDraftInput() {
+      updateChecklist();
+      saveDraft();
+    }
+
+    function mergeReport() {
+      const p1 = document.getElementById("inpP1").value.trim();
+      const p2 = document.getElementById("inpP2").value.trim();
+      const p3 = document.getElementById("inpP3").value.trim();
+      const p4 = document.getElementById("inpP4").value.trim();
+
+      if (!p1 && !p2 && !p3 && !p4) {
+        showToast("Em hãy viết nội dung vào các ô đề cương trước khi ghép nhé!", true);
+        document.getElementById("inpP1").focus();
+        return;
+      }
+
+      const lines = [`BÁO CÁO THỰC HÀNH: ${getTopicTitle()}`, ""];
+      if (p1) { lines.push("1. Mở đầu & bối cảnh:"); lines.push(p1); lines.push(""); }
+      if (p2) { lines.push("2. Ảnh hưởng đến tự nhiên & kinh tế – xã hội:"); lines.push(p2); lines.push(""); }
+      if (p3) { lines.push("3. Giải pháp ứng phó (thích ứng & giảm nhẹ):"); lines.push(p3); lines.push(""); }
+      if (p4) { lines.push("4. Kết luận & thông điệp:"); lines.push(p4); }
+
+      document.getElementById("finalReport").value = lines.join("\n").trim();
+      document.getElementById("previewWrap").classList.remove("hidden");
+      document.getElementById("previewWrap").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      saveDraft();
+      showToast("🧩 Đã ghép thành báo cáo hoàn chỉnh!");
+    }
+
+    function copyReport() {
+      if (document.getElementById("previewWrap").classList.contains("hidden")) {
+        mergeReport();
+      }
+      const ta = document.getElementById("finalReport");
+      if (!ta.value.trim()) {
+        showToast("Chưa có nội dung báo cáo để sao chép!", true);
+        return;
+      }
+      ta.select();
+      ta.setSelectionRange(0, 99999);
+      try {
+        document.execCommand("copy");
+        showToast("📋 Đã sao chép báo cáo vào bộ nhớ tạm!");
+      } catch (e) {
+        showToast("Không thể sao chép tự động, em hãy bôi đen và copy thủ công nhé!", true);
+      }
+    }
+
+    function saveDraft() {
+      try {
+        localStorage.setItem("diali12_bai32_draft", JSON.stringify({
+          topic: document.getElementById("topicSelect").value,
+          customTopic: document.getElementById("customTopicInput").value,
+          p1: document.getElementById("inpP1").value,
+          p2: document.getElementById("inpP2").value,
+          p3: document.getElementById("inpP3").value,
+          p4: document.getElementById("inpP4").value,
+          finalText: document.getElementById("finalReport").value
+        }));
+      } catch (e) {}
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem("diali12_bai32_draft");
+        if (!raw) { onTopicChange(); updateChecklist(); return; }
+        const d = JSON.parse(raw);
+        if (d.topic) document.getElementById("topicSelect").value = d.topic;
+        document.getElementById("customTopicInput").value = d.customTopic || "";
+        document.getElementById("inpP1").value = d.p1 || "";
+        document.getElementById("inpP2").value = d.p2 || "";
+        document.getElementById("inpP3").value = d.p3 || "";
+        document.getElementById("inpP4").value = d.p4 || "";
+        if (d.finalText) {
+          document.getElementById("finalReport").value = d.finalText;
+          document.getElementById("previewWrap").classList.remove("hidden");
+        }
+      } catch (e) {}
+      onTopicChange();
+      updateChecklist();
+    }
+
+    function clearDraft() {
+      ["customTopicInput", "inpP1", "inpP2", "inpP3", "inpP4", "finalReport"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      document.getElementById("previewWrap").classList.add("hidden");
+      try { localStorage.removeItem("diali12_bai32_draft"); } catch (e) {}
+      updateChecklist();
+      showToast("🗑️ Đã xoá bản nháp báo cáo!");
+    }
+
+    function sendReportToSheet() {
+      if (!lastReportPayload) return;
+      const syncEl = document.getElementById("report-sync");
+      const retryBtn = document.getElementById("retry-report-btn");
+      syncEl.style.color = "#0284c7";
+      syncEl.textContent = "⏳ Đang gửi báo cáo lên Google Sheet của giáo viên...";
+      retryBtn.classList.add("hidden");
+
+      fetch(SHEET_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(lastReportPayload)
+      })
+      .then(() => {
+        syncEl.style.color = "#16a34a";
+        syncEl.textContent = "✅ Đã gửi báo cáo thành công lên Google Sheet!";
+      })
+      .catch(() => {
+        syncEl.style.color = "#d97706";
+        syncEl.textContent = "⚠️ Chưa gửi được trực tuyến (mạng yếu), bài đã lưu trên máy của em.";
+        retryBtn.classList.remove("hidden");
+      });
+    }
+
+    function submitReport() {
+      if (!saveStudentInfo(false, "write")) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp trước khi nộp báo cáo nhé!", true);
+        document.getElementById("writeName").focus();
+        return;
+      }
+      const content = document.getElementById("finalReport").value.trim();
+      const words = countWords(content);
+      if (words < 20) {
+        showToast("Báo cáo còn quá ngắn (cần ít nhất 20 từ). Em hãy hoàn thiện rồi nộp nhé!", true);
+        return;
+      }
+
+      lastReportPayload = {
+        sheet: SHEET_NAME,
+        section: "Thực hành viết báo cáo",
+        name: document.getElementById("writeName").value.trim(),
+        cls: document.getElementById("writeClass").value.trim(),
+        score: "Đã nộp",
+        detail: `[${getTopicTitle()} | ${words} từ] ${content}`,
+        time: new Date().toLocaleString("vi-VN")
+      };
+      showToast("📤 Đang nộp báo cáo cho giáo viên!");
+      sendReportToSheet();
+    }
+
+    // ---------- TAB 4: CỦNG CỐ (10Đ) ----------
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function parseVNNumber(str) {
+      if (!str) return NaN;
+      const cleaned = str.trim().replace(/\s+/g, "").replace(",", ".");
+      if (!/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+      return parseFloat(cleaned);
+    }
+
+    function prepareQuiz(shuffleQuestions) {
+      let mcqList = QUIZ_RAW.mcq.map(item => {
+        const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+        return { q: item.q, opts: shuffleArray(indexed), exp: item.exp };
+      });
+      if (shuffleQuestions) mcqList = shuffleArray(mcqList);
+
+      const tfList = QUIZ_RAW.tf.map(item => ({
+        stem: item.stem,
+        quote: item.quote || "",
+        tableHtml: item.tableHtml || "",
+        items: item.items.map(it => ({ ...it }))
+      }));
+
+      const saList = QUIZ_RAW.sa.map(item => ({ ...item }));
+      quizState = { mcq: mcqList, tf: tfList, sa: saList, submitted: false };
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider">
+          <span>PHẦN I. Trắc nghiệm 4 lựa chọn (9 câu – 0,5đ/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      quizState.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="q-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="q-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="q_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="q-mcq-exp-${idx}"><strong>Giải thích:</strong> ${item.exp}</div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN II. Trắc nghiệm Đúng / Sai (2 câu – 1 ý: 0,2đ; 2 ý: 0,5đ; 3 ý: 1,0đ; 4 ý: 2,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      quizState.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="q-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            ${item.quote ? `<div class="quote-box">${item.quote}</div>` : ""}
+            ${item.tableHtml || ""}
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="q-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice"><input type="radio" name="q_tf_${idx}_${si}" value="true" /> Đúng</label>
+                    <label class="tf-choice"><input type="radio" name="q_tf_${idx}_${si}" value="false" /> Sai</label>
+                  </div>
+                </div>
+                <div class="explain-box" id="q-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN III. Trắc nghiệm Trả lời ngắn (3 câu – 0,5đ/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập số (chấp nhận cả dấu phẩy <strong>,</strong> và dấu chấm <strong>.</strong>), không ghi đơn vị.</div>
+      `;
+
+      quizState.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="q-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="q-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="q-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-teal" id="btn-submit-quiz" onclick="submitQuiz()">✅ Nộp bài &amp; Chấm điểm</button>
+          <button type="button" class="btn-secondary" onclick="retryQuiz()">🔄 Làm lại (trộn đáp án)</button>
+        </div>
+        <div class="result-box" id="quiz-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function sendQuizToSheet() {
+      if (!lastQuizPayload) return;
+      const syncEl = document.getElementById("quiz-sync");
+      const retryBtn = document.getElementById("retry-quiz-btn");
+      if (syncEl) {
+        syncEl.style.color = "#0284c7";
+        syncEl.textContent = "⏳ Đang gửi điểm lên Google Sheet của giáo viên...";
+      }
+      if (retryBtn) retryBtn.classList.add("hidden");
+
+      fetch(SHEET_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(lastQuizPayload)
+      })
+      .then(() => {
+        if (syncEl) {
+          syncEl.style.color = "#16a34a";
+          syncEl.textContent = "✅ Đã gửi điểm thành công lên Google Sheet!";
+        }
+      })
+      .catch(() => {
+        if (syncEl) {
+          syncEl.style.color = "#d97706";
+          syncEl.textContent = "⚠️ Chưa gửi được trực tuyến (mạng yếu), điểm đã lưu trên máy của em.";
+        }
+        if (retryBtn) retryBtn.classList.remove("hidden");
+      });
+    }
+
+    function submitQuiz() {
+      if (!saveStudentInfo(false, "quiz")) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp trước khi nộp bài nhé!", true);
+        document.getElementById("quizName").focus();
+        return;
+      }
+
+      let mcqRight = 0;
+      quizState.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="q_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`q-mcq-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+        document.querySelectorAll(`input[name="q_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`q-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) document.getElementById(`q-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+        }
+        document.getElementById(`q-mcq-exp-${idx}`).classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.5 * 100) / 100;
+
+      const tfScale = [0, 0.2, 0.5, 1.0, 2.0];
+      let scoreP2 = 0, tfSubRight = 0;
+      quizState.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="q_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`q-tf-${idx}-sub-${si}`);
+          document.querySelectorAll(`input[name="q_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRight++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          document.getElementById(`q-tf-exp-${idx}-${si}`).classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScale[subRight]) * 100) / 100;
+        const card = document.getElementById(`q-tf-${idx}`);
+        card.classList.add(subRight === 4 ? "correct" : subRight === 0 ? "wrong" : "partial");
+      });
+
+      let saRight = 0;
+      quizState.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`q-sa-inp-${idx}`);
+        const card = document.getElementById(`q-sa-${idx}`);
+        inp.disabled = true;
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.051) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        document.getElementById(`q-sa-exp-${idx}`).classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.5 * 100) / 100;
+      const total = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+
+      quizState.submitted = true;
+      document.getElementById("btn-submit-quiz").disabled = true;
+
+      // Lưu điểm cao nhất về index.html
+      const scoreText = total.toFixed(2).replace(/\.00$/, "");
+      try {
+        const prevHome = parseFloat((localStorage.getItem("diali12_score_bai32") || "").replace(",", "."));
+        if (isNaN(prevHome) || total > prevHome) {
+          localStorage.setItem("diali12_score_bai32", scoreText.replace(".", ","));
+        }
+      } catch (e) {}
+
+      let remark = "Em hãy xem lại phần giải thích từng câu và bấm Làm lại để củng cố kiến thức nhé!";
+      if (total >= 8.5) remark = "Xuất sắc! Em đã nắm rất vững kiến thức về Biến đổi khí hậu ở Đồng bằng sông Cửu Long.";
+      else if (total >= 6.5) remark = "Khá tốt! Xem lại các câu sai để đạt điểm tối đa nhé.";
+      else if (total >= 5) remark = "Đạt yêu cầu! Ôn lại bảng số liệu nền và 2 trụ cột nội dung rồi thử làm lại nhé.";
+
+      const resBox = document.getElementById("quiz-result");
+      resBox.innerHTML = `
+        <div class="result-score-big">🏆 Điểm Củng cố Bài 32: ${total.toFixed(2)} / 10,0 điểm</div>
+        <div>${remark}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/9 câu (${scoreP1.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRight}/8 ý (${scoreP2.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/3 câu (${scoreP3.toFixed(2)}đ)</span>
+        </div>
+        <div class="sync-msg" id="quiz-sync"></div>
+        <button type="button" id="retry-quiz-btn" class="btn-retry-sync hidden" onclick="sendQuizToSheet()">🔄 Gửi lại điểm</button>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      showToast(`Hoàn thành Củng cố Bài 32: ${total.toFixed(2)} / 10 điểm!`);
+
+      lastQuizPayload = {
+        sheet: SHEET_NAME,
+        section: "Củng cố",
+        name: document.getElementById("quizName").value.trim(),
+        cls: document.getElementById("quizClass").value.trim(),
+        score: total.toFixed(2),
+        detail: `PI: ${mcqRight}/9 (${scoreP1.toFixed(2)}đ) | PII: ${tfSubRight}/8 ý (${scoreP2.toFixed(2)}đ) | PIII: ${saRight}/3 (${scoreP3.toFixed(2)}đ)`,
+        time: new Date().toLocaleString("vi-VN")
+      };
+      sendQuizToSheet();
+    }
+
+    function retryQuiz() {
+      prepareQuiz(true);
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("🔄 Đã xáo trộn lại đáp án và câu hỏi!");
+    }
+
+    // ---------- INIT ----------
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFont();
+      loadStudentInfo();
+      loadDraft();
+      prepareQuiz(false);
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>

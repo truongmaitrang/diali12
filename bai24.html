@@ -1,0 +1,2517 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Bài 24: Khai thác thế mạnh ở Trung du và miền núi phía Bắc — Địa lí 12</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --primary-soft: #f0fdfa;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --accent-soft: #f0f9ff;
+      --navy: #0f294a;
+      --bg: #f0fdfa;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --radius: 14px;
+      --shadow: 0 4px 14px rgba(15, 118, 110, 0.08);
+      --fs-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--fs-scale));
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       STICKY TOP BAR
+    ========================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9px;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-dark);
+    }
+
+    .topbar-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .btn-font {
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-font:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    /* =========================================================
+       HERO HEADER
+    ========================================================== */
+    header.hero {
+      background: linear-gradient(135deg, #0f766e, #0369a1);
+      color: #ffffff;
+      padding: 22px 16px 26px;
+      text-align: center;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 6px 20px rgba(15, 118, 110, 0.22);
+      margin-bottom: 16px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin-bottom: 8px;
+    }
+
+    header.hero h1 {
+      margin: 0;
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.32;
+    }
+
+    @media (max-width: 640px) {
+      header.hero h1 {
+        font-size: 1.2rem;
+      }
+      .topbar-title {
+        font-size: 0.8rem;
+      }
+    }
+
+    /* =========================================================
+       CONTAINER & THANH 5 TAB CUỘN NGANG
+    ========================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 12px;
+    }
+
+    .tabs-bar-wrap {
+      position: sticky;
+      top: 49px;
+      z-index: 100;
+      background: rgba(240, 253, 250, 0.95);
+      backdrop-filter: blur(6px);
+      padding: 8px 0 10px;
+      margin-bottom: 12px;
+    }
+
+    .tabs-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .tabs-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+
+    .tab-btn.exam-tab.active {
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* =========================================================
+       CARDS, THEORY BOXES, TABLES
+    ========================================================== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sec-header {
+      background: linear-gradient(90deg, #0f766e, #0d9488);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 12px 12px 0 0;
+      font-size: 1.06rem;
+      font-weight: 800;
+    }
+
+    .sec-header.blue {
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+    }
+
+    .sec-header.green {
+      background: linear-gradient(90deg, #166534, #15803d);
+    }
+
+    .sec-header.navy {
+      background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 55%, #0f766e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sec-body {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 12px 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .theory-block {
+      background: var(--primary-soft);
+      border: 1px solid #99f6e4;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+    }
+
+    .theory-block h3 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+    }
+
+    .theory-list {
+      margin: 4px 0 0;
+      padding-left: 19px;
+    }
+
+    .theory-list li {
+      margin-bottom: 7px;
+    }
+
+    .keyword-box {
+      background: var(--warn-bg);
+      border: 1px dashed #f59e0b;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+
+    .keyword-box strong {
+      color: #b45309;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 0.92rem;
+    }
+
+    th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid #99f6e4;
+      border-right: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th.num-col, td.num-col {
+      text-align: center;
+    }
+
+    th:last-child, td:last-child { border-right: none; }
+    tr:last-child td { border-bottom: none; }
+
+    /* =========================================================
+       SƠ ĐỒ SVG & MODAL PHÓNG TO (#svgModal)
+    ========================================================== */
+    .diagram-box {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      max-width: 820px;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .btn-zoom {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-zoom:hover {
+      background: #e0f2fe;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.86);
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1020px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-close-modal {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      overflow: auto;
+      padding: 14px;
+      text-align: center;
+      background: #f8fafc;
+      flex: 1;
+    }
+
+    #zoomContainer {
+      display: inline-block;
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    #zoomContainer svg {
+      width: 820px;
+      max-width: none;
+      height: auto;
+    }
+
+    /* =========================================================
+       QUIZ & EXAM UI
+    ========================================================== */
+    .quiz-divider {
+      margin: 18px 0 12px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.94rem;
+    }
+
+    .quiz-divider.navy { border-left-color: var(--navy); }
+
+    .pts-tag {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.78rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .quiz-divider.navy .pts-tag { background: var(--navy); }
+
+    .q-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #ffffff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .q-card.correct { border-color: #22c55e; background: #f0fdf4; }
+    .q-card.wrong { border-color: #ef4444; background: #fef2f2; }
+    .q-card.partial { border-color: #f59e0b; background: #fffbeb; }
+
+    .q-text {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .q-num {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .quote-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 10px 13px;
+      border-radius: 8px;
+      margin: 0 0 10px;
+      font-style: italic;
+      color: #0c4a6e;
+      font-size: 0.93rem;
+    }
+
+    .opt-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #ffffff;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .opt-label:hover {
+      border-color: #5eead4;
+      background: var(--primary-soft);
+    }
+
+    .opt-label input[type="radio"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .opt-label.opt-correct {
+      border-color: #16a34a !important;
+      background: var(--success-bg) !important;
+      font-weight: 600;
+    }
+
+    .opt-label.opt-wrong {
+      border-color: #dc2626 !important;
+      background: var(--danger-bg) !important;
+    }
+
+    .tf-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #ffffff;
+    }
+
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tf-text { flex: 1 1 240px; }
+    .tf-btns { display: flex; gap: 8px; flex-shrink: 0; }
+
+    .tf-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: #f8fafc;
+    }
+
+    .tf-choice input {
+      accent-color: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .tf-item.tf-right { border-color: #22c55e; background: var(--success-bg); }
+    .tf-item.tf-wrong { border-color: #ef4444; background: var(--danger-bg); }
+
+    .sa-hint {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .sa-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .sa-input {
+      width: 190px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+    }
+
+    .sa-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .sa-input.sa-right { border-color: #16a34a; background: var(--success-bg); color: #14532d; }
+    .sa-input.sa-wrong { border-color: #dc2626; background: var(--danger-bg); color: #7f1d1d; }
+
+    .sa-unit { font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+
+    .explain-box {
+      display: none;
+      margin-top: 9px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      font-size: 0.89rem;
+      color: #1e293b;
+    }
+
+    .explain-box.show { display: block; }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-navy:hover { background: var(--accent-dark); }
+    .btn-navy:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover { background: var(--primary-soft); }
+
+    .btn-retry-sync {
+      margin-top: 8px;
+      background: var(--warn-bg);
+      color: #b45309;
+      border: 1.5px solid #f59e0b;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+      border: 2px solid #93c5fd;
+    }
+
+    .result-box.show { display: block; }
+
+    .result-score-big {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .result-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+      font-size: 0.9rem;
+    }
+
+    .result-pill {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .sync-msg {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    /* Student Form & Timer */
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.98rem;
+      outline: none;
+    }
+
+    .field input:focus { border-color: var(--primary); }
+
+    .timer-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #fef08a;
+    }
+
+    .timer-badge.urgent {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    .floating-timer {
+      position: fixed;
+      top: 58px;
+      right: 12px;
+      z-index: 150;
+      background: var(--navy);
+      color: #fef08a;
+      border: 2px solid #f59e0b;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.28);
+      display: none;
+    }
+
+    .floating-timer.show { display: inline-flex; }
+    .floating-timer.urgent { background: #dc2626; color: #ffffff; border-color: #fecaca; }
+
+    .exam-start-box {
+      text-align: center;
+      padding: 22px 14px;
+      border: 2px dashed #93c5fd;
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Toast */
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1200;
+      max-width: 92%;
+      width: 400px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      color: #ffffff;
+      background: var(--success);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      display: none;
+    }
+
+    .toast-box.show { display: block; }
+    .toast-box.error { background: var(--danger); }
+
+    footer {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY TOP BAR -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="index.html" class="btn-home">← Trang chủ</a>
+        <span class="topbar-title">Bài 24: Trung du &amp; MN phía Bắc</span>
+      </div>
+      <div class="font-controls" aria-label="Chỉnh cỡ chữ">
+        <button type="button" class="btn-font" onclick="changeFont(-0.1)" title="Giảm cỡ chữ">A-</button>
+        <button type="button" class="btn-font" onclick="resetFont()" title="Cỡ chữ mặc định">A</button>
+        <button type="button" class="btn-font" onclick="changeFont(0.1)" title="Tăng cỡ chữ">A+</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ĐỒNG HỒ NỔI KHI ĐANG THI -->
+  <div id="floatingTimer" class="floating-timer">⏱️ 50:00</div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="hero-badge">🌍 PHẦN 4: ĐỊA LÍ CÁC VÙNG KINH TẾ – XÃ HỘI</div>
+    <h1>Bài 24: Khai thác thế mạnh ở Trung du và miền núi phía Bắc</h1>
+  </header>
+
+  <main class="container">
+    <!-- THANH 5 TAB CUỘN NGANG -->
+    <div class="tabs-bar-wrap">
+      <div class="tabs-scroll" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-theory" onclick="switchTab('tab-theory')">📖 Lý thuyết</button>
+        <button type="button" class="tab-btn" data-tab="tab-m1" onclick="switchTab('tab-m1')">📝 Luyện Mục 1</button>
+        <button type="button" class="tab-btn" data-tab="tab-m2" onclick="switchTab('tab-m2')">📝 Luyện Mục 2</button>
+        <button type="button" class="tab-btn" data-tab="tab-m3" onclick="switchTab('tab-m3')">📝 Luyện Mục 3</button>
+        <button type="button" class="tab-btn exam-tab" data-tab="tab-exam" onclick="switchTab('tab-exam')">⏱️ Kiểm tra 50 phút</button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TAB 1: LÝ THUYẾT (BÁM SÁT 100% SGK KNTT 2024–2025)
+    ========================================================== -->
+    <section id="tab-theory" class="tab-panel active">
+      <!-- MỤC 1: KHÁI QUÁT CHUNG -->
+      <div class="sec-header">1. Khái quát chung (Vị trí địa lí, phạm vi lãnh thổ &amp; Dân số)</div>
+      <div class="sec-body">
+        <div class="theory-block">
+          <h3>📌 Phạm vi lãnh thổ, Vị trí địa lí &amp; Dân số (Cập nhật 2024)</h3>
+          <ul class="theory-list">
+            <li><strong>Phạm vi lãnh thổ:</strong> Gồm <strong>9 tỉnh</strong> (<em>Cao Bằng, Điện Biên, Lai Châu, Lào Cai, Lạng Sơn, Phú Thọ, Sơn La, Thái Nguyên, Tuyên Quang</em>). Diện tích <strong>92,5 nghìn km²</strong> (chiếm <strong>27,9%</strong> diện tích cả nước — lớn thứ 2 cả nước sau Nam Trung Bộ).</li>
+            <li><strong>Vị trí địa lí:</strong> Nằm ở phía bắc đất nước; giáp <strong>Trung Quốc, Lào</strong>, Đồng bằng sông Hồng và Bắc Trung Bộ; có hệ thống cửa khẩu quốc tế và tuyến giao thông kết nối → thuận lợi giao lưu kinh tế, có <strong>vị trí chiến lược về quốc phòng – an ninh</strong>.</li>
+            <li><strong>Dân số (năm 2024):</strong> Đạt <strong>12,6 triệu người</strong> (chiếm <strong>12,4%</strong> dân số cả nước); mật độ dân số thấp (<strong>136 người/km²</strong>); tỉ lệ dân thành thị còn thấp (<strong>23,9%</strong>); nơi cư trú của nhiều dân tộc (<em>Kinh, Tày, Thái, Mường, Mông, Nùng, Dao...</em>) giàu bản sắc văn hoá và kinh nghiệm canh tác đất dốc.</li>
+          </ul>
+        </div>
+
+        <!-- SƠ ĐỒ SVG #svg-overview -->
+        <div class="diagram-box">
+          <svg id="svg-overview" viewBox="0 0 820 270" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan Bài 24: Trung du và miền núi phía Bắc')">
+            <rect x="0" y="0" width="820" height="270" rx="12" fill="#f0fdfa"/>
+            <rect x="115" y="14" width="590" height="42" rx="10" fill="#0f766e"/>
+            <text x="410" y="40" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">BÀI 24: TRUNG DU VÀ MIỀN NÚI PHÍA BẮC (CẬP NHẬT 2024)</text>
+
+            <line x1="280" y1="56" x2="175" y2="88" stroke="#0f766e" stroke-width="2.5"/>
+            <line x1="540" y1="56" x2="575" y2="88" stroke="#0284c7" stroke-width="2.5"/>
+
+            <!-- Khối trái: Khái quát chung -->
+            <rect x="16" y="88" width="320" height="166" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+            <text x="176" y="112" text-anchor="middle" font-size="13" font-weight="bold" fill="#115e59">KHÁI QUÁT CHUNG (9 TỈNH)</text>
+            <text x="28" y="136" font-size="11.3" fill="#0f172a">• <tspan font-weight="bold" fill="#0f766e">Diện tích:</tspan> 92,5 nghìn km² (27,9% — thứ 2).</text>
+            <text x="28" y="158" font-size="11.3" fill="#0f172a">• <tspan font-weight="bold" fill="#0369a1">Vị trí:</tspan> Giáp Trung Quốc, Lào, ĐBSH, BTB;</text>
+            <text x="36" y="174" font-size="11" fill="#475569">nhiều cửa khẩu QT, chiến lược QP–AN.</text>
+            <text x="28" y="198" font-size="11.3" fill="#0f172a">• <tspan font-weight="bold" fill="#15803d">Dân số (2024):</tspan> 12,6 triệu (12,4% cả nước).</text>
+            <text x="28" y="218" font-size="11.3" fill="#0f172a">• Mật độ thấp (136 ng/km²), thành thị 23,9%.</text>
+            <text x="28" y="238" font-size="11.1" fill="#b45309">• Đa dân tộc, giàu bản sắc &amp; canh tác đất dốc.</text>
+
+            <!-- Khối phải: 4 thế mạnh kinh tế cốt lõi -->
+            <rect x="352" y="88" width="452" height="166" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+            <text x="578" y="112" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">4 THẾ MẠNH KINH TẾ CỐT LÕI</text>
+
+            <rect x="364" y="122" width="208" height="56" rx="7" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+            <text x="374" y="142" font-size="11.4" font-weight="bold" fill="#115e59">1. Khoáng sản</text>
+            <text x="374" y="160" font-size="10.8" fill="#475569">Giàu bậc nhất (than, sắt, a-pa-tít, đất hiếm)</text>
+
+            <rect x="584" y="122" width="208" height="56" rx="7" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
+            <text x="594" y="142" font-size="11.4" font-weight="bold" fill="#0369a1">2. Thuỷ điện</text>
+            <text x="594" y="160" font-size="10.8" fill="#475569">Lớn nhất nước (Sơn La, Hoà Bình, Lai Châu)</text>
+
+            <rect x="364" y="188" width="208" height="56" rx="7" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+            <text x="374" y="208" font-size="11.4" font-weight="bold" fill="#15803d">3. Trồng trọt cận nhiệt – ôn đới</text>
+            <text x="374" y="226" font-size="10.8" fill="#475569">Chè số 1 (81,6%), cây ăn quả (18%), dược liệu</text>
+
+            <rect x="584" y="188" width="208" height="56" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
+            <text x="594" y="208" font-size="11.4" font-weight="bold" fill="#b45309">4. Chăn nuôi gia súc lớn</text>
+            <text x="594" y="226" font-size="10.8" fill="#475569">Trâu lớn nhất nước; bò 19,2% (bò sữa Mộc Châu)</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ tổng quan toàn Bài 24 (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan Bài 24: Trung du và miền núi phía Bắc')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MỤC 2: KHAI THÁC THẾ MẠNH CÔNG NGHIỆP -->
+      <div class="sec-header blue">2. Khai thác thế mạnh công nghiệp (Khoáng sản &amp; Thuỷ điện)</div>
+      <div class="sec-body">
+        <div class="theory-block">
+          <h3>2.1. Khai thác và chế biến khoáng sản</h3>
+          <ul class="theory-list">
+            <li>Giàu tài nguyên khoáng sản <strong>bậc nhất cả nước</strong>: <strong>than</strong> (Thái Nguyên, Lạng Sơn), <strong>sắt</strong> (Lào Cai, Thái Nguyên), <strong>đồng – vàng</strong> (Lào Cai, Sơn La), <strong>thiếc</strong> (Cao Bằng, Tuyên Quang), <strong>a-pa-tít</strong> (Lào Cai), <strong>đất hiếm</strong> (Lai Châu), đá vôi, nước khoáng...</li>
+            <li>Cung cấp nguyên liệu cho <strong>nhiệt điện than</strong> (Na Dương, An Khánh...), xi măng, phân bón.</li>
+            <li><em>Định hướng:</em> ứng dụng công nghệ hiện đại, tăng cường <strong>chế biến sâu</strong>, hạn chế ô nhiễm môi trường.</li>
+          </ul>
+        </div>
+
+        <div class="theory-block">
+          <h3>2.2. Phát triển thuỷ điện</h3>
+          <ul class="theory-list">
+            <li>Giàu tiềm năng thuỷ năng nhất nước ta — hệ thống <strong>sông Hồng</strong> chiếm <strong>trên 30%</strong> trữ năng cả nước (<strong>11 triệu kW</strong>), riêng <strong>sông Đà</strong> chiếm gần <strong>6 triệu kW</strong>.</li>
+            <li>Các nhà máy thuỷ điện lớn nhất cả nước trên sông Đà: <strong>Sơn La (2 400 MW)</strong>, <strong>Hoà Bình (1 920 MW)</strong>, <strong>Lai Châu (1 200 MW)</strong>; ngoài ra có Huội Quảng (520 MW), Tuyên Quang (342 MW), Bản Chát (220 MW), Thác Bà (110 MW) và nhiều thuỷ điện vừa – nhỏ.</li>
+            <li><em>Hướng phát triển:</em> hài hoà thuỷ điện – thuỷ lợi, khai thác lòng hồ (nuôi trồng thuỷ sản, du lịch), <strong>bảo vệ rừng đầu nguồn</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- Bảng 24.1 -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bảng 24.1 – Một số nhà máy thuỷ điện tiêu biểu của vùng</th>
+                <th class="num-col">Công suất (MW)</th>
+                <th>Hệ thống sông / Lưu vực chính</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background:#f0fdfa;"><td><strong>Sơn La</strong></td><td class="num-col"><strong>2 400</strong></td><td>Sông Đà (lớn nhất cả nước)</td></tr>
+              <tr><td><strong>Hoà Bình</strong></td><td class="num-col"><strong>1 920</strong></td><td>Sông Đà</td></tr>
+              <tr><td><strong>Lai Châu</strong></td><td class="num-col"><strong>1 200</strong></td><td>Sông Đà</td></tr>
+              <tr><td><strong>Huội Quảng</strong></td><td class="num-col">520</td><td>Sông Nậm Mu (nhánh sông Đà)</td></tr>
+              <tr><td><strong>Tuyên Quang</strong></td><td class="num-col">342</td><td>Sông Gâm (hệ thống sông Hồng)</td></tr>
+              <tr><td><strong>Bản Chát</strong></td><td class="num-col">220</td><td>Sông Nậm Mu (nhánh sông Đà)</td></tr>
+              <tr><td><strong>Thác Bà</strong></td><td class="num-col">110</td><td>Sông Chảy (hệ thống sông Hồng)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- BIỂU ĐỒ SVG #svg-chart-td -->
+        <div class="diagram-box">
+          <svg id="svg-chart-td" viewBox="0 0 820 275" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-chart-td', 'Biểu đồ công suất 6 nhà máy thuỷ điện tiêu biểu ở Trung du và miền núi phía Bắc (MW)')">
+            <rect x="0" y="0" width="820" height="275" rx="12" fill="#ffffff"/>
+            <text x="410" y="24" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0369a1">CÔNG SUẤT 6 NHÀ MÁY THUỶ ĐIỆN TIÊU BIỂU CỦA VÙNG (MW)</text>
+
+            <!-- Scale: start x=170, 2400 MW = 540px => 1 MW = 0.225px -->
+            <!-- 1. Sơn La: 2400 -> 540 -->
+            <text x="160" y="64" text-anchor="end" font-size="12.2" font-weight="bold" fill="#0f172a">Sơn La</text>
+            <rect x="170" y="48" width="540" height="24" rx="5" fill="#0f766e"/>
+            <text x="718" y="65" font-size="12" font-weight="bold" fill="#0f766e">2 400 MW</text>
+
+            <!-- 2. Hoà Bình: 1920 -> 432 -->
+            <text x="160" y="102" text-anchor="end" font-size="12.2" font-weight="bold" fill="#0f172a">Hoà Bình</text>
+            <rect x="170" y="86" width="432" height="24" rx="5" fill="#0284c7"/>
+            <text x="610" y="103" font-size="12" font-weight="bold" fill="#0369a1">1 920 MW</text>
+
+            <!-- 3. Lai Châu: 1200 -> 270 -->
+            <text x="160" y="140" text-anchor="end" font-size="12.2" font-weight="bold" fill="#0f172a">Lai Châu</text>
+            <rect x="170" y="124" width="270" height="24" rx="5" fill="#0d9488"/>
+            <text x="448" y="141" font-size="12" font-weight="bold" fill="#0f766e">1 200 MW</text>
+
+            <!-- 4. Huội Quảng: 520 -> 117 -->
+            <text x="160" y="178" text-anchor="end" font-size="12.2" font-weight="bold" fill="#0f172a">Huội Quảng</text>
+            <rect x="170" y="162" width="117" height="24" rx="5" fill="#15803d"/>
+            <text x="295" y="179" font-size="12" font-weight="bold" fill="#15803d">520 MW</text>
+
+            <!-- 5. Tuyên Quang: 342 -> 77 -->
+            <text x="160" y="216" text-anchor="end" font-size="12.2" font-weight="bold" fill="#0f172a">Tuyên Quang</text>
+            <rect x="170" y="200" width="77" height="24" rx="5" fill="#d97706"/>
+            <text x="255" y="217" font-size="12" font-weight="bold" fill="#b45309">342 MW</text>
+
+            <!-- 6. Bản Chát: 220 -> 49.5 -->
+            <text x="160" y="254" text-anchor="end" font-size="12.2" font-weight="bold" fill="#0f172a">Bản Chát</text>
+            <rect x="170" y="238" width="49.5" height="24" rx="5" fill="#64748b"/>
+            <text x="228" y="255" font-size="12" font-weight="bold" fill="#475569">220 MW</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Biểu đồ cột ngang công suất 6 nhà máy thuỷ điện tiêu biểu (bấm để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-chart-td', 'Biểu đồ công suất 6 nhà máy thuỷ điện tiêu biểu ở Trung du và miền núi phía Bắc (MW)')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MỤC 3: KHAI THÁC THẾ MẠNH NÔNG NGHIỆP -->
+      <div class="sec-header green">3. Khai thác thế mạnh nông nghiệp (Trồng trọt &amp; Chăn nuôi gia súc lớn)</div>
+      <div class="sec-body">
+        <div class="theory-block">
+          <h3>3.1. Trồng cây công nghiệp, cây ăn quả, rau và dược liệu</h3>
+          <ul class="theory-list">
+            <li><strong>Điều kiện:</strong> Địa hình đồi núi xen cao nguyên, đất feralit rộng lớn, khí hậu nhiệt đới ẩm có <strong>mùa đông lạnh</strong> và <strong>phân hoá theo độ cao</strong>.</li>
+            <li><strong>Hiện trạng:</strong> Vùng chuyên canh cây công nghiệp lớn thứ 3 cả nước: <strong>Chè quan trọng số 1</strong> (năm 2024 đạt <strong>99,5 nghìn ha</strong>, chiếm <strong>81,6%</strong> diện tích chè cả nước; nhiều ở Thái Nguyên, Tuyên Quang, Phú Thọ); cà phê (~4% cả nước ở Sơn La, Điện Biên); <strong>cây ăn quả chiếm 18% cả nước</strong> (xoài, nhãn, mận ở Sơn La; đào, lê ở Lai Châu, Điện Biên; cam, quýt, bưởi ở Tuyên Quang, Phú Thọ); rau cận nhiệt – ôn đới (Lào Cai, Sơn La) và <strong>cây dược liệu quý</strong> dưới tán rừng (<em>tam thất, đương quy, đỗ trọng, sâm Lai Châu...</em>).</li>
+            <li><em>Hướng phát triển:</em> sản xuất hàng hoá, an toàn, hữu cơ, gắn với công nghiệp chế biến.</li>
+          </ul>
+        </div>
+
+        <div class="theory-block">
+          <h3>3.2. Chăn nuôi gia súc lớn</h3>
+          <ul class="theory-list">
+            <li><strong>Điều kiện:</strong> Cao nguyên tương đối bằng phẳng (Mộc Châu – Sơn La...), nhiều đồng cỏ tự nhiên.</li>
+            <li><strong>Hiện trạng:</strong> <strong>Đàn trâu</strong> có số lượng lớn nhất cả nước (ưa ẩm, chịu rét tốt). <strong>Đàn bò</strong> tăng nhanh (chiếm <strong>19,2%</strong> cả nước năm 2024; <strong>Sơn La</strong> lớn nhất vùng với <strong>388,5 nghìn con</strong>, chiếm <strong>33,5%</strong> đàn bò cả vùng; bò sữa tập trung ở <strong>cao nguyên Mộc Châu</strong>). Chăn nuôi <strong>ngựa</strong> là nét đặc trưng của vùng.</li>
+            <li><em>Hướng phát triển:</em> vùng chăn nuôi tập trung, an toàn dịch bệnh, phát triển chế biến thức ăn và chế biến sữa – thịt.</li>
+          </ul>
+        </div>
+
+        <!-- SƠ ĐỒ SVG #svg-muc3-nn -->
+        <div class="diagram-box">
+          <svg id="svg-muc3-nn" viewBox="0 0 820 250" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc3-nn', 'Sơ đồ Mục 3: 2 trụ cột nông nghiệp thế mạnh ở Trung du và miền núi phía Bắc')">
+            <rect x="0" y="0" width="820" height="250" rx="12" fill="#ffffff"/>
+            <rect x="135" y="12" width="550" height="38" rx="10" fill="#15803d"/>
+            <text x="410" y="36" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#ffffff">2 TRỤ CỘT NÔNG NGHIỆP THẾ MẠNH (CẬP NHẬT 2024)</text>
+
+            <rect x="18" y="66" width="382" height="168" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+            <text x="209" y="90" text-anchor="middle" font-size="12.8" font-weight="bold" fill="#166534">1. TRỒNG TRỌT CẬN NHIỆT – ÔN ĐỚI</text>
+            <text x="30" y="114" font-size="11.2" fill="#0f172a">• <tspan font-weight="bold" fill="#15803d">Chè số 1 cả nước:</tspan> 99,5 nghìn ha (81,6%)</text>
+            <text x="38" y="130" font-size="11" fill="#475569">tập trung ở Thái Nguyên, Tuyên Quang, Phú Thọ.</text>
+            <text x="30" y="152" font-size="11.2" fill="#0f172a">• <tspan font-weight="bold">Cây ăn quả (18%):</tspan> xoài, nhãn, mận (Sơn La);</text>
+            <text x="38" y="168" font-size="11" fill="#475569">đào, lê (Lai Châu, Điện Biên); cam, bưởi (TQ, PT).</text>
+            <text x="30" y="190" font-size="11.2" fill="#0f172a">• <tspan font-weight="bold">Rau &amp; dược liệu:</tspan> Tam thất, đương quy, sâm Lai Châu.</text>
+            <text x="30" y="216" font-size="11.1" font-weight="bold" fill="#0f766e">→ Hàng hoá, hữu cơ, gắn công nghiệp chế biến.</text>
+
+            <rect x="420" y="66" width="382" height="168" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="611" y="90" text-anchor="middle" font-size="12.8" font-weight="bold" fill="#b45309">2. CHĂN NUÔI GIA SÚC LỚN</text>
+            <text x="432" y="114" font-size="11.2" fill="#0f172a">• <tspan font-weight="bold" fill="#b45309">Đàn trâu:</tspan> Lớn nhất cả nước (ưa ẩm, chịu rét tốt).</text>
+            <text x="432" y="138" font-size="11.2" fill="#0f172a">• <tspan font-weight="bold" fill="#0369a1">Đàn bò (19,2% cả nước):</tspan> Tăng nhanh; Sơn La lớn</text>
+            <text x="440" y="154" font-size="11" fill="#475569">nhất vùng (388,5 nghìn con = 33,5% đàn bò vùng).</text>
+            <text x="432" y="176" font-size="11.2" fill="#0f172a">• <tspan font-weight="bold">Bò sữa:</tspan> Tập trung ở cao nguyên Mộc Châu (Sơn La).</text>
+            <text x="432" y="196" font-size="11.2" fill="#0f172a">• <tspan font-weight="bold">Ngựa:</tspan> Nét đặc trưng của vùng núi phía Bắc.</text>
+            <text x="432" y="218" font-size="11.1" font-weight="bold" fill="#b45309">→ Chăn nuôi tập trung, an toàn, chế biến sữa – thịt.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ 2 trụ cột nông nghiệp thế mạnh (bấm để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc3-nn', 'Sơ đồ Mục 3: 2 trụ cột nông nghiệp thế mạnh ở Trung du và miền núi phía Bắc')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TỔNG KẾT & 4 CÔNG THỨC TÍNH NHANH -->
+      <div class="card">
+        <h2 class="card-title">📊 Bảng 24.2: Tổng hợp 4 thế mạnh &amp; 4 công thức tính nhanh chuẩn đề thi TN THPT</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 22%;">Thế mạnh</th>
+                <th style="width: 42%;">Hiện trạng nổi bật</th>
+                <th style="width: 36%;">Hướng phát triển bền vững</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Khoáng sản</strong></td>
+                <td>Giàu bậc nhất cả nước (than, sắt, đồng, vàng, thiếc, a-pa-tít Lào Cai, đất hiếm Lai Châu); nguyên liệu nhiệt điện, xi măng, phân bón.</td>
+                <td>Ứng dụng công nghệ hiện đại, tăng cường chế biến sâu, hạn chế ô nhiễm môi trường.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Thuỷ điện</strong></td>
+                <td>Trữ năng lớn nhất cả nước (hệ thống sông Hồng &gt;30%, sông Đà gần 6 triệu kW); Sơn La 2 400 MW, Hoà Bình 1 920 MW, Lai Châu 1 200 MW.</td>
+                <td>Hài hoà thuỷ điện – thuỷ lợi, khai thác lòng hồ (thuỷ sản, du lịch), bảo vệ rừng đầu nguồn.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Trồng trọt</strong></td>
+                <td>Chè số 1 cả nước (99,5 nghìn ha = 81,6%); cây ăn quả 18% cả nước; rau cận nhiệt – ôn đới và dược liệu quý dưới tán rừng.</td>
+                <td>Sản xuất hàng hoá, chuyên canh, an toàn, hữu cơ, tăng liên kết gắn công nghiệp chế biến.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Chăn nuôi gia súc lớn</strong></td>
+                <td>Đàn trâu lớn nhất cả nước; đàn bò 19,2% (Sơn La 388,5 nghìn con = 33,5% vùng; bò sữa Mộc Châu); chăn nuôi ngựa đặc trưng.</td>
+                <td>Vùng chăn nuôi tập trung, an toàn dịch bệnh, phát triển chế biến thức ăn và sữa – thịt.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="keyword-box">
+          <strong>🧮 4 Công thức tính nhanh chuẩn đề thi TN THPT (Phần Trả lời ngắn):</strong><br/>
+          1) <strong>Mật độ dân số</strong> = Dân số (người) ÷ Diện tích (km²)<br/>
+          2) <strong>Tỉ trọng (%)</strong> = (Giá trị thành phần ÷ Tổng giá trị) × 100<br/>
+          3) <strong>Tính Tổng từ thành phần &amp; tỉ trọng</strong> = (Giá trị thành phần ÷ Tỉ trọng %) × 100<br/>
+          4) <strong>Tính phần còn lại</strong> = Tổng giá trị × (100% − Tỉ trọng %) ÷ 100
+        </div>
+
+        <!-- SƠ ĐỒ SVG #svg-tongket -->
+        <div class="diagram-box" style="margin-top: 14px;">
+          <svg id="svg-tongket" viewBox="0 0 820 195" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-tongket', 'Sơ đồ mẹo nhớ nhanh từ khoá trắc nghiệm Bài 24')">
+            <rect x="0" y="0" width="820" height="195" rx="12" fill="#fffbeb"/>
+            <rect x="165" y="12" width="490" height="36" rx="9" fill="#b45309"/>
+            <text x="410" y="35" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#ffffff">🔑 MẸO NHỚ NHANH TỪ KHOÁ TRẮC NGHIỆM BÀI 24</text>
+
+            <rect x="16" y="62" width="188" height="118" rx="9" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+            <text x="110" y="84" text-anchor="middle" font-size="11.8" font-weight="bold" fill="#0f766e">9 TỈNH • 27,9% DT</text>
+            <text x="26" y="106" font-size="10.8" fill="#0f172a">• Giáp TQ, Lào, ĐBSH, BTB</text>
+            <text x="26" y="126" font-size="10.8" fill="#0f172a">• 12,6 tr dân (136 ng/km²)</text>
+            <text x="26" y="146" font-size="10.8" fill="#0f172a">• Thành thị thấp (23,9%)</text>
+            <text x="26" y="166" font-size="10.8" font-weight="bold" fill="#0f766e">• Chiến lược QP – AN</text>
+
+            <rect x="216" y="62" width="188" height="118" rx="9" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
+            <text x="310" y="84" text-anchor="middle" font-size="11.8" font-weight="bold" fill="#0369a1">SÔNG ĐÀ • KHOÁNG SẢN</text>
+            <text x="226" y="106" font-size="10.8" fill="#0f172a">• A-pa-tít: Lào Cai</text>
+            <text x="226" y="126" font-size="10.8" fill="#0f172a">• Đất hiếm: Lai Châu</text>
+            <text x="226" y="146" font-size="10.8" fill="#0f172a">• Sơn La 2 400 MW (#1)</text>
+            <text x="226" y="166" font-size="10.8" font-weight="bold" fill="#0369a1">• Chế biến sâu, BV rừng</text>
+
+            <rect x="416" y="62" width="188" height="118" rx="9" fill="#ffffff" stroke="#15803d" stroke-width="1.6"/>
+            <text x="510" y="84" text-anchor="middle" font-size="11.8" font-weight="bold" fill="#15803d">CHÈ 81,6% • DƯỢC LIỆU</text>
+            <text x="426" y="106" font-size="10.8" fill="#0f172a">• Mùa đông lạnh + độ cao</text>
+            <text x="426" y="126" font-size="10.8" fill="#0f172a">• Chè #1: TN, TQ, PT</text>
+            <text x="426" y="146" font-size="10.8" fill="#0f172a">• Cây ăn quả 18% nước</text>
+            <text x="426" y="166" font-size="10.8" font-weight="bold" fill="#15803d">• Chuyên canh, liên kết</text>
+
+            <rect x="616" y="62" width="188" height="118" rx="9" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+            <text x="710" y="84" text-anchor="middle" font-size="11.8" font-weight="bold" fill="#b45309">TRÂU #1 • BÒ MỘC CHÂU</text>
+            <text x="626" y="106" font-size="10.8" fill="#0f172a">• Trâu lớn nhất (chịu rét)</text>
+            <text x="626" y="126" font-size="10.8" fill="#0f172a">• Bò 19,2% (Sơn La #1)</text>
+            <text x="626" y="146" font-size="10.8" fill="#0f172a">• Bò sữa: Mộc Châu</text>
+            <text x="626" y="166" font-size="10.8" font-weight="bold" fill="#b45309">• Tập trung, chế biến</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Mẹo nhớ nhanh từ khoá trắc nghiệm Bài 24 (bấm để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-tongket', 'Sơ đồ mẹo nhớ nhanh từ khoá trắc nghiệm Bài 24')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2, 3, 4: LUYỆN TẬP TỪNG MỤC
+    ========================================================== -->
+    <section id="tab-m1" class="tab-panel">
+      <div class="sec-header">📝 Luyện Mục 1: Khái quát chung (Thang 10 điểm)</div>
+      <div class="sec-body">
+        <div class="student-grid">
+          <div class="field"><label for="m1Name">Họ và tên (*)</label><input type="text" id="m1Name" placeholder="Ví dụ: Nguyễn Văn An" oninput="syncStudent('m1')" /></div>
+          <div class="field"><label for="m1Class">Lớp (*)</label><input type="text" id="m1Class" placeholder="Ví dụ: 12A1" oninput="syncStudent('m1')" /></div>
+          <button type="button" class="btn-primary" onclick="saveStudentInfo(true, 'm1')">Lưu thông tin</button>
+        </div>
+        <div id="quiz-m1"></div>
+      </div>
+    </section>
+
+    <section id="tab-m2" class="tab-panel">
+      <div class="sec-header blue">📝 Luyện Mục 2: Thế mạnh công nghiệp (Thang 10 điểm)</div>
+      <div class="sec-body">
+        <div class="student-grid">
+          <div class="field"><label for="m2Name">Họ và tên (*)</label><input type="text" id="m2Name" placeholder="Ví dụ: Nguyễn Văn An" oninput="syncStudent('m2')" /></div>
+          <div class="field"><label for="m2Class">Lớp (*)</label><input type="text" id="m2Class" placeholder="Ví dụ: 12A1" oninput="syncStudent('m2')" /></div>
+          <button type="button" class="btn-primary" onclick="saveStudentInfo(true, 'm2')">Lưu thông tin</button>
+        </div>
+        <div id="quiz-m2"></div>
+      </div>
+    </section>
+
+    <section id="tab-m3" class="tab-panel">
+      <div class="sec-header green">📝 Luyện Mục 3: Thế mạnh nông nghiệp (Thang 10 điểm)</div>
+      <div class="sec-body">
+        <div class="student-grid">
+          <div class="field"><label for="m3Name">Họ và tên (*)</label><input type="text" id="m3Name" placeholder="Ví dụ: Nguyễn Văn An" oninput="syncStudent('m3')" /></div>
+          <div class="field"><label for="m3Class">Lớp (*)</label><input type="text" id="m3Class" placeholder="Ví dụ: 12A1" oninput="syncStudent('m3')" /></div>
+          <button type="button" class="btn-primary" onclick="saveStudentInfo(true, 'm3')">Lưu thông tin</button>
+        </div>
+        <div id="quiz-m3"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 5: KIỂM TRA 50 PHÚT
+    ========================================================== -->
+    <section id="tab-exam" class="tab-panel">
+      <div class="sec-header navy">
+        <span>⏱️ KIỂM TRA 50 PHÚT — BÀI 24 (CHUẨN ĐỀ THI TN THPT)</span>
+        <span class="timer-badge" id="examTimerBadge">⏱️ 50:00</span>
+      </div>
+      <div class="sec-body">
+        <div class="student-grid">
+          <div class="field"><label for="examName">Họ và tên học sinh (*)</label><input type="text" id="examName" placeholder="Ví dụ: Nguyễn Văn An" oninput="syncStudent('exam')" /></div>
+          <div class="field"><label for="examClass">Lớp (*)</label><input type="text" id="examClass" placeholder="Ví dụ: 12A1" oninput="syncStudent('exam')" /></div>
+          <button type="button" class="btn-primary" onclick="saveStudentInfo(true, 'exam')">Lưu thông tin</button>
+        </div>
+
+        <div class="keyword-box" style="margin-bottom: 14px; background: #eff6ff; border-color: #93c5fd;">
+          <strong style="color: #0f294a;">📌 Cấu trúc chuẩn Bộ GD&amp;ĐT (28 câu — 10,0 điểm — 50 phút):</strong><br/>
+          • <strong>Phần I (18 câu TN – 4,5đ):</strong> 6 câu/mục × 3 mục (0,25đ/câu).<br/>
+          • <strong>Phần II (4 câu Đúng/Sai – 4,0đ):</strong> 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ.<br/>
+          • <strong>Phần III (6 câu Trả lời ngắn – 1,5đ):</strong> 2 câu/mục × 3 mục (0,25đ/câu).
+        </div>
+
+        <div id="examStartScreen" class="exam-start-box">
+          <p style="margin: 0 0 14px; font-weight: 600; color: #334155;">
+            Nhập đầy đủ <strong>Họ và tên</strong> và <strong>Lớp</strong> ở trên, sau đó bấm nút bên dưới để bắt đầu làm bài 50 phút.
+          </p>
+          <button type="button" class="btn-navy" onclick="startExam()">🚀 Bắt đầu làm bài (50 phút)</button>
+        </div>
+
+        <div id="quiz-exam" class="hidden"></div>
+      </div>
+    </section>
+
+    <footer>
+      Trường Trung cấp Kỹ thuật Vân Phong • Bài 24 – Địa lí 12 (Kết nối tri thức) • Chuẩn đề thi Tốt nghiệp THPT
+    </footer>
+  </main>
+
+  <!-- MODAL PHÓNG TO SVG (#svgModal) -->
+  <div class="modal-backdrop" id="svgModal" onclick="if(event.target===this) closeZoom()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="zoomTitle">Sơ đồ minh họa</strong>
+        <div class="font-controls">
+          <button type="button" class="btn-font" onclick="zoomDiagram(-0.2)">➖ Thu nhỏ</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0)">100%</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0.2)">➕ Phóng to</button>
+          <button type="button" class="btn-close-modal" onclick="closeZoom()">× Đóng</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="zoomContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH GOOGLE APPS SCRIPT
+    // =========================================================================
+    const SHEET_URL = "https://script.google.com/macros/s/AKfycbxaPbm3T1Oo_lBM0-lbz_ess_wTcw6jXq2-sbiIOiGxSKzYg7s--xu485bi7j5f1GIwPA/exec";
+    const BAI_NAME = "Địa 12 - Bài 24";
+
+    // =========================================================================
+    // NGÂN HÀNG 51 CÂU HỎI CHUẨN ĐỀ THI TN THPT 2024 & 2025
+    // (3 mục × [12 TN + 2 Đúng/Sai + 3 Trả lời ngắn])
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        id: "m1",
+        num: 1,
+        label: "Luyện Mục 1 (Khái quát chung)",
+        mcq: [
+          {
+            q: "Trung du và miền núi phía Bắc nước ta hiện nay bao gồm bao nhiêu tỉnh và chiếm tỉ lệ diện tích như thế nào so với cả nước?",
+            opts: [
+              "9 tỉnh; diện tích 92,5 nghìn km² (chiếm 27,9% diện tích cả nước — lớn thứ 2 cả nước).",
+              "14 tỉnh; chiếm hơn 50% diện tích tự nhiên cả nước.",
+              "6 tỉnh; diện tích nhỏ nhất trong các vùng kinh tế – xã hội.",
+              "11 tỉnh; chiếm 12,4% diện tích tự nhiên cả nước."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Vùng gồm 9 tỉnh (Cao Bằng, Điện Biên, Lai Châu, Lào Cai, Lạng Sơn, Phú Thọ, Sơn La, Thái Nguyên, Tuyên Quang), diện tích 92,5 nghìn km² (27,9% cả nước — lớn thứ 2 sau Nam Trung Bộ)."
+          },
+          {
+            q: "Về vị trí địa lí, vùng Trung du và miền núi phía Bắc tiếp giáp với hai quốc gia nào sau đây?",
+            opts: [
+              "Trung Quốc và Lào.",
+              "Lào và Cam-pu-chia.",
+              "Trung Quốc và Mi-an-ma.",
+              "Thái Lan và Cam-pu-chia."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Vùng nằm ở phía bắc đất nước, giáp Trung Quốc, Lào, Đồng bằng sông Hồng và Bắc Trung Bộ."
+          },
+          {
+            q: "Đặc điểm dân số nổi bật của Trung du và miền núi phía Bắc năm 2024 là",
+            opts: [
+              "dân số 12,6 triệu người, mật độ dân số thấp (136 người/km²) và tỉ lệ dân thành thị còn thấp (23,9%).",
+              "mật độ dân số cao nhất cả nước và tỉ lệ dân thành thị trên 50%.",
+              "chỉ có duy nhất dân tộc Kinh sinh sống tập trung ở các đô thị lớn.",
+              "chiếm trên 40% tổng số dân của cả nước."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Năm 2024: dân số 12,6 triệu người (12,4% cả nước), mật độ 136 người/km², tỉ lệ dân thành thị 23,9%."
+          },
+          {
+            q: "Tỉnh nào sau đây thuộc vùng Trung du và miền núi phía Bắc nước ta?",
+            opts: ["Thái Nguyên.", "Thanh Hoá.", "Hải Dương.", "Quảng Ninh."],
+            ans: 0,
+            exp: "[Nhận biết] 9 tỉnh của vùng là Cao Bằng, Điện Biên, Lai Châu, Lào Cai, Lạng Sơn, Phú Thọ, Sơn La, Thái Nguyên, Tuyên Quang."
+          },
+          {
+            q: "Thành phần dân tộc ở Trung du và miền núi phía Bắc có đặc điểm nào sau đây?",
+            opts: [
+              "Nơi cư trú của nhiều dân tộc (Kinh, Tày, Thái, Mường, Mông, Nùng, Dao...) giàu bản sắc văn hoá và kinh nghiệm canh tác đất dốc.",
+              "Ít thành phần dân tộc nhất trong các vùng kinh tế – xã hội nước ta.",
+              "Phân bố hoàn toàn đồng đều giữa vùng núi cao biên giới và khu vực trung du.",
+              "Người dân không có kinh nghiệm trong sản xuất nông – lâm nghiệp."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Vùng có nhiều dân tộc anh em cùng sinh sống, giàu bản sắc văn hoá và kinh nghiệm canh tác trên đất dốc."
+          },
+          {
+            q: "Vị trí địa lí tiếp giáp Đồng bằng sông Hồng và Bắc Trung Bộ tạo thuận lợi chủ yếu nào cho Trung du và miền núi phía Bắc?",
+            opts: [
+              "Mở rộng giao lưu kinh tế, kết nối thị trường tiêu thụ lớn và tiếp nhận khoa học – công nghệ, vốn đầu tư.",
+              "Thuận lợi trực tiếp để xây dựng hệ thống cảng biển nước sâu trong vùng.",
+              "Làm giảm nhu cầu phát triển hệ thống giao thông vận tải đường bộ.",
+              "Giúp vùng có khí hậu cận xích đạo nóng quanh năm."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Tiếp giáp ĐBSH (vùng kinh tế phát triển, đông dân) giúp vùng dễ dàng tiêu thụ nông – lâm sản, khoáng sản, điện năng và thu hút đầu tư."
+          },
+          {
+            q: "Hệ thống cửa khẩu quốc tế với Trung Quốc và Lào mang lại ý nghĩa chủ yếu nào cho Trung du và miền núi phía Bắc?",
+            opts: [
+              "Phát triển kinh tế cửa khẩu, mở rộng giao lưu thương mại quốc tế và giữ vững vị trí chiến lược quốc phòng – an ninh.",
+              "Thay thế hoàn toàn hoạt động khai thác thuỷ điện và trồng cây công nghiệp của vùng.",
+              "Làm tăng mật độ dân số vùng núi cao vượt mức Đồng bằng sông Hồng.",
+              "Giảm vai trò của các tuyến đường bộ kết nối với Đồng bằng sông Hồng."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn đề 2024] Hệ thống cửa khẩu quốc tế tạo lợi thế phát triển kinh tế biên mậu, giao lưu quốc tế và vị trí chiến lược QP–AN."
+          },
+          {
+            q: "Tỉ lệ dân thành thị còn thấp (23,9% năm 2024) và mật độ dân số thưa (136 người/km²) đặt ra hạn chế chủ yếu nào cho vùng?",
+            opts: [
+              "Thị trường tiêu thụ tại chỗ còn hạn chế, thiếu lao động có trình độ chuyên môn cao ở vùng sâu, vùng xa.",
+              "Gây quá tải nghiêm trọng hệ thống hạ tầng đô thị trên toàn bộ các tỉnh.",
+              "Không thể phát triển được ngành chăn nuôi gia súc lớn và lâm nghiệp.",
+              "Làm giảm tính đa dạng về bản sắc văn hoá của các dân tộc."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Mật độ dân cư thấp và đô thị hoá chậm làm thị trường tại chỗ chưa lớn, thiếu nhân lực kĩ thuật cao."
+          },
+          {
+            q: "Sự đa dạng về bản sắc văn hoá của nhiều dân tộc (Tày, Thái, Mường, Mông, Nùng, Dao...) tạo thế mạnh trực tiếp cho vùng phát triển ngành nào?",
+            opts: [
+              "Du lịch văn hoá – sinh thái cộng đồng gắn với lễ hội, ẩm thực và nghề thủ công truyền thống.",
+              "Công nghiệp khai thác dầu khí ngoài khơi và đóng tàu biển.",
+              "Sản xuất linh kiện điện tử công nghệ cao ở vùng núi biên giới.",
+              "Đánh bắt thuỷ sản xa bờ trên Biển Đông."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Bản sắc văn hoá đa dạng kết hợp cảnh quan núi non hùng vĩ là tài nguyên quý giá để phát triển du lịch văn hoá – cộng đồng."
+          },
+          {
+            q: "Hạn chế lớn nhất về mặt tự nhiên gây trở ngại cho việc xây dựng cơ sở hạ tầng giao thông và thu hút đầu tư ở Trung du và miền núi phía Bắc là",
+            opts: [
+              "địa hình đồi núi cao, dốc, bị chia cắt mạnh và thường xảy ra lũ quét, sạt lở đất, rét hại.",
+              "địa hình quá bằng phẳng, thường xuyên chịu triều cường và xâm nhập mặn.",
+              "thiếu hoàn toàn nguồn nước mặt và trữ năng thuỷ điện.",
+              "không có tài nguyên khoáng sản phục vụ sản xuất vật liệu xây dựng."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Địa hình hiểm trở, chia cắt mạnh cùng thiên tai (lũ quét, sạt lở đất, rét đậm rét hại) làm tăng chi phí đầu tư hạ tầng."
+          },
+          {
+            q: "Giải pháp chủ yếu để nâng cao chất lượng cuộc sống người dân và khai thác hiệu quả thế mạnh vùng Trung du và miền núi phía Bắc là",
+            opts: [
+              "đầu tư đồng bộ hạ tầng giao thông, nâng cao chất lượng nguồn nhân lực và phát triển kinh tế hàng hoá gắn chế biến.",
+              "di chuyển toàn bộ dân cư các dân tộc thiểu số về sinh sống tại Đồng bằng sông Hồng.",
+              "chỉ tập trung khai thác tài nguyên thô để xuất khẩu qua các cửa khẩu biên giới.",
+              "ngừng phát triển du lịch cộng đồng để tập trung duy nhất vào trồng lúa nước."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn đề 2024] Hạ tầng giao thông kết nối, nâng cao trình độ lao động và sản xuất hàng hoá gắn chế biến là động lực phát triển bền vững cho vùng."
+          },
+          {
+            q: "Ý nghĩa chủ yếu của việc phát triển kinh tế – xã hội gắn với bảo đảm quốc phòng – an ninh ở Trung du và miền núi phía Bắc là",
+            opts: [
+              "giữ vững chủ quyền biên giới quốc gia, ổn định chính trị – xã hội và nâng cao đời sống đồng bào các dân tộc.",
+              "làm giảm diện tích tự nhiên của vùng xuống dưới 20% diện tích cả nước.",
+              "tách biệt vùng khỏi sự liên kết kinh tế với Đồng bằng sông Hồng.",
+              "chỉ phục vụ mục tiêu tăng tỉ lệ dân thành thị lên trên 70%."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Kinh tế phát triển, đời sống nhân dân vùng biên giới ổn định là nền tảng vững chắc để giữ vững chủ quyền, an ninh biên giới."
+          }
+        ],
+        tf: [
+          {
+            stem: "Cho thông tin sau về vùng Trung du và miền núi phía Bắc (năm 2024):",
+            quote: "“Trung du và miền núi phía Bắc gồm 9 tỉnh, có diện tích 92,5 nghìn km² (chiếm 27,9% diện tích cả nước — lớn thứ 2 cả nước), giáp Trung Quốc, Lào, Đồng bằng sông Hồng và Bắc Trung Bộ. Năm 2024, dân số của vùng là 12,6 triệu người (chiếm 12,4% dân số cả nước), mật độ dân số 136 người/km², tỉ lệ dân thành thị 23,9%.”",
+            items: [
+              { text: "Trung du và miền núi phía Bắc là vùng có diện tích tự nhiên lớn thứ hai cả nước.", ans: true, exp: "[Nhận biết] Đúng. Chiếm 27,9% diện tích cả nước, lớn thứ 2 sau Nam Trung Bộ." },
+              { text: "Năm 2024, mật độ dân số và tỉ lệ dân thành thị của vùng đều cao hơn mức trung bình cả nước.", ans: false, exp: "[Thông hiểu — bẫy so sánh] Sai. Mật độ (136 người/km²) và tỉ lệ thành thị (23,9%) của vùng đều thấp hơn nhiều so với cả nước (306 người/km² và 38,5%)." },
+              { text: "Vùng có đường biên giới đất liền tiếp giáp với cả Trung Quốc và Lào.", ans: true, exp: "[Nhận biết] Đúng. Thông tin nêu trực tiếp trong ngữ liệu." },
+              { text: "Vị trí địa lí của vùng vừa tạo thuận lợi mở rộng giao lưu kinh tế quốc tế qua các cửa khẩu, vừa có tầm quan trọng đặc biệt về quốc phòng – an ninh.", ans: true, exp: "[Vận dụng] Đúng. Là phên giậu phía bắc của Tổ quốc và cầu nối giao thương với Trung Quốc, Lào." }
+            ]
+          },
+          {
+            stem: "Cho thông tin sau về dân cư và văn hoá vùng Trung du và miền núi phía Bắc:",
+            quote: "“Trung du và miền núi phía Bắc là địa bàn cư trú của nhiều dân tộc anh em (Kinh, Tày, Thái, Mường, Mông, Nùng, Dao...) giàu bản sắc văn hoá và có nhiều kinh nghiệm canh tác trên đất dốc. Tuy nhiên, dân cư phân bố thưa thớt, cơ sở hạ tầng và trình độ lao động ở vùng sâu, vùng xa còn nhiều hạn chế.”",
+            items: [
+              { text: "Vùng có thành phần dân tộc đa dạng, giàu bản sắc văn hoá và kinh nghiệm canh tác đất dốc.", ans: true, exp: "[Nhận biết] Đúng. Nêu trực tiếp trong đoạn thông tin." },
+              { text: "Do dân cư tập trung rất đông đúc nên vùng đang đối mặt với tình trạng quá tải hạ tầng đô thị trên diện rộng.", ans: false, exp: "[Nhận biết — bẫy ngược] Sai. Dân cư của vùng phân bố thưa thớt (136 người/km²), tỉ lệ thành thị thấp (23,9%)." },
+              { text: "Bản sắc văn hoá đa dạng của các dân tộc là tài nguyên quan trọng để phát triển du lịch văn hoá và du lịch cộng đồng.", ans: true, exp: "[Thông hiểu] Đúng. Tạo nên sức hấp dẫn riêng biệt cho du lịch vùng núi phía Bắc." },
+              { text: "Đẩy mạnh giáo dục, đào tạo nghề và phát triển giao thông là giải pháp thiết thực để khắc phục hạn chế về nguồn nhân lực và hạ tầng của vùng.", ans: true, exp: "[Vận dụng] Đúng. Giúp nâng cao trình độ lao động và tăng khả năng thu hút đầu tư." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Năm 2024, vùng Trung du và miền núi phía Bắc có diện tích tự nhiên là 92,5 nghìn km², số dân là 12,6 triệu người. Tính mật độ dân số của vùng (đơn vị: người/km², làm tròn kết quả đến hàng đơn vị).",
+            unit: "người/km²",
+            ans: 136,
+            exp: "Mật độ dân số = (12,6 × 1 000 000) ÷ (92,5 × 1 000) = 12 600 ÷ 92,5 ≈ 136,216 → làm tròn hàng đơn vị là 136 (người/km²)."
+          },
+          {
+            q: "Năm 2024, diện tích vùng Trung du và miền núi phía Bắc là 92,5 nghìn km² trong tổng diện tích cả nước là 331,3 nghìn km². Tính tỉ lệ diện tích của vùng so với cả nước (đơn vị: %, làm tròn kết quả đến một chữ số thập phân).",
+            unit: "%",
+            ans: 27.9,
+            exp: "Tỉ lệ diện tích = (92,5 ÷ 331,3) × 100 ≈ 27,9203% → làm tròn đến một chữ số thập phân là 27,9 (%)."
+          },
+          {
+            q: "Năm 2024, số dân vùng Trung du và miền núi phía Bắc là 12,6 triệu người trong tổng số dân cả nước là 101,3 triệu người. Tính tỉ lệ dân số của vùng so với cả nước (đơn vị: %, làm tròn kết quả đến một chữ số thập phân).",
+            unit: "%",
+            ans: 12.4,
+            exp: "Tỉ lệ dân số = (12,6 ÷ 101,3) × 100 ≈ 12,4383% → làm tròn đến một chữ số thập phân là 12,4 (%)."
+          }
+        ]
+      },
+      {
+        id: "m2",
+        num: 2,
+        label: "Luyện Mục 2 (Công nghiệp)",
+        mcq: [
+          {
+            q: "Nhà máy điện nào sau đây có ở Trung du và miền núi phía Bắc hiện nay?",
+            opts: ["Sơn La.", "Cà Mau 1.", "Trị An.", "Phú Mỹ 1."],
+            ans: 0,
+            exp: "[Nhận biết — chuẩn Câu 12 Đề TN 2025] Thuỷ điện Sơn La (2 400 MW) trên sông Đà thuộc Trung du và miền núi phía Bắc; còn Cà Mau 1, Trị An, Phú Mỹ 1 ở phía Nam."
+          },
+          {
+            q: "Hai loại khoáng sản đặc trưng có trữ lượng lớn phân bố lần lượt ở Lào Cai và Lai Châu thuộc Trung du và miền núi phía Bắc là",
+            opts: [
+              "a-pa-tít (Lào Cai) và đất hiếm (Lai Châu).",
+              "dầu mỏ và khí tự nhiên.",
+              "bô-xít và cát thuỷ tinh.",
+              "than bùn và muối biển."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Lào Cai nổi tiếng với mỏ a-pa-tít (sản xuất phân bón), sắt, đồng; Lai Châu giàu đất hiếm."
+          },
+          {
+            q: "Than đá ở Trung du và miền núi phía Bắc phân bố chủ yếu ở hai tỉnh nào sau đây và cung cấp nhiên liệu cho các nhà máy nhiệt điện nào?",
+            opts: [
+              "Thái Nguyên và Lạng Sơn; cung cấp cho nhiệt điện Na Dương, An Khánh...",
+              "Điện Biên và Lai Châu; cung cấp cho nhiệt điện Phú Mỹ, Cà Mau.",
+              "Sơn La và Tuyên Quang; cung cấp cho nhiệt điện Vĩnh Tân.",
+              "Cao Bằng và Lào Cai; cung cấp cho nhiệt điện Duyên Hải."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Than phân bố ở Thái Nguyên, Lạng Sơn, là nguyên liệu cho các nhà máy nhiệt điện than như Na Dương (Lạng Sơn), An Khánh (Thái Nguyên)..."
+          },
+          {
+            q: "Dòng sông nào có trữ năng thuỷ điện lớn nhất vùng Trung du và miền núi phía Bắc (chiếm gần 6 triệu kW), nơi xây dựng các nhà máy thuỷ điện Sơn La, Hoà Bình, Lai Châu?",
+            opts: ["Sông Đà.", "Sông Thao.", "Sông Gâm.", "Sông Chảy."],
+            ans: 0,
+            exp: "[Nhận biết] Hệ thống sông Hồng chiếm trên 30% trữ năng cả nước (11 triệu kW), riêng sông Đà chiếm gần 6 triệu kW với 3 bậc thang lớn nhất nước."
+          },
+          {
+            q: "Ba nhà máy thuỷ điện có công suất LỚN NHẤT cả nước đều nằm trên sông Đà ở Trung du và miền núi phía Bắc là",
+            opts: [
+              "Sơn La (2 400 MW), Hoà Bình (1 920 MW), Lai Châu (1 200 MW).",
+              "Tuyên Quang (342 MW), Thác Bà (110 MW), Bản Chát (220 MW).",
+              "Huội Quảng (520 MW), Trị An, Ialy.",
+              "Sơn La, Ialy, Đa Nhim."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Theo Bảng 24.1, 3 nhà máy thuỷ điện lớn nhất cả nước trên sông Đà là Sơn La (2 400 MW), Hoà Bình (1 920 MW) và Lai Châu (1 200 MW)."
+          },
+          {
+            q: "Khoáng sản thiếc ở Trung du và miền núi phía Bắc phân bố tập trung chủ yếu ở hai tỉnh nào?",
+            opts: [
+              "Cao Bằng và Tuyên Quang.",
+              "Sơn La và Điện Biên.",
+              "Phú Thọ và Lai Châu.",
+              "Lạng Sơn và Thái Nguyên."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Thiếc tập trung ở Cao Bằng, Tuyên Quang; sắt ở Lào Cai, Thái Nguyên; đồng – vàng ở Lào Cai, Sơn La."
+          },
+          {
+            q: "Trung du và miền núi phía Bắc có tiềm năng thuỷ điện lớn nhất cả nước chủ yếu do",
+            opts: [
+              "địa hình đồi núi cao, độ dốc lớn kết hợp mạng lưới sông ngòi dày đặc, lưu lượng nước dồi dào.",
+              "diện tích đồng bằng châu thổ rộng lớn, sông chảy êm đềm và ít bị chia cắt.",
+              "lượng mưa phân bố hoàn toàn đồng đều tất cả các tháng trong năm không có mùa cạn.",
+              "nằm tiếp giáp Biển Đông rộng lớn nên có nguồn nước biển dồi dào."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn đề 2025] Địa hình núi cao dốc kết hợp lưu lượng nước lớn của hệ thống sông Hồng (nhất là sông Đà) tạo nên trữ năng thuỷ điện lớn nhất nước."
+          },
+          {
+            q: "Định hướng phát triển bền vững ngành công nghiệp khai thác và chế biến khoáng sản ở Trung du và miền núi phía Bắc là",
+            opts: [
+              "ứng dụng công nghệ hiện đại, tăng cường chế biến sâu và hạn chế ô nhiễm môi trường.",
+              "tăng tốc độ khai thác tối đa quặng thô để xuất khẩu trực tiếp không qua chế biến.",
+              "sử dụng phương pháp khai thác thủ công nhằm tiết kiệm chi phí đầu tư máy móc.",
+              "thu hẹp hoàn toàn hoạt động khai thác khoáng sản để chuyển sang du lịch."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Định hướng ngành khai khoáng: ứng dụng công nghệ hiện đại, chế biến sâu nâng giá trị gia tăng và bảo vệ môi trường."
+          },
+          {
+            q: "Hướng phát triển tổng hợp, bền vững đối với ngành thuỷ điện ở Trung du và miền núi phía Bắc hiện nay là",
+            opts: [
+              "kết hợp hài hoà thuỷ điện – thuỷ lợi, khai thác lòng hồ (thuỷ sản, du lịch) và bảo vệ rừng đầu nguồn.",
+              "chỉ tập trung phát điện tối đa, không cần quan tâm đến điều tiết lũ và tưới tiêu cho hạ lưu.",
+              "phá bỏ rừng đầu nguồn quanh lòng hồ để mở rộng diện tích chứa nước.",
+              "ngừng xây dựng các trạm thuỷ điện vừa và nhỏ phục vụ vùng sâu, vùng xa."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Phát triển thuỷ điện gắn với thuỷ lợi (chống lũ, cấp nước), khai thác đa mục tiêu lòng hồ và bảo vệ rừng đầu nguồn."
+          },
+          {
+            q: "Việc phát triển mạnh công nghiệp thuỷ điện ở Trung du và miền núi phía Bắc có ý nghĩa chủ yếu nào đối với nền kinh tế cả nước?",
+            opts: [
+              "Tạo động lực phát triển công nghiệp vùng, bảo đảm an ninh năng lượng quốc gia và góp phần điều tiết lũ cho Đồng bằng sông Hồng.",
+              "Cung cấp toàn bộ nguyên liệu quặng sắt và than đá cho các nhà máy luyện kim.",
+              "Làm giảm hoàn toàn nhu cầu sử dụng năng lượng tái tạo ở miền Trung và miền Nam.",
+              "Thay thế hoàn toàn vai trò của ngành nhiệt điện trong cơ cấu nguồn điện cả nước."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn đề 2024] Các bậc thang thuỷ điện lớn trên sông Đà vừa cung cấp nguồn điện khổng lồ cho lưới điện quốc gia, vừa cắt lũ cho ĐBSH."
+          },
+          {
+            q: "Việc khai thác khoáng sản ở Trung du và miền núi phía Bắc hiện nay đòi hỏi phải đầu tư lớn về vốn và kĩ thuật chủ yếu do",
+            opts: [
+              "nhiều mỏ nằm ở vùng núi cao hiểm trở, giao thông khó khăn và yêu cầu công nghệ chế biến sâu, bảo vệ môi trường.",
+              "trữ lượng các loại khoáng sản của vùng quá nhỏ và phân bố tập trung ở đồng bằng.",
+              "vùng không có nguồn điện năng để phục vụ cho hoạt động khai thác.",
+              "nhu cầu sử dụng nguyên liệu khoáng sản của cả nước ngày càng giảm mạnh."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Địa hình đồi núi phức tạp, xa thị trường tiêu thụ và yêu cầu hiện đại hoá chế biến sâu đòi hỏi vốn và công nghệ cao."
+          },
+          {
+            q: "Vì sao phát triển thuỷ điện ở Trung du và miền núi phía Bắc cần đặc biệt chú trọng công tác bảo vệ rừng đầu nguồn?",
+            opts: [
+              "Giúp giữ nước, điều tiết dòng chảy ổn định vào mùa cạn và hạn chế xói mòn, bồi lắng lòng hồ thuỷ điện.",
+              "Để tăng nhanh diện tích đất trống đồi trọc phục vụ chăn thả gia súc.",
+              "Nhằm tăng lượng phù sa đổ vào lòng hồ thuỷ điện vào mùa mưa.",
+              "Để lấy gỗ rừng tự nhiên làm nhiên liệu cho các nhà máy nhiệt điện."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Rừng đầu nguồn giữ nước cho mùa khô và chống xói mòn đất, bảo vệ tuổi thọ và công suất ổn định cho các hồ thuỷ điện."
+          }
+        ],
+        tf: [
+          {
+            stem: "Cho thông tin và Bảng 24.1 về thuỷ điện ở Trung du và miền núi phía Bắc:",
+            quote: "“Hệ thống sông Hồng chiếm trên 30% trữ năng thuỷ điện cả nước (11 triệu kW), riêng sông Đà gần 6 triệu kW. Công suất một số nhà máy thuỷ điện tiêu biểu: Sơn La (2 400 MW), Hoà Bình (1 920 MW), Lai Châu (1 200 MW), Huội Quảng (520 MW), Tuyên Quang (342 MW), Bản Chát (220 MW), Thác Bà (110 MW).”",
+            items: [
+              { text: "Nhà máy thuỷ điện Sơn La có công suất lớn nhất vùng và lớn nhất cả nước (2 400 MW).", ans: true, exp: "[Nhận biết] Đúng. Thông tin nêu trực tiếp trong Bảng 24.1." },
+              { text: "Sông Đà chiếm hơn một nửa tổng trữ năng thuỷ điện của cả hệ thống sông Hồng.", ans: true, exp: "[Thông hiểu] Đúng. 6 ÷ 11 × 100 ≈ 54,5% (> 50%)." },
+              { text: "Công suất của nhà máy thuỷ điện Hoà Bình nhỏ hơn tổng công suất của hai nhà máy Lai Châu và Huội Quảng.", ans: false, exp: "[Thông hiểu — tính toán] Sai. Hoà Bình (1 920 MW) > Lai Châu + Huội Quảng (1 200 + 520 = 1 720 MW)." },
+              { text: "Việc kết hợp khai thác lòng hồ thuỷ điện để nuôi trồng thuỷ sản và phát triển du lịch sinh thái giúp nâng cao hiệu quả kinh tế bền vững cho vùng.", ans: true, exp: "[Vận dụng] Đúng. Phù hợp với hướng phát triển đa mục tiêu của thuỷ điện." }
+            ]
+          },
+          {
+            stem: "Cho thông tin sau về công nghiệp khai thác và chế biến khoáng sản ở Trung du và miền núi phía Bắc:",
+            quote: "“Trung du và miền núi phía Bắc giàu tài nguyên khoáng sản bậc nhất cả nước: than ở Thái Nguyên, Lạng Sơn; sắt ở Lào Cai, Thái Nguyên; đồng – vàng ở Lào Cai, Sơn La; thiếc ở Cao Bằng, Tuyên Quang; a-pa-tít ở Lào Cai; đất hiếm ở Lai Châu... Khoáng sản cung cấp nguyên liệu cho nhiệt điện than, xi măng, phân bón.”",
+            items: [
+              { text: "Trung du và miền núi phía Bắc là vùng giàu tài nguyên khoáng sản bậc nhất nước ta.", ans: true, exp: "[Nhận biết] Đúng. Nêu trực tiếp trong đoạn thông tin." },
+              { text: "Mỏ a-pa-tít ở Lào Cai là nguồn nguyên liệu quan trọng để sản xuất phân bón.", ans: true, exp: "[Nhận biết] Đúng. A-pa-tít Lào Cai là nguyên liệu chính cho công nghiệp sản xuất phân lân." },
+              { text: "Giải pháp chủ yếu để phát triển công nghiệp khai khoáng bền vững là tăng cường xuất khẩu quặng thô chưa qua chế biến.", ans: false, exp: "[Vận dụng — bẫy giải pháp] Sai. Phải ứng dụng công nghệ hiện đại, tăng cường CHẾ BIẾN SÂU và hạn chế ô nhiễm môi trường." },
+              { text: "Nhờ nguồn than tại chỗ ở Thái Nguyên và Lạng Sơn, vùng đã phát triển các nhà máy nhiệt điện than như Na Dương, An Khánh.", ans: true, exp: "[Thông hiểu] Đúng. Gắn liền công nghiệp khai thác than với sản xuất điện năng." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Căn cứ Bảng 24.1, tính tổng công suất của 3 nhà máy thuỷ điện lớn nhất trên sông Đà (Sơn La: 2 400 MW, Hoà Bình: 1 920 MW, Lai Châu: 1 200 MW) theo đơn vị MW.",
+            unit: "MW",
+            ans: 5520,
+            exp: "Tổng công suất = 2 400 + 1 920 + 1 200 = 5 520 (MW)."
+          },
+          {
+            q: "Hệ thống sông Hồng có trữ năng thuỷ điện khoảng 11 triệu kW, trong đó sông Đà chiếm khoảng 6 triệu kW. Tính tỉ trọng trữ năng thuỷ điện của sông Đà trong tổng trữ năng hệ thống sông Hồng (đơn vị: %, làm tròn kết quả đến một chữ số thập phân).",
+            unit: "%",
+            ans: 54.5,
+            exp: "Tỉ trọng = (6 ÷ 11) × 100 ≈ 54,545% → làm tròn đến một chữ số thập phân là 54,5 (%)."
+          },
+          {
+            q: "Căn cứ Bảng 24.1, công suất nhà máy thuỷ điện Sơn La (2 400 MW) lớn hơn công suất nhà máy thuỷ điện Hoà Bình (1 920 MW) bao nhiêu MW?",
+            unit: "MW",
+            ans: 480,
+            exp: "Chênh lệch công suất = 2 400 − 1 920 = 480 (MW)."
+          }
+        ]
+      },
+      {
+        id: "m3",
+        num: 3,
+        label: "Luyện Mục 3 (Nông nghiệp)",
+        mcq: [
+          {
+            q: "Cây công nghiệp quan trọng số 1 ở Trung du và miền núi phía Bắc (năm 2024 đạt 99,5 nghìn ha, chiếm 81,6% diện tích cả nước) là",
+            opts: ["chè.", "cà phê.", "cao su.", "hồ tiêu."],
+            ans: 0,
+            exp: "[Nhận biết] Chè là cây công nghiệp quan trọng nhất vùng (81,6% diện tích chè cả nước), trồng nhiều ở Thái Nguyên, Tuyên Quang, Phú Thọ."
+          },
+          {
+            q: "Ba tỉnh trồng chè nhiều và nổi tiếng bậc nhất ở Trung du và miền núi phía Bắc là",
+            opts: [
+              "Thái Nguyên, Tuyên Quang và Phú Thọ.",
+              "Điện Biên, Lai Châu và Cao Bằng.",
+              "Lạng Sơn, Sơn La và Điện Biên.",
+              "Cao Bằng, Lạng Sơn và Lào Cai."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Chè được trồng nhiều nhất ở Thái Nguyên, Tuyên Quang, Phú Thọ."
+          },
+          {
+            q: "Các loại cây dược liệu quý được trồng phổ biến dưới tán rừng ở Trung du và miền núi phía Bắc là",
+            opts: [
+              "tam thất, đương quy, đỗ trọng, sâm Lai Châu...",
+              "điều, cao su, dừa và ca cao.",
+              "đay, cói, mía và bông vải.",
+              "chôm chôm, sầu riêng, măng cụt và thanh long."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Vùng có thế mạnh đặc biệt về cây dược liệu quý dưới tán rừng như tam thất, đương quy, đỗ trọng, sâm Lai Châu..."
+          },
+          {
+            q: "Vật nuôi nào sau đây ở Trung du và miền núi phía Bắc có số lượng LỚN NHẤT cả nước nhờ đặc tính ưa ẩm và chịu rét tốt?",
+            opts: ["Trâu.", "Vịt.", "Cừu.", "Lợn."],
+            ans: 0,
+            exp: "[Nhận biết] Đàn trâu của vùng có số lượng lớn nhất cả nước do trâu ưa ẩm, chịu rét tốt, phù hợp khí hậu mùa đông lạnh và địa hình đồi núi."
+          },
+          {
+            q: "Tỉnh có số lượng đàn bò lớn nhất vùng (388,5 nghìn con năm 2024) và nổi tiếng với chăn nuôi bò sữa trên cao nguyên Mộc Châu là",
+            opts: ["Sơn La.", "Cao Bằng.", "Lạng Sơn.", "Phú Thọ."],
+            ans: 0,
+            exp: "[Nhận biết] Sơn La dẫn đầu vùng về đàn bò (388,5 nghìn con, chiếm 33,5% đàn bò cả vùng) và có vùng chăn nuôi bò sữa nổi tiếng trên cao nguyên Mộc Châu."
+          },
+          {
+            q: "Cơ cấu cây trồng ở Trung du và miền núi phía Bắc rất đa dạng (có cả cây nhiệt đới, cận nhiệt và ôn đới) chủ yếu do",
+            opts: [
+              "khí hậu nhiệt đới ẩm có mùa đông lạnh, phân hoá theo độ cao và diện tích đất feralit rộng lớn.",
+              "địa hình đồng bằng thấp phẳng, đất phù sa màu mỡ và khí hậu cận xích đạo nóng quanh năm.",
+              "mạng lưới sông ngòi dày đặc, có nhiều bãi triều ngập mặn và lượng mưa đều quanh năm.",
+              "mật độ dân số cao nhất cả nước, thị trường tiêu thụ tại chỗ rất lớn và không có thiên tai."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn Câu 6 Đề TN 2025] Mùa đông lạnh + phân hoá theo độ cao + đất feralit rộng lớn giúp vùng trồng được nhiều cây cận nhiệt và ôn đới."
+          },
+          {
+            q: "Giải pháp chủ yếu để phát triển ngành trồng trọt theo hướng sản xuất hàng hoá ở Trung du và miền núi phía Bắc là",
+            opts: [
+              "sản xuất chuyên canh, tăng sự liên kết, áp dụng tiến bộ kĩ thuật.",
+              "mở rộng diện tích đốt nương làm rẫy, tăng sử dụng lao động thủ công.",
+              "chỉ trồng duy nhất cây lúa nước, giảm diện tích cây công nghiệp và cây ăn quả.",
+              "bán nông sản tươi thô tại chỗ, không cần gắn với công nghiệp chế biến."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn Câu 75 Đề TN 2024] Sản xuất chuyên canh tập trung, tăng liên kết chuỗi giá trị và áp dụng tiến bộ KH–CN là giải pháp cốt lõi để phát triển nông nghiệp hàng hoá."
+          },
+          {
+            q: "Chăn nuôi gia súc lớn (trâu, bò, ngựa) ở Trung du và miền núi phía Bắc có điều kiện tự nhiên thuận lợi chủ yếu nào sau đây?",
+            opts: [
+              "Có các cao nguyên tương đối bằng phẳng và nhiều đồng cỏ tự nhiên rộng lớn.",
+              "Có diện tích đất phù sa ngọt và vùng ngập nước rộng nhất cả nước.",
+              "Khí hậu nóng quanh năm, không có sự phân hoá theo mùa và theo độ cao.",
+              "Nguồn thức ăn công nghiệp nhập khẩu rẻ nhất cả nước."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Các cao nguyên tương đối bằng phẳng (Mộc Châu...) với nhiều đồng cỏ tự nhiên là cơ sở thức ăn quan trọng cho chăn nuôi gia súc lớn."
+          },
+          {
+            q: "Vùng trồng cây ăn quả ôn đới và cận nhiệt (đào, lê; xoài, nhãn, mận; cam, quýt, bưởi) của Trung du và miền núi phía Bắc chiếm khoảng bao nhiêu % diện tích cây ăn quả cả nước?",
+            opts: ["18%.", "81,6%.", "4%.", "50%."],
+            ans: 0,
+            exp: "[Nhận biết] Cây ăn quả chiếm 18% diện tích cả nước (xoài, nhãn, mận ở Sơn La; đào, lê ở Lai Châu, Điện Biên; cam, quýt, bưởi ở Tuyên Quang, Phú Thọ)."
+          },
+          {
+            q: "Chăn nuôi loài gia súc nào sau đây được xem là nét đặc trưng riêng của vùng Trung du và miền núi phía Bắc?",
+            opts: ["Ngựa.", "Vịt đàn.", "Cừu.", "Đà điểu."],
+            ans: 0,
+            exp: "[Nhận biết] Bên cạnh trâu (lớn nhất nước) và bò (19,2% cả nước), chăn nuôi ngựa là nét đặc trưng của vùng."
+          },
+          {
+            q: "Hướng phát triển bền vững đối với ngành chăn nuôi gia súc lớn ở Trung du và miền núi phía Bắc hiện nay là",
+            opts: [
+              "xây dựng vùng chăn nuôi tập trung, an toàn dịch bệnh, phát triển chế biến thức ăn và chế biến sữa – thịt.",
+              "duy trì hình thức chăn thả tự do phân tán trong rừng tự nhiên không cần kiểm soát dịch bệnh.",
+              "giảm đàn bò sữa ở cao nguyên Mộc Châu để chuyển hoàn toàn sang nuôi trâu lấy sức kéo.",
+              "tách biệt hoàn toàn hoạt động chăn nuôi khỏi công nghiệp chế biến thực phẩm."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Chăn nuôi tập trung, an toàn dịch bệnh gắn với chế biến thức ăn và chế biến sữa – thịt giúp nâng cao năng suất và giá trị."
+          },
+          {
+            q: "Việc đẩy mạnh trồng cây dược liệu quý (tam thất, đương quy, sâm Lai Châu...) dưới tán rừng ở Trung du và miền núi phía Bắc mang lại ý nghĩa kép nào?",
+            opts: [
+              "Vừa tạo thu nhập kinh tế cao cho người dân, vừa góp phần bảo vệ và phát triển bền vững tài nguyên rừng.",
+              "Vừa tăng diện tích chặt phá rừng tự nhiên, vừa giảm độ che phủ rừng của vùng.",
+              "Chỉ phục vụ nhu cầu tự cung tự túc, không có giá trị hàng hoá.",
+              "Làm giảm tính đa dạng sinh học của các hệ sinh thái rừng núi cao."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Mô hình trồng dược liệu dưới tán rừng kết hợp hài hoà giữa nâng cao sinh kế (giá trị kinh tế rất cao) và bảo vệ rừng đầu nguồn."
+          }
+        ],
+        tf: [
+          {
+            stem: "Cho thông tin sau về ngành trồng trọt ở Trung du và miền núi phía Bắc (năm 2024):",
+            quote: "“Trung du và miền núi phía Bắc là vùng chuyên canh cây công nghiệp lớn thứ 3 cả nước, trong đó chè là cây quan trọng số 1 (năm 2024 đạt 99,5 nghìn ha, chiếm 81,6% diện tích chè cả nước; nhiều ở Thái Nguyên, Tuyên Quang, Phú Thọ). Cây ăn quả chiếm 18% cả nước; ngoài ra vùng còn trồng rau cận nhiệt – ôn đới và nhiều cây dược liệu quý dưới tán rừng.”",
+            items: [
+              { text: "Trung du và miền núi phía Bắc chiếm hơn 4/5 tổng diện tích chè của cả nước năm 2024.", ans: true, exp: "[Nhận biết] Đúng. 81,6% > 80% (4/5 diện tích chè cả nước)." },
+              { text: "Vùng có khả năng trồng được rau và cây ăn quả cận nhiệt – ôn đới chủ yếu nhờ khí hậu có mùa đông lạnh và phân hoá theo độ cao.", ans: true, exp: "[Thông hiểu] Đúng. Đây là lợi thế tự nhiên đặc thù của vùng núi phía Bắc." },
+              { text: "Trung du và miền núi phía Bắc là vùng chuyên canh cây cà phê lớn nhất cả nước.", ans: false, exp: "[Nhận biết — bẫy] Sai. Cà phê của vùng chỉ chiếm ~4% cả nước (ở Sơn La, Điện Biên); vùng cà phê lớn nhất cả nước là Tây Nguyên." },
+              { text: "Phát triển sản xuất hàng hoá an toàn, hữu cơ gắn với công nghiệp chế biến là hướng đi giúp nâng cao giá trị chè và cây ăn quả của vùng.", ans: true, exp: "[Vận dụng] Đúng. Giúp mở rộng thị trường xuất khẩu và nâng cao thu nhập cho nông dân." }
+            ]
+          },
+          {
+            stem: "Cho thông tin sau về chăn nuôi gia súc lớn ở Trung du và miền núi phía Bắc (năm 2024):",
+            quote: "“Nhờ có các cao nguyên tương đối bằng phẳng (Mộc Châu – Sơn La...) và nhiều đồng cỏ tự nhiên, Trung du và miền núi phía Bắc phát triển mạnh chăn nuôi gia súc lớn. Đàn trâu có số lượng lớn nhất cả nước; đàn bò tăng nhanh (chiếm 19,2% cả nước năm 2024, trong đó Sơn La có 388,5 nghìn con, chiếm 33,5% đàn bò cả vùng); chăn nuôi ngựa là nét đặc trưng.”",
+            items: [
+              { text: "Đàn trâu ở Trung du và miền núi phía Bắc có số lượng lớn nhất cả nước.", ans: true, exp: "[Nhận biết] Đúng. Thông tin nêu trực tiếp trong ngữ liệu." },
+              { text: "Sơn La là tỉnh có số lượng đàn bò lớn nhất vùng và nổi tiếng với chăn nuôi bò sữa trên cao nguyên Mộc Châu.", ans: true, exp: "[Nhận biết] Đúng. Sơn La chiếm 33,5% đàn bò cả vùng." },
+              { text: "Chăn nuôi trâu ở vùng phát triển mạnh chủ yếu nhờ trâu thích hợp với khí hậu khô nóng kéo dài quanh năm.", ans: false, exp: "[Thông hiểu — bẫy nguyên nhân] Sai. Trâu ưa ẩm và chịu rét tốt nên rất thích hợp với khí hậu mùa đông lạnh ở vùng." },
+              { text: "Để phát triển chăn nuôi gia súc lớn bền vững, vùng cần chú trọng cải tạo đồng cỏ, đảm bảo an toàn dịch bệnh và phát triển công nghiệp chế biến sữa – thịt.", ans: true, exp: "[Vận dụng] Đúng. Phù hợp với định hướng phát triển chăn nuôi hàng hoá hiện đại." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Năm 2024, diện tích chè của Trung du và miền núi phía Bắc đạt 99,5 nghìn ha, chiếm 81,6% tổng diện tích chè cả nước. Tính tổng diện tích chè của cả nước năm 2024 (đơn vị: nghìn ha, làm tròn kết quả đến một chữ số thập phân).",
+            unit: "nghìn ha",
+            ans: 121.9,
+            exp: "Tổng diện tích chè cả nước = (99,5 ÷ 81,6) × 100 ≈ 121,936 → làm tròn đến một chữ số thập phân là 121,9 (nghìn ha)."
+          },
+          {
+            q: "Năm 2024, tỉnh Sơn La có 388,5 nghìn con bò, chiếm 33,5% tổng đàn bò của vùng Trung du và miền núi phía Bắc. Tính tổng số lượng đàn bò của cả vùng năm 2024 (đơn vị: nghìn con, làm tròn kết quả đến một chữ số thập phân).",
+            unit: "nghìn con",
+            ans: 1159.7,
+            exp: "Tổng đàn bò cả vùng = (388,5 ÷ 33,5) × 100 ≈ 1 159,701 → làm tròn đến một chữ số thập phân là 1159,7 (nghìn con)."
+          },
+          {
+            q: "Năm 2024, tổng diện tích chè cả nước đạt 121,9 nghìn ha, trong đó vùng Trung du và miền núi phía Bắc chiếm 81,6%. Tính diện tích chè của các vùng còn lại ở nước ta năm 2024 (đơn vị: nghìn ha, làm tròn kết quả đến một chữ số thập phân).",
+            unit: "nghìn ha",
+            ans: 22.4,
+            exp: "Tỉ trọng các vùng còn lại = 100% − 81,6% = 18,4% → Diện tích = 121,9 × 18,4 ÷ 100 = 22,4296 ≈ 22,4 (nghìn ha)."
+          }
+        ]
+      }
+    ];
+
+    const sectionState = {};
+    let examState = null;
+    let examTimerInterval = null;
+    let examRemainingSeconds = 50 * 60;
+    const lastPayloads = {};
+
+    // ---------- TOAST NOTIFICATION ----------
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toastBox");
+      el.textContent = msg;
+      el.className = "toast-box show" + (isError ? " error" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.className = "toast-box"; }, 3400);
+    }
+
+    // ---------- FONT SIZE CONTROLS ----------
+    let fontScale = 1;
+    try { fontScale = parseFloat(localStorage.getItem("diali12_font_scale") || "1"); } catch (e) {}
+    function applyFont() {
+      fontScale = Math.min(1.4, Math.max(0.85, Math.round(fontScale * 10) / 10));
+      document.documentElement.style.setProperty("--fs-scale", fontScale);
+      try { localStorage.setItem("diali12_font_scale", fontScale); } catch (e) {}
+    }
+    function changeFont(delta) { fontScale += delta; applyFont(); }
+    function resetFont() { fontScale = 1; applyFont(); }
+
+    // ---------- TAB SWITCHING ----------
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ---------- SVG ZOOM MODAL (#svgModal) ----------
+    let currentZoom = 1;
+    function openZoom(svgId, title) {
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl) return;
+      document.getElementById("zoomTitle").textContent = title;
+      const container = document.getElementById("zoomContainer");
+      container.innerHTML = "";
+      const clone = svgEl.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.removeAttribute("onclick");
+      clone.style.cursor = "default";
+      container.appendChild(clone);
+      currentZoom = 1;
+      container.style.transform = "scale(1)";
+      document.getElementById("svgModal").classList.add("open");
+    }
+    function zoomDiagram(delta) {
+      if (delta === 0) currentZoom = 1;
+      else currentZoom = Math.min(2.2, Math.max(0.6, Math.round((currentZoom + delta) * 10) / 10));
+      document.getElementById("zoomContainer").style.transform = `scale(${currentZoom})`;
+    }
+    function closeZoom() {
+      document.getElementById("svgModal").classList.remove("open");
+    }
+
+    // ---------- STUDENT INFO (ĐỒNG BỘ GIỮA TẤT CẢ CÁC TAB) ----------
+    const STUDENT_PREFIXES = ["m1", "m2", "m3", "exam"];
+
+    function loadStudentInfo() {
+      let savedName = "", savedClass = "";
+      try {
+        savedName = localStorage.getItem("diali12_student_name") || "";
+        savedClass = localStorage.getItem("diali12_student_class") || "";
+      } catch (e) {}
+      STUDENT_PREFIXES.forEach(p => {
+        const nEl = document.getElementById(p + "Name");
+        const cEl = document.getElementById(p + "Class");
+        if (nEl) nEl.value = savedName;
+        if (cEl) cEl.value = savedClass;
+      });
+    }
+
+    function syncStudent(sourcePrefix) {
+      const name = document.getElementById(sourcePrefix + "Name").value;
+      const cls = document.getElementById(sourcePrefix + "Class").value;
+      STUDENT_PREFIXES.forEach(p => {
+        if (p !== sourcePrefix) {
+          document.getElementById(p + "Name").value = name;
+          document.getElementById(p + "Class").value = cls;
+        }
+      });
+    }
+
+    function saveStudentInfo(showFeedback, prefix) {
+      syncStudent(prefix);
+      const name = document.getElementById(prefix + "Name").value.trim();
+      const cls = document.getElementById(prefix + "Class").value.trim();
+      if (!name || !cls) {
+        if (showFeedback) showToast("Vui lòng nhập đầy đủ Họ và tên và Lớp!", true);
+        return false;
+      }
+      try {
+        localStorage.setItem("diali12_student_name", name);
+        localStorage.setItem("diali12_student_class", cls);
+      } catch (e) {}
+      if (showFeedback) showToast(`Đã lưu: ${name} – Lớp ${cls}`);
+      return true;
+    }
+
+    // ---------- UTILITIES ----------
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function cloneAndShuffleMcq(item) {
+      const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      return { q: item.q, opts: shuffleArray(indexed), exp: item.exp };
+    }
+
+    function cloneTf(item) {
+      return { stem: item.stem, quote: item.quote, items: item.items.map(it => ({ ...it })) };
+    }
+
+    function parseVNNumber(str) {
+      if (!str) return NaN;
+      const cleaned = str.trim().replace(/\s+/g, "").replace(",", ".");
+      if (!/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+      return parseFloat(cleaned);
+    }
+
+    function saveBestScoreToHome(score) {
+      const scoreText = score.toFixed(2).replace(/\.00$/, "");
+      try {
+        const prevHome = parseFloat((localStorage.getItem("diali12_score_bai24") || "").replace(",", "."));
+        if (isNaN(prevHome) || score > prevHome) {
+          localStorage.setItem("diali12_score_bai24", scoreText.replace(".", ","));
+        }
+      } catch (e) {}
+    }
+
+    function sendScoreToSheet(key, syncElId, retryBtnId) {
+      const payload = lastPayloads[key];
+      if (!payload) return;
+      const syncEl = document.getElementById(syncElId);
+      const retryBtn = document.getElementById(retryBtnId);
+      if (syncEl) {
+        syncEl.style.color = "#0369a1";
+        syncEl.textContent = "⏳ Đang gửi điểm về bảng theo dõi của giáo viên...";
+      }
+      if (retryBtn) retryBtn.classList.add("hidden");
+
+      fetch(SHEET_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        if (syncEl) {
+          syncEl.style.color = "#15803d";
+          syncEl.textContent = "✅ Đã gửi kết quả thành công lên hệ thống theo dõi!";
+        }
+      })
+      .catch(() => {
+        if (syncEl) {
+          syncEl.style.color = "#d97706";
+          syncEl.textContent = "⚠️ Chưa gửi được trực tuyến (mạng yếu), điểm đã lưu trên máy của em.";
+        }
+        if (retryBtn) retryBtn.classList.remove("hidden");
+      });
+    }
+
+    // ---------- A. LUYỆN TẬP TỪNG MỤC (9 TN + 2 Đ/S + 3 TLN = 10Đ) ----------
+    function prepareSectionState(sec, shuffleQuestions) {
+      const mcqSource = shuffleQuestions ? shuffleArray(sec.mcq) : sec.mcq.slice();
+      const mcqList = mcqSource.slice(0, 9).map(cloneAndShuffleMcq);
+      const tfList = (shuffleQuestions ? shuffleArray(sec.tf) : sec.tf).map(cloneTf);
+      const saList = (shuffleQuestions ? shuffleArray(sec.sa) : sec.sa).map(item => ({ ...item }));
+      sectionState[sec.id] = { meta: sec, mcq: mcqList, tf: tfList, sa: saList, submitted: false };
+    }
+
+    function renderSectionQuiz(secId) {
+      const st = sectionState[secId];
+      const container = document.getElementById(`quiz-${secId}`);
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider">
+          <span>PHẦN I. Trắc nghiệm 4 lựa chọn (9 câu – 0,5đ/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      st.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="${secId}-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="${secId}_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="${secId}-mcq-exp-${idx}"><strong>Giải thích:</strong> ${item.exp}</div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN II. Đúng / Sai (2 câu – 1 ý: 0,2đ; 2 ý: 0,5đ; 3 ý: 1,0đ; 4 ý: 2,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      st.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            <div class="quote-box">${item.quote}</div>
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="${secId}-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice"><input type="radio" name="${secId}_tf_${idx}_${si}" value="true" /> Đúng</label>
+                    <label class="tf-choice"><input type="radio" name="${secId}_tf_${idx}_${si}" value="false" /> Sai</label>
+                  </div>
+                </div>
+                <div class="explain-box" id="${secId}-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN III. Trả lời ngắn (3 câu – 0,5đ/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập số (dùng dấu phẩy <strong>,</strong> hoặc dấu chấm <strong>.</strong> đều được chấm đúng), không ghi đơn vị.</div>
+      `;
+
+      st.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="${secId}-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="${secId}-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-primary" id="${secId}-btn-submit" onclick="submitSection('${secId}')">✅ Nộp bài &amp; Xem điểm</button>
+          <button type="button" class="btn-secondary" onclick="retrySection('${secId}')">🔄 Làm lại đề mới</button>
+        </div>
+        <div class="result-box" id="${secId}-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitSection(secId) {
+      const st = sectionState[secId];
+      if (!saveStudentInfo(false, secId)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp trước khi nộp bài nhé!", true);
+        document.getElementById(secId + "Name").focus();
+        return;
+      }
+
+      let mcqRight = 0;
+      st.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="${secId}_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`${secId}-mcq-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+        document.querySelectorAll(`input[name="${secId}_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`${secId}-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) document.getElementById(`${secId}-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+        }
+        document.getElementById(`${secId}-mcq-exp-${idx}`).classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.5 * 100) / 100;
+
+      const tfScale = [0, 0.2, 0.5, 1.0, 2.0];
+      let scoreP2 = 0, tfSubRight = 0;
+      st.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="${secId}_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`${secId}-tf-${idx}-sub-${si}`);
+          document.querySelectorAll(`input[name="${secId}_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRight++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          document.getElementById(`${secId}-tf-exp-${idx}-${si}`).classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScale[subRight]) * 100) / 100;
+        const card = document.getElementById(`${secId}-tf-${idx}`);
+        card.classList.add(subRight === 4 ? "correct" : subRight === 0 ? "wrong" : "partial");
+      });
+
+      let saRight = 0;
+      st.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`${secId}-sa-inp-${idx}`);
+        const card = document.getElementById(`${secId}-sa-${idx}`);
+        inp.disabled = true;
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.011) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        document.getElementById(`${secId}-sa-exp-${idx}`).classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.5 * 100) / 100;
+      const total = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+
+      st.submitted = true;
+      document.getElementById(`${secId}-btn-submit`).disabled = true;
+
+      let remark = "Em hãy xem lại phần giải thích và bấm Làm lại đề mới để rèn luyện thêm nhé!";
+      if (total >= 8.5) remark = "Xuất sắc! Em đã nắm rất chắc kiến thức mục này.";
+      else if (total >= 6.5) remark = "Khá tốt! Xem lại các câu sai để đạt điểm tối đa nhé.";
+      else if (total >= 5) remark = "Đạt yêu cầu! Ôn lại các từ khoá và công thức rồi thử lại nhé.";
+
+      const resBox = document.getElementById(`${secId}-result`);
+      resBox.innerHTML = `
+        <div class="result-score-big">🎯 Điểm Luyện Mục ${st.meta.num}: ${total.toFixed(2)} / 10 điểm</div>
+        <div>${remark}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/9 câu (${scoreP1.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRight}/8 ý (${scoreP2.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/3 câu (${scoreP3.toFixed(2)}đ)</span>
+        </div>
+        <div class="sync-msg" id="${secId}-sync"></div>
+        <button type="button" id="${secId}-retry-sync" class="btn-retry-sync hidden" onclick="sendScoreToSheet('${secId}', '${secId}-sync', '${secId}-retry-sync')">🔄 Gửi lại điểm</button>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      showToast(`Hoàn thành Luyện Mục ${st.meta.num}: ${total.toFixed(2)} / 10 điểm!`);
+
+      lastPayloads[secId] = {
+        hoTen: document.getElementById(secId + "Name").value.trim(),
+        lop: document.getElementById(secId + "Class").value.trim(),
+        bai: BAI_NAME,
+        phan: st.meta.label,
+        diem: total.toFixed(2),
+        chiTiet: `PI: ${mcqRight}/9 (${scoreP1.toFixed(2)}đ) | PII: ${tfSubRight}/8 ý (${scoreP2.toFixed(2)}đ) | PIII: ${saRight}/3 (${scoreP3.toFixed(2)}đ)`,
+        thoiGian: new Date().toLocaleString("vi-VN")
+      };
+      sendScoreToSheet(secId, `${secId}-sync`, `${secId}-retry-sync`);
+    }
+
+    function retrySection(secId) {
+      const sec = QUIZ_DATA.find(s => s.id === secId);
+      if (!sec) return;
+      prepareSectionState(sec, true);
+      renderSectionQuiz(secId);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(`Đã xáo trộn lại đề Mục ${sec.num}!`);
+    }
+
+    // ---------- B. KIỂM TRA 50 PHÚT (18 TN + 4 Đ/S + 6 TLN) ----------
+    function updateExamTimerUI() {
+      const mins = String(Math.floor(examRemainingSeconds / 60)).padStart(2, "0");
+      const secs = String(examRemainingSeconds % 60).padStart(2, "0");
+      const text = `⏱️ ${mins}:${secs}`;
+      const badge = document.getElementById("examTimerBadge");
+      const floatEl = document.getElementById("floatingTimer");
+      badge.textContent = text;
+      badge.classList.toggle("urgent", examRemainingSeconds <= 300);
+      floatEl.textContent = text;
+      floatEl.classList.toggle("urgent", examRemainingSeconds <= 300);
+    }
+
+    function startCountdown() {
+      clearInterval(examTimerInterval);
+      examRemainingSeconds = 50 * 60;
+      document.getElementById("floatingTimer").classList.add("show");
+      updateExamTimerUI();
+      examTimerInterval = setInterval(() => {
+        examRemainingSeconds--;
+        updateExamTimerUI();
+        if (examRemainingSeconds <= 0) {
+          clearInterval(examTimerInterval);
+          showToast("⏰ Hết 50 phút! Hệ thống tự động nộp bài.", true);
+          if (examState && !examState.submitted) submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function prepareExamState() {
+      let pickedMcq = [];
+      let allTf = [];
+      let pickedSa = [];
+      QUIZ_DATA.forEach(sec => {
+        pickedMcq = pickedMcq.concat(shuffleArray(sec.mcq).slice(0, 6).map(cloneAndShuffleMcq));
+        allTf = allTf.concat(sec.tf.map(cloneTf));
+        pickedSa = pickedSa.concat(shuffleArray(sec.sa).slice(0, 2).map(item => ({ ...item })));
+      });
+      examState = {
+        mcq: shuffleArray(pickedMcq),
+        tf: shuffleArray(allTf).slice(0, 4),
+        sa: shuffleArray(pickedSa),
+        submitted: false
+      };
+    }
+
+    function startExam() {
+      if (!saveStudentInfo(false, "exam")) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp trước khi bắt đầu!", true);
+        document.getElementById("examName").focus();
+        return;
+      }
+      prepareExamState();
+      document.getElementById("examStartScreen").classList.add("hidden");
+      const container = document.getElementById("quiz-exam");
+      container.classList.remove("hidden");
+      renderExamQuiz();
+      startCountdown();
+      showToast("Đã bắt đầu tính giờ 50 phút!");
+    }
+
+    function renderExamQuiz() {
+      const container = document.getElementById("quiz-exam");
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider navy">
+          <span>PHẦN I. Trắc nghiệm 4 lựa chọn (18 câu – 0,25đ/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      examState.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="exam-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="exam_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="exam-mcq-exp-${idx}"><strong>Giải thích:</strong> ${item.exp}</div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN II. Đúng / Sai (4 câu – 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      examState.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            <div class="quote-box">${item.quote}</div>
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="exam-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice"><input type="radio" name="exam_tf_${idx}_${si}" value="true" /> Đúng</label>
+                    <label class="tf-choice"><input type="radio" name="exam_tf_${idx}_${si}" value="false" /> Sai</label>
+                  </div>
+                </div>
+                <div class="explain-box" id="exam-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN III. Trả lời ngắn (6 câu – 0,25đ/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập số (dùng dấu phẩy <strong>,</strong> hoặc dấu chấm <strong>.</strong> đều được chấm đúng), không ghi đơn vị.</div>
+      `;
+
+      examState.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="exam-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="exam-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-navy" id="exam-btn-submit" onclick="submitExam(false)">✅ Nộp bài Kiểm tra 50 phút</button>
+          <button type="button" class="btn-secondary" onclick="retryExam()">🔄 Làm lại đề mới</button>
+        </div>
+        <div class="result-box" id="exam-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitExam(isAuto) {
+      if (!isAuto && !saveStudentInfo(false, "exam")) {
+        showToast("Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi nộp bài!", true);
+        document.getElementById("examName").focus();
+        return;
+      }
+
+      clearInterval(examTimerInterval);
+      document.getElementById("floatingTimer").classList.remove("show");
+
+      const studentName = document.getElementById("examName").value.trim() || "Chưa nhập tên";
+      const studentClass = document.getElementById("examClass").value.trim() || "Chưa nhập lớp";
+
+      let mcqRight = 0;
+      examState.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="exam_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`exam-mcq-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+        document.querySelectorAll(`input[name="exam_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`exam-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) document.getElementById(`exam-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+        }
+        document.getElementById(`exam-mcq-exp-${idx}`).classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.25 * 100) / 100;
+
+      const tfScaleExam = [0, 0.1, 0.25, 0.5, 1.0];
+      let scoreP2 = 0, tfSubRight = 0;
+      examState.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="exam_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`exam-tf-${idx}-sub-${si}`);
+          document.querySelectorAll(`input[name="exam_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRight++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          document.getElementById(`exam-tf-exp-${idx}-${si}`).classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleExam[subRight]) * 100) / 100;
+        const card = document.getElementById(`exam-tf-${idx}`);
+        card.classList.add(subRight === 4 ? "correct" : subRight === 0 ? "wrong" : "partial");
+      });
+
+      let saRight = 0;
+      examState.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`exam-sa-inp-${idx}`);
+        const card = document.getElementById(`exam-sa-${idx}`);
+        inp.disabled = true;
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.011) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        document.getElementById(`exam-sa-exp-${idx}`).classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.25 * 100) / 100;
+      const totalScore = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+
+      examState.submitted = true;
+      document.getElementById("exam-btn-submit").disabled = true;
+      saveBestScoreToHome(totalScore);
+
+      const elapsed = 50 * 60 - examRemainingSeconds;
+      const eMin = String(Math.floor(elapsed / 60)).padStart(2, "0");
+      const eSec = String(elapsed % 60).padStart(2, "0");
+      const timeStr = `${eMin}:${eSec}`;
+      const detailStr = `PI: ${mcqRight}/18 (${scoreP1.toFixed(2)}đ) | PII: ${tfSubRight}/16 ý (${scoreP2.toFixed(2)}đ) | PIII: ${saRight}/6 (${scoreP3.toFixed(2)}đ)`;
+
+      const resBox = document.getElementById("exam-result");
+      resBox.innerHTML = `
+        <div class="result-score-big" style="color: #0f294a;">🏆 Điểm Kiểm tra 50 phút Bài 24: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/18 câu (${scoreP1.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRight}/16 ý (${scoreP2.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/6 câu (${scoreP3.toFixed(2)}đ)</span>
+          <span class="result-pill">Thời gian: ${timeStr}</span>
+        </div>
+        <div class="sync-msg" id="exam-sync"></div>
+        <button type="button" id="exam-retry-sync" class="btn-retry-sync hidden" onclick="sendScoreToSheet('exam', 'exam-sync', 'exam-retry-sync')">🔄 Gửi lại điểm</button>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      showToast(`Đã nộp bài! Tổng điểm: ${totalScore.toFixed(2)} / 10`);
+
+      lastPayloads.exam = {
+        hoTen: studentName,
+        lop: studentClass,
+        bai: BAI_NAME,
+        phan: "Kiểm tra 50 phút",
+        diem: totalScore.toFixed(2),
+        chiTiet: `${detailStr} | Thời gian: ${timeStr}`,
+        thoiGian: new Date().toLocaleString("vi-VN")
+      };
+      sendScoreToSheet("exam", "exam-sync", "exam-retry-sync");
+    }
+
+    function retryExam() {
+      prepareExamState();
+      renderExamQuiz();
+      startCountdown();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("Đã tạo bộ đề mới (50 phút)!");
+    }
+
+    // ---------- INIT ----------
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFont();
+      loadStudentInfo();
+      QUIZ_DATA.forEach(sec => {
+        prepareSectionState(sec, false);
+        renderSectionQuiz(sec.id);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Bài 35: Thực hành: Tìm hiểu địa lí địa phương — Địa lí 12</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #f0fdfa;
+      --secondary: #0369a1;
+      --secondary-light: #0284c7;
+      --secondary-soft: #f0f9ff;
+      --amber: #d97706;
+      --amber-dark: #b45309;
+      --amber-soft: #fffbeb;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --bg: #f4f7f6;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 4px 14px rgba(15, 118, 110, 0.07);
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       TOPBAR CỐ ĐỊNH (STICKY)
+    ========================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9px;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-dark);
+    }
+
+    .topbar-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .btn-font {
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: #f8fafc;
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-font:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* =========================================================
+       CONTAINER & HERO HEADER
+    ========================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 12px 0;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
+      color: #ffffff;
+      padding: 22px 18px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(15, 118, 110, 0.22);
+      margin-bottom: 14px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin-bottom: 8px;
+    }
+
+    header.hero h1 {
+      margin: 0;
+      font-size: 1.4rem;
+      font-weight: 800;
+      line-height: 1.34;
+    }
+
+    @media (max-width: 640px) {
+      header.hero h1 {
+        font-size: 1.18rem;
+      }
+      .topbar-title {
+        font-size: 0.82rem;
+      }
+    }
+
+    /* =========================================================
+       THANH 4 TAB CUỘN NGANG (STICKY)
+    ========================================================== */
+    .tabs-bar-wrap {
+      position: sticky;
+      top: 49px;
+      z-index: 100;
+      background: rgba(244, 247, 246, 0.95);
+      backdrop-filter: blur(6px);
+      padding: 8px 0 10px;
+      margin-bottom: 10px;
+    }
+
+    .tabs-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .tabs-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+
+    .tab-btn.quiz-tab.active {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* =========================================================
+       SECTIONS, CARDS, GRIDS, TABLES
+    ========================================================== */
+    .sec-header {
+      background: linear-gradient(90deg, #0f766e, #0d9488);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 14px 14px 0 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+    }
+
+    .sec-header.sky {
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+    }
+
+    .sec-header.amber {
+      background: linear-gradient(90deg, #b45309, #d97706);
+    }
+
+    .sec-body {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .intro-box {
+      background: var(--primary-soft);
+      border: 1px solid #99f6e4;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .sub-heading {
+      margin: 18px 0 10px;
+      color: var(--primary-dark);
+      font-size: 1.02rem;
+      font-weight: 800;
+    }
+
+    /* Lưới 4 chủ đề (2 cột responsive, 1 cột mobile) */
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .topics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .topic-card {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 13px 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .topic-card:nth-child(2) { border-top-color: var(--secondary); }
+    .topic-card:nth-child(3) { border-top-color: var(--amber); }
+    .topic-card:nth-child(4) { border-top-color: var(--success); }
+
+    .topic-card h4 {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+      color: var(--primary-dark);
+    }
+
+    .topic-card:nth-child(2) h4 { color: var(--secondary); }
+    .topic-card:nth-child(3) h4 { color: var(--amber-dark); }
+    .topic-card:nth-child(4) h4 { color: var(--success); }
+
+    .topic-card p {
+      margin: 0;
+      font-size: 0.91rem;
+      color: var(--text);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 10px 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 0.91rem;
+    }
+
+    th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid #99f6e4;
+      border-right: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th.num-col, td.num-col {
+      text-align: center;
+    }
+
+    th:last-child, td:last-child { border-right: none; }
+    tr:last-child td { border-bottom: none; }
+
+    /* =========================================================
+       SƠ ĐỒ SVG & MODAL PHÓNG TO (#svgModal)
+    ========================================================== */
+    .diagram-box {
+      background: #ffffff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      max-width: 800px;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .btn-zoom {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-zoom:hover {
+      background: #e0f2fe;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.9);
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1040px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-close-modal {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .modal-body {
+      overflow: auto;
+      padding: 14px;
+      text-align: center;
+      background: #f8fafc;
+      flex: 1;
+    }
+
+    #zoomContainer {
+      display: inline-block;
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    #zoomContainer svg {
+      width: 800px;
+      max-width: none;
+      height: auto;
+    }
+
+    /* =========================================================
+       TAB 2: BÁO CÁO MẪU (SUB-TABS)
+    ========================================================== */
+    .sample-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    @media (max-width: 600px) {
+      .sample-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sample-tab-btn {
+      padding: 11px 14px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .sample-tab-btn.active {
+      background: var(--secondary);
+      color: #ffffff;
+      border-color: var(--secondary);
+      box-shadow: 0 4px 12px rgba(3, 105, 161, 0.22);
+    }
+
+    .sample-panel {
+      display: none;
+      background: #ffffff;
+      border: 1.5px solid #bae6fd;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .sample-panel.active { display: block; }
+
+    .sample-title {
+      margin: 0 0 12px;
+      font-size: 1.03rem;
+      color: var(--primary-dark);
+      text-align: center;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .sample-part {
+      margin-bottom: 10px;
+      padding: 11px 13px;
+      border-radius: 9px;
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    .sp-1 { background: #f0fdfa; border-left: 4px solid #0f766e; }
+    .sp-2 { background: #f0f9ff; border-left: 4px solid #0369a1; }
+    .sp-3 { background: #fffbeb; border-left: 4px solid #d97706; }
+    .sp-4 { background: #dcfce7; border-left: 4px solid #16a34a; }
+
+    .sp-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+      color: #ffffff;
+    }
+
+    .sp-1 .sp-badge { background: #0f766e; }
+    .sp-2 .sp-badge { background: #0369a1; }
+    .sp-3 .sp-badge { background: #d97706; }
+    .sp-4 .sp-badge { background: #16a34a; }
+
+    /* =========================================================
+       TAB 3: THỰC HÀNH VIẾT
+    ========================================================== */
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .picker-box {
+      background: var(--primary-soft);
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+    }
+
+    .suggested-title {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .step-builder {
+      background: #f8fafc;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .draft-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .checklist-box {
+      background: var(--amber-soft);
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .checklist-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .word-count-pill {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .checklist-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chk-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #fde68a;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .chk-status.ok {
+      border-color: #86efac;
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .preview-box {
+      background: #ffffff;
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+
+    .preview-box textarea {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--text);
+      outline: none;
+    }
+
+    /* =========================================================
+       TAB 4: CỦNG CỐ (10 ĐIỂM)
+    ========================================================== */
+    .quiz-divider {
+      margin: 18px 0 12px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-left: 5px solid var(--secondary);
+      border-radius: 8px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.93rem;
+    }
+
+    .pts-tag {
+      background: var(--secondary);
+      color: #ffffff;
+      font-size: 0.78rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .q-card {
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #ffffff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .q-card.correct { border-color: var(--success); background: #f0fdf4; }
+    .q-card.wrong { border-color: var(--danger); background: #fef2f2; }
+    .q-card.partial { border-color: var(--amber); background: #fffbeb; }
+
+    .q-text {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .q-num {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .quote-box {
+      background: var(--secondary-soft);
+      border-left: 4px solid var(--secondary-light);
+      padding: 10px 13px;
+      border-radius: 8px;
+      margin: 0 0 10px;
+      font-style: italic;
+      color: #0c4a6e;
+      font-size: 0.92rem;
+    }
+
+    .opt-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      cursor: pointer;
+      background: #ffffff;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .opt-label:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt-label input[type="radio"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .opt-label.opt-correct {
+      border-color: var(--success) !important;
+      background: var(--success-bg) !important;
+      font-weight: 600;
+    }
+
+    .opt-label.opt-wrong {
+      border-color: var(--danger) !important;
+      background: var(--danger-bg) !important;
+    }
+
+    .tf-item {
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #ffffff;
+    }
+
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tf-text { flex: 1 1 240px; }
+    .tf-btns { display: flex; gap: 8px; flex-shrink: 0; }
+
+    .tf-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: #f8fafc;
+    }
+
+    .tf-choice input {
+      accent-color: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .tf-item.tf-right { border-color: var(--success); background: var(--success-bg); }
+    .tf-item.tf-wrong { border-color: var(--danger); background: var(--danger-bg); }
+
+    .sa-hint {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      background: #f8fafc;
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .sa-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .sa-input {
+      width: 190px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--text);
+      outline: none;
+    }
+
+    .sa-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .sa-input.sa-right { border-color: var(--success); background: var(--success-bg); color: #14532d; }
+    .sa-input.sa-wrong { border-color: var(--danger); background: var(--danger-bg); color: #7f1d1d; }
+
+    .sa-unit { font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+
+    .explain-box {
+      display: none;
+      margin-top: 9px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--secondary-light);
+      font-size: 0.89rem;
+      color: var(--text);
+    }
+
+    .explain-box.show { display: block; }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-sky {
+      background: var(--secondary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-sky:hover { background: #075985; }
+    .btn-sky:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover { background: var(--primary-soft); }
+
+    .btn-danger-outline {
+      background: #ffffff;
+      color: var(--danger);
+      border: 1.5px solid #fca5a5;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-danger-outline:hover { background: var(--danger-bg); border-color: var(--danger); }
+
+    .btn-retry-sync {
+      margin-top: 8px;
+      background: var(--amber-soft);
+      color: var(--amber-dark);
+      border: 1.5px solid var(--amber);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f0fdfa, #f0f9ff);
+      border: 2px solid #7dd3fc;
+    }
+
+    .result-box.show { display: block; }
+
+    .result-score-big {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .result-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+      font-size: 0.9rem;
+    }
+
+    .result-pill {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .sync-msg {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Toast (#toast) */
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1200;
+      max-width: 92%;
+      width: 410px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      color: #ffffff;
+      background: var(--success);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      display: none;
+    }
+
+    .toast-box.show { display: block; }
+    .toast-box.error { background: var(--danger); }
+
+    footer {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR CỐ ĐỊNH -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="btn-home">← Trang chủ</a>
+      <span class="topbar-title">Bài 35 • Địa lí 12</span>
+      <div class="font-controls" aria-label="Điều chỉnh cỡ chữ">
+        <button type="button" class="btn-font" onclick="changeFont(-0.1)" title="Giảm cỡ chữ">A-</button>
+        <button type="button" class="btn-font" onclick="resetFont()" title="Cỡ chữ mặc định">A</button>
+        <button type="button" class="btn-font" onclick="changeFont(0.1)" title="Tăng cỡ chữ">A+</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- TOAST THÔNG BÁO (#toast) -->
+  <div id="toast" class="toast-box" role="status" aria-live="polite"></div>
+
+  <main class="container">
+    <!-- HEADER BÀI HỌC -->
+    <header class="hero">
+      <div class="hero-badge">Phần 5: Địa lí địa phương • Cập nhật 2025–2026 • Chuẩn TN THPT</div>
+      <h1>Bài 35: Thực hành: Tìm hiểu địa lí địa phương</h1>
+    </header>
+
+    <!-- THANH 4 TAB CUỘN NGANG -->
+    <div class="tabs-bar-wrap">
+      <div class="tabs-scroll" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-guide" onclick="switchTab('tab-guide')">📘 Hướng dẫn</button>
+        <button type="button" class="tab-btn" data-tab="tab-sample" onclick="switchTab('tab-sample')">📄 Báo cáo mẫu</button>
+        <button type="button" class="tab-btn" data-tab="tab-write" onclick="switchTab('tab-write')">✍️ Thực hành viết</button>
+        <button type="button" class="tab-btn quiz-tab" data-tab="tab-quiz" onclick="switchTab('tab-quiz')">🎯 Củng cố (10đ)</button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TAB 1: 📘 HƯỚNG DẪN
+    ========================================================== -->
+    <section id="tab-guide" class="tab-panel active">
+      <div class="sec-header">📘 Nhiệm vụ thực hành &amp; 4 chủ đề Địa lí địa phương (SGK KNTT)</div>
+      <div class="sec-body">
+        <div class="intro-box">
+          <strong>🎯 Nhiệm vụ thực hành:</strong> Tìm hiểu Địa lí địa phương (cấp <strong>tỉnh, thành phố trực thuộc Trung ương</strong>) và viết báo cáo giới thiệu theo 1 trong 4 chủ đề lớn dưới đây, gắn với số liệu cập nhật đơn vị hành chính năm <strong>2025–2026</strong>.
+        </div>
+
+        <div class="topics-grid">
+          <div class="topic-card">
+            <h4>Chủ đề 1: Vị trí địa lí và phạm vi lãnh thổ</h4>
+            <p>Vị trí tiếp giáp, diện tích tự nhiên, các bộ phận lãnh thổ, đơn vị hành chính cấp xã/đặc khu và ý nghĩa đối với phát triển kinh tế – xã hội, quốc phòng, an ninh.</p>
+          </div>
+          <div class="topic-card">
+            <h4>Chủ đề 2: Điều kiện tự nhiên và tài nguyên thiên nhiên</h4>
+            <p>Đặc điểm địa hình, khí hậu, sông ngòi, đất, sinh vật, khoáng sản, tài nguyên biển; phân tích thuận lợi và hạn chế đối với đời sống và sản xuất.</p>
+          </div>
+          <div class="topic-card">
+            <h4>Chủ đề 3: Dân cư và xã hội</h4>
+            <p>Quy mô, mật độ, phân bố dân cư, thành phần dân tộc, nguồn lao động, quá trình đô thị hoá, giáo dục – y tế – văn hoá và ảnh hưởng đến phát triển KT–XH.</p>
+          </div>
+          <div class="topic-card">
+            <h4>Chủ đề 4: Kinh tế địa phương</h4>
+            <p>Quy mô GRDP, cơ cấu ngành, vị thế so với vùng/cả nước; tình hình phát triển &amp; phân bố nông – lâm – thuỷ sản, công nghiệp, dịch vụ và định hướng phát triển bền vững.</p>
+          </div>
+        </div>
+
+        <!-- SƠ ĐỒ SVG #svg-quytrinh (viewBox="0 0 800 210") -->
+        <div class="diagram-box">
+          <svg id="svg-quytrinh" viewBox="0 0 800 210" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-quytrinh', 'Sơ đồ quy trình 4 bước viết báo cáo Địa lí địa phương — Bài 35')">
+            <rect x="0" y="0" width="800" height="210" rx="12" fill="#f8fafc"/>
+            <rect x="135" y="10" width="530" height="36" rx="9" fill="#0f766e"/>
+            <text x="400" y="33" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">QUY TRÌNH 4 BƯỚC VIẾT BÁO CÁO ĐỊA LÍ ĐỊA PHƯƠNG</text>
+
+            <!-- Mũi tên nối -->
+            <line x1="194" y1="128" x2="210" y2="128" stroke="#0f766e" stroke-width="2.8"/>
+            <polygon points="210,123 219,128 210,133" fill="#0f766e"/>
+            <line x1="390" y1="128" x2="406" y2="128" stroke="#0369a1" stroke-width="2.8"/>
+            <polygon points="406,123 415,128 406,133" fill="#0369a1"/>
+            <line x1="586" y1="128" x2="602" y2="128" stroke="#d97706" stroke-width="2.8"/>
+            <polygon points="602,123 611,128 602,133" fill="#d97706"/>
+
+            <!-- Bước 1 -->
+            <rect x="14" y="60" width="180" height="136" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
+            <rect x="14" y="60" width="180" height="28" rx="8" fill="#0f766e"/>
+            <text x="104" y="79" text-anchor="middle" font-size="11.2" font-weight="700" fill="#ffffff">BƯỚC 1: CHỌN CHỦ ĐỀ</text>
+            <text x="24" y="108" font-size="10.8" fill="#1e293b">• Chọn 1 trong 4 chủ đề</text>
+            <text x="32" y="124" font-size="10.6" fill="#475569">chuẩn SGK Địa lí 12.</text>
+            <text x="24" y="146" font-size="10.8" fill="#1e293b">• Lập đề cương chi tiết</text>
+            <text x="32" y="162" font-size="10.6" fill="#475569">theo bố cục 4 phần.</text>
+            <text x="24" y="184" font-size="10.5" font-weight="700" fill="#0f766e">→ Rõ trọng tâm</text>
+
+            <!-- Bước 2 -->
+            <rect x="219" y="60" width="171" height="136" rx="10" fill="#f0f9ff" stroke="#0369a1" stroke-width="1.8"/>
+            <rect x="219" y="60" width="171" height="28" rx="8" fill="#0369a1"/>
+            <text x="304" y="79" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ffffff">BƯỚC 2: XỬ LÍ TƯ LIỆU</text>
+            <text x="229" y="108" font-size="10.8" fill="#1e293b">• Thu thập số liệu mới</text>
+            <text x="237" y="124" font-size="10.6" fill="#475569">cập nhật 2025–2026.</text>
+            <text x="229" y="146" font-size="10.8" fill="#1e293b">• Tính mật độ, tỉ trọng,</text>
+            <text x="237" y="162" font-size="10.6" fill="#475569">chọn lọc dẫn chứng.</text>
+            <text x="229" y="184" font-size="10.5" font-weight="700" fill="#0369a1">→ Đảm bảo chính xác</text>
+
+            <!-- Bước 3 -->
+            <rect x="415" y="60" width="171" height="136" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+            <rect x="415" y="60" width="171" height="28" rx="8" fill="#d97706"/>
+            <text x="500" y="79" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ffffff">BƯỚC 3: VIẾT BÁO CÁO</text>
+            <text x="425" y="108" font-size="10.8" fill="#1e293b">1. Mở đầu &amp; giới thiệu</text>
+            <text x="425" y="128" font-size="10.8" fill="#1e293b">2. Đặc điểm &amp; số liệu</text>
+            <text x="425" y="148" font-size="10.8" fill="#1e293b">3. Ý nghĩa / Đánh giá</text>
+            <text x="425" y="168" font-size="10.8" fill="#1e293b">4. Kết luận &amp; hướng đi</text>
+            <text x="425" y="186" font-size="10.5" font-weight="700" fill="#b45309">→ Mạch lạc, khoa học</text>
+
+            <!-- Bước 4 -->
+            <rect x="611" y="60" width="175" height="136" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+            <rect x="611" y="60" width="175" height="28" rx="8" fill="#16a34a"/>
+            <text x="698" y="79" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ffffff">BƯỚC 4: RÀ SOÁT &amp; NỘP</text>
+            <text x="621" y="108" font-size="10.8" fill="#1e293b">• Kiểm tra 4 tiêu chí</text>
+            <text x="629" y="124" font-size="10.6" fill="#475569">checklist tự động.</text>
+            <text x="621" y="146" font-size="10.8" fill="#1e293b">• Nộp lên Google Sheet</text>
+            <text x="629" y="162" font-size="10.6" fill="#475569">hoặc sao chép văn bản.</text>
+            <text x="621" y="184" font-size="10.5" font-weight="700" fill="#16a34a">→ Trình bày trước lớp</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ quy trình 4 bước viết báo cáo Địa lí địa phương (bấm vào hình để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-quytrinh', 'Sơ đồ quy trình 4 bước viết báo cáo Địa lí địa phương — Bài 35')">🔍 Phóng to</button>
+          </div>
+        </div>
+
+        <div class="sub-heading">📚 Bảng nguồn tư liệu chính thống</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 34%;">Nguồn tư liệu</th>
+                <th style="width: 66%;">Nội dung khai thác</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>SGK Địa lí 12 (Kết nối tri thức)</strong></td>
+                <td>Khung cấu trúc 4 chủ đề, phương pháp phân tích địa lí tự nhiên, dân cư và kinh tế.</td>
+              </tr>
+              <tr>
+                <td><strong>Tài liệu Giáo dục địa phương</strong></td>
+                <td>Kiến thức bản địa, truyền thống lịch sử – văn hoá, đặc trưng kinh tế – xã hội tỉnh/thành phố.</td>
+              </tr>
+              <tr>
+                <td><strong>Niên giám thống kê &amp; Báo cáo KT–XH hằng năm</strong></td>
+                <td>Số liệu chính xác về diện tích, dân số, GRDP, cơ cấu ngành kinh tế, lượng mưa, sản lượng.</td>
+              </tr>
+              <tr>
+                <td><strong>Cổng thông tin điện tử tỉnh / thành phố</strong></td>
+                <td>Thông tin cập nhật đơn vị hành chính 2025–2026, quy hoạch phát triển, dự án trọng điểm.</td>
+              </tr>
+              <tr>
+                <td><strong>Bản đồ hành chính – tự nhiên – kinh tế</strong></td>
+                <td>Xác định vị trí tiếp giáp, phân bố địa hình, sông ngòi, vịnh biển, khu kinh tế và đô thị.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sub-heading">🗂️ Hồ sơ Địa lí tỉnh Khánh Hoà (cập nhật sau sáp nhập 01/7/2025 theo Nghị quyết 202/2025/QH15)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 30%;">Chỉ tiêu / Thông tin</th>
+                <th style="width: 70%;">Dữ liệu chuẩn (cập nhật 2025–2026)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background:#f0fdfa;">
+                <td><strong>Đơn vị hợp nhất</strong></td>
+                <td>Tỉnh Khánh Hoà + Tỉnh Ninh Thuận → <strong>Tỉnh Khánh Hoà mới</strong> (trung tâm hành chính tại <strong>phường Nha Trang</strong>).</td>
+              </tr>
+              <tr>
+                <td><strong>Diện tích tự nhiên</strong></td>
+                <td><strong>8 555,9 km²</strong> (chiếm <strong>8,6%</strong> diện tích vùng Nam Trung Bộ).</td>
+              </tr>
+              <tr>
+                <td><strong>Quy mô dân số</strong></td>
+                <td><strong>2 243,6 nghìn người</strong> (mật độ <strong>262 người/km²</strong>, chiếm <strong>12,3%</strong> dân số vùng).</td>
+              </tr>
+              <tr>
+                <td><strong>Đơn vị hành chính</strong></td>
+                <td><strong>65 đơn vị cấp xã</strong> (16 phường, 48 xã và <strong>đặc khu Trường Sa</strong>; tổ chức chính quyền 2 cấp, không còn cấp quận/huyện).</td>
+              </tr>
+              <tr>
+                <td><strong>Vị trí tiếp giáp</strong></td>
+                <td>Phía Bắc giáp <strong>Đắk Lắk</strong>; phía Tây và Nam giáp <strong>Lâm Đồng</strong>; phía Đông giáp <strong>Biển Đông</strong> (đường bờ biển dài ~<strong>490 km</strong> — dài nhất cả nước).</td>
+              </tr>
+              <tr>
+                <td><strong>Kinh tế nổi bật</strong></td>
+                <td>GRDP 2025 ước đạt <strong>209 342 tỉ đồng</strong> (bình quân <strong>110,3 triệu đồng/người</strong>); thế mạnh <strong>du lịch biển đảo</strong> (Nha Trang, Cam Ranh, Vĩnh Hy), <strong>kinh tế biển</strong> (KKT Vân Phong, cảng nước sâu, đóng tàu, thuỷ sản), <strong>năng lượng tái tạo</strong> (điện gió, điện mặt trời) và <strong>nông nghiệp đặc thù</strong> (nho, táo, tỏi, yến sào).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: 📄 BÁO CÁO MẪU
+    ========================================================== -->
+    <section id="tab-sample" class="tab-panel">
+      <div class="sec-header sky">📄 Biểu đồ cơ cấu GRDP &amp; 2 Báo cáo mẫu về tỉnh Khánh Hoà</div>
+      <div class="sec-body">
+        <!-- BIỂU ĐỒ SVG #svg-khanhhoa-kt (viewBox="0 0 760 280") -->
+        <div class="diagram-box">
+          <svg id="svg-khanhhoa-kt" viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-khanhhoa-kt', 'Biểu đồ cơ cấu GRDP tham khảo và thông số nhanh tỉnh Khánh Hoà (2025)')">
+            <rect x="0" y="0" width="760" height="280" rx="12" fill="#ffffff"/>
+            <text x="380" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0369a1">CƠ CẤU GRDP THAM KHẢO (%) &amp; THÔNG SỐ NHANH TỈNH KHÁNH HOÀ (2025)</text>
+
+            <!-- Nửa trái: Biểu đồ cột ngang cơ cấu GRDP (max 50% = 280px => 1% = 5.6px) -->
+            <text x="30" y="64" font-size="12" font-weight="700" fill="#1e293b">1. Dịch vụ</text>
+            <rect x="30" y="72" width="271.6" height="30" rx="6" fill="#0f766e"/>
+            <text x="310" y="92" font-size="13" font-weight="700" fill="#0f766e">48,5%</text>
+
+            <text x="30" y="132" font-size="12" font-weight="700" fill="#1e293b">2. Công nghiệp – Xây dựng</text>
+            <rect x="30" y="140" width="191.5" height="30" rx="6" fill="#0369a1"/>
+            <text x="230" y="160" font-size="13" font-weight="700" fill="#0369a1">34,2%</text>
+
+            <text x="30" y="200" font-size="12" font-weight="700" fill="#1e293b">3. Nông – Lâm – Thuỷ sản</text>
+            <rect x="30" y="208" width="96.9" height="30" rx="6" fill="#16a34a"/>
+            <text x="135" y="228" font-size="13" font-weight="700" fill="#16a34a">17,3%</text>
+
+            <!-- Đường phân cách dọc -->
+            <line x1="425" y1="48" x2="425" y2="255" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+            <!-- Nửa phải: Hộp thông số nhanh -->
+            <rect x="448" y="52" width="286" height="202" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
+            <text x="591" y="76" text-anchor="middle" font-size="12.5" font-weight="700" fill="#115e59">THÔNG SỐ NHANH KHÁNH HOÀ</text>
+
+            <rect x="464" y="90" width="254" height="32" rx="7" fill="#ffffff" stroke="#99f6e4" stroke-width="1.2"/>
+            <text x="591" y="111" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">Diện tích: 8 555,9 km² (8,6% vùng)</text>
+
+            <rect x="464" y="130" width="254" height="32" rx="7" fill="#ffffff" stroke="#bae6fd" stroke-width="1.2"/>
+            <text x="591" y="151" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">Dân số: 2,24 triệu (262 ng/km²)</text>
+
+            <rect x="464" y="170" width="254" height="32" rx="7" fill="#ffffff" stroke="#fde68a" stroke-width="1.2"/>
+            <text x="591" y="191" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">65 ĐVHC cấp xã (2 cấp chính quyền)</text>
+
+            <rect x="464" y="210" width="254" height="32" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+            <text x="591" y="231" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Đặc khu Trường Sa • Bờ biển 490 km</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Biểu đồ cơ cấu GRDP tham khảo và thông số nhanh tỉnh Khánh Hoà (bấm vào hình để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-khanhhoa-kt', 'Biểu đồ cơ cấu GRDP tham khảo và thông số nhanh tỉnh Khánh Hoà (2025)')">🔍 Phóng to</button>
+          </div>
+        </div>
+
+        <!-- 2 Sub-tabs Báo cáo mẫu -->
+        <div class="sample-tabs">
+          <button type="button" class="sample-tab-btn active" id="sub-btn-1" onclick="switchSample(1)">🗺️ Mẫu 1: Vị trí, lãnh thổ &amp; Tự nhiên Khánh Hoà</button>
+          <button type="button" class="sample-tab-btn" id="sub-btn-2" onclick="switchSample(2)">⚓ Mẫu 2: Kinh tế biển, du lịch &amp; NL tái tạo</button>
+        </div>
+
+        <!-- Mẫu 1 -->
+        <div class="sample-panel active" id="sample-panel-1">
+          <h3 class="sample-title">BÁO CÁO MẪU 1: VỊ TRÍ ĐỊA LÍ, PHẠM VI LÃNH THỔ VÀ ĐIỀU KIỆN TỰ NHIÊN TỈNH KHÁNH HOÀ (CẬP NHẬT 2025)</h3>
+          <div class="sample-part sp-1">
+            <span class="sp-badge">1. Mở đầu</span><br/>
+            Từ ngày 01/7/2025 theo Nghị quyết 202/2025/QH15, tỉnh <strong>Khánh Hoà mới</strong> được hợp nhất từ tỉnh Khánh Hoà và tỉnh Ninh Thuận, mở ra một không gian phát triển rộng lớn, giàu tiềm năng ở vùng Duyên hải Nam Trung Bộ và Tây Nguyên.
+          </div>
+          <div class="sample-part sp-2">
+            <span class="sp-badge">2. Đặc điểm nổi bật</span><br/>
+            • <strong>Phạm vi &amp; Vị trí:</strong> Diện tích tự nhiên <strong>8 555,9 km²</strong> (chiếm 8,6% vùng Nam Trung Bộ), dân số <strong>2 243,6 nghìn người</strong>, gồm <strong>65 đơn vị hành chính cấp xã</strong> (16 phường, 48 xã và <strong>đặc khu Trường Sa</strong>), trung tâm hành chính đặt tại <strong>phường Nha Trang</strong>. Phía Bắc giáp Đắk Lắk, phía Tây và Nam giáp Lâm Đồng, phía Đông giáp Biển Đông với đường bờ biển dài khoảng <strong>490 km</strong> (dài nhất cả nước).<br/>
+            • <strong>Tự nhiên:</strong> Địa hình chuyển tiếp từ vùng núi cao phía tây sang dải đồng bằng ven biển hẹp và hệ thống <strong>vịnh nước sâu kín gió</strong> hàng đầu (<em>Vân Phong, Nha Trang, Cam Ranh, Vĩnh Hy</em>). Khí hậu nhiệt đới gió mùa nắng nhiều, ít bão hơn phía Bắc, mùa mưa lệch về thu – đông (tháng 9 đến tháng 12).
+          </div>
+          <div class="sample-part sp-3">
+            <span class="sp-badge">3. Ý nghĩa &amp; Đánh giá</span><br/>
+            Vị trí cửa ngõ hướng ra Biển Đông của Tây Nguyên và Nam Trung Bộ kết hợp hệ thống vịnh nước sâu tạo thuận lợi đặc biệt để phát triển cảng biển, logistics, du lịch biển đảo và năng lượng tái tạo (gió, mặt trời); đồng thời giữ vị trí trọng yếu về quốc phòng, an ninh gắn với đặc khu Trường Sa. Tuy nhiên, mùa khô kéo dài và khô hạn cục bộ ở phía nam tỉnh đòi hỏi đầu tư mạnh cho thuỷ lợi và tiết kiệm nước.
+          </div>
+          <div class="sample-part sp-4">
+            <span class="sp-badge">4. Kết luận</span><br/>
+            Khai thác hợp lí lợi thế vị trí cửa ngõ Biển Đông và điều kiện tự nhiên đặc thù sẽ là nền tảng vững chắc để Khánh Hoà bứt phá thành cực tăng trưởng kinh tế biển hàng đầu của cả nước.
+          </div>
+        </div>
+
+        <!-- Mẫu 2 -->
+        <div class="sample-panel" id="sample-panel-2">
+          <h3 class="sample-title">BÁO CÁO MẪU 2: PHÁT TRIỂN KINH TẾ BIỂN, DU LỊCH VÀ NĂNG LƯỢNG TÁI TẠO Ở TỈNH KHÁNH HOÀ</h3>
+          <div class="sample-part sp-1">
+            <span class="sp-badge">1. Mở đầu</span><br/>
+            Với quy mô GRDP năm 2025 ước đạt <strong>209 342 tỉ đồng</strong> (bình quân <strong>110,3 triệu đồng/người</strong>), tỉnh Khánh Hoà đang khẳng định vai trò trung tâm kinh tế biển, du lịch và năng lượng sạch năng động bậc nhất khu vực Nam Trung Bộ.
+          </div>
+          <div class="sample-part sp-2">
+            <span class="sp-badge">2. Đặc điểm nổi bật</span><br/>
+            • <strong>Dịch vụ – Du lịch (48,5% GRDP):</strong> Là trụ cột hàng đầu với thương hiệu du lịch biển đảo tầm cỡ quốc tế (<em>Nha Trang, Cam Ranh, Vĩnh Hy</em>), kết nối thuận lợi qua <strong>Sân bay quốc tế Cam Ranh</strong> và cao tốc Bắc – Nam.<br/>
+            • <strong>Công nghiệp – Kinh tế biển (34,2% GRDP):</strong> Nổi bật là <strong>Khu kinh tế Vân Phong</strong> gắn với cảng nước sâu, logistics, đóng tàu và chế biến thuỷ sản; đặc biệt khu vực phía nam tỉnh (Ninh Thuận cũ) là <strong>trung tâm năng lượng tái tạo</strong> lớn với điện gió và điện mặt trời nhờ số giờ nắng cao và gió mạnh ổn định.<br/>
+            • <strong>Nông – Lâm – Thuỷ sản (17,3% GRDP):</strong> Phát triển nuôi biển công nghệ cao, đánh bắt xa bờ và nông nghiệp đặc thù giá trị cao (<em>nho, táo, tỏi, yến sào</em>).
+          </div>
+          <div class="sample-part sp-3">
+            <span class="sp-badge">3. Ý nghĩa &amp; Đánh giá</span><br/>
+            Sự kết hợp đồng bộ giữa du lịch biển đảo, cảng nước sâu Vân Phong – Cam Ranh và năng lượng tái tạo giúp cơ cấu kinh tế tỉnh chuyển dịch mạnh theo hướng hiện đại, tăng trưởng xanh, tạo việc làm và tạo hậu phương vật chất vững chắc cho <strong>đặc khu Trường Sa</strong>.
+          </div>
+          <div class="sample-part sp-4">
+            <span class="sp-badge">4. Kết luận</span><br/>
+            Thời gian tới, Khánh Hoà cần tiếp tục phát triển kinh tế biển xanh, du lịch chất lượng cao, năng lượng sạch gắn với bảo vệ môi trường vịnh biển và giữ vững chủ quyền biển đảo thiêng liêng của Tổ quốc.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 3: ✍️ THỰC HÀNH VIẾT
+    ========================================================== -->
+    <section id="tab-write" class="tab-panel">
+      <div class="sec-header amber">✍️ Góc thực hành — Viết báo cáo Địa lí địa phương &amp; Nộp bài</div>
+      <div class="sec-body">
+        <div class="student-grid">
+          <div class="field">
+            <label for="stuNameWrite">Họ và tên học sinh (*)</label>
+            <input type="text" id="stuNameWrite" placeholder="Ví dụ: Nguyễn Văn An" oninput="syncStudent('write'); updateChecklist();" />
+          </div>
+          <div class="field">
+            <label for="stuClassWrite">Lớp (*)</label>
+            <input type="text" id="stuClassWrite" placeholder="Ví dụ: 12A1" oninput="syncStudent('write'); updateChecklist();" />
+          </div>
+          <button type="button" class="btn-primary" onclick="saveStudentInfo(true, 'write')">Lưu thông tin</button>
+        </div>
+
+        <div class="picker-box">
+          <div class="field">
+            <label for="topicSelect">Bước 1: Chọn 1 trong 4 chủ đề chuẩn SGK:</label>
+            <select id="topicSelect" onchange="onTopicChange()">
+              <option value="c1">Chủ đề 1: Vị trí địa lí và phạm vi lãnh thổ địa phương</option>
+              <option value="c2">Chủ đề 2: Điều kiện tự nhiên và tài nguyên thiên nhiên</option>
+              <option value="c3">Chủ đề 3: Dân cư và xã hội địa phương</option>
+              <option value="c4">Chủ đề 4: Tình hình phát triển kinh tế địa phương</option>
+            </select>
+          </div>
+          <div class="suggested-title" id="suggestedTitle"></div>
+        </div>
+
+        <div class="step-builder">
+          <div class="draft-meta">
+            <strong style="color: var(--primary-dark);">Bước 2: Điền 4 phần báo cáo:</strong>
+            <span id="draftSavedTime">💾 Tự động lưu nháp trên máy</span>
+          </div>
+          <div class="field">
+            <label for="inpP1">(1) Mở đầu &amp; giới thiệu chung:</label>
+            <textarea id="inpP1" rows="2" oninput="onDraftInput()"></textarea>
+          </div>
+          <div class="field">
+            <label for="inpP2">(2) Đặc điểm nổi bật &amp; dẫn chứng số liệu:</label>
+            <textarea id="inpP2" rows="4" oninput="onDraftInput()"></textarea>
+          </div>
+          <div class="field">
+            <label for="inpP3">(3) Ý nghĩa / Thuận lợi &amp; Khó khăn:</label>
+            <textarea id="inpP3" rows="3" oninput="onDraftInput()"></textarea>
+          </div>
+          <div class="field">
+            <label for="inpP4">(4) Kết luận &amp; định hướng phát triển:</label>
+            <textarea id="inpP4" rows="2" oninput="onDraftInput()"></textarea>
+          </div>
+        </div>
+
+        <div class="checklist-box">
+          <div class="checklist-head">
+            <strong style="color: var(--amber-dark);">✅ Checklist 4 tiêu chí tự động kiểm tra:</strong>
+            <span class="word-count-pill" id="wordCountBadge">0 từ</span>
+          </div>
+          <div class="checklist-grid">
+            <div class="chk-status" id="chk1">⬜ [1] Đủ Họ tên &amp; Lớp</div>
+            <div class="chk-status" id="chk2">⬜ [2] Đủ 4 phần báo cáo</div>
+            <div class="chk-status" id="chk3">⬜ [3] Độ dài ≥ 120 từ</div>
+            <div class="chk-status" id="chk4">⬜ [4] Có dẫn chứng số liệu / địa danh</div>
+          </div>
+        </div>
+
+        <div class="quiz-actions">
+          <button type="button" class="btn-primary" onclick="mergeReport()">📋 Ghép &amp; Xem báo cáo</button>
+          <button type="button" class="btn-secondary" onclick="copyReport()">📄 Sao chép văn bản</button>
+          <button type="button" class="btn-danger-outline" onclick="clearDraft()">🗑️ Xoá nháp</button>
+        </div>
+
+        <div class="preview-box hidden" id="previewWrap">
+          <div style="font-weight: 800; color: var(--primary-dark); margin-bottom: 8px;">📄 Bản xem trước báo cáo hoàn chỉnh (em có thể chỉnh sửa trực tiếp):</div>
+          <textarea id="finalReport" rows="10" oninput="saveDraft()"></textarea>
+          <div class="quiz-actions">
+            <button type="button" class="btn-sky" onclick="submitReport()">🚀 Nộp báo cáo lên Google Sheet</button>
+          </div>
+          <div class="sync-msg" id="report-sync"></div>
+          <button type="button" id="retry-report-btn" class="btn-retry-sync hidden" onclick="sendReportToSheet()">🔁 Gửi lại báo cáo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 4: 🎯 CỦNG CỐ (10Đ)
+    ========================================================== -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="sec-header sky">🎯 Củng cố kiến thức &amp; kĩ năng (10,0 điểm — Chuẩn Đề TN THPT 2024–2025)</div>
+      <div class="sec-body">
+        <div class="student-grid">
+          <div class="field">
+            <label for="stuNameQuiz">Họ và tên học sinh (*)</label>
+            <input type="text" id="stuNameQuiz" placeholder="Ví dụ: Nguyễn Văn An" oninput="syncStudent('quiz')" />
+          </div>
+          <div class="field">
+            <label for="stuClassQuiz">Lớp (*)</label>
+            <input type="text" id="stuClassQuiz" placeholder="Ví dụ: 12A1" oninput="syncStudent('quiz')" />
+          </div>
+          <button type="button" class="btn-primary" onclick="saveStudentInfo(true, 'quiz')">Lưu thông tin</button>
+        </div>
+
+        <div id="quiz-container"></div>
+      </div>
+    </section>
+
+    <footer>
+      Trường Trung cấp Kỹ thuật Vân Phong • Bài 35 – Địa lí 12 (Kết nối tri thức) • Chuẩn đề thi Tốt nghiệp THPT
+    </footer>
+  </main>
+
+  <!-- MODAL PHÓNG TO SVG (#svgModal) -->
+  <div class="modal-backdrop" id="svgModal" onclick="if(event.target===this) closeZoom()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="zoomTitle">Sơ đồ minh họa</strong>
+        <div class="font-controls">
+          <button type="button" class="btn-font" onclick="zoomDiagram(-0.2)">➖ Thu nhỏ</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0)">100%</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0.2)">➕ Phóng to</button>
+          <button type="button" class="btn-close-modal" onclick="closeZoom()">✕ Đóng</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="zoomContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH GOOGLE APPS SCRIPT
+    // =========================================================================
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbxaPbm3T1Oo_lBM0-lbz_ess_wTcw6jXq2-sbiIOiGxSKzYg7s--xu485bi7j5f1GIwPA/exec";
+    const SHEET_NAME = "Địa 12 - Bài 35";
+
+    // =========================================================================
+    // NGÂN HÀNG CÂU HỎI CỦNG CỐ TAB 4 (9 TN = 4,5đ + 2 Đ/S = 4,0đ + 3 TLN = 1,5đ)
+    // =========================================================================
+    const QUIZ_RAW = {
+      mcq: [
+        {
+          q: "Nội dung chính của Bài 35 (Thực hành: Tìm hiểu địa lí địa phương) trong chương trình Địa lí 12 là tìm hiểu địa lí ở cấp đơn vị hành chính nào?",
+          opts: [
+            "Tỉnh, thành phố trực thuộc Trung ương.",
+            "Xã, phường, thị trấn.",
+            "Vùng kinh tế trọng điểm.",
+            "Cụm dân cư nông thôn."
+          ],
+          ans: 0,
+          exp: "[Nhận biết] Trong chương trình Địa lí 12, Phần 5 (Địa lí địa phương) tìm hiểu tổng hợp địa lí cấp tỉnh, thành phố trực thuộc Trung ương."
+        },
+        {
+          q: "Trong cấu trúc tìm hiểu địa lí địa phương, nội dung nào sau đây KHÔNG thuộc Chủ đề “Vị trí địa lí và phạm vi lãnh thổ”?",
+          opts: [
+            "Cơ cấu ngành kinh tế và tốc độ tăng trưởng GRDP.",
+            "Vị trí tiếp giáp với các địa phương khác.",
+            "Diện tích tự nhiên và các bộ phận lãnh thổ.",
+            "Ý nghĩa của vị trí địa lí đối với phát triển KT–XH."
+          ],
+          ans: 0,
+          exp: "[Nhận biết] Cơ cấu ngành kinh tế và tốc độ tăng trưởng GRDP thuộc Chủ đề 4 (Kinh tế địa phương)."
+        },
+        {
+          q: "Nguồn tư liệu nào sau đây có độ tin cậy cao nhất để tra cứu số liệu diện tích, dân số và GRDP của địa phương?",
+          opts: [
+            "Niên giám thống kê và Cổng thông tin điện tử của tỉnh, thành phố.",
+            "Bài đăng cá nhân trên mạng xã hội.",
+            "Các trang blog du lịch không rõ nguồn.",
+            "Lời truyền miệng trong cộng đồng dân cư."
+          ],
+          ans: 0,
+          exp: "[Nhận biết] Niên giám thống kê và Cổng thông tin điện tử tỉnh/thành phố là nguồn dữ liệu chính thống, có độ tin cậy cao nhất."
+        },
+        {
+          q: "Từ ngày 01/7/2025, tỉnh Khánh Hoà mới (hợp nhất Khánh Hoà và Ninh Thuận) có bao nhiêu đơn vị hành chính cấp xã và gồm đặc khu nào?",
+          opts: [
+            "65 đơn vị hành chính cấp xã, có đặc khu Trường Sa.",
+            "55 đơn vị hành chính cấp xã, có đặc khu Phú Quý.",
+            "65 đơn vị hành chính cấp xã, có đặc khu Lý Sơn.",
+            "75 đơn vị hành chính cấp xã, có đặc khu Côn Đảo."
+          ],
+          ans: 0,
+          exp: "[Nhận biết — cập nhật 2025] Tỉnh Khánh Hoà mới có 65 đơn vị hành chính cấp xã (16 phường, 48 xã và đặc khu Trường Sa)."
+        },
+        {
+          q: "Trung tâm hành chính của tỉnh Khánh Hoà mới và các tỉnh giáp ranh trên đất liền lần lượt là",
+          opts: [
+            "Phường Nha Trang; giáp Đắk Lắk và Lâm Đồng.",
+            "Phường Cam Ranh; giáp Gia Lai và Đồng Nai.",
+            "Phường Nha Trang; giáp Quảng Ngãi và Đắk Lắk.",
+            "Phường Phan Rang; giáp Bình Thuận và Gia Lai."
+          ],
+          ans: 0,
+          exp: "[Nhận biết] Trung tâm hành chính đặt tại phường Nha Trang; phía Bắc giáp Đắk Lắk, phía Tây và Nam giáp Lâm Đồng, phía Đông giáp Biển Đông."
+        },
+        {
+          q: "Thế mạnh tự nhiên nổi bật hàng đầu giúp tỉnh Khánh Hoà phát triển tổng hợp kinh tế biển là",
+          opts: [
+            "Đường bờ biển dài, nhiều vịnh nước sâu kín gió và hệ sinh thái biển đảo phong phú.",
+            "Đồng bằng châu thổ rộng lớn với hệ thống sông ngòi chằng chịt.",
+            "Trữ lượng than đá và quặng sắt lớn nhất cả nước.",
+            "Khí hậu có mùa đông lạnh kéo dài thích hợp trồng cây ôn đới."
+          ],
+          ans: 0,
+          exp: "[Thông hiểu] Bờ biển dài ~490 km (dài nhất cả nước) cùng các vịnh nước sâu Vân Phong, Nha Trang, Cam Ranh, Vĩnh Hy là thế mạnh biển đảo hàng đầu."
+        },
+        {
+          q: "Khu vực phía nam tỉnh Khánh Hoà (khu vực Ninh Thuận cũ) có điều kiện tự nhiên đặc biệt thuận lợi để phát triển ngành công nghiệp năng lượng nào sau đây?",
+          opts: [
+            "Điện gió và điện mặt trời nhờ số giờ nắng cao, tốc độ gió mạnh và ổn định.",
+            "Nhiệt điện than nhờ mỏ than antraxit trữ lượng lớn tại chỗ.",
+            "Thuỷ điện công suất lớn nhờ hệ thống sông dài và lưu lượng nước rất lớn.",
+            "Điện địa nhiệt nhờ hoạt động núi lửa đang phun trào."
+          ],
+          ans: 0,
+          exp: "[Thông hiểu] Khu vực phía nam tỉnh Khánh Hoà có số giờ nắng và tốc độ gió rất cao, lí tưởng để phát triển điện mặt trời và điện gió."
+        },
+        {
+          q: "Nhận xét nào sau đây đúng nhất khi đánh giá ảnh hưởng của dân cư – xã hội đến phát triển kinh tế địa phương?",
+          opts: [
+            "Nguồn lao động dồi dào, chất lượng ngày càng nâng cao là động lực thu hút đầu tư và phát triển dịch vụ, công nghiệp.",
+            "Mật độ dân số càng cao thì tài nguyên thiên nhiên càng phong phú.",
+            "Tỉ lệ dân thành thị tăng làm giảm hoàn toàn nhu cầu tiêu dùng dịch vụ.",
+            "Sự đa dạng văn hoá các dân tộc gây cản trở tuyệt đối cho phát triển du lịch."
+          ],
+          ans: 0,
+          exp: "[Thông hiểu] Lao động dồi dào, chất lượng nâng cao là nguồn lực quyết định thu hút đầu tư và thúc đẩy công nghiệp – dịch vụ."
+        },
+        {
+          q: "Giải pháp chủ yếu để tỉnh Khánh Hoà phát triển kinh tế nhanh gắn với bền vững trong giai đoạn mới là",
+          opts: [
+            "Đẩy mạnh kinh tế biển, du lịch chất lượng cao, năng lượng sạch gắn với bảo vệ môi trường và chủ quyền biển đảo.",
+            "Tập trung mở rộng diện tích trồng lúa nước và khai thác tối đa tài nguyên khoáng sản thô.",
+            "Hạn chế thu hút vốn đầu tư nước ngoài để giữ nguyên cơ cấu nông nghiệp truyền thống.",
+            "Chỉ phát triển du lịch ở trung tâm đô thị, ngừng đầu tư hạ tầng cảng biển và khu kinh tế."
+          ],
+          ans: 0,
+          exp: "[Vận dụng] Phát triển kinh tế biển xanh, du lịch chất lượng cao, năng lượng tái tạo gắn bảo vệ môi trường và đặc khu Trường Sa là định hướng bền vững."
+        }
+      ],
+      tf: [
+        {
+          stem: "Cho thông tin sau:",
+          quote: "“Từ ngày 01/7/2025, tỉnh Khánh Hoà mới được hợp nhất từ tỉnh Khánh Hoà và tỉnh Ninh Thuận với diện tích tự nhiên 8 555,9 km², dân số khoảng 2,24 triệu người, gồm 65 đơn vị hành chính cấp xã (16 phường, 48 xã và đặc khu Trường Sa). Tỉnh nằm ở cửa ngõ hướng ra Biển Đông của khu vực Nam Trung Bộ và Tây Nguyên, có đường bờ biển dài nhất cả nước với nhiều vịnh nước sâu như Vân Phong, Nha Trang, Cam Ranh, Vĩnh Hy.”",
+          items: [
+            { text: "Tỉnh Khánh Hoà mới có diện tích 8 555,9 km² và gồm 65 đơn vị hành chính cấp xã, trong đó có đặc khu Trường Sa.", ans: true, exp: "Đúng. Thông tin nêu trực tiếp trong ngữ liệu." },
+            { text: "Vị trí nằm ở cửa ngõ ra Biển Đông với nhiều vịnh nước sâu là lợi thế lớn để tỉnh phát triển cảng biển, logistics và du lịch biển đảo.", ans: true, exp: "Đúng. Vịnh Vân Phong, Nha Trang, Cam Ranh, Vĩnh Hy cực kì thuận lợi cho cảng nước sâu và du lịch biển." },
+            { text: "Sau sắp xếp hành chính năm 2025, tỉnh Khánh Hoà vẫn duy trì đầy đủ 3 cấp chính quyền địa phương gồm tỉnh, huyện và xã.", ans: false, exp: "Sai. Từ 01/7/2025, mô hình chính quyền địa phương tổ chức theo 2 cấp là tỉnh và xã/phường/đặc khu, không còn cấp quận/huyện." },
+            { text: "Việc hợp nhất không gian phát triển giúp Khánh Hoà kết nối đồng bộ thế mạnh du lịch biển đảo, cảng nước sâu Vân Phong – Cam Ranh với trung tâm năng lượng tái tạo ở phía nam tỉnh.", ans: true, exp: "Đúng. Tạo nên không gian kinh tế biển – du lịch – năng lượng sạch rất hoàn chỉnh." }
+          ]
+        },
+        {
+          stem: "Cho bảng số liệu: LƯỢNG MƯA TRUNG BÌNH CÁC THÁNG TẠI TRẠM KHÍ TƯỢNG NHA TRANG (Đơn vị: mm) — Tổng cả năm: 1 362 mm.",
+          tableHtml: `
+            <div class="table-wrap" style="margin: 8px 0 10px;">
+              <table style="min-width: 620px;">
+                <thead>
+                  <tr>
+                    <th>Tháng</th>
+                    <th class="num-col">1</th><th class="num-col">2</th><th class="num-col">3</th><th class="num-col">4</th>
+                    <th class="num-col">5</th><th class="num-col">6</th><th class="num-col">7</th><th class="num-col">8</th>
+                    <th class="num-col">9</th><th class="num-col">10</th><th class="num-col">11</th><th class="num-col">12</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Lượng mưa (mm)</strong></td>
+                    <td class="num-col">47</td><td class="num-col">19</td><td class="num-col">32</td><td class="num-col">39</td>
+                    <td class="num-col">60</td><td class="num-col">47</td><td class="num-col">42</td><td class="num-col">55</td>
+                    <td class="num-col">163</td><td class="num-col">325</td><td class="num-col"><strong>365</strong></td><td class="num-col">168</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          `,
+          items: [
+            { text: "Tại trạm Nha Trang, tháng có lượng mưa cao nhất là tháng 11 (365 mm) và tháng có lượng mưa thấp nhất là tháng 2 (19 mm).", ans: true, exp: "Đúng. Đọc trực tiếp từ bảng số liệu." },
+            { text: "Mùa mưa tại trạm Nha Trang tập trung chủ yếu vào các tháng mùa hạ (từ tháng 5 đến tháng 8).", ans: false, exp: "Sai. Mùa mưa ở Nha Trang lệch về thu – đông, tập trung từ tháng 9 đến tháng 12 với 1 021 mm, chiếm 75,0% tổng lượng mưa cả năm." },
+            { text: "Tổng lượng mưa 4 tháng mùa mưa (từ tháng 9 đến tháng 12) đạt 1 021 mm, chiếm 75,0% tổng lượng mưa cả năm.", ans: true, exp: "Đúng. 163 + 325 + 365 + 168 = 1 021 mm; (1 021 ÷ 1 362) × 100 ≈ 74,96% → 75,0%." },
+            { text: "Chế độ mưa phân mùa rõ rệt với mùa khô kéo dài và lượng mưa ít đòi hỏi địa phương phải chú trọng phát triển thuỷ lợi, hồ chứa và tiết kiệm nước cho sản xuất nông nghiệp.", ans: true, exp: "Đúng. Giúp khắc phục tình trạng thiếu nước tưới trong mùa khô kéo dài." }
+          ]
+        }
+      ],
+      sa: [
+        {
+          q: "Năm 2025, tỉnh Khánh Hoà có diện tích tự nhiên là 8 555,9 km² và quy mô dân số là 2 243,6 nghìn người. Hãy tính mật độ dân số của tỉnh Khánh Hoà (đơn vị: người/km², làm tròn kết quả đến hàng đơn vị).",
+          unit: "người/km²",
+          ans: 262,
+          exp: "2 243 600 ÷ 8 555,9 ≈ 262,228 → làm tròn đến hàng đơn vị là 262 (người/km²)."
+        },
+        {
+          q: "Năm 2025, dân số tỉnh Khánh Hoà là 2 243,6 nghìn người trong tổng dân số vùng Duyên hải Nam Trung Bộ và Tây Nguyên là 18 274,6 nghìn người. Hãy tính tỉ trọng dân số của tỉnh Khánh Hoà trong toàn vùng (đơn vị: %, làm tròn kết quả đến một chữ số thập phân).",
+          unit: "%",
+          ans: 12.3,
+          exp: "(2 243,6 ÷ 18 274,6) × 100 ≈ 12,277% → làm tròn đến một chữ số thập phân là 12,3 (%)."
+        },
+        {
+          q: "Năm 2025, diện tích tỉnh Khánh Hoà là 8 555,9 km² trong tổng diện tích vùng Duyên hải Nam Trung Bộ và Tây Nguyên là 99 154,1 km². Hãy tính tỉ trọng diện tích của tỉnh Khánh Hoà trong toàn vùng (đơn vị: %, làm tròn kết quả đến một chữ số thập phân).",
+          unit: "%",
+          ans: 8.6,
+          exp: "(8 555,9 ÷ 99 154,1) × 100 ≈ 8,6289% → làm tròn đến một chữ số thập phân là 8,6 (%)."
+        }
+      ]
+    };
+
+    let quizState = null;
+    let lastReportPayload = null;
+    let lastQuizPayload = null;
+
+    // ---------- TOAST (#toast) ----------
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = "toast-box show" + (isError ? " error" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.className = "toast-box"; }, 3400);
+    }
+
+    // ---------- FONT SIZE CONTROLS (--font-scale) ----------
+    let fontScale = 1;
+    try { fontScale = parseFloat(localStorage.getItem("diali12_fontsize") || "1"); } catch (e) {}
+    function applyFont() {
+      fontScale = Math.min(1.25, Math.max(0.85, Math.round(fontScale * 100) / 100));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+      try { localStorage.setItem("diali12_fontsize", String(fontScale)); } catch (e) {}
+    }
+    function changeFont(delta) { fontScale += delta; applyFont(); }
+    function resetFont() { fontScale = 1; applyFont(); }
+
+    // ---------- TAB SWITCHING ----------
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function switchSample(num) {
+      document.getElementById("sub-btn-1").classList.toggle("active", num === 1);
+      document.getElementById("sub-btn-2").classList.toggle("active", num === 2);
+      document.getElementById("sample-panel-1").classList.toggle("active", num === 1);
+      document.getElementById("sample-panel-2").classList.toggle("active", num === 2);
+    }
+
+    // ---------- SVG ZOOM MODAL (#svgModal) ----------
+    let currentZoom = 1;
+    function openZoom(svgId, title) {
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl) return;
+      document.getElementById("zoomTitle").textContent = title;
+      const container = document.getElementById("zoomContainer");
+      container.innerHTML = "";
+      const clone = svgEl.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.removeAttribute("onclick");
+      clone.style.cursor = "default";
+      container.appendChild(clone);
+      currentZoom = 1;
+      container.style.transform = "scale(1)";
+      document.getElementById("svgModal").classList.add("open");
+    }
+    function zoomDiagram(delta) {
+      if (delta === 0) currentZoom = 1;
+      else currentZoom = Math.min(2.2, Math.max(0.6, Math.round((currentZoom + delta) * 10) / 10));
+      document.getElementById("zoomContainer").style.transform = `scale(${currentZoom})`;
+    }
+    function closeZoom() {
+      document.getElementById("svgModal").classList.remove("open");
+    }
+
+    // ---------- STUDENT INFO (ĐỒNG BỘ 2 CHIỀU TAB 3 & TAB 4) ----------
+    function loadStudentInfo() {
+      let savedName = "", savedClass = "";
+      try {
+        const infoRaw = localStorage.getItem("diali12_student_info");
+        if (infoRaw) {
+          const parsed = JSON.parse(infoRaw);
+          savedName = parsed.name || "";
+          savedClass = parsed.cls || "";
+        }
+        if (!savedName) savedName = localStorage.getItem("diali12_student_name") || "";
+        if (!savedClass) savedClass = localStorage.getItem("diali12_student_class") || "";
+      } catch (e) {}
+      document.getElementById("stuNameWrite").value = savedName;
+      document.getElementById("stuClassWrite").value = savedClass;
+      document.getElementById("stuNameQuiz").value = savedName;
+      document.getElementById("stuClassQuiz").value = savedClass;
+    }
+
+    function syncStudent(source) {
+      const name = document.getElementById(source === "write" ? "stuNameWrite" : "stuNameQuiz").value;
+      const cls = document.getElementById(source === "write" ? "stuClassWrite" : "stuClassQuiz").value;
+      document.getElementById(source === "write" ? "stuNameQuiz" : "stuNameWrite").value = name;
+      document.getElementById(source === "write" ? "stuClassQuiz" : "stuClassWrite").value = cls;
+    }
+
+    function saveStudentInfo(showFeedback, source = "write") {
+      syncStudent(source);
+      const name = document.getElementById("stuNameWrite").value.trim();
+      const cls = document.getElementById("stuClassWrite").value.trim();
+      if (!name || !cls) {
+        if (showFeedback) showToast("Vui lòng nhập đầy đủ Họ và tên và Lớp!", true);
+        return false;
+      }
+      try {
+        localStorage.setItem("diali12_student_info", JSON.stringify({ name, cls }));
+        localStorage.setItem("diali12_student_name", name);
+        localStorage.setItem("diali12_student_class", cls);
+      } catch (e) {}
+      if (showFeedback) showToast(`Đã lưu: ${name} – Lớp ${cls}`);
+      updateChecklist();
+      return true;
+    }
+
+    // ---------- TAB 3: THỰC HÀNH VIẾT & LƯU NHÁP ----------
+    const TOPIC_HINTS = {
+      c1: {
+        title: "BÁO CÁO: VỊ TRÍ ĐỊA LÍ VÀ PHẠM VI LÃNH THỔ ĐỊA PHƯƠNG (TỈNH KHÁNH HOÀ)",
+        p1: "VD: Giới thiệu tỉnh Khánh Hoà mới (hợp nhất từ 01/7/2025 theo NQ 202/2025/QH15), trung tâm hành chính tại phường Nha Trang...",
+        p2: "VD: Diện tích 8 555,9 km² (8,6% vùng), 65 ĐVHC cấp xã (16 phường, 48 xã, đặc khu Trường Sa); giáp Đắk Lắk, Lâm Đồng, Biển Đông (bờ biển ~490 km)...",
+        p3: "VD: Vị trí cửa ngõ ra Biển Đông của Tây Nguyên & Nam Trung Bộ, thuận lợi cảng biển, du lịch, an ninh quốc phòng...",
+        p4: "VD: Khẳng định lợi thế chiến lược và định hướng kết nối liên vùng, bảo vệ chủ quyền biển đảo..."
+      },
+      c2: {
+        title: "BÁO CÁO: ĐIỀU KIỆN TỰ NHIÊN VÀ TÀI NGUYÊN THIÊN NHIÊN ĐỊA PHƯƠNG",
+        p1: "VD: Giới thiệu tổng quan đặc điểm tự nhiên đa dạng từ núi cao phía tây đến biển đảo phía đông của tỉnh Khánh Hoà...",
+        p2: "VD: Địa hình chuyển tiếp, nhiều vịnh nước sâu (Vân Phong, Nha Trang, Cam Ranh, Vĩnh Hy); khí hậu nắng nhiều, mưa lệch thu – đông (Nha Trang 1 362 mm)...",
+        p3: "VD: Thuận lợi cho kinh tế biển, du lịch, điện gió – mặt trời; khó khăn về mùa khô kéo dài, hạn hán cục bộ ở phía nam tỉnh...",
+        p4: "VD: Định hướng khai thác hợp lí tài nguyên, phát triển thuỷ lợi, tiết kiệm nước và bảo vệ môi trường vịnh biển..."
+      },
+      c3: {
+        title: "BÁO CÁO: ĐẶC ĐIỂM DÂN CƯ VÀ XÃ HỘI ĐỊA PHƯƠNG",
+        p1: "VD: Giới thiệu quy mô dân số và vai trò của nguồn lực con người đối với sự phát triển tỉnh Khánh Hoà...",
+        p2: "VD: Dân số 2 243,6 nghìn người (12,3% vùng), mật độ 262 người/km², tập trung đông ở ven biển – đô thị Nha Trang, Cam Ranh; đa dạng dân tộc...",
+        p3: "VD: Lao động dồi dào, năng động, văn hoá biển đảo & Chăm đặc sắc; cần nâng cao chất lượng nhân lực du lịch, công nghệ cao...",
+        p4: "VD: Định hướng đầu tư giáo dục – đào tạo, y tế, đô thị hoá xanh và bảo tồn bản sắc văn hoá địa phương..."
+      },
+      c4: {
+        title: "BÁO CÁO: TÌNH HÌNH PHÁT TRIỂN KINH TẾ ĐỊA PHƯƠNG",
+        p1: "VD: Giới thiệu tổng quan quy mô kinh tế tỉnh Khánh Hoà (GRDP 2025 ước đạt 209 342 tỉ đồng, 110,3 triệu đồng/người)...",
+        p2: "VD: Cơ cấu GRDP chuyển dịch hiện đại (Dịch vụ 48,5%, CN–XD 34,2%, NLTS 17,3%); du lịch biển đảo, KKT Vân Phong, điện gió – mặt trời, nho – táo – yến sào...",
+        p3: "VD: Tạo động lực tăng trưởng xanh, thu hút FDI, giải quyết việc làm; thách thức về hạ tầng kết nối và bảo vệ môi trường...",
+        p4: "VD: Định hướng trở thành thành phố trực thuộc Trung ương, cực tăng trưởng kinh tế biển và năng lượng sạch bền vững..."
+      }
+    };
+
+    function onTopicChange() {
+      const key = document.getElementById("topicSelect").value;
+      const h = TOPIC_HINTS[key] || TOPIC_HINTS.c1;
+      document.getElementById("suggestedTitle").textContent = "📌 Tiêu đề gợi ý: " + h.title;
+      document.getElementById("inpP1").placeholder = h.p1;
+      document.getElementById("inpP2").placeholder = h.p2;
+      document.getElementById("inpP3").placeholder = h.p3;
+      document.getElementById("inpP4").placeholder = h.p4;
+      saveDraft();
+    }
+
+    function countWords(text) {
+      const c = text.trim();
+      return c ? c.split(/\s+/).length : 0;
+    }
+
+    function setChk(id, ok, text) {
+      const el = document.getElementById(id);
+      el.classList.toggle("ok", ok);
+      el.textContent = (ok ? "✅ " : "⬜ ") + text;
+    }
+
+    function updateChecklist() {
+      const name = document.getElementById("stuNameWrite").value.trim();
+      const cls = document.getElementById("stuClassWrite").value.trim();
+      const p1 = document.getElementById("inpP1").value.trim();
+      const p2 = document.getElementById("inpP2").value.trim();
+      const p3 = document.getElementById("inpP3").value.trim();
+      const p4 = document.getElementById("inpP4").value.trim();
+      const combined = [p1, p2, p3, p4].filter(Boolean).join(" ");
+      const words = countWords(combined);
+
+      document.getElementById("wordCountBadge").textContent = `${words} từ`;
+
+      const okInfo = !!(name && cls);
+      const okParts = !!(p1 && p2 && p3 && p4);
+      const okWords = words >= 120;
+      const okData = /\d|khánh hoà|nha trang|cam ranh|vân phong|trường sa|vĩnh hy|đắk lắk|lâm đồng|ninh thuận|grdp/i.test(combined);
+
+      setChk("chk1", okInfo, "[1] Đủ Họ tên & Lớp");
+      setChk("chk2", okParts, "[2] Đủ 4 phần báo cáo");
+      setChk("chk3", okWords, "[3] Độ dài ≥ 120 từ");
+      setChk("chk4", okData, "[4] Có dẫn chứng số liệu / địa danh");
+    }
+
+    function onDraftInput() {
+      updateChecklist();
+      saveDraft();
+    }
+
+    function mergeReport() {
+      const p1 = document.getElementById("inpP1").value.trim();
+      const p2 = document.getElementById("inpP2").value.trim();
+      const p3 = document.getElementById("inpP3").value.trim();
+      const p4 = document.getElementById("inpP4").value.trim();
+
+      if (!p1 && !p2 && !p3 && !p4) {
+        showToast("Em hãy điền nội dung vào các ô đề cương trước khi ghép nhé!", true);
+        document.getElementById("inpP1").focus();
+        return;
+      }
+
+      const key = document.getElementById("topicSelect").value;
+      const title = (TOPIC_HINTS[key] || TOPIC_HINTS.c1).title;
+      const lines = [title, ""];
+      if (p1) { lines.push("1. Mở đầu & giới thiệu chung:"); lines.push(p1); lines.push(""); }
+      if (p2) { lines.push("2. Đặc điểm nổi bật & dẫn chứng số liệu:"); lines.push(p2); lines.push(""); }
+      if (p3) { lines.push("3. Ý nghĩa / Thuận lợi & Khó khăn:"); lines.push(p3); lines.push(""); }
+      if (p4) { lines.push("4. Kết luận & định hướng phát triển:"); lines.push(p4); }
+
+      document.getElementById("finalReport").value = lines.join("\n").trim();
+      document.getElementById("previewWrap").classList.remove("hidden");
+      document.getElementById("previewWrap").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      saveDraft();
+      showToast("📋 Đã ghép thành báo cáo hoàn chỉnh!");
+    }
+
+    function copyReport() {
+      if (document.getElementById("previewWrap").classList.contains("hidden")) {
+        mergeReport();
+      }
+      const ta = document.getElementById("finalReport");
+      if (!ta.value.trim()) {
+        showToast("Chưa có nội dung báo cáo để sao chép!", true);
+        return;
+      }
+      ta.select();
+      ta.setSelectionRange(0, 99999);
+      try {
+        document.execCommand("copy");
+        showToast("📄 Đã sao chép văn bản báo cáo vào bộ nhớ tạm!");
+      } catch (e) {
+        showToast("Không thể sao chép tự động, em hãy bôi đen và copy thủ công nhé!", true);
+      }
+    }
+
+    function saveDraft() {
+      const now = new Date();
+      const timeStr = now.toTimeString().slice(0, 8);
+      try {
+        localStorage.setItem("diali12_bai35_draft", JSON.stringify({
+          topic: document.getElementById("topicSelect").value,
+          p1: document.getElementById("inpP1").value,
+          p2: document.getElementById("inpP2").value,
+          p3: document.getElementById("inpP3").value,
+          p4: document.getElementById("inpP4").value,
+          finalText: document.getElementById("finalReport").value,
+          savedAt: timeStr
+        }));
+        const metaEl = document.getElementById("draftSavedTime");
+        if (metaEl) metaEl.textContent = `💾 Đã lưu nháp lúc ${timeStr}`;
+      } catch (e) {}
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem("diali12_bai35_draft");
+        if (!raw) { onTopicChange(); updateChecklist(); return; }
+        const d = JSON.parse(raw);
+        if (d.topic) document.getElementById("topicSelect").value = d.topic;
+        document.getElementById("inpP1").value = d.p1 || "";
+        document.getElementById("inpP2").value = d.p2 || "";
+        document.getElementById("inpP3").value = d.p3 || "";
+        document.getElementById("inpP4").value = d.p4 || "";
+        if (d.finalText) {
+          document.getElementById("finalReport").value = d.finalText;
+          document.getElementById("previewWrap").classList.remove("hidden");
+        }
+        if (d.savedAt) {
+          document.getElementById("draftSavedTime").textContent = `💾 Đã lưu nháp lúc ${d.savedAt}`;
+        }
+      } catch (e) {}
+      onTopicChange();
+      updateChecklist();
+    }
+
+    function clearDraft() {
+      ["inpP1", "inpP2", "inpP3", "inpP4", "finalReport"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      document.getElementById("previewWrap").classList.add("hidden");
+      document.getElementById("draftSavedTime").textContent = "💾 Tự động lưu nháp trên máy";
+      try { localStorage.removeItem("diali12_bai35_draft"); } catch (e) {}
+      updateChecklist();
+      showToast("🗑️ Đã xoá bản nháp báo cáo!");
+    }
+
+    function sendReportToSheet() {
+      if (!lastReportPayload) return;
+      const syncEl = document.getElementById("report-sync");
+      const retryBtn = document.getElementById("retry-report-btn");
+      syncEl.style.color = "#0369a1";
+      syncEl.textContent = "⏳ Đang gửi báo cáo lên Google Sheet của giáo viên...";
+      retryBtn.classList.add("hidden");
+
+      fetch(GAS_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(lastReportPayload)
+      })
+      .then(() => {
+        syncEl.style.color = "#16a34a";
+        syncEl.textContent = "✅ Đã gửi báo cáo thành công lên Google Sheet!";
+      })
+      .catch(() => {
+        syncEl.style.color = "#d97706";
+        syncEl.textContent = "⚠️ Chưa gửi được trực tuyến (mạng yếu), bài đã lưu trên máy của em.";
+        retryBtn.classList.remove("hidden");
+      });
+    }
+
+    function submitReport() {
+      if (!saveStudentInfo(false, "write")) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp trước khi nộp báo cáo nhé!", true);
+        document.getElementById("stuNameWrite").focus();
+        return;
+      }
+      const content = document.getElementById("finalReport").value.trim();
+      const words = countWords(content);
+      if (words < 20) {
+        showToast("Báo cáo còn quá ngắn (cần ít nhất 20 từ). Em hãy hoàn thiện rồi nộp nhé!", true);
+        return;
+      }
+
+      const key = document.getElementById("topicSelect").value;
+      const title = (TOPIC_HINTS[key] || TOPIC_HINTS.c1).title;
+      lastReportPayload = {
+        sheet: SHEET_NAME,
+        name: document.getElementById("stuNameWrite").value.trim(),
+        className: document.getElementById("stuClassWrite").value.trim(),
+        section: "Thực hành viết báo cáo",
+        score: "Đã nộp",
+        detail: `[${title} | ${words} từ] ${content}`,
+        timestamp: new Date().toLocaleString("vi-VN")
+      };
+      showToast("🚀 Đang nộp báo cáo lên Google Sheet!");
+      sendReportToSheet();
+    }
+
+    // ---------- TAB 4: CỦNG CỐ (10Đ) ----------
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function parseVNNumber(str) {
+      if (!str) return NaN;
+      const cleaned = str.trim().replace(/\s+/g, "").replace(",", ".");
+      if (!/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+      return parseFloat(cleaned);
+    }
+
+    function prepareQuiz() {
+      const mcqList = QUIZ_RAW.mcq.map(item => {
+        const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+        return { q: item.q, opts: shuffleArray(indexed), exp: item.exp };
+      });
+      const tfList = QUIZ_RAW.tf.map(item => ({
+        stem: item.stem,
+        quote: item.quote || "",
+        tableHtml: item.tableHtml || "",
+        items: item.items.map(it => ({ ...it }))
+      }));
+      const saList = QUIZ_RAW.sa.map(item => ({ ...item }));
+      quizState = { mcq: mcqList, tf: tfList, sa: saList, submitted: false };
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider">
+          <span>PHẦN I. Trắc nghiệm 4 lựa chọn (9 câu × 0,5đ)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      quizState.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="q-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="q-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="q_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="q-mcq-exp-${idx}"><strong>Giải thích:</strong> ${item.exp}</div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN II. Trắc nghiệm Đúng / Sai (2 câu — 1 ý: 0,2đ; 2 ý: 0,5đ; 3 ý: 1,0đ; 4 ý: 2,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      quizState.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="q-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            ${item.quote ? `<div class="quote-box">${item.quote}</div>` : ""}
+            ${item.tableHtml || ""}
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="q-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice"><input type="radio" name="q_tf_${idx}_${si}" value="true" /> Đúng</label>
+                    <label class="tf-choice"><input type="radio" name="q_tf_${idx}_${si}" value="false" /> Sai</label>
+                  </div>
+                </div>
+                <div class="explain-box" id="q-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN III. Trắc nghiệm Trả lời ngắn (3 câu × 0,5đ)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập số (chấp nhận cả dấu phẩy <strong>,</strong> và dấu chấm <strong>.</strong>), không ghi đơn vị.</div>
+      `;
+
+      quizState.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="q-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="q-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="q-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-sky" id="btn-submit-quiz" onclick="submitQuiz()">✅ Chấm điểm &amp; Lưu kết quả</button>
+          <button type="button" class="btn-secondary" onclick="retryQuiz()">🔄 Làm lại bài củng cố</button>
+        </div>
+        <div class="result-box" id="quiz-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function sendQuizToSheet() {
+      if (!lastQuizPayload) return;
+      const syncEl = document.getElementById("quiz-sync");
+      const retryBtn = document.getElementById("retry-quiz-btn");
+      if (syncEl) {
+        syncEl.style.color = "#0369a1";
+        syncEl.textContent = "⏳ Đang gửi điểm lên Google Sheet của giáo viên...";
+      }
+      if (retryBtn) retryBtn.classList.add("hidden");
+
+      fetch(GAS_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(lastQuizPayload)
+      })
+      .then(() => {
+        if (syncEl) {
+          syncEl.style.color = "#16a34a";
+          syncEl.textContent = "✅ Đã gửi điểm thành công lên Google Sheet!";
+        }
+      })
+      .catch(() => {
+        if (syncEl) {
+          syncEl.style.color = "#d97706";
+          syncEl.textContent = "⚠️ Chưa gửi được trực tuyến (mạng yếu), điểm đã lưu trên máy của em.";
+        }
+        if (retryBtn) retryBtn.classList.remove("hidden");
+      });
+    }
+
+    function submitQuiz() {
+      if (!saveStudentInfo(false, "quiz")) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp trước khi chấm điểm nhé!", true);
+        document.getElementById("stuNameQuiz").focus();
+        return;
+      }
+
+      let mcqRight = 0;
+      quizState.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="q_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`q-mcq-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+        document.querySelectorAll(`input[name="q_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`q-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) document.getElementById(`q-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+        }
+        document.getElementById(`q-mcq-exp-${idx}`).classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.5 * 100) / 100;
+
+      const tfScale = [0, 0.2, 0.5, 1.0, 2.0];
+      let scoreP2 = 0, tfSubRight = 0;
+      quizState.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="q_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`q-tf-${idx}-sub-${si}`);
+          document.querySelectorAll(`input[name="q_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRight++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          document.getElementById(`q-tf-exp-${idx}-${si}`).classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScale[subRight]) * 100) / 100;
+        const card = document.getElementById(`q-tf-${idx}`);
+        card.classList.add(subRight === 4 ? "correct" : subRight === 0 ? "wrong" : "partial");
+      });
+
+      let saRight = 0;
+      quizState.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`q-sa-inp-${idx}`);
+        const card = document.getElementById(`q-sa-${idx}`);
+        inp.disabled = true;
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.051) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        document.getElementById(`q-sa-exp-${idx}`).classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.5 * 100) / 100;
+      const total = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+
+      quizState.submitted = true;
+      document.getElementById("btn-submit-quiz").disabled = true;
+
+      // Lưu điểm cao nhất về index.html
+      const scoreText = total.toFixed(2).replace(/\.00$/, "");
+      try {
+        const prevHome = parseFloat((localStorage.getItem("diali12_score_bai35") || "").replace(",", "."));
+        if (isNaN(prevHome) || total > prevHome) {
+          localStorage.setItem("diali12_score_bai35", scoreText.replace(".", ","));
+        }
+      } catch (e) {}
+
+      let remark = "Em hãy xem lại phần giải thích từng câu và bấm Làm lại để nắm chắc kiến thức nhé!";
+      if (total >= 8.5) remark = "Xuất sắc! Em đã nắm rất vững kiến thức Địa lí địa phương và kĩ năng xử lí số liệu.";
+      else if (total >= 6.5) remark = "Khá tốt! Xem lại các câu sai để đạt điểm tối đa nhé.";
+      else if (total >= 5) remark = "Đạt yêu cầu! Ôn lại bảng hồ sơ tỉnh Khánh Hoà và công thức tính rồi thử lại nhé.";
+
+      const resBox = document.getElementById("quiz-result");
+      resBox.innerHTML = `
+        <div class="result-score-big">🏆 Điểm Củng cố Bài 35: ${total.toFixed(2)} / 10,0 điểm</div>
+        <div>${remark}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/9 câu (${scoreP1.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRight}/8 ý (${scoreP2.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/3 câu (${scoreP3.toFixed(2)}đ)</span>
+        </div>
+        <div class="sync-msg" id="quiz-sync"></div>
+        <button type="button" id="retry-quiz-btn" class="btn-retry-sync hidden" onclick="sendQuizToSheet()">🔁 Gửi lại điểm</button>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      showToast(`Hoàn thành Củng cố Bài 35: ${total.toFixed(2)} / 10 điểm!`);
+
+      lastQuizPayload = {
+        sheet: SHEET_NAME,
+        name: document.getElementById("stuNameQuiz").value.trim(),
+        className: document.getElementById("stuClassQuiz").value.trim(),
+        section: "Củng cố (10đ)",
+        score: total.toFixed(2),
+        detail: `PI: ${mcqRight}/9 (${scoreP1.toFixed(2)}đ) | PII: ${tfSubRight}/8 ý (${scoreP2.toFixed(2)}đ) | PIII: ${saRight}/3 (${scoreP3.toFixed(2)}đ)`,
+        timestamp: new Date().toLocaleString("vi-VN")
+      };
+      sendQuizToSheet();
+    }
+
+    function retryQuiz() {
+      prepareQuiz();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("🔄 Đã reset và xáo trộn lại đáp án Phần I!");
+    }
+
+    // ---------- INIT ----------
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFont();
+      loadStudentInfo();
+      loadDraft();
+      prepareQuiz();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>

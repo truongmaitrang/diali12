@@ -1,0 +1,2642 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Bài 31: Sử dụng hợp lí tự nhiên để phát triển kinh tế ở Đồng bằng sông Cửu Long — Địa lí 12</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #f0fdfa;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --accent-soft: #f0f9ff;
+      --amber: #d97706;
+      --amber-dark: #b45309;
+      --amber-soft: #fffbeb;
+      --navy: #0f294a;
+      --bg: #f0fdfa;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --bad: #dc2626;
+      --bad-bg: #fee2e2;
+      --radius: 14px;
+      --shadow: 0 4px 14px rgba(15, 118, 110, 0.08);
+      --fs-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--fs-scale));
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       TOPBAR CỐ ĐỊNH (STICKY)
+    ========================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9px;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-dark);
+    }
+
+    .topbar-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .btn-font {
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: #f8fafc;
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-font:hover {
+      background: #ccfbf1;
+      border-color: var(--primary);
+    }
+
+    /* =========================================================
+       CONTAINER & HERO HEADER
+    ========================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 12px 0;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #115e59 0%, #0f766e 55%, #0284c7 100%);
+      color: #ffffff;
+      padding: 20px 18px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(15, 118, 110, 0.22);
+      margin-bottom: 12px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 8px;
+    }
+
+    header.hero h1 {
+      margin: 0;
+      font-size: 1.38rem;
+      font-weight: 800;
+      line-height: 1.34;
+    }
+
+    .best-score-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #fef08a;
+    }
+
+    @media (max-width: 640px) {
+      header.hero h1 {
+        font-size: 1.15rem;
+      }
+      .topbar-title {
+        font-size: 0.82rem;
+      }
+    }
+
+    /* =========================================================
+       THANH 5 TAB CUỘN NGANG
+    ========================================================== */
+    .tabs-bar-wrap {
+      position: sticky;
+      top: 49px;
+      z-index: 100;
+      background: rgba(240, 253, 250, 0.95);
+      backdrop-filter: blur(6px);
+      padding: 8px 0 10px;
+      margin-bottom: 10px;
+    }
+
+    .tabs-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .tabs-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+
+    .tab-btn.exam-tab.active {
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* =========================================================
+       CARDS, THEORY BOXES, TABLES
+    ========================================================== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sec-header {
+      background: linear-gradient(90deg, #0f766e, #0d9488);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 14px 14px 0 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+    }
+
+    .sec-header.blue {
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+    }
+
+    .sec-header.amber {
+      background: linear-gradient(90deg, #b45309, #d97706);
+    }
+
+    .sec-header.green {
+      background: linear-gradient(90deg, #166534, #15803d);
+    }
+
+    .sec-header.navy {
+      background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 55%, #0f766e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sec-body {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .theory-block {
+      background: var(--primary-soft);
+      border: 1px solid #99f6e4;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+    }
+
+    .theory-block.blue-block {
+      background: var(--accent-soft);
+      border-color: #bae6fd;
+      border-left-color: var(--accent);
+    }
+
+    .theory-block.amber-block {
+      background: var(--amber-soft);
+      border-color: #fde68a;
+      border-left-color: var(--amber);
+    }
+
+    .theory-block h3 {
+      margin: 0 0 6px;
+      font-size: 1.01rem;
+      color: var(--primary-dark);
+    }
+
+    .theory-block.blue-block h3 { color: var(--accent-dark); }
+    .theory-block.amber-block h3 { color: var(--amber-dark); }
+
+    .theory-list {
+      margin: 4px 0 0;
+      padding-left: 19px;
+    }
+
+    .theory-list li {
+      margin-bottom: 7px;
+    }
+
+    .keyword-box {
+      background: var(--amber-soft);
+      border: 1.5px dashed #f59e0b;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+
+    .keyword-box strong {
+      color: var(--amber-dark);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 0.91rem;
+    }
+
+    th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid #99f6e4;
+      border-right: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th.num-col, td.num-col {
+      text-align: center;
+    }
+
+    th:last-child, td:last-child { border-right: none; }
+    tr:last-child td { border-bottom: none; }
+
+    /* =========================================================
+       SƠ ĐỒ SVG & MODAL PHÓNG TO (#svgModal)
+    ========================================================== */
+    .diagram-box {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      max-width: 820px;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .btn-zoom {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-zoom:hover {
+      background: #e0f2fe;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.88);
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1040px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-close-modal {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .modal-body {
+      overflow: auto;
+      padding: 14px;
+      text-align: center;
+      background: #f8fafc;
+      flex: 1;
+    }
+
+    #zoomContainer {
+      display: inline-block;
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    #zoomContainer svg {
+      width: 820px;
+      max-width: none;
+      height: auto;
+    }
+
+    /* =========================================================
+       QUIZ & EXAM UI
+    ========================================================== */
+    .quiz-divider {
+      margin: 18px 0 12px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.93rem;
+    }
+
+    .quiz-divider.navy { border-left-color: var(--navy); }
+
+    .pts-tag {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.78rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .quiz-divider.navy .pts-tag { background: var(--navy); }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #ffffff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .q-card.correct { border-color: #22c55e; background: #f0fdf4; }
+    .q-card.wrong { border-color: #ef4444; background: #fef2f2; }
+    .q-card.partial { border-color: #f59e0b; background: #fffbeb; }
+
+    .q-text {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .q-num {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .quote-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 10px 13px;
+      border-radius: 8px;
+      margin: 0 0 10px;
+      font-style: italic;
+      color: #0c4a6e;
+      font-size: 0.92rem;
+    }
+
+    .opt-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      background: #ffffff;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .opt-label:hover {
+      border-color: #5eead4;
+      background: var(--primary-soft);
+    }
+
+    .opt-label input[type="radio"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .opt-label.opt-correct {
+      border-color: var(--ok) !important;
+      background: var(--ok-bg) !important;
+      font-weight: 600;
+    }
+
+    .opt-label.opt-wrong {
+      border-color: var(--bad) !important;
+      background: var(--bad-bg) !important;
+    }
+
+    .tf-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #ffffff;
+    }
+
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tf-text { flex: 1 1 240px; }
+    .tf-btns { display: flex; gap: 8px; flex-shrink: 0; }
+
+    .tf-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: #f8fafc;
+    }
+
+    .tf-choice input {
+      accent-color: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .tf-item.tf-right { border-color: var(--ok); background: var(--ok-bg); }
+    .tf-item.tf-wrong { border-color: var(--bad); background: var(--bad-bg); }
+
+    .sa-hint {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      background: #f8fafc;
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .sa-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .sa-input {
+      width: 190px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--text);
+      outline: none;
+    }
+
+    .sa-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .sa-input.sa-right { border-color: var(--ok); background: var(--ok-bg); color: #14532d; }
+    .sa-input.sa-wrong { border-color: var(--bad); background: var(--bad-bg); color: #7f1d1d; }
+
+    .sa-unit { font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+
+    .explain-box {
+      display: none;
+      margin-top: 9px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      font-size: 0.89rem;
+      color: var(--text);
+    }
+
+    .explain-box.show { display: block; }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-navy:hover { background: var(--accent-dark); }
+    .btn-navy:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover { background: var(--primary-soft); }
+
+    .btn-retry-sync {
+      margin-top: 8px;
+      background: var(--amber-soft);
+      color: var(--amber-dark);
+      border: 1.5px solid #f59e0b;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+      border: 2px solid #93c5fd;
+    }
+
+    .result-box.show { display: block; }
+
+    .result-score-big {
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .result-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+      font-size: 0.9rem;
+    }
+
+    .result-pill {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .sync-msg {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    /* Student Form & Timer */
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .field input:focus { border-color: var(--primary); }
+
+    .timer-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #fef08a;
+    }
+
+    .timer-badge.urgent {
+      background: var(--bad);
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    .floating-timer {
+      position: fixed;
+      top: 58px;
+      right: 12px;
+      z-index: 150;
+      background: var(--navy);
+      color: #fef08a;
+      border: 2px solid #f59e0b;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.28);
+      display: none;
+    }
+
+    .floating-timer.show { display: inline-flex; }
+    .floating-timer.urgent { background: var(--bad); color: #ffffff; border-color: #fecaca; }
+
+    .exam-start-box {
+      text-align: center;
+      padding: 22px 14px;
+      border: 2px dashed #93c5fd;
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Toast (#toast) */
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1200;
+      max-width: 92%;
+      width: 400px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      color: #ffffff;
+      background: var(--ok);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      display: none;
+    }
+
+    .toast-box.show { display: block; }
+    .toast-box.error { background: var(--bad); }
+
+    footer {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR CỐ ĐỊNH -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="btn-home">← Trang chủ</a>
+      <span class="topbar-title">Bài 31 • Đồng bằng sông Cửu Long</span>
+      <div class="font-controls" aria-label="Điều chỉnh cỡ chữ">
+        <button type="button" class="btn-font" onclick="changeFont(-0.1)" title="Giảm cỡ chữ">A-</button>
+        <button type="button" class="btn-font" onclick="resetFont()" title="Cỡ chữ mặc định">A</button>
+        <button type="button" class="btn-font" onclick="changeFont(0.1)" title="Tăng cỡ chữ">A+</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ĐỒNG HỒ NỔI KHI ĐANG THI -->
+  <div id="floatingTimer" class="floating-timer">⏱️ 50:00</div>
+
+  <!-- TOAST THÔNG BÁO (#toast) -->
+  <div id="toast" class="toast-box" role="status" aria-live="polite"></div>
+
+  <main class="container">
+    <!-- HEADER GỌN -->
+    <header class="hero">
+      <div class="hero-badge">ĐỊA LÍ 12 • PHẦN 4: ĐỊA LÍ CÁC VÙNG KINH TẾ</div>
+      <h1>Bài 31: Sử dụng hợp lí tự nhiên để phát triển kinh tế ở Đồng bằng sông Cửu Long</h1>
+      <div class="best-score-bar" id="heroBestScore">🏆 Điểm cao nhất: Chưa có</div>
+    </header>
+
+    <!-- THANH 5 TAB CUỘN NGANG -->
+    <div class="tabs-bar-wrap">
+      <div class="tabs-scroll" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-theory" onclick="switchTab('tab-theory')">📘 Lý thuyết</button>
+        <button type="button" class="tab-btn" data-tab="tab-m1" onclick="switchTab('tab-m1')">📝 Luyện Mục 1</button>
+        <button type="button" class="tab-btn" data-tab="tab-m2" onclick="switchTab('tab-m2')">📝 Luyện Mục 2</button>
+        <button type="button" class="tab-btn" data-tab="tab-m3" onclick="switchTab('tab-m3')">📝 Luyện Mục 3</button>
+        <button type="button" class="tab-btn exam-tab" data-tab="tab-exam" onclick="switchTab('tab-exam')">⏱️ Kiểm tra (50p)</button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TAB 1: 📘 LÝ THUYẾT (BÁM SÁT SGK 2025–2026) & 4 SVG
+    ========================================================== -->
+    <section id="tab-theory" class="tab-panel active">
+      <!-- SƠ ĐỒ 1: TỔNG QUAN 4 TRỤ CỘT (#svg-overview) -->
+      <div class="card">
+        <h2 class="card-title">🗺️ Sơ đồ tổng quan Bài 31: Đồng bằng sông Cửu Long</h2>
+        <div class="diagram-box">
+          <svg id="svg-overview" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan 4 trụ cột Bài 31: Đồng bằng sông Cửu Long')">
+            <rect x="0" y="0" width="820" height="265" rx="12" fill="#f0fdfa"/>
+            <rect x="110" y="14" width="600" height="40" rx="10" fill="#0f766e"/>
+            <text x="410" y="39" text-anchor="middle" font-size="13.8" font-weight="700" fill="#ffffff">BÀI 31: ĐỒNG BẰNG SÔNG CỬU LONG (BẢN CHỈNH SỬA 2025–2026)</text>
+
+            <line x1="220" y1="54" x2="109" y2="86" stroke="#0f766e" stroke-width="2.2"/>
+            <line x1="350" y1="54" x2="309" y2="86" stroke="#0284c7" stroke-width="2.2"/>
+            <line x1="470" y1="54" x2="509" y2="86" stroke="#15803d" stroke-width="2.2"/>
+            <line x1="600" y1="54" x2="710" y2="86" stroke="#d97706" stroke-width="2.2"/>
+
+            <!-- Nhánh I -->
+            <rect x="14" y="86" width="190" height="164" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+            <text x="109" y="109" text-anchor="middle" font-size="11.8" font-weight="700" fill="#115e59">I. KHÁI QUÁT (5 TỈNH/TP)</text>
+            <text x="24" y="132" font-size="10.8" fill="#0f172a">• TP. Cần Thơ, Vĩnh Long,</text>
+            <text x="32" y="148" font-size="10.8" fill="#0f172a">Đồng Tháp, An Giang, Cà Mau.</text>
+            <text x="24" y="170" font-size="10.8" fill="#0f172a">• DT: 36 426,9 km².</text>
+            <text x="24" y="190" font-size="10.8" fill="#0f172a">• DS: 20,39 triệu (560 ng/km²).</text>
+            <text x="24" y="212" font-size="10.6" fill="#475569">• Cực Nam; 3 mặt giáp biển;</text>
+            <text x="32" y="228" font-size="10.6" font-weight="700" fill="#0f766e">Phú Quốc, Kiên Hải, Thổ Châu.</text>
+
+            <!-- Nhánh II -->
+            <rect x="214" y="86" width="190" height="164" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>
+            <text x="309" y="109" text-anchor="middle" font-size="11.6" font-weight="700" fill="#0369a1">II. SỬ DỤNG HỢP LÍ TN</text>
+            <text x="224" y="132" font-size="10.8" fill="#0f172a">• 3 nhóm đất: Phù sa (~1 tr</text>
+            <text x="232" y="148" font-size="10.6" fill="#475569">ha), phèn, mặn ven biển.</text>
+            <text x="224" y="170" font-size="10.8" font-weight="700" fill="#0369a1">• Nước ngọt là số 1:</text>
+            <text x="232" y="186" font-size="10.6" fill="#475569">thuỷ lợi, thau chua rửa mặn.</text>
+            <text x="224" y="208" font-size="10.8" fill="#0f172a">• Chuyển đổi: Lúa–tôm,</text>
+            <text x="232" y="224" font-size="10.6" fill="#15803d"><tspan font-weight="700">tôm–rừng</tspan>; sống chung lũ.</text>
+
+            <!-- Nhánh III -->
+            <rect x="414" y="86" width="190" height="164" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="1.8"/>
+            <text x="509" y="109" text-anchor="middle" font-size="11.6" font-weight="700" fill="#15803d">III. LƯƠNG THỰC &amp; TP (#1)</text>
+            <text x="424" y="132" font-size="10.8" fill="#0f172a">• <tspan font-weight="700" fill="#15803d">Lúa #1:</tspan> ~49% SL nước</text>
+            <text x="432" y="148" font-size="10.6" fill="#475569">(24,26 tr tấn; 62,6 tạ/ha).</text>
+            <text x="424" y="170" font-size="10.8" fill="#0f172a">• <tspan font-weight="700">Cây ăn quả #1:</tspan> xoài, dừa,</text>
+            <text x="432" y="186" font-size="10.6" fill="#475569">sầu riêng, bưởi da xanh.</text>
+            <text x="424" y="208" font-size="10.8" fill="#0f172a">• <tspan font-weight="700" fill="#0369a1">Thuỷ sản #1:</tspan> cá tra, tôm</text>
+            <text x="432" y="224" font-size="10.6" fill="#475569">(70,3% cá nuôi); vịt đàn #1.</text>
+
+            <!-- Nhánh IV -->
+            <rect x="614" y="86" width="192" height="164" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+            <text x="710" y="109" text-anchor="middle" font-size="11.8" font-weight="700" fill="#b45309">IV. DU LỊCH ĐẶC SẮC</text>
+            <text x="624" y="132" font-size="10.8" fill="#0f172a">• <tspan font-weight="700" fill="#b45309">Sông nước:</tspan> Chợ nổi Cái</text>
+            <text x="632" y="148" font-size="10.6" fill="#475569">Răng, cù lao, miệt vườn.</text>
+            <text x="624" y="170" font-size="10.8" fill="#0f172a">• <tspan font-weight="700" fill="#15803d">Sinh thái:</tspan> Tràm Chim,</text>
+            <text x="632" y="186" font-size="10.6" fill="#475569">U Minh, Mũi Cà Mau.</text>
+            <text x="624" y="208" font-size="10.8" fill="#0f172a">• <tspan font-weight="700" fill="#0369a1">Biển đảo &amp; VH:</tspan> Phú Quốc,</text>
+            <text x="632" y="224" font-size="10.6" fill="#475569">Đờn ca tài tử, văn hoá Khơ-me.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ tổng quan 4 trụ cột Bài 31 (bấm vào hình để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan 4 trụ cột Bài 31: Đồng bằng sông Cửu Long')">🔍 Phóng to</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MỤC I: KHÁI QUÁT -->
+      <div class="sec-header">I. Khái quát (Vị trí địa lí, phạm vi lãnh thổ &amp; Dân số)</div>
+      <div class="sec-body">
+        <div class="theory-block">
+          <h3>📌 Phạm vi lãnh thổ, vị trí địa lí &amp; dân số (Nghị quyết 202/2025/QH15)</h3>
+          <ul class="theory-list">
+            <li><strong>Phạm vi lãnh thổ:</strong> Sau sắp xếp hành chính năm 2025, vùng gồm <strong>5 tỉnh, thành phố</strong>: <strong>TP. Cần Thơ</strong> (Cần Thơ + Sóc Trăng + Hậu Giang), <strong>Vĩnh Long</strong> (Vĩnh Long + Bến Tre + Trà Vinh), <strong>Đồng Tháp</strong> (Đồng Tháp + Tiền Giang), <strong>An Giang</strong> (An Giang + Kiên Giang, gồm đặc khu <em>Phú Quốc, Kiên Hải, Thổ Châu</em>), <strong>Cà Mau</strong> (Cà Mau + Bạc Liêu). Tổng diện tích <strong>36 426,9 km²</strong> (~36,43 nghìn km²), tổng dân số <strong>20 386,3 nghìn người</strong> (~20,39 triệu người), mật độ trung bình <strong>560 người/km²</strong>. <em>(Lưu ý: Long An cũ đã sáp nhập vào tỉnh Tây Ninh thuộc vùng Đông Nam Bộ).</em></li>
+            <li><strong>Vị trí địa lí:</strong> Vùng đất cực Nam Tổ quốc; giáp <strong>Đông Nam Bộ</strong>, giáp <strong>Cam-pu-chia</strong>, <strong>ba mặt giáp biển</strong> (Biển Đông và vịnh Thái Lan), gần đường hàng hải quốc tế; giàu ý nghĩa về kinh tế và quốc phòng, an ninh.</li>
+            <li><strong>Dân số:</strong> Nhiều dân tộc sinh sống (<em>Kinh, Khơ-me, Hoa, Chăm…</em>); tỉ lệ tăng tự nhiên thấp, tỉ lệ dân thành thị còn thấp hơn trung bình cả nước nhưng đang tăng lên.</li>
+          </ul>
+        </div>
+
+        <!-- Bảng 31.1 -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bảng 31.1 – Diện tích, dân số &amp; mật độ 5 tỉnh/TP vùng ĐBSCL (2025)</th>
+                <th class="num-col">Diện tích (km²)</th>
+                <th class="num-col">Dân số (nghìn người)</th>
+                <th class="num-col">Mật độ (người/km²)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>TP. Cần Thơ</strong></td><td class="num-col">6 360,8</td><td class="num-col">4 199,8</td><td class="num-col">660</td></tr>
+              <tr><td><strong>Vĩnh Long</strong></td><td class="num-col">6 296,2</td><td class="num-col">4 257,6</td><td class="num-col">676</td></tr>
+              <tr><td><strong>Đồng Tháp</strong></td><td class="num-col">5 938,6</td><td class="num-col">4 370,0</td><td class="num-col"><strong>736</strong></td></tr>
+              <tr><td><strong>An Giang</strong></td><td class="num-col"><strong>9 888,9</strong></td><td class="num-col"><strong>4 952,2</strong></td><td class="num-col">501</td></tr>
+              <tr><td><strong>Cà Mau</strong></td><td class="num-col">7 942,4</td><td class="num-col">2 606,7</td><td class="num-col">328</td></tr>
+              <tr style="background:#f0fdfa;">
+                <td><strong>Tổng vùng ĐBSCL</strong></td>
+                <td class="num-col"><strong>36 426,9</strong></td>
+                <td class="num-col"><strong>20 386,3</strong></td>
+                <td class="num-col"><strong>560</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- BIỂU ĐỒ SVG #svg-chart-dbscl -->
+        <div class="diagram-box">
+          <svg id="svg-chart-dbscl" viewBox="0 0 820 235" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-chart-dbscl', 'Biểu đồ so sánh diện tích 5 tỉnh, thành phố vùng Đồng bằng sông Cửu Long (km²)')">
+            <rect x="0" y="0" width="820" height="235" rx="12" fill="#ffffff"/>
+            <text x="410" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115e59">DIỆN TÍCH 5 TỈNH, THÀNH PHỐ VÙNG ĐỒNG BẰNG SÔNG CỬU LONG (km²)</text>
+
+            <!-- Scale: start x=150, 10000 km² = 550px => 1 km² = 0.055px -->
+            <!-- An Giang: 9888.9 -> 543.9px -->
+            <text x="140" y="64" text-anchor="end" font-size="12.2" font-weight="700" fill="#0f172a">An Giang</text>
+            <rect x="150" y="48" width="543.9" height="24" rx="5" fill="#0f766e"/>
+            <text x="702" y="65" font-size="11.8" font-weight="700" fill="#0f766e">9 888,9 km²</text>
+
+            <!-- Cà Mau: 7942.4 -> 436.8px -->
+            <text x="140" y="102" text-anchor="end" font-size="12.2" font-weight="700" fill="#0f172a">Cà Mau</text>
+            <rect x="150" y="86" width="436.8" height="24" rx="5" fill="#0d9488"/>
+            <text x="595" y="103" font-size="11.8" font-weight="700" fill="#0f766e">7 942,4 km²</text>
+
+            <!-- TP. Cần Thơ: 6360.8 -> 349.8px -->
+            <text x="140" y="140" text-anchor="end" font-size="12.2" font-weight="700" fill="#0f172a">TP. Cần Thơ</text>
+            <rect x="150" y="124" width="349.8" height="24" rx="5" fill="#0284c7"/>
+            <text x="508" y="141" font-size="11.8" font-weight="700" fill="#0369a1">6 360,8 km²</text>
+
+            <!-- Vĩnh Long: 6296.2 -> 346.3px -->
+            <text x="140" y="178" text-anchor="end" font-size="12.2" font-weight="700" fill="#0f172a">Vĩnh Long</text>
+            <rect x="150" y="162" width="346.3" height="24" rx="5" fill="#15803d"/>
+            <text x="504" y="179" font-size="11.8" font-weight="700" fill="#15803d">6 296,2 km²</text>
+
+            <!-- Đồng Tháp: 5938.6 -> 326.6px -->
+            <text x="140" y="216" text-anchor="end" font-size="12.2" font-weight="700" fill="#0f172a">Đồng Tháp</text>
+            <rect x="150" y="200" width="326.6" height="24" rx="5" fill="#d97706"/>
+            <text x="485" y="217" font-size="11.8" font-weight="700" fill="#b45309">5 938,6 km²</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Biểu đồ cột ngang so sánh diện tích 5 tỉnh/TP vùng ĐBSCL (bấm để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-chart-dbscl', 'Biểu đồ so sánh diện tích 5 tỉnh, thành phố vùng Đồng bằng sông Cửu Long (km²)')">🔍 Phóng to</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MỤC II: SỬ DỤNG HỢP LÍ TỰ NHIÊN -->
+      <div class="sec-header blue">II. Sử dụng hợp lí tự nhiên</div>
+      <div class="sec-body">
+        <div class="theory-block blue-block">
+          <h3>📌 Thế mạnh, hạn chế tự nhiên &amp; 5 hướng sử dụng hợp lí</h3>
+          <ul class="theory-list">
+            <li><strong>Thế mạnh tự nhiên:</strong> Đồng bằng châu thổ rộng lớn, địa hình thấp và bằng phẳng; <strong>3 nhóm đất chính</strong>: đất phù sa sông (~1 triệu ha dọc sông Tiền, sông Hậu — màu mỡ nhất), đất phèn (Đồng Tháp Mười, Tứ giác Long Xuyên, bán đảo Cà Mau), đất mặn (ven biển — nuôi thuỷ sản, trồng rừng ngập mặn); khí hậu <strong>cận xích đạo</strong> nóng quanh năm (t° TB &gt; 25°C, mưa 1 500–2 000 mm); hệ thống sông Tiền – sông Hậu &amp; kênh rạch dày đặc; rừng tràm (<em>U Minh, Tràm Chim</em>), rừng ngập mặn (<em>Cà Mau</em>); vùng biển rộng, ngư trường <em>Cà Mau – Kiên Giang</em>, đảo <em>Phú Quốc</em>; khoáng sản dầu khí thềm lục địa, đá vôi (An Giang mới), than bùn (Cà Mau, An Giang).</li>
+            <li><strong>Hạn chế tự nhiên:</strong> Mùa khô sâu sắc gây thiếu nước ngọt, <strong>xâm nhập mặn</strong>, nguy cơ cháy rừng và gia tăng đất phèn – đất mặn; chịu ảnh hưởng nặng nề nhất của <strong>biến đổi khí hậu và nước biển dâng</strong>; nằm ở hạ lưu sông Mê Công nên phụ thuộc nguồn nước đầu nguồn.</li>
+            <li><strong>5 hướng sử dụng hợp lí tự nhiên:</strong>
+              <br/>(1) <strong>Nước ngọt là giải pháp hàng đầu:</strong> phát triển thuỷ lợi, thau chua rửa mặn, trữ nước ngọt mùa mưa, điều tiết nước mùa khô.
+              <br/>(2) <strong>Chuyển đổi cơ cấu kinh tế, mùa vụ và cây trồng/vật nuôi thích ứng:</strong> giống lúa ngắn ngày chịu phèn mặn, mô hình <em>lúa – tôm, tôm – rừng</em>.
+              <br/>(3) <strong>Bảo vệ và phát triển rừng ngập mặn, rừng tràm</strong> ven biển &amp; nội địa.
+              <br/>(4) <strong>Chủ động "sống chung với lũ"</strong> và thích ứng biến đổi khí hậu (<strong>Nghị quyết 120/NQ-CP</strong>).
+              <br/>(5) <strong>Sử dụng hợp lí tài nguyên biển, năng lượng tái tạo</strong> (điện gió, điện mặt trời).
+            </li>
+          </ul>
+        </div>
+
+        <!-- SƠ ĐỒ SVG #svg-muc2-tn -->
+        <div class="diagram-box">
+          <svg id="svg-muc2-tn" viewBox="0 0 820 245" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc2-tn', 'Sơ đồ 3 vùng sinh thái đất và hướng chuyển đổi sản xuất thích ứng ở ĐBSCL')">
+            <rect x="0" y="0" width="820" height="245" rx="12" fill="#f8fafc"/>
+            <rect x="115" y="12" width="590" height="36" rx="9" fill="#0369a1"/>
+            <text x="410" y="35" text-anchor="middle" font-size="13.2" font-weight="700" fill="#ffffff">3 VÙNG SINH THÁI ĐẤT &amp; HƯỚNG CHUYỂN ĐỔI SẢN XUẤT THÍCH ỨNG</text>
+
+            <!-- Mũi tên liên kết -->
+            <line x1="270" y1="145" x2="286" y2="145" stroke="#0284c7" stroke-width="2.8"/>
+            <polygon points="286,140 295,145 286,150" fill="#0284c7"/>
+            <line x1="530" y1="145" x2="546" y2="145" stroke="#0f766e" stroke-width="2.8"/>
+            <polygon points="546,140 555,145 546,150" fill="#0f766e"/>
+
+            <!-- Vùng 1: Ngọt phù sa -->
+            <rect x="16" y="64" width="254" height="164" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="1.8"/>
+            <rect x="16" y="64" width="254" height="28" rx="8" fill="#15803d"/>
+            <text x="143" y="83" text-anchor="middle" font-size="11.6" font-weight="700" fill="#ffffff">1. VÙNG NGỌT (ĐẤT PHÙ SA)</text>
+            <text x="26" y="112" font-size="11" fill="#0f172a">• Dọc sông Tiền, sông Hậu</text>
+            <text x="34" y="128" font-size="10.8" fill="#475569">(~1 triệu ha — màu mỡ nhất).</text>
+            <text x="26" y="152" font-size="11" font-weight="700" fill="#15803d">• Hướng sản xuất:</text>
+            <text x="34" y="170" font-size="10.9" fill="#0f172a">Lúa chất lượng cao (ST25),</text>
+            <text x="34" y="186" font-size="10.9" fill="#0f172a">cây ăn quả nhiệt đới, cá tra.</text>
+            <text x="26" y="212" font-size="10.6" font-weight="700" fill="#0369a1">→ Sống chung lũ, trữ nước ngọt</text>
+
+            <!-- Vùng 2: Lợ - phèn -->
+            <rect x="295" y="64" width="235" height="164" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+            <rect x="295" y="64" width="235" height="28" rx="8" fill="#d97706"/>
+            <text x="412" y="83" text-anchor="middle" font-size="11.6" font-weight="700" fill="#ffffff">2. VÙNG LỢ – ĐẤT PHÈN</text>
+            <text x="305" y="112" font-size="11" fill="#0f172a">• Đồng Tháp Mười, Tứ giác</text>
+            <text x="313" y="128" font-size="10.8" fill="#475569">Long Xuyên, bán đảo Cà Mau.</text>
+            <text x="305" y="152" font-size="11" font-weight="700" fill="#b45309">• Hướng sản xuất:</text>
+            <text x="313" y="170" font-size="10.9" fill="#0f172a">Thau chua rửa mặn, giống lúa</text>
+            <text x="313" y="186" font-size="10.9" fill="#0f172a">chịu phèn, mô hình <tspan font-weight="700">Lúa – Tôm</tspan>.</text>
+            <text x="305" y="212" font-size="10.6" font-weight="700" fill="#15803d">→ Bảo vệ rừng tràm U Minh</text>
+
+            <!-- Vùng 3: Mặn ven biển -->
+            <rect x="555" y="64" width="249" height="164" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>
+            <rect x="555" y="64" width="249" height="28" rx="8" fill="#0284c7"/>
+            <text x="679" y="83" text-anchor="middle" font-size="11.6" font-weight="700" fill="#ffffff">3. VÙNG MẶN VEN BIỂN</text>
+            <text x="565" y="112" font-size="11" fill="#0f172a">• Ven biển Cà Mau, Vĩnh Long,</text>
+            <text x="573" y="128" font-size="10.8" fill="#475569">An Giang, TP. Cần Thơ.</text>
+            <text x="565" y="152" font-size="11" font-weight="700" fill="#0369a1">• Hướng sản xuất:</text>
+            <text x="573" y="170" font-size="10.9" fill="#0f172a">Mô hình <tspan font-weight="700">Tôm – Rừng ngập mặn</tspan>,</text>
+            <text x="573" y="186" font-size="10.9" fill="#0f172a">đánh bắt xa bờ, điện gió.</text>
+            <text x="565" y="212" font-size="10.6" font-weight="700" fill="#0f766e">→ Thích ứng BĐKH (NQ 120)</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ 3 vùng sinh thái đất và hướng chuyển đổi sản xuất thích ứng (bấm để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc2-tn', 'Sơ đồ 3 vùng sinh thái đất và hướng chuyển đổi sản xuất thích ứng ở ĐBSCL')">🔍 Phóng to</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MỤC III: SẢN XUẤT LƯƠNG THỰC VÀ THỰC PHẨM -->
+      <div class="sec-header green">III. Phát triển sản xuất lương thực và thực phẩm (Vùng trọng điểm #1 cả nước)</div>
+      <div class="sec-body">
+        <div class="theory-block">
+          <h3>🌾 Lúa gạo, Cây ăn quả, Thuỷ sản &amp; Chăn nuôi</h3>
+          <ul class="theory-list">
+            <li><strong>Lúa gạo:</strong> Chiếm tỉ trọng lớn nhất cả nước (<strong>~46,6% diện tích</strong> và <strong>~49,0% sản lượng</strong> cả nước năm 2024), nguồn xuất khẩu gạo chủ lực. Xu hướng giảm nhẹ diện tích nhưng tăng mạnh năng suất và chất lượng (<em>lúa chất lượng cao, phát thải thấp, ST25</em>).</li>
+            <li><strong>Cây ăn quả nhiệt đới:</strong> Lớn nhất cả nước (<em>xoài, sầu riêng, chôm chôm, bưởi da xanh, dừa, thanh long...</em>), tập trung ở <strong>Đồng Tháp, Vĩnh Long, Cần Thơ</strong>.</li>
+            <li><strong>Thuỷ sản:</strong> Đứng đầu cả nước cả khai thác lẫn nuôi trồng (đặc biệt <strong>cá tra, cá basa</strong> ở Đồng Tháp, An Giang, Cần Thơ; <strong>tôm sú, tôm thẻ chân trắng</strong> ở Cà Mau, Cần Thơ mới, Vĩnh Long). Chiếm <strong>~70,3%</strong> sản lượng cá nuôi cả nước (2021).</li>
+            <li><strong>Chăn nuôi:</strong> <strong>Vịt đàn đứng đầu cả nước</strong>, chăn nuôi lợn phát triển mạnh.</li>
+          </ul>
+        </div>
+
+        <!-- Bảng 31.2 -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bảng 31.2 – Diện tích, sản lượng và năng suất lúa ở ĐBSCL (2010 – 2024)</th>
+                <th class="num-col">2010</th>
+                <th class="num-col">2015</th>
+                <th class="num-col">2021</th>
+                <th class="num-col">2024</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Diện tích gieo trồng (nghìn ha)</strong></td><td class="num-col">3 945,9</td><td class="num-col">4 301,5</td><td class="num-col">3 898,6</td><td class="num-col"><strong>3 875,4</strong></td></tr>
+              <tr style="background:#f0fdfa;"><td><strong>Sản lượng lúa (nghìn tấn)</strong></td><td class="num-col">21 595,6</td><td class="num-col">25 583,7</td><td class="num-col">24 327,3</td><td class="num-col"><strong>24 260,0</strong></td></tr>
+              <tr><td><strong>Năng suất lúa (tạ/ha)</strong></td><td class="num-col">54,7</td><td class="num-col">59,5</td><td class="num-col">62,4</td><td class="num-col"><strong>62,6</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- BIỂU ĐỒ KẾT HỢP SVG #svg-chart-lua -->
+        <div class="diagram-box">
+          <svg id="svg-chart-lua" viewBox="0 0 820 290" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-chart-lua', 'Biểu đồ kết hợp sản lượng (nghìn tấn) và năng suất lúa (tạ/ha) ở ĐBSCL 2010 – 2024')">
+            <rect x="0" y="0" width="820" height="290" rx="12" fill="#ffffff"/>
+            <text x="410" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#15803d">SẢN LƯỢNG (nghìn tấn) VÀ NĂNG SUẤT LÚA (tạ/ha) Ở ĐBSCL GIAI ĐOẠN 2010 – 2024</text>
+
+            <!-- Chú giải -->
+            <rect x="220" y="36" width="16" height="12" rx="3" fill="#0f766e"/>
+            <text x="242" y="46" font-size="11.8" font-weight="700" fill="#0f766e">Sản lượng (nghìn tấn)</text>
+            <line x1="420" y1="42" x2="444" y2="42" stroke="#d97706" stroke-width="3"/>
+            <circle cx="432" cy="42" r="4.5" fill="#d97706"/>
+            <text x="452" y="46" font-size="11.8" font-weight="700" fill="#b45309">Năng suất (tạ/ha)</text>
+
+            <!-- Trục trái (Sản lượng: 0..30 000, đáy y=240, đỉnh y=75 => 165px; 10 000 = 55px) -->
+            <!-- Trục phải (Năng suất: 40..70, đáy y=240, đỉnh y=75 => 30 tạ/ha = 165px; 1 tạ/ha = 5.5px) -->
+            <line x1="85" y1="240" x2="735" y2="240" stroke="#334155" stroke-width="1.8"/>
+            <line x1="85" y1="70" x2="85" y2="240" stroke="#0f766e" stroke-width="1.8"/>
+            <line x1="735" y1="70" x2="735" y2="240" stroke="#d97706" stroke-width="1.8"/>
+
+            <text x="78" y="64" text-anchor="end" font-size="10.5" font-weight="700" fill="#0f766e">(nghìn tấn)</text>
+            <text x="742" y="64" text-anchor="start" font-size="10.5" font-weight="700" fill="#b45309">(tạ/ha)</text>
+
+            <!-- Lưới ngang & nhãn 2 trục -->
+            <line x1="85" y1="185" x2="735" y2="185" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+            <text x="78" y="189" text-anchor="end" font-size="10.8" fill="#64748b">10 000</text>
+            <text x="744" y="189" text-anchor="start" font-size="10.8" fill="#b45309">50</text>
+
+            <line x1="85" y1="130" x2="735" y2="130" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+            <text x="78" y="134" text-anchor="end" font-size="10.8" fill="#64748b">20 000</text>
+            <text x="744" y="134" text-anchor="start" font-size="10.8" fill="#b45309">60</text>
+
+            <line x1="85" y1="75" x2="735" y2="75" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+            <text x="78" y="79" text-anchor="end" font-size="10.8" fill="#64748b">30 000</text>
+            <text x="744" y="79" text-anchor="start" font-size="10.8" fill="#b45309">70</text>
+            <text x="78" y="244" text-anchor="end" font-size="10.8" fill="#64748b">0</text>
+            <text x="744" y="244" text-anchor="start" font-size="10.8" fill="#b45309">40</text>
+
+            <!-- Cột Sản lượng: x tâm = 175, 335, 495, 655 -->
+            <!-- 2010: 21595.6 -> h=118.8, y=121.2 -->
+            <rect x="145" y="121.2" width="60" height="118.8" rx="4" fill="#0f766e" opacity="0.85"/>
+            <text x="175" y="226" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ffffff">21 595,6</text>
+            <text x="175" y="262" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">2010</text>
+
+            <!-- 2015: 25583.7 -> h=140.7, y=99.3 -->
+            <rect x="305" y="99.3" width="60" height="140.7" rx="4" fill="#0f766e" opacity="0.85"/>
+            <text x="335" y="226" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ffffff">25 583,7</text>
+            <text x="335" y="262" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">2015</text>
+
+            <!-- 2021: 24327.3 -> h=133.8, y=106.2 -->
+            <rect x="465" y="106.2" width="60" height="133.8" rx="4" fill="#0f766e" opacity="0.85"/>
+            <text x="495" y="226" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ffffff">24 327,3</text>
+            <text x="495" y="262" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">2021</text>
+
+            <!-- 2024: 24260.0 -> h=133.4, y=106.6 -->
+            <rect x="625" y="106.6" width="60" height="133.4" rx="4" fill="#0f766e" opacity="0.85"/>
+            <text x="655" y="226" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ffffff">24 260,0</text>
+            <text x="655" y="262" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">2024</text>
+
+            <!-- Đường Năng suất: y = 240 - (val - 40)*5.5 -->
+            <!-- 54.7 -> 159.15 | 59.5 -> 132.75 | 62.4 -> 116.8 | 62.6 -> 115.7 -->
+            <polyline points="175,159.2 335,132.8 495,116.8 655,115.7" fill="none" stroke="#d97706" stroke-width="3.2"/>
+            <circle cx="175" cy="159.2" r="5" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+            <text x="175" y="148" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fef08a">54,7</text>
+
+            <circle cx="335" cy="132.8" r="5" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+            <text x="335" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fef08a">59,5</text>
+
+            <circle cx="495" cy="116.8" r="5" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+            <text x="495" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">62,4</text>
+
+            <circle cx="655" cy="115.7" r="5" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+            <text x="655" y="99" text-anchor="middle" font-size="11.8" font-weight="700" fill="#b45309">62,6</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Biểu đồ kết hợp Sản lượng lúa (cột) và Năng suất lúa (đường) giai đoạn 2010–2024 (bấm để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-chart-lua', 'Biểu đồ kết hợp sản lượng (nghìn tấn) và năng suất lúa (tạ/ha) ở ĐBSCL 2010 – 2024')">🔍 Phóng to</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MỤC IV: PHÁT TRIỂN DU LỊCH & 4 CÔNG THỨC -->
+      <div class="sec-header amber">IV. Phát triển du lịch &amp; 4 công thức tính nhanh</div>
+      <div class="sec-body">
+        <div class="theory-block amber-block">
+          <h3>🛶 Thế mạnh du lịch đặc sắc &amp; Trung tâm nổi bật</h3>
+          <ul class="theory-list">
+            <li><strong>Du lịch sông nước miệt vườn:</strong> Chợ nổi Cái Răng (Cần Thơ), cù lao, vườn cây ăn trái.</li>
+            <li><strong>Du lịch sinh thái:</strong> VQG <em>Tràm Chim, U Minh Thượng, U Minh Hạ, Mũi Cà Mau</em>.</li>
+            <li><strong>Du lịch biển đảo:</strong> Đặc khu <strong>Phú Quốc</strong>, quần đảo Nam Du, Hà Tiên.</li>
+            <li><strong>Du lịch văn hoá – lễ hội:</strong> <strong>Đờn ca tài tử Nam Bộ</strong> (Di sản văn hoá phi vật thể đại diện của nhân loại), văn hoá Khơ-me, chùa Dơi, miếu Bà Chúa Xứ.</li>
+            <li><strong>Trung tâm du lịch nổi bật:</strong> <strong>TP. Cần Thơ</strong>, <strong>đặc khu Phú Quốc (An Giang)</strong>, <strong>Đồng Tháp</strong>, <strong>Cà Mau</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="keyword-box">
+          <strong>🧮 4 Công thức tính nhanh chuẩn Đề thi TN THPT 2025:</strong><br/>
+          1) <strong>Mật độ dân số</strong> = Dân số (người) ÷ Diện tích (km²) → <em>người/km²</em><br/>
+          2) <strong>Năng suất cây trồng</strong> = [Sản lượng (tấn) × 10] ÷ Diện tích (ha) → <em>tạ/ha</em><br/>
+          3) <strong>Tỉ trọng (%)</strong> = (Thành phần ÷ Tổng) × 100 → <em>%</em><br/>
+          4) <strong>Chi tiêu bình quân khách du lịch</strong> = Tổng doanh thu ÷ Tổng lượt khách → <em>triệu đồng/lượt</em>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2, 3, 4: LUYỆN TẬP TỪNG MỤC
+    ========================================================== -->
+    <section id="tab-m1" class="tab-panel">
+      <div class="sec-header">📝 Luyện Mục 1: Khái quát &amp; Sử dụng hợp lí tự nhiên (10 điểm)</div>
+      <div class="sec-body">
+        <div class="student-grid">
+          <div class="field"><label for="m1Name">Họ và tên (*)</label><input type="text" id="m1Name" placeholder="Ví dụ: Nguyễn Văn An" oninput="syncStudent('m1')" /></div>
+          <div class="field"><label for="m1Class">Lớp (*)</label><input type="text" id="m1Class" placeholder="Ví dụ: 12A1" oninput="syncStudent('m1')" /></div>
+          <button type="button" class="btn-primary" onclick="saveStudentInfo(true, 'm1')">Lưu thông tin</button>
+        </div>
+        <div id="quiz-m1"></div>
+      </div>
+    </section>
+
+    <section id="tab-m2" class="tab-panel">
+      <div class="sec-header green">📝 Luyện Mục 2: Sản xuất lương thực &amp; thực phẩm (10 điểm)</div>
+      <div class="sec-body">
+        <div class="student-grid">
+          <div class="field"><label for="m2Name">Họ và tên (*)</label><input type="text" id="m2Name" placeholder="Ví dụ: Nguyễn Văn An" oninput="syncStudent('m2')" /></div>
+          <div class="field"><label for="m2Class">Lớp (*)</label><input type="text" id="m2Class" placeholder="Ví dụ: 12A1" oninput="syncStudent('m2')" /></div>
+          <button type="button" class="btn-primary" onclick="saveStudentInfo(true, 'm2')">Lưu thông tin</button>
+        </div>
+        <div id="quiz-m2"></div>
+      </div>
+    </section>
+
+    <section id="tab-m3" class="tab-panel">
+      <div class="sec-header amber">📝 Luyện Mục 3: Phát triển du lịch &amp; Tổng hợp (10 điểm)</div>
+      <div class="sec-body">
+        <div class="student-grid">
+          <div class="field"><label for="m3Name">Họ và tên (*)</label><input type="text" id="m3Name" placeholder="Ví dụ: Nguyễn Văn An" oninput="syncStudent('m3')" /></div>
+          <div class="field"><label for="m3Class">Lớp (*)</label><input type="text" id="m3Class" placeholder="Ví dụ: 12A1" oninput="syncStudent('m3')" /></div>
+          <button type="button" class="btn-primary" onclick="saveStudentInfo(true, 'm3')">Lưu thông tin</button>
+        </div>
+        <div id="quiz-m3"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 5: ⏱️ KIỂM TRA (50P)
+    ========================================================== -->
+    <section id="tab-exam" class="tab-panel">
+      <div class="sec-header navy">
+        <span>⏱️ KIỂM TRA 50 PHÚT — BÀI 31 (CHUẨN ĐỀ THI TN THPT 2025)</span>
+        <span class="timer-badge" id="examTimerBadge">⏱️ 50:00</span>
+      </div>
+      <div class="sec-body">
+        <div class="student-grid">
+          <div class="field"><label for="examName">Họ và tên học sinh (*)</label><input type="text" id="examName" placeholder="Ví dụ: Nguyễn Văn An" oninput="syncStudent('exam')" /></div>
+          <div class="field"><label for="examClass">Lớp (*)</label><input type="text" id="examClass" placeholder="Ví dụ: 12A1" oninput="syncStudent('exam')" /></div>
+          <button type="button" class="btn-primary" onclick="saveStudentInfo(true, 'exam')">Lưu thông tin</button>
+        </div>
+
+        <div class="keyword-box" style="margin-bottom: 14px; background: #eff6ff; border-color: #93c5fd;">
+          <strong style="color: #0f294a;">📌 Cấu trúc chuẩn Bộ GD&amp;ĐT (28 câu — 10,0 điểm — 50 phút):</strong><br/>
+          • <strong>Phần I (18 câu TN – 4,5đ):</strong> 6 câu/mục × 3 mục (0,25đ/câu).<br/>
+          • <strong>Phần II (4 câu Đúng/Sai – 4,0đ):</strong> 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ.<br/>
+          • <strong>Phần III (6 câu Trả lời ngắn – 1,5đ):</strong> 2 câu/mục × 3 mục (0,25đ/câu).
+        </div>
+
+        <div id="examStartScreen" class="exam-start-box">
+          <p style="margin: 0 0 14px; font-weight: 600; color: #334155;">
+            Nhập đầy đủ <strong>Họ và tên</strong> và <strong>Lớp</strong> ở trên, sau đó bấm nút bên dưới để bắt đầu làm bài 50 phút.
+          </p>
+          <button type="button" class="btn-navy" onclick="startExam()">🚀 Bắt đầu làm bài (50 phút)</button>
+        </div>
+
+        <div id="quiz-exam" class="hidden"></div>
+      </div>
+    </section>
+
+    <footer>
+      Trường Trung cấp Kỹ thuật Vân Phong • Bài 31 – Địa lí 12 (Kết nối tri thức) • Chuẩn đề thi Tốt nghiệp THPT
+    </footer>
+  </main>
+
+  <!-- MODAL PHÓNG TO SVG (#svgModal) -->
+  <div class="modal-backdrop" id="svgModal" onclick="if(event.target===this) closeZoom()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="zoomTitle">Sơ đồ minh họa</strong>
+        <div class="font-controls">
+          <button type="button" class="btn-font" onclick="zoomDiagram(-0.2)">➖ Thu nhỏ</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0)">100%</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0.2)">➕ Phóng to</button>
+          <button type="button" class="btn-close-modal" onclick="closeZoom()">× Đóng</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="zoomContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH GOOGLE SHEET
+    // =========================================================================
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbxaPbm3T1Oo_lBM0-lbz_ess_wTcw6jXq2-sbiIOiGxSKzYg7s--xu485bi7j5f1GIwPA/exec";
+    const SHEET_NAME = "Địa 12 - Bài 31";
+
+    // =========================================================================
+    // NGÂN HÀNG 51 CÂU HỎI CHUẨN ĐỀ THI TN THPT 2024 & 2025
+    // (3 mục × [12 TN + 2 Đúng/Sai + 3 Trả lời ngắn])
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        id: "m1",
+        num: 1,
+        label: "Luyện Mục 1 (Khái quát & Tự nhiên)",
+        mcq: [
+          {
+            q: "(Đề TN THPT 2025 — Câu 7) Vị trí địa lí của Đồng bằng sông Cửu Long có đặc điểm nào sau đây?",
+            opts: [
+              "Tiếp giáp với Đông Nam Bộ.",
+              "Giáp vịnh Bắc Bộ ở phía bắc.",
+              "Tiếp giáp với Bắc Trung Bộ.",
+              "Giáp với Lào ở phía tây nam."
+            ],
+            ans: 0,
+            exp: "[Nhận biết — Đề TN 2025] ĐBSCL ở cực Nam Tổ quốc, tiếp giáp Đông Nam Bộ, giáp Cam-pu-chia và ba mặt giáp biển (Biển Đông và vịnh Thái Lan)."
+          },
+          {
+            q: "Theo Nghị quyết 202/2025/QH15, vùng Đồng bằng sông Cửu Long gồm 5 tỉnh, thành phố nào sau đây?",
+            opts: [
+              "TP. Cần Thơ, Vĩnh Long, Đồng Tháp, An Giang, Cà Mau.",
+              "TP. Cần Thơ, Long An, Tiền Giang, Bến Tre, Cà Mau.",
+              "TP. Cần Thơ, Sóc Trăng, Hậu Giang, Bạc Liêu, Kiên Giang.",
+              "TP. Cần Thơ, Vĩnh Long, Đồng Tháp, An Giang, Tây Ninh."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Sau sắp xếp 2025, ĐBSCL gồm 5 tỉnh/TP: TP. Cần Thơ, Vĩnh Long, Đồng Tháp, An Giang, Cà Mau (Long An cũ đã sáp nhập vào Tây Ninh thuộc ĐNB)."
+          },
+          {
+            q: "Ba đặc khu biển đảo trực thuộc tỉnh An Giang mới ở vùng Đồng bằng sông Cửu Long là",
+            opts: [
+              "Phú Quốc, Kiên Hải và Thổ Châu.",
+              "Hoàng Sa, Trường Sa và Lý Sơn.",
+              "Cát Hải, Bạch Long Vĩ và Cô Tô.",
+              "Côn Đảo, Phú Quý và Cồn Cỏ."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] An Giang (hợp nhất An Giang + Kiên Giang) có 3 đặc khu biển đảo: Phú Quốc, Kiên Hải và Thổ Châu."
+          },
+          {
+            q: "Căn cứ Bảng 31.1, tỉnh có diện tích và dân số LỚN NHẤT vùng Đồng bằng sông Cửu Long năm 2025 là",
+            opts: ["An Giang (9 888,9 km²; 4 952,2 nghìn người).", "Cà Mau (7 942,4 km²; 2 606,7 nghìn người).", "TP. Cần Thơ (6 360,8 km²; 4 199,8 nghìn người).", "Đồng Tháp (5 938,6 km²; 4 370,0 nghìn người)."],
+            ans: 0,
+            exp: "[Nhận biết] An Giang dẫn đầu vùng cả về diện tích (9 888,9 km²) lẫn quy mô dân số (4 952,2 nghìn người)."
+          },
+          {
+            q: "Nhóm đất màu mỡ nhất ở Đồng bằng sông Cửu Long (~1 triệu ha), phân bố thành dải dọc sông Tiền và sông Hậu là",
+            opts: ["đất phù sa sông.", "đất phèn.", "đất mặn.", "đất badan."],
+            ans: 0,
+            exp: "[Nhận biết] Đất phù sa sông (~1 triệu ha dọc sông Tiền, sông Hậu) màu mỡ nhất, rất thuận lợi trồng lúa và cây ăn quả."
+          },
+          {
+            q: "Đất phèn ở Đồng bằng sông Cửu Long phân bố tập trung chủ yếu ở những khu vực nào sau đây?",
+            opts: [
+              "Đồng Tháp Mười, Tứ giác Long Xuyên và bán đảo Cà Mau.",
+              "Dọc hai bên bờ sông Tiền và sông Hậu.",
+              "Trên các đảo san hô ngoài khơi vịnh Thái Lan.",
+              "Chỉ tập trung duy nhất ở TP. Cần Thơ."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Đất phèn tập trung nhiều ở Đồng Tháp Mười, Tứ giác Long Xuyên và bán đảo Cà Mau."
+          },
+          {
+            q: "Trong sử dụng hợp lí tự nhiên ở Đồng bằng sông Cửu Long, giải pháp được coi là HÀNG ĐẦU để cải tạo đất phèn, đất mặn và phát triển sản xuất là",
+            opts: [
+              "vấn đề nước ngọt (phát triển thuỷ lợi, thau chua rửa mặn, trữ nước ngọt mùa mưa, điều tiết mùa khô).",
+              "khai thác tối đa than bùn và đá vôi để xuất khẩu thô.",
+              "đắp đê ngăn lũ tuyệt đối dọc toàn bộ sông Tiền và sông Hậu.",
+              "chặt bỏ rừng ngập mặn ven biển để mở rộng diện tích trồng lúa."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Nước ngọt là giải pháp hàng đầu trong cải tạo và sử dụng hợp lí tự nhiên ở ĐBSCL."
+          },
+          {
+            q: "(Đề TN THPT 2024 — Câu 76) Giải pháp chủ yếu để ứng phó với tình trạng xâm nhập mặn trong ngành trồng trọt ở Đồng bằng sông Cửu Long hiện nay là",
+            opts: [
+              "phát triển thuỷ lợi, chuyển đổi cơ cấu cây trồng.",
+              "giảm diện tích lúa, chủ động sống chung với lũ.",
+              "đa dạng hoá sản xuất, tăng diện tích cây ăn quả.",
+              "mở rộng đất nông nghiệp, trồng rừng ngập mặn."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — Đề TN 2024] Phát triển thuỷ lợi (ngăn mặn, giữ ngọt) và chuyển đổi cơ cấu cây trồng (giống chịu phèn mặn, mô hình lúa – tôm) là giải pháp chủ yếu."
+          },
+          {
+            q: "Chủ trương chiến lược của Chính phủ (Nghị quyết 120/NQ-CP) về phát triển bền vững Đồng bằng sông Cửu Long nhấn mạnh định hướng nào?",
+            opts: [
+              "Thuận thiên, chủ động 'sống chung với lũ' và thích ứng với biến đổi khí hậu.",
+              "Ngăn chặn tuyệt đối nước lũ vào đồng bằng bằng hệ thống đê bê tông cao.",
+              "Chuyển toàn bộ vùng sang phát triển công nghiệp khai khoáng nặng.",
+              "Giảm tỉ trọng ngành thuỷ sản để chỉ trồng duy nhất một vụ lúa."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Nghị quyết 120/NQ-CP xác định phương châm thuận thiên, sống chung với lũ và thích ứng biến đổi khí hậu."
+          },
+          {
+            q: "Hạn chế tự nhiên nghiêm trọng nhất đe doạ lâu dài đến sự phát triển của Đồng bằng sông Cửu Long là",
+            opts: [
+              "mùa khô sâu sắc gây thiếu nước ngọt, xâm nhập mặn và chịu ảnh hưởng nặng nề nhất của biến đổi khí hậu, nước biển dâng.",
+              "địa hình núi cao hiểm trở, chia cắt mạnh và thường xảy ra rét đậm, rét hại.",
+              "mạng lưới sông ngòi quá thưa thớt không có đường giao thông thuỷ.",
+              "lượng mưa quá nhỏ dưới 500 mm/năm trên toàn vùng."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Địa hình thấp phẳng, giáp biển 3 mặt và nằm ở hạ lưu sông Mê Công khiến ĐBSCL chịu tác động nặng nhất của BĐKH, nước biển dâng và xâm nhập mặn."
+          },
+          {
+            q: "Hai mô hình chuyển đổi sản xuất nông – ngư nghiệp thích ứng hiệu quả với vùng lợ – phèn và vùng mặn ven biển ở Đồng bằng sông Cửu Long là",
+            opts: [
+              "mô hình lúa – tôm và mô hình tôm – rừng ngập mặn.",
+              "mô hình trồng chè – chăn nuôi bò sữa và trồng dược liệu ôn đới.",
+              "mô hình trồng cà phê – hồ tiêu trên đất badan.",
+              "mô hình trồng lúa bậc thang trên sườn núi dốc."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Lúa – tôm (mùa mưa trồng lúa, mùa khô nuôi tôm) và tôm – rừng ngập mặn là hai mô hình thuận thiên hiệu quả cao ở ĐBSCL."
+          },
+          {
+            q: "Khoáng sản tiêu biểu của vùng Đồng bằng sông Cửu Long phân bố chủ yếu ở An Giang mới, Cà Mau và thềm lục địa là",
+            opts: [
+              "dầu khí (thềm lục địa), đá vôi (An Giang) và than bùn (Cà Mau, An Giang).",
+              "than antraxit, quặng sắt và a-pa-tít.",
+              "bô-xít và đất hiếm trữ lượng lớn nhất cả nước.",
+              "quặng thiếc và đồng – vàng."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Khoáng sản ĐBSCL gồm dầu khí ngoài khơi, đá vôi (An Giang mới — Kiên Giang cũ) và than bùn (Cà Mau, An Giang)."
+          }
+        ],
+        tf: [
+          {
+            stem: "Cho thông tin và Bảng 31.1 về vùng Đồng bằng sông Cửu Long (năm 2025):",
+            quote: "“Sau sắp xếp hành chính 2025, ĐBSCL gồm 5 tỉnh/TP: TP. Cần Thơ (6 360,8 km²; 4 199,8 nghìn ng), Vĩnh Long (6 296,2 km²; 4 257,6 nghìn ng), Đồng Tháp (5 938,6 km²; 4 370,0 nghìn ng), An Giang (9 888,9 km²; 4 952,2 nghìn ng), Cà Mau (7 942,4 km²; 2 606,7 nghìn ng). Tổng diện tích 36 426,9 km², dân số 20 386,3 nghìn người.”",
+            items: [
+              { text: "Đồng Tháp là tỉnh có diện tích nhỏ nhất nhưng có mật độ dân số cao nhất vùng ĐBSCL.", ans: true, exp: "[Nhận biết] Đúng. Đồng Tháp nhỏ nhất (5 938,6 km²) nhưng mật độ cao nhất vùng (736 người/km²)." },
+              { text: "Cà Mau là tỉnh có diện tích lớn nhất và dân số đông nhất vùng ĐBSCL.", ans: false, exp: "[Nhận biết — bẫy] Sai. An Giang lớn nhất (9 888,9 km²) và đông dân nhất (4 952,2 nghìn người); Cà Mau ít dân nhất." },
+              { text: "Tỉnh Long An cũ hiện nay không còn thuộc vùng ĐBSCL mà đã sáp nhập vào tỉnh Tây Ninh thuộc vùng Đông Nam Bộ.", ans: true, exp: "[Nhận biết] Đúng. Theo Nghị quyết 202/2025/QH15." },
+              { text: "Vị trí ba mặt giáp biển (Biển Đông và vịnh Thái Lan) vừa tạo thế mạnh kinh tế biển, vừa đặt ra thách thức lớn trước nước biển dâng.", ans: true, exp: "[Vận dụng] Đúng. Thể hiện tính hai mặt của vị trí địa lí vùng." }
+            ]
+          },
+          {
+            stem: "Cho thông tin sau về sử dụng hợp lí tự nhiên ở Đồng bằng sông Cửu Long:",
+            quote: "“ĐBSCL có 3 nhóm đất chính là đất phù sa sông (~1 triệu ha), đất phèn và đất mặn. Mùa khô sâu sắc gây thiếu nước ngọt và xâm nhập mặn. Các hướng sử dụng hợp lí là phát triển thuỷ lợi trữ nước ngọt, chuyển đổi cơ cấu cây trồng – vật nuôi thích ứng, bảo vệ rừng ngập mặn – rừng tràm và sống chung với lũ.”",
+            items: [
+              { text: "Nước ngọt là giải pháp hàng đầu để thau chua, rửa mặn và cải tạo đất ở Đồng bằng sông Cửu Long.", ans: true, exp: "[Nhận biết] Đúng. Thông tin nêu trực tiếp trong ngữ liệu." },
+              { text: "Mô hình lúa – tôm và tôm – rừng ngập mặn là những giải pháp chuyển đổi sản xuất thích ứng hiệu quả với biến đổi khí hậu.", ans: true, exp: "[Thông hiểu] Đúng. Vừa thuận thiên, vừa mang lại hiệu quả kinh tế và bảo vệ môi trường." },
+              { text: "Để chống ngập úng, ĐBSCL cần xây dựng hệ thống đê sông khép kín ngăn hoàn toàn nước lũ chảy vào đồng ruộng.", ans: false, exp: "[Vận dụng — bẫy] Sai. Cần chủ động 'sống chung với lũ' để đón phù sa, thau chua rửa mặn và khai thác nguồn lợi mùa nước nổi." },
+              { text: "Bảo vệ rừng ngập mặn ven biển và rừng tràm (U Minh, Tràm Chim) giúp bảo vệ bờ biển, cân bằng sinh thái và giữ đa dạng sinh học.", ans: true, exp: "[Vận dụng] Đúng. Vai trò sinh thái đặc biệt quan trọng của hệ rừng vùng ĐBSCL." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Căn cứ Bảng 31.1, vùng Đồng bằng sông Cửu Long có diện tích 36 426,9 km² và dân số 20 386,3 nghìn người. Tính mật độ dân số trung bình của vùng (đơn vị: người/km², làm tròn kết quả đến hàng đơn vị).",
+            unit: "người/km²",
+            ans: 560,
+            exp: "Mật độ dân số = 20 386 300 ÷ 36 426,9 ≈ 559,649 → làm tròn đến hàng đơn vị là 560 (người/km²)."
+          },
+          {
+            q: "Căn cứ Bảng 31.1, diện tích tỉnh An Giang (9 888,9 km²) chiếm bao nhiêu phần trăm tổng diện tích vùng Đồng bằng sông Cửu Long (36 426,9 km²)? (làm tròn kết quả đến một chữ số thập phân).",
+            unit: "%",
+            ans: 27.1,
+            exp: "Tỉ trọng diện tích An Giang = (9 888,9 ÷ 36 426,9) × 100 ≈ 27,147% → làm tròn đến một chữ số thập phân là 27,1 (%)."
+          },
+          {
+            q: "(Trích số liệu trạm Cà Mau — Đề TN THPT 2025) Năm 2022, tại trạm quan trắc Cà Mau, lượng mưa tháng cao nhất là 565,0 mm (tháng 7) và tháng thấp nhất là 0,1 mm (tháng 1). Tính hiệu số giữa lượng mưa tháng cao nhất và tháng thấp nhất tại Cà Mau (đơn vị: mm, làm tròn kết quả đến một chữ số thập phân).",
+            unit: "mm",
+            ans: 564.9,
+            exp: "Hiệu số lượng mưa = 565,0 − 0,1 = 564,9 (mm)."
+          }
+        ]
+      },
+      {
+        id: "m2",
+        num: 2,
+        label: "Luyện Mục 2 (Lương thực & Thực phẩm)",
+        mcq: [
+          {
+            q: "Vị thế của vùng Đồng bằng sông Cửu Long trong sản xuất lương thực, thực phẩm của nước ta hiện nay là",
+            opts: [
+              "vùng trọng điểm sản xuất lương thực, thực phẩm số 1 cả nước (~49% sản lượng lúa, đứng đầu về cây ăn quả và thuỷ sản).",
+              "vùng sản xuất lương thực đứng thứ hai cả nước sau Đồng bằng sông Hồng.",
+              "chỉ có thế mạnh về sản xuất lúa gạo, không có thế mạnh về thuỷ sản và cây ăn quả.",
+              "chỉ sản xuất lương thực đủ tiêu dùng nội bộ trong vùng."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] ĐBSCL là vùng trọng điểm sản xuất lương thực, thực phẩm số 1 cả nước (lúa ~49% sản lượng, cây ăn quả lớn nhất, thuỷ sản và vịt đàn đứng đầu)."
+          },
+          {
+            q: "Căn cứ Bảng 31.2 (2010 – 2024), xu hướng phát triển nổi bật của sản xuất lúa ở Đồng bằng sông Cửu Long giai đoạn 2015 – 2024 là",
+            opts: [
+              "diện tích có xu hướng giảm nhẹ nhưng năng suất lúa tăng liên tục (đạt 62,6 tạ/ha năm 2024).",
+              "diện tích tăng rất nhanh nhưng năng suất giảm liên tục.",
+              "cả diện tích, sản lượng và năng suất đều giảm mạnh.",
+              "năng suất lúa năm 2024 thấp hơn năm 2010."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu — đọc Bảng 31.2] Diện tích giảm nhẹ từ 4 301,5 (2015) xuống 3 875,4 nghìn ha (2024), nhưng năng suất tăng liên tục từ 54,7 → 59,5 → 62,4 → 62,6 tạ/ha."
+          },
+          {
+            q: "Xu hướng hiện đại trong sản xuất lúa gạo ở Đồng bằng sông Cửu Long hiện nay là",
+            opts: [
+              "chuyển mạnh sang lúa chất lượng cao, phát thải thấp và xây dựng thương hiệu gạo ngon (như ST25).",
+              "chỉ trồng các giống lúa dài ngày năng suất thấp truyền thống.",
+              "mở rộng tối đa diện tích trồng lúa vào vùng đất rừng ngập mặn Cà Mau.",
+              "ngừng xuất khẩu gạo để chuyển toàn bộ sang làm thức ăn chăn nuôi."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] ĐBSCL đẩy mạnh đề án 1 triệu ha lúa chất lượng cao, phát thải thấp gắn với thương hiệu gạo Việt Nam (ST25)."
+          },
+          {
+            q: "(Đề TN THPT 2024 — Câu 77) Để thể hiện QUY MÔ VÀ CƠ CẤU sản lượng cá nuôi phân theo vùng của nước ta năm 2018 và năm 2021 (trong đó ĐBSCL chiếm tỉ trọng lớn nhất), dạng biểu đồ nào thích hợp nhất?",
+            opts: ["Tròn.", "Đường.", "Kết hợp.", "Miền."],
+            ans: 0,
+            exp: "[Thông hiểu — Đề TN 2024] Thể hiện đồng thời QUY MÔ và CƠ CẤU ở 2 mốc thời gian (2018 và 2021) thích hợp nhất là 2 biểu đồ tròn có bán kính khác nhau."
+          },
+          {
+            q: "Hai đối tượng thuỷ sản nuôi trồng xuất khẩu chủ lực đưa Đồng bằng sông Cửu Long dẫn đầu cả nước là",
+            opts: [
+              "cá tra, cá basa (ở Đồng Tháp, An Giang, Cần Thơ) và tôm sú, tôm thẻ chân trắng (ở Cà Mau, Cần Thơ, Vĩnh Long).",
+              "tôm hùm và trai lấy ngọc.",
+              "cá hồi và cá tầm nước lạnh.",
+              "rong biển và sá sùng."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Cá tra, cá basa (vùng nước ngọt) và tôm sú, tôm thẻ chân trắng (vùng nước lợ – mặn) là hai trụ cột xuất khẩu thuỷ sản của ĐBSCL."
+          },
+          {
+            q: "Nhóm cây ăn quả nhiệt đới đặc trưng đưa Đồng bằng sông Cửu Long trở thành vùng trồng cây ăn quả lớn nhất cả nước (tập trung ở Đồng Tháp, Vĩnh Long, Cần Thơ) là",
+            opts: [
+              "xoài, sầu riêng, chôm chôm, bưởi da xanh, dừa, thanh long...",
+              "đào, lê, mận hậu, táo mèo...",
+              "vải thiều, nhãn lồng, hồng ngâm...",
+              "cam Vinh, bưởi Phúc Trạch..."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] ĐBSCL dẫn đầu cả nước về cây ăn quả nhiệt đới: xoài, sầu riêng, chôm chôm, bưởi da xanh, dừa, thanh long..."
+          },
+          {
+            q: "Loại vật nuôi nào ở Đồng bằng sông Cửu Long có số lượng ĐỨNG ĐẦU cả nước nhờ mạng lưới sông rạch dày đặc và nguồn thức ăn dồi dào từ lúa gạo?",
+            opts: ["Vịt đàn.", "Trâu.", "Bò sữa.", "Ngựa."],
+            ans: 0,
+            exp: "[Nhận biết] Vịt đàn ĐBSCL đứng đầu cả nước nhờ điều kiện sông rạch, đồng ruộng ngập nước và nguồn lúa rơi vãi dồi dào."
+          },
+          {
+            q: "Diện tích gieo trồng lúa ở Đồng bằng sông Cửu Long giai đoạn 2015 – 2024 giảm nhẹ nhưng năng suất tăng cao chủ yếu do",
+            opts: [
+              "chuyển đổi một phần đất lúa kém hiệu quả sang cây ăn quả/thuỷ sản và đẩy mạnh thâm canh, ứng dụng giống mới, KH–CN.",
+              "đất phù sa ven sông Tiền, sông Hậu bị bỏ hoang hoàn toàn không canh tác.",
+              "người dân không còn sử dụng hệ thống kênh rạch thuỷ lợi để tưới tiêu.",
+              "nhu cầu tiêu thụ gạo trong nước và xuất khẩu giảm mạnh."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn Đề TN 2025] Chuyển đổi đất lúa kém hiệu quả sang cây ăn quả/nuôi tôm làm diện tích lúa giảm nhẹ, trong khi thâm canh và giống mới giúp năng suất tăng mạnh."
+          },
+          {
+            q: "Ngành thuỷ sản ở Đồng bằng sông Cửu Long phát triển dẫn đầu cả nước chủ yếu nhờ",
+            opts: [
+              "diện tích mặt nước ngọt – lợ – mặn rộng lớn, ngư trường Cà Mau – Kiên Giang giàu hải sản, công nghiệp chế biến và thị trường xuất khẩu rộng.",
+              "địa hình cao nguyên bằng phẳng, nhiều hồ thuỷ điện lớn và khí hậu có mùa đông lạnh.",
+              "chỉ tập trung đánh bắt ven bờ bằng tàu nhỏ, không phát triển nuôi trồng công nghiệp.",
+              "mật độ dân số thấp nhất cả nước nên ít gây ô nhiễm nguồn nước."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn Đề TN 2025] Hội tụ đủ lợi thế tự nhiên (mặt nước lớn, ngư trường trọng điểm) và KT–XH (chế biến sâu, xuất khẩu mạnh)."
+          },
+          {
+            q: "Ý nghĩa chủ yếu của việc phát triển đề án lúa chất lượng cao, phát thải thấp ở Đồng bằng sông Cửu Long là",
+            opts: [
+              "nâng cao giá trị xuất khẩu gạo, tăng thu nhập cho nông dân và góp phần giảm phát thải khí nhà kính, phát triển bền vững.",
+              "tăng nhanh diện tích đất phèn và đất mặn trong vùng.",
+              "thay thế hoàn toàn hoạt động nuôi trồng thuỷ sản ở vùng ven biển.",
+              "làm giảm năng suất lúa bình quân xuống dưới 50 tạ/ha."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn Đề TN 2024] Lúa chất lượng cao – phát thải thấp đáp ứng xu thế tiêu dùng xanh toàn cầu, nâng giá trị gạo và bảo vệ môi trường."
+          },
+          {
+            q: "Giải pháp chủ yếu để nâng cao giá trị gia tăng và ổn định đầu ra cho trái cây nhiệt đới của Đồng bằng sông Cửu Long là",
+            opts: [
+              "sản xuất theo tiêu chuẩn an toàn (VietGAP, GlobalGAP), mã số vùng trồng, gắn với chế biến sâu và xuất khẩu chính ngạch.",
+              "chỉ bán trái cây tươi tại các chợ truyền thống địa phương, không cần bảo quản sau thu hoạch.",
+              "tăng cường phun hoá chất kích thích để rút ngắn thời gian thu hoạch.",
+              "chặt bỏ vườn cây ăn trái ven sông để quay lại trồng lúa độc canh."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn Đề TN 2024] Chuẩn hoá vùng trồng, mã số truy xuất nguồn gốc và chế biến sâu giúp trái cây ĐBSCL vươn ra thị trường thế giới."
+          },
+          {
+            q: "Việc phát triển mạnh công nghiệp chế biến lương thực, thực phẩm (xay xát gạo, chế biến thuỷ sản đông lạnh, trái cây) ở Đồng bằng sông Cửu Long mang lại hiệu quả trực tiếp nào?",
+            opts: [
+              "Nâng cao giá trị nông – thuỷ sản, kéo dài thời gian bảo quản, mở rộng xuất khẩu và tạo nhiều việc làm.",
+              "Làm giảm sản lượng lúa gạo và thuỷ sản của vùng.",
+              "Tăng sự phụ thuộc vào xuất khẩu nông sản tươi thô chưa qua sơ chế.",
+              "Chỉ phục vụ nhu cầu tiêu dùng tại chỗ của các hộ nông dân."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Công nghiệp chế biến là cầu nối trực tiếp biến thế mạnh nông – thuỷ sản thành giá trị xuất khẩu cao."
+          }
+        ],
+        tf: [
+          {
+            stem: "Cho Bảng 31.2 về diện tích, sản lượng và năng suất lúa ở Đồng bằng sông Cửu Long giai đoạn 2010 – 2024:",
+            quote: "“• 2010: 3 945,9 nghìn ha | 21 595,6 nghìn tấn | 54,7 tạ/ha. • 2015: 4 301,5 nghìn ha | 25 583,7 nghìn tấn | 59,5 tạ/ha. • 2021: 3 898,6 nghìn ha | 24 327,3 nghìn tấn | 62,4 tạ/ha. • 2024: 3 875,4 nghìn ha | 24 260,0 nghìn tấn | 62,6 tạ/ha.”",
+            items: [
+              { text: "Giai đoạn 2010 – 2024, năng suất lúa của Đồng bằng sông Cửu Long tăng liên tục qua các mốc năm.", ans: true, exp: "[Nhận biết] Đúng. Tăng liên tục từ 54,7 → 59,5 → 62,4 → 62,6 tạ/ha." },
+              { text: "Năm 2024, cả diện tích và sản lượng lúa của Đồng bằng sông Cửu Long đều đạt mức cao nhất trong giai đoạn 2010 – 2024.", ans: false, exp: "[Nhận biết — bẫy] Sai. Diện tích và sản lượng đạt đỉnh vào năm 2015 (4 301,5 nghìn ha; 25 583,7 nghìn tấn)." },
+              { text: "Mặc dù diện tích lúa năm 2024 thấp hơn năm 2010 nhưng sản lượng lúa năm 2024 vẫn cao hơn năm 2010 nhờ năng suất tăng mạnh.", ans: true, exp: "[Thông hiểu] Đúng. Diện tích giảm 70,5 nghìn ha nhưng năng suất tăng 7,9 tạ/ha giúp sản lượng tăng thêm 2 664,4 nghìn tấn." },
+              { text: "Để thể hiện đồng thời sản lượng lúa (nghìn tấn) và năng suất lúa (tạ/ha) giai đoạn 2010 – 2024, biểu đồ kết hợp (cột và đường) là thích hợp nhất.", ans: true, exp: "[Thông hiểu] Đúng. Có 2 đại lượng khác đơn vị đo trên cùng 1 trục thời gian." }
+            ]
+          },
+          {
+            stem: "Cho thông tin sau về ngành thuỷ sản và cây ăn quả ở Đồng bằng sông Cửu Long:",
+            quote: "“Đồng bằng sông Cửu Long đứng đầu cả nước cả về khai thác lẫn nuôi trồng thuỷ sản (cá tra, cá basa ở Đồng Tháp, An Giang, Cần Thơ; tôm sú, tôm thẻ chân trắng ở Cà Mau, Cần Thơ, Vĩnh Long; chiếm ~70,3% sản lượng cá nuôi cả nước năm 2021). Đây cũng là vùng trồng cây ăn quả nhiệt đới lớn nhất cả nước.”",
+            items: [
+              { text: "Đồng bằng sông Cửu Long chiếm hơn 70% sản lượng cá nuôi của cả nước năm 2021.", ans: true, exp: "[Nhận biết] Đúng. Chiếm ~70,3% sản lượng cá nuôi cả nước." },
+              { text: "Cá tra và cá basa được nuôi nhiều nhất ở vùng nước mặn ngoài khơi vịnh Thái Lan.", ans: false, exp: "[Nhận biết — bẫy môi trường] Sai. Cá tra, cá basa là thuỷ sản nước ngọt, nuôi nhiều dọc sông Tiền, sông Hậu (Đồng Tháp, An Giang, Cần Thơ)." },
+              { text: "Vùng có thế mạnh hàng đầu cả nước về cây ăn quả nhiệt đới nhờ đất phù sa màu mỡ, khí hậu cận xích đạo nóng ẩm quanh năm.", ans: true, exp: "[Thông hiểu] Đúng. Tạo nên các vùng chuyên canh xoài, sầu riêng, bưởi da xanh, dừa rất lớn." },
+              { text: "Áp dụng công nghệ cao, kiểm soát môi trường nước và truy xuất nguồn gốc giúp thuỷ sản ĐBSCL đáp ứng tiêu chuẩn khắt khe của thị trường EU, Hoa Kỳ, Nhật Bản.", ans: true, exp: "[Vận dụng] Đúng. Nâng cao uy tín và sức cạnh tranh xuất khẩu thuỷ sản bền vững." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Căn cứ Bảng 31.2, năm 2024 diện tích gieo trồng lúa ở Đồng bằng sông Cửu Long là 3 875,4 nghìn ha và sản lượng đạt 24 260,0 nghìn tấn. Tính năng suất lúa bình quân của vùng năm 2024 (đơn vị: tạ/ha, làm tròn kết quả đến một chữ số thập phân).",
+            unit: "tạ/ha",
+            ans: 62.6,
+            exp: "Năng suất = (24 260,0 × 10) ÷ 3 875,4 = 242 600 ÷ 3 875,4 ≈ 62,5999 → làm tròn đến một chữ số thập phân là 62,6 (tạ/ha)."
+          },
+          {
+            q: "Căn cứ Bảng 31.2, năm 2010 ĐBSCL có diện tích lúa 3 945,9 nghìn ha và sản lượng 21 595,6 nghìn tấn; năm 2024 năng suất đạt 62,6 tạ/ha. Hỏi năng suất lúa năm 2024 tăng thêm bao nhiêu tạ/ha so với năm 2010 (làm tròn kết quả đến một chữ số thập phân)?",
+            unit: "tạ/ha",
+            ans: 7.9,
+            exp: "Năng suất năm 2010 = (21 595,6 × 10) ÷ 3 945,9 ≈ 54,7 tạ/ha → Tăng thêm = 62,6 − 54,7 = 7,9 (tạ/ha)."
+          },
+          {
+            q: "(Đề TN THPT 2024 — Câu 77) Năm 2021, sản lượng cá nuôi của Đồng bằng sông Cửu Long đạt 2 334,0 nghìn tấn trong tổng sản lượng cá nuôi cả nước là 3 321,4 nghìn tấn. Tính tỉ trọng sản lượng cá nuôi của ĐBSCL so với cả nước năm 2021 (đơn vị: %, làm tròn kết quả đến một chữ số thập phân).",
+            unit: "%",
+            ans: 70.3,
+            exp: "Tỉ trọng = (2 334,0 ÷ 3 321,4) × 100 ≈ 70,2715% → làm tròn đến một chữ số thập phân là 70,3 (%)."
+          }
+        ]
+      },
+      {
+        id: "m3",
+        num: 3,
+        label: "Luyện Mục 3 (Du lịch & Tổng hợp)",
+        mcq: [
+          {
+            q: "(Đề TN THPT 2024 — Câu 43) Vườn quốc gia nào sau đây ở vùng Đồng bằng sông Cửu Long nằm trên đảo?",
+            opts: ["Phú Quốc.", "U Minh Thượng.", "Tràm Chim.", "Mũi Cà Mau."],
+            ans: 0,
+            exp: "[Nhận biết — Đề TN 2024] Vườn quốc gia Phú Quốc nằm trên đảo Phú Quốc (đặc khu Phú Quốc, tỉnh An Giang mới)."
+          },
+          {
+            q: "Loại hình du lịch mang bản sắc đặc trưng nhất, gắn với chợ nổi Cái Răng, các cù lao và vườn cây ăn trái ở Đồng bằng sông Cửu Long là",
+            opts: [
+              "du lịch sông nước miệt vườn.",
+              "du lịch leo núi cao và trượt tuyết.",
+              "du lịch tham quan khu công nghiệp khai khoáng.",
+              "du lịch nghỉ dưỡng cao nguyên ôn đới."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Du lịch sông nước miệt vườn (chợ nổi Cái Răng, cù lao, vườn cây ăn trái) là sản phẩm đặc trưng riêng có của ĐBSCL."
+          },
+          {
+            q: "Di sản văn hoá phi vật thể đại diện của nhân loại nổi tiếng gắn với du lịch văn hoá vùng Đồng bằng sông Cửu Long là",
+            opts: [
+              "Đờn ca tài tử Nam Bộ.",
+              "Nhã nhạc cung đình Huế.",
+              "Không gian văn hoá Cồng chiêng Tây Nguyên.",
+              "Dân ca Quan họ Bắc Ninh."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Đờn ca tài tử Nam Bộ cùng văn hoá Khơ-me, chùa Dơi, miếu Bà Chúa Xứ là tài nguyên du lịch văn hoá đặc sắc của vùng."
+          },
+          {
+            q: "Các Vườn quốc gia tiêu biểu cho loại hình du lịch sinh thái đất ngập nước, rừng tràm và rừng ngập mặn ở Đồng bằng sông Cửu Long là",
+            opts: [
+              "Tràm Chim, U Minh Thượng, U Minh Hạ và Mũi Cà Mau.",
+              "Phong Nha – Kẻ Bàng, Bạch Mã và Pù Mát.",
+              "Ba Vì, Cát Bà và Cúc Phương.",
+              "Yok Đôn, Bidoup – Núi Bà và Núi Chúa."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Tràm Chim (Đồng Tháp), U Minh Thượng (An Giang), U Minh Hạ và Mũi Cà Mau (Cà Mau) là những điểm du lịch sinh thái nổi tiếng."
+          },
+          {
+            q: "Bốn trung tâm du lịch nổi bật nhất của vùng Đồng bằng sông Cửu Long hiện nay là",
+            opts: [
+              "TP. Cần Thơ, đặc khu Phú Quốc (An Giang), Đồng Tháp và Cà Mau.",
+              "TP. Hồ Chí Minh, Vũng Tàu, Biên Hoà và Tây Ninh.",
+              "Đà Nẵng, Hội An, Nha Trang và Đà Lạt.",
+              "TP. Huế, Vinh, Sầm Sơn và Đồng Hới."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] TP. Cần Thơ, đặc khu Phú Quốc (An Giang), Đồng Tháp và Cà Mau là 4 trung tâm du lịch hàng đầu của vùng."
+          },
+          {
+            q: "Đặc khu Phú Quốc (tỉnh An Giang) có thế mạnh nổi bật nhất để phát triển loại hình du lịch nào sau đây?",
+            opts: [
+              "Du lịch biển – đảo nghỉ dưỡng cao cấp, sinh thái biển và giải trí mang tầm quốc tế.",
+              "Du lịch tham quan chợ nổi trên sông Tiền.",
+              "Du lịch leo núi cao trên 2 500 m.",
+              "Du lịch khám phá hang động đá vôi lớn nhất thế giới."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Đặc khu Phú Quốc cùng quần đảo Nam Du, Hà Tiên là trung tâm du lịch biển – đảo nghỉ dưỡng quốc tế hàng đầu của vùng."
+          },
+          {
+            q: "Vị trí địa lí tiếp giáp với vùng Đông Nam Bộ (đặc biệt là TP. Hồ Chí Minh) tạo thuận lợi chủ yếu nào cho du lịch và kinh tế Đồng bằng sông Cửu Long?",
+            opts: [
+              "Tiếp cận trực tiếp thị trường tiêu thụ nông – thuỷ sản và nguồn khách du lịch nội địa, quốc tế khổng lồ.",
+              "Giúp vùng có thêm nhiều mỏ khoáng sản kim loại quý hiếm.",
+              "Làm giảm hoàn toàn tình trạng xâm nhập mặn vào mùa khô.",
+              "Thay thế hoàn toàn nhu cầu xây dựng hệ thống đường cao tốc trong vùng."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] TP. Hồ Chí Minh và Đông Nam Bộ là thị trường tiêu thụ nông – thuỷ sản và nguồn khách du lịch lớn nhất cho ĐBSCL."
+          },
+          {
+            q: "Ngành du lịch Đồng bằng sông Cửu Long có sức hấp dẫn riêng biệt so với các vùng khác chủ yếu do",
+            opts: [
+              "hệ sinh thái sông nước miệt vườn, rừng tràm – rừng ngập mặn, biển đảo Phú Quốc và văn hoá Nam Bộ – Khơ-me đặc sắc.",
+              "có nhiều cao nguyên badan mát mẻ quanh năm và nhiều mỏ than đá lớn.",
+              "có mùa đông lạnh sâu sắc tạo nên các sản phẩm du lịch ngắm băng tuyết.",
+              "hệ thống cảng biển nước sâu lớn nhất cả nước chuyên đón tàu dầu."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn Đề TN 2025] Sự kết hợp độc đáo giữa sông nước miệt vườn, sinh thái đất ngập nước, biển đảo Phú Quốc và văn hoá Nam Bộ – Khơ-me."
+          },
+          {
+            q: "Giải pháp chủ yếu để nâng cao sức cạnh tranh và phát triển du lịch bền vững ở Đồng bằng sông Cửu Long là",
+            opts: [
+              "đa dạng hoá sản phẩm đặc thù tránh trùng lặp, đầu tư hạ tầng giao thông kết nối và bảo tồn văn hoá – môi trường sinh thái.",
+              "xây dựng giống hệt nhau các khu du lịch miệt vườn ở tất cả các tỉnh.",
+              "chỉ tập trung khai thác du lịch tại đảo Phú Quốc, bỏ qua du lịch sông nước.",
+              "tăng cường bê tông hoá vùng lõi các Vườn quốc gia Tràm Chim, U Minh."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn Đề TN 2024] Tạo sản phẩm khác biệt cho từng địa phương, hoàn thiện cao tốc – sân bay và bảo vệ sinh thái giúp du lịch ĐBSCL bứt phá."
+          },
+          {
+            q: "Phát triển điện gió và điện mặt trời ở vùng ven biển Cà Mau, Vĩnh Long, Cần Thơ mới mang lại ý nghĩa chủ yếu nào?",
+            opts: [
+              "Khai thác hiệu quả tài nguyên gió – nắng ven biển, bảo đảm năng lượng sạch và giảm phát thải khí nhà kính.",
+              "Thay thế hoàn toàn vai trò của ngành trồng lúa và nuôi trồng thuỷ sản.",
+              "Làm tăng tình trạng xâm nhập mặn vào sâu trong nội địa.",
+              "Chỉ phục vụ chiếu sáng cho các khu du lịch biển."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Năng lượng tái tạo (điện gió ven biển, điện mặt trời) là hướng sử dụng hợp lí tự nhiên và tăng trưởng xanh của ĐBSCL."
+          },
+          {
+            q: "Việc hoàn thiện hệ thống đường cao tốc (như cao tốc Cần Thơ – Cà Mau, Châu Đốc – Cần Thơ – Sóc Trăng...) có ý nghĩa đột phá nào đối với Đồng bằng sông Cửu Long?",
+            opts: [
+              "Rút ngắn thời gian vận chuyển nông – thuỷ sản, kết nối đồng bộ với Đông Nam Bộ và thu hút mạnh đầu tư, du lịch.",
+              "Thay thế hoàn toàn vai trò của giao thông đường thuỷ nội địa trên sông Cửu Long.",
+              "Làm giảm diện tích nuôi trồng thuỷ sản ven biển xuống dưới 10%.",
+              "Chỉ phục vụ đi lại nội bộ trong phạm vi TP. Cần Thơ."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Cao tốc dọc và ngang tháo gỡ 'điểm nghẽn' giao thông lớn nhất lâu nay của ĐBSCL, tạo động lực tăng trưởng toàn vùng."
+          },
+          {
+            q: "Đặc điểm chung về vai trò của TP. Cần Thơ đối với toàn vùng Đồng bằng sông Cửu Long là",
+            opts: [
+              "trung tâm kinh tế, thương mại, dịch vụ, giáo dục – y tế, đầu mối giao thông và du lịch lớn nhất vùng.",
+              "tỉnh có diện tích tự nhiên lớn nhất vùng sau sắp xếp hành chính 2025.",
+              "nơi duy nhất trong vùng có biên giới đất liền giáp Cam-pu-chia.",
+              "trung tâm khai thác dầu khí ngoài khơi lớn nhất vùng."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] TP. Cần Thơ (mới) giữ vai trò đô thị hạt nhân, trung tâm kinh tế – dịch vụ – giáo dục – y tế và du lịch lớn nhất ĐBSCL."
+          }
+        ],
+        tf: [
+          {
+            stem: "Cho thông tin sau về ngành du lịch vùng Đồng bằng sông Cửu Long:",
+            quote: "“Du lịch ĐBSCL nổi bật với du lịch sông nước miệt vườn (chợ nổi Cái Răng, cù lao), du lịch sinh thái (Tràm Chim, U Minh Thượng, U Minh Hạ, Mũi Cà Mau), du lịch biển đảo (đặc khu Phú Quốc, Nam Du, Hà Tiên) và du lịch văn hoá – lễ hội (Đờn ca tài tử Nam Bộ, văn hoá Khơ-me, chùa Dơi, miếu Bà Chúa Xứ).”",
+            items: [
+              { text: "Chợ nổi Cái Răng và các cù lao vườn cây ăn trái là sản phẩm tiêu biểu của du lịch sông nước miệt vườn ĐBSCL.", ans: true, exp: "[Nhận biết] Đúng. Thông tin nêu trực tiếp trong ngữ liệu." },
+              { text: "Vườn quốc gia Phú Quốc nằm trên đất liền thuộc vùng đồng bằng phù sa sông Tiền.", ans: false, exp: "[Nhận biết — Đề TN 2024] Sai. VQG Phú Quốc nằm trên đảo Phú Quốc (đặc khu Phú Quốc, tỉnh An Giang)." },
+              { text: "Đờn ca tài tử Nam Bộ và lễ hội văn hoá Khơ-me tạo nên bản sắc văn hoá độc đáo thu hút khách du lịch trong và ngoài nước.", ans: true, exp: "[Thông hiểu] Đúng. Là tài nguyên du lịch văn hoá quý giá của vùng." },
+              { text: "Kết hợp bảo tồn chợ nổi, hệ sinh thái rừng ngập mặn với nâng cao chất lượng dịch vụ giúp du lịch ĐBSCL phát triển bền vững.", ans: true, exp: "[Vận dụng] Đúng. Gìn giữ giá trị bản địa cốt lõi là chìa khoá thu hút du khách lâu dài." }
+            ]
+          },
+          {
+            stem: "Cho thông tin tổng hợp về phát triển bền vững Đồng bằng sông Cửu Long:",
+            quote: "“ĐBSCL là vùng trọng điểm lương thực – thực phẩm số 1 cả nước, đồng thời là vùng chịu ảnh hưởng nặng nề nhất của biến đổi khí hậu và nước biển dâng. Vùng đang đẩy mạnh chuyển đổi nông nghiệp thuận thiên, phát triển năng lượng tái tạo (điện gió, điện mặt trời) và hoàn thiện hệ thống cao tốc kết nối vùng.”",
+            items: [
+              { text: "Đồng bằng sông Cửu Long chịu ảnh hưởng nặng nề nhất của biến đổi khí hậu và nước biển dâng ở nước ta.", ans: true, exp: "[Nhận biết] Đúng. Do địa hình thấp phẳng và ba mặt giáp biển." },
+              { text: "Phát triển năng lượng tái tạo (điện gió, điện mặt trời) là một trong những hướng sử dụng hợp lí tự nhiên của vùng.", ans: true, exp: "[Nhận biết] Đúng. Tận dụng nguồn bức xạ mặt trời và gió ven biển dồi dào." },
+              { text: "Do phụ thuộc hoàn toàn vào giao thông đường sông nên ĐBSCL không cần đầu tư xây dựng đường bộ cao tốc.", ans: false, exp: "[Thông hiểu — bẫy] Sai. Hoàn thiện cao tốc kết nối vùng và nối với TP.HCM là đột phá quan trọng để thúc đẩy kinh tế – du lịch." },
+              { text: "Thực hiện đồng bộ giải pháp thuỷ lợi, chuyển đổi cây trồng – vật nuôi thích ứng và bảo vệ rừng ngập mặn giúp ĐBSCL phát triển bền vững trước biến đổi khí hậu.", ans: true, exp: "[Vận dụng] Đúng. Phù hợp với tinh thần Nghị quyết 120/NQ-CP." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Năm 2024, vùng Đồng bằng sông Cửu Long đón 52,1 triệu lượt khách du lịch và đạt tổng doanh thu 62,2 nghìn tỉ đồng. Tính chi tiêu bình quân mỗi lượt khách du lịch ở ĐBSCL năm 2024 (đơn vị: triệu đồng/lượt, làm tròn kết quả đến một chữ số thập phân).",
+            unit: "triệu đồng/lượt",
+            ans: 1.2,
+            exp: "Chi tiêu bình quân = 62 200 ÷ 52 100 ≈ 1,1938 → làm tròn đến một chữ số thập phân là 1,2 (triệu đồng/lượt)."
+          },
+          {
+            q: "Năm 2024, đặc khu Phú Quốc đón tổng cộng 5,97 triệu lượt khách du lịch, trong đó khách quốc tế đạt 0,96 triệu lượt. Tính tỉ lệ khách quốc tế trong tổng lượt khách đến Phú Quốc năm 2024 (đơn vị: %, làm tròn kết quả đến một chữ số thập phân).",
+            unit: "%",
+            ans: 16.1,
+            exp: "Tỉ lệ khách quốc tế = (0,96 ÷ 5,97) × 100 ≈ 16,0804% → làm tròn đến một chữ số thập phân là 16,1 (%)."
+          },
+          {
+            q: "Căn cứ Bảng 31.1, TP. Cần Thơ có diện tích 6 360,8 km² và dân số 4 199,8 nghìn người. Tính mật độ dân số của TP. Cần Thơ (đơn vị: người/km², làm tròn kết quả đến hàng đơn vị).",
+            unit: "người/km²",
+            ans: 660,
+            exp: "Mật độ dân số TP. Cần Thơ = 4 199 800 ÷ 6 360,8 ≈ 660,262 → làm tròn đến hàng đơn vị là 660 (người/km²)."
+          }
+        ]
+      }
+    ];
+
+    const sectionState = {};
+    let examState = null;
+    let examTimerInterval = null;
+    let examRemainingSeconds = 50 * 60;
+    const lastPayloads = {};
+
+    // ---------- TOAST (#toast) ----------
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = "toast-box show" + (isError ? " error" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.className = "toast-box"; }, 3400);
+    }
+
+    // ---------- FONT SIZE CONTROLS ----------
+    let fontScale = 1;
+    try { fontScale = parseFloat(localStorage.getItem("diali12_fontsize") || "1"); } catch (e) {}
+    function applyFont() {
+      fontScale = Math.min(1.25, Math.max(0.85, Math.round(fontScale * 100) / 100));
+      document.documentElement.style.setProperty("--fs-scale", fontScale);
+      try { localStorage.setItem("diali12_fontsize", String(fontScale)); } catch (e) {}
+    }
+    function changeFont(delta) { fontScale += delta; applyFont(); }
+    function resetFont() { fontScale = 1; applyFont(); }
+
+    // ---------- TAB SWITCHING ----------
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ---------- SVG ZOOM MODAL (#svgModal) ----------
+    let currentZoom = 1;
+    function openZoom(svgId, title) {
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl) return;
+      document.getElementById("zoomTitle").textContent = title;
+      const container = document.getElementById("zoomContainer");
+      container.innerHTML = "";
+      const clone = svgEl.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.removeAttribute("onclick");
+      clone.style.cursor = "default";
+      container.appendChild(clone);
+      currentZoom = 1;
+      container.style.transform = "scale(1)";
+      document.getElementById("svgModal").classList.add("open");
+    }
+    function zoomDiagram(delta) {
+      if (delta === 0) currentZoom = 1;
+      else currentZoom = Math.min(2.2, Math.max(0.6, Math.round((currentZoom + delta) * 10) / 10));
+      document.getElementById("zoomContainer").style.transform = `scale(${currentZoom})`;
+    }
+    function closeZoom() {
+      document.getElementById("svgModal").classList.remove("open");
+    }
+
+    // ---------- STUDENT INFO & BEST SCORE ----------
+    const STUDENT_PREFIXES = ["m1", "m2", "m3", "exam"];
+
+    function updateHeroBestScore() {
+      let best = "";
+      try { best = localStorage.getItem("diali12_score_bai31") || ""; } catch (e) {}
+      const el = document.getElementById("heroBestScore");
+      if (el) {
+        el.textContent = best ? `🏆 Điểm cao nhất đã lưu: ${best} / 10 điểm` : "🏆 Điểm cao nhất: Chưa có";
+      }
+    }
+
+    function loadStudentInfo() {
+      let savedName = "", savedClass = "";
+      try {
+        savedName = localStorage.getItem("diali12_student_name") || "";
+        savedClass = localStorage.getItem("diali12_student_class") || "";
+      } catch (e) {}
+      STUDENT_PREFIXES.forEach(p => {
+        const nEl = document.getElementById(p + "Name");
+        const cEl = document.getElementById(p + "Class");
+        if (nEl) nEl.value = savedName;
+        if (cEl) cEl.value = savedClass;
+      });
+      updateHeroBestScore();
+    }
+
+    function syncStudent(sourcePrefix) {
+      const name = document.getElementById(sourcePrefix + "Name").value;
+      const cls = document.getElementById(sourcePrefix + "Class").value;
+      STUDENT_PREFIXES.forEach(p => {
+        if (p !== sourcePrefix) {
+          document.getElementById(p + "Name").value = name;
+          document.getElementById(p + "Class").value = cls;
+        }
+      });
+    }
+
+    function saveStudentInfo(showFeedback, prefix) {
+      syncStudent(prefix);
+      const name = document.getElementById(prefix + "Name").value.trim();
+      const cls = document.getElementById(prefix + "Class").value.trim();
+      if (!name || !cls) {
+        if (showFeedback) showToast("Vui lòng nhập đầy đủ Họ và tên và Lớp!", true);
+        return false;
+      }
+      try {
+        localStorage.setItem("diali12_student_name", name);
+        localStorage.setItem("diali12_student_class", cls);
+      } catch (e) {}
+      if (showFeedback) showToast(`Đã lưu: ${name} – Lớp ${cls}`);
+      return true;
+    }
+
+    // ---------- UTILITIES ----------
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function cloneAndShuffleMcq(item) {
+      const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      return { q: item.q, opts: shuffleArray(indexed), exp: item.exp };
+    }
+
+    function cloneTf(item) {
+      return { stem: item.stem, quote: item.quote, items: item.items.map(it => ({ ...it })) };
+    }
+
+    function parseVNNumber(str) {
+      if (!str) return NaN;
+      const cleaned = str.trim().replace(/\s+/g, "").replace(",", ".");
+      if (!/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+      return parseFloat(cleaned);
+    }
+
+    function saveBestScoreToHome(score) {
+      const scoreText = score.toFixed(2).replace(/\.00$/, "");
+      try {
+        const prevHome = parseFloat((localStorage.getItem("diali12_score_bai31") || "").replace(",", "."));
+        if (isNaN(prevHome) || score > prevHome) {
+          localStorage.setItem("diali12_score_bai31", scoreText.replace(".", ","));
+        }
+      } catch (e) {}
+      updateHeroBestScore();
+    }
+
+    function sendScoreToSheet(key, syncElId, retryBtnId) {
+      const payload = lastPayloads[key];
+      if (!payload) return;
+      const syncEl = document.getElementById(syncElId);
+      const retryBtn = document.getElementById(retryBtnId);
+      if (syncEl) {
+        syncEl.style.color = "#0369a1";
+        syncEl.textContent = "⏳ Đang gửi điểm về Google Sheet của giáo viên...";
+      }
+      if (retryBtn) retryBtn.classList.add("hidden");
+
+      fetch(GAS_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        if (syncEl) {
+          syncEl.style.color = "#15803d";
+          syncEl.textContent = "✅ Đã gửi kết quả thành công lên Google Sheet!";
+        }
+      })
+      .catch(() => {
+        if (syncEl) {
+          syncEl.style.color = "#b45309";
+          syncEl.textContent = "⚠️ Chưa gửi được trực tuyến (mạng yếu), điểm đã lưu trên máy của em.";
+        }
+        if (retryBtn) retryBtn.classList.remove("hidden");
+      });
+    }
+
+    // ---------- A. LUYỆN TẬP TỪNG MỤC (9 TN + 2 Đ/S + 3 TLN = 10Đ) ----------
+    function prepareSectionState(sec, shuffleQuestions) {
+      const mcqSource = shuffleQuestions ? shuffleArray(sec.mcq) : sec.mcq.slice();
+      const mcqList = mcqSource.slice(0, 9).map(cloneAndShuffleMcq);
+      const tfList = (shuffleQuestions ? shuffleArray(sec.tf) : sec.tf).map(cloneTf);
+      const saList = (shuffleQuestions ? shuffleArray(sec.sa) : sec.sa).map(item => ({ ...item }));
+      sectionState[sec.id] = { meta: sec, mcq: mcqList, tf: tfList, sa: saList, submitted: false };
+    }
+
+    function renderSectionQuiz(secId) {
+      const st = sectionState[secId];
+      const container = document.getElementById(`quiz-${secId}`);
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider">
+          <span>PHẦN I. Trắc nghiệm 4 lựa chọn (9 câu – 0,5đ/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      st.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="${secId}-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="${secId}_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="${secId}-mcq-exp-${idx}"><strong>Giải thích:</strong> ${item.exp}</div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN II. Đúng / Sai (2 câu – 1 ý: 0,2đ; 2 ý: 0,5đ; 3 ý: 1,0đ; 4 ý: 2,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      st.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            <div class="quote-box">${item.quote}</div>
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="${secId}-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice"><input type="radio" name="${secId}_tf_${idx}_${si}" value="true" /> Đúng</label>
+                    <label class="tf-choice"><input type="radio" name="${secId}_tf_${idx}_${si}" value="false" /> Sai</label>
+                  </div>
+                </div>
+                <div class="explain-box" id="${secId}-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN III. Trả lời ngắn (3 câu – 0,5đ/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập số (chấp nhận cả dấu chấm <strong>.</strong> và dấu phẩy <strong>,</strong>), không ghi đơn vị.</div>
+      `;
+
+      st.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="${secId}-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="${secId}-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-primary" id="${secId}-btn-submit" onclick="submitSection('${secId}')">✅ Nộp bài &amp; Chấm điểm</button>
+          <button type="button" class="btn-secondary" onclick="retrySection('${secId}')">🔄 Làm lại (Trộn đề mới)</button>
+        </div>
+        <div class="result-box" id="${secId}-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitSection(secId) {
+      const st = sectionState[secId];
+      if (!saveStudentInfo(false, secId)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp trước khi nộp bài nhé!", true);
+        document.getElementById(secId + "Name").focus();
+        return;
+      }
+
+      let mcqRight = 0;
+      st.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="${secId}_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`${secId}-mcq-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+        document.querySelectorAll(`input[name="${secId}_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`${secId}-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) document.getElementById(`${secId}-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+        }
+        document.getElementById(`${secId}-mcq-exp-${idx}`).classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.5 * 100) / 100;
+
+      const tfScale = [0, 0.2, 0.5, 1.0, 2.0];
+      let scoreP2 = 0, tfSubRight = 0;
+      st.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="${secId}_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`${secId}-tf-${idx}-sub-${si}`);
+          document.querySelectorAll(`input[name="${secId}_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRight++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          document.getElementById(`${secId}-tf-exp-${idx}-${si}`).classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScale[subRight]) * 100) / 100;
+        const card = document.getElementById(`${secId}-tf-${idx}`);
+        card.classList.add(subRight === 4 ? "correct" : subRight === 0 ? "wrong" : "partial");
+      });
+
+      let saRight = 0;
+      st.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`${secId}-sa-inp-${idx}`);
+        const card = document.getElementById(`${secId}-sa-${idx}`);
+        inp.disabled = true;
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.051) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        document.getElementById(`${secId}-sa-exp-${idx}`).classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.5 * 100) / 100;
+      const total = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+
+      st.submitted = true;
+      document.getElementById(`${secId}-btn-submit`).disabled = true;
+
+      let remark = "Em hãy xem lại phần giải thích và bấm Làm lại để rèn luyện thêm nhé!";
+      if (total >= 8.5) remark = "Xuất sắc! Em đã nắm rất chắc kiến thức mục này.";
+      else if (total >= 6.5) remark = "Khá tốt! Xem lại các câu sai để đạt điểm tối đa nhé.";
+      else if (total >= 5) remark = "Đạt yêu cầu! Ôn lại các từ khoá và công thức rồi thử lại nhé.";
+
+      const resBox = document.getElementById(`${secId}-result`);
+      resBox.innerHTML = `
+        <div class="result-score-big">🎯 Điểm Mục ${st.meta.num}: ${total.toFixed(2)} / 10 điểm</div>
+        <div>${remark}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/9 câu (${scoreP1.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRight}/8 ý (${scoreP2.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/3 câu (${scoreP3.toFixed(2)}đ)</span>
+        </div>
+        <div class="sync-msg" id="${secId}-sync"></div>
+        <button type="button" id="${secId}-retry-sync" class="btn-retry-sync hidden" onclick="sendScoreToSheet('${secId}', '${secId}-sync', '${secId}-retry-sync')">📤 Gửi lại điểm</button>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      showToast(`Hoàn thành Mục ${st.meta.num}: ${total.toFixed(2)} / 10 điểm!`);
+
+      lastPayloads[secId] = {
+        sheet: SHEET_NAME,
+        name: document.getElementById(secId + "Name").value.trim(),
+        cls: document.getElementById(secId + "Class").value.trim(),
+        section: st.meta.label,
+        score: total.toFixed(2),
+        detail: `PI: ${mcqRight}/9 (${scoreP1.toFixed(2)}đ) | PII: ${tfSubRight}/8 ý (${scoreP2.toFixed(2)}đ) | PIII: ${saRight}/3 (${scoreP3.toFixed(2)}đ)`,
+        time: new Date().toLocaleString("vi-VN")
+      };
+      sendScoreToSheet(secId, `${secId}-sync`, `${secId}-retry-sync`);
+    }
+
+    function retrySection(secId) {
+      const sec = QUIZ_DATA.find(s => s.id === secId);
+      if (!sec) return;
+      prepareSectionState(sec, true);
+      renderSectionQuiz(secId);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(`Đã xáo trộn lại đề Mục ${sec.num}!`);
+    }
+
+    // ---------- B. KIỂM TRA 50 PHÚT (18 TN + 4 Đ/S + 6 TLN) ----------
+    function updateExamTimerUI() {
+      const mins = String(Math.floor(examRemainingSeconds / 60)).padStart(2, "0");
+      const secs = String(examRemainingSeconds % 60).padStart(2, "0");
+      const text = `⏱️ ${mins}:${secs}`;
+      const badge = document.getElementById("examTimerBadge");
+      const floatEl = document.getElementById("floatingTimer");
+      badge.textContent = text;
+      badge.classList.toggle("urgent", examRemainingSeconds <= 300);
+      floatEl.textContent = text;
+      floatEl.classList.toggle("urgent", examRemainingSeconds <= 300);
+    }
+
+    function startCountdown() {
+      clearInterval(examTimerInterval);
+      examRemainingSeconds = 50 * 60;
+      document.getElementById("floatingTimer").classList.add("show");
+      updateExamTimerUI();
+      examTimerInterval = setInterval(() => {
+        examRemainingSeconds--;
+        updateExamTimerUI();
+        if (examRemainingSeconds <= 0) {
+          clearInterval(examTimerInterval);
+          showToast("⏰ Hết 50 phút! Hệ thống tự động nộp bài.", true);
+          if (examState && !examState.submitted) submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function prepareExamState() {
+      let pickedMcq = [];
+      let allTf = [];
+      let pickedSa = [];
+      QUIZ_DATA.forEach(sec => {
+        pickedMcq = pickedMcq.concat(shuffleArray(sec.mcq).slice(0, 6).map(cloneAndShuffleMcq));
+        allTf = allTf.concat(sec.tf.map(cloneTf));
+        pickedSa = pickedSa.concat(shuffleArray(sec.sa).slice(0, 2).map(item => ({ ...item })));
+      });
+      examState = {
+        mcq: shuffleArray(pickedMcq),
+        tf: shuffleArray(allTf).slice(0, 4),
+        sa: shuffleArray(pickedSa),
+        submitted: false
+      };
+    }
+
+    function startExam() {
+      if (!saveStudentInfo(false, "exam")) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp trước khi bắt đầu!", true);
+        document.getElementById("examName").focus();
+        return;
+      }
+      prepareExamState();
+      document.getElementById("examStartScreen").classList.add("hidden");
+      const container = document.getElementById("quiz-exam");
+      container.classList.remove("hidden");
+      renderExamQuiz();
+      startCountdown();
+      showToast("Đã bắt đầu tính giờ 50 phút!");
+    }
+
+    function renderExamQuiz() {
+      const container = document.getElementById("quiz-exam");
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider navy">
+          <span>PHẦN I. Trắc nghiệm 4 lựa chọn (18 câu – 0,25đ/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      examState.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="exam-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="exam_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="exam-mcq-exp-${idx}"><strong>Giải thích:</strong> ${item.exp}</div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN II. Đúng / Sai (4 câu – 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      examState.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            <div class="quote-box">${item.quote}</div>
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="exam-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice"><input type="radio" name="exam_tf_${idx}_${si}" value="true" /> Đúng</label>
+                    <label class="tf-choice"><input type="radio" name="exam_tf_${idx}_${si}" value="false" /> Sai</label>
+                  </div>
+                </div>
+                <div class="explain-box" id="exam-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN III. Trả lời ngắn (6 câu – 0,25đ/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập số (chấp nhận cả dấu chấm <strong>.</strong> và dấu phẩy <strong>,</strong>), không ghi đơn vị.</div>
+      `;
+
+      examState.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="exam-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="exam-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-navy" id="exam-btn-submit" onclick="submitExam(false)">✅ Nộp bài Kiểm tra 50 phút</button>
+          <button type="button" class="btn-secondary" onclick="retryExam()">🔄 Làm lại (Trộn đề mới)</button>
+        </div>
+        <div class="result-box" id="exam-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitExam(isAuto) {
+      if (!isAuto && !saveStudentInfo(false, "exam")) {
+        showToast("Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi nộp bài!", true);
+        document.getElementById("examName").focus();
+        return;
+      }
+
+      clearInterval(examTimerInterval);
+      document.getElementById("floatingTimer").classList.remove("show");
+
+      const studentName = document.getElementById("examName").value.trim() || "Chưa nhập tên";
+      const studentClass = document.getElementById("examClass").value.trim() || "Chưa nhập lớp";
+
+      let mcqRight = 0;
+      examState.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="exam_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`exam-mcq-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+        document.querySelectorAll(`input[name="exam_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`exam-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) document.getElementById(`exam-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+        }
+        document.getElementById(`exam-mcq-exp-${idx}`).classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.25 * 100) / 100;
+
+      const tfScaleExam = [0, 0.1, 0.25, 0.5, 1.0];
+      let scoreP2 = 0, tfSubRight = 0;
+      examState.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="exam_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`exam-tf-${idx}-sub-${si}`);
+          document.querySelectorAll(`input[name="exam_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRight++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          document.getElementById(`exam-tf-exp-${idx}-${si}`).classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleExam[subRight]) * 100) / 100;
+        const card = document.getElementById(`exam-tf-${idx}`);
+        card.classList.add(subRight === 4 ? "correct" : subRight === 0 ? "wrong" : "partial");
+      });
+
+      let saRight = 0;
+      examState.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`exam-sa-inp-${idx}`);
+        const card = document.getElementById(`exam-sa-${idx}`);
+        inp.disabled = true;
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.051) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        document.getElementById(`exam-sa-exp-${idx}`).classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.25 * 100) / 100;
+      const totalScore = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+
+      examState.submitted = true;
+      document.getElementById("exam-btn-submit").disabled = true;
+      saveBestScoreToHome(totalScore);
+
+      const elapsed = 50 * 60 - examRemainingSeconds;
+      const eMin = String(Math.floor(elapsed / 60)).padStart(2, "0");
+      const eSec = String(elapsed % 60).padStart(2, "0");
+      const timeStr = `${eMin}:${eSec}`;
+      const detailStr = `PI: ${mcqRight}/18 (${scoreP1.toFixed(2)}đ) | PII: ${tfSubRight}/16 ý (${scoreP2.toFixed(2)}đ) | PIII: ${saRight}/6 (${scoreP3.toFixed(2)}đ) | TG: ${timeStr}`;
+
+      const resBox = document.getElementById("exam-result");
+      resBox.innerHTML = `
+        <div class="result-score-big" style="color: #0f294a;">🏆 Điểm Kiểm tra 50 phút Bài 31: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/18 câu (${scoreP1.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRight}/16 ý (${scoreP2.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/6 câu (${scoreP3.toFixed(2)}đ)</span>
+          <span class="result-pill">Thời gian: ${timeStr}</span>
+        </div>
+        <div class="sync-msg" id="exam-sync"></div>
+        <button type="button" id="exam-retry-sync" class="btn-retry-sync hidden" onclick="sendScoreToSheet('exam', 'exam-sync', 'exam-retry-sync')">📤 Gửi lại điểm</button>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      showToast(`Đã nộp bài! Tổng điểm: ${totalScore.toFixed(2)} / 10`);
+
+      lastPayloads.exam = {
+        sheet: SHEET_NAME,
+        name: studentName,
+        cls: studentClass,
+        section: "Kiểm tra 50 phút",
+        score: totalScore.toFixed(2),
+        detail: detailStr,
+        time: new Date().toLocaleString("vi-VN")
+      };
+      sendScoreToSheet("exam", "exam-sync", "exam-retry-sync");
+    }
+
+    function retryExam() {
+      prepareExamState();
+      renderExamQuiz();
+      startCountdown();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("Đã tạo bộ đề mới (50 phút)!");
+    }
+
+    // ---------- INIT ----------
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFont();
+      loadStudentInfo();
+      QUIZ_DATA.forEach(sec => {
+        prepareSectionState(sec, false);
+        renderSectionQuiz(sec.id);
+      });
+    });
+  </script>
+</body>
+</html>

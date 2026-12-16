@@ -1,0 +1,2157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Bài 19: Thực hành: Vẽ biểu đồ, nhận xét và giải thích tình hình phát triển ngành công nghiệp — Địa lí 12</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --primary-soft: #f0fdfa;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --accent-soft: #f0f9ff;
+      --navy: #0f294a;
+      --bg: #f0fdfa;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --radius: 14px;
+      --shadow: 0 4px 14px rgba(15, 118, 110, 0.08);
+      --fs-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--fs-scale));
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       STICKY TOP BAR
+    ========================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9px;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-dark);
+    }
+
+    .topbar-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .btn-font {
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-font:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    /* =========================================================
+       HERO HEADER
+    ========================================================== */
+    header.hero {
+      background: linear-gradient(135deg, #0f766e, #0369a1);
+      color: #ffffff;
+      padding: 22px 16px 26px;
+      text-align: center;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 6px 20px rgba(15, 118, 110, 0.22);
+      margin-bottom: 16px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin-bottom: 8px;
+    }
+
+    header.hero h1 {
+      margin: 0;
+      font-size: 1.38rem;
+      font-weight: 800;
+      line-height: 1.34;
+    }
+
+    @media (max-width: 640px) {
+      header.hero h1 {
+        font-size: 1.16rem;
+      }
+      .topbar-title {
+        font-size: 0.82rem;
+      }
+    }
+
+    /* =========================================================
+       CONTAINER & THANH 4 TAB CUỘN NGANG
+    ========================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 12px;
+    }
+
+    .tabs-bar-wrap {
+      position: sticky;
+      top: 49px;
+      z-index: 100;
+      background: rgba(240, 253, 250, 0.95);
+      backdrop-filter: blur(6px);
+      padding: 8px 0 10px;
+      margin-bottom: 12px;
+    }
+
+    .tabs-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .tabs-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+
+    .tab-btn.quiz-tab.active {
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* =========================================================
+       HEADERS, CARDS, THEORY BOXES, TABLES
+    ========================================================== */
+    .sec-header {
+      background: linear-gradient(90deg, #0f766e, #0d9488);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 12px 12px 0 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .sec-header.blue {
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+    }
+
+    .sec-header.amber {
+      background: linear-gradient(90deg, #b45309, #d97706);
+    }
+
+    .sec-header.navy {
+      background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 55%, #0f766e 100%);
+    }
+
+    .sec-body {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 12px 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .theory-block {
+      background: var(--primary-soft);
+      border: 1px solid #99f6e4;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+    }
+
+    .theory-block h3 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+    }
+
+    .theory-list {
+      margin: 4px 0 0;
+      padding-left: 19px;
+    }
+
+    .theory-list li {
+      margin-bottom: 6px;
+    }
+
+    .highlight-note {
+      background: var(--warn-bg);
+      border: 1.5px dashed #f59e0b;
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin: 12px 0 16px;
+      font-size: 0.93rem;
+    }
+
+    .highlight-note strong {
+      color: #b45309;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 0.92rem;
+    }
+
+    th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid #99f6e4;
+      border-right: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th.num-col, td.num-col {
+      text-align: center;
+    }
+
+    th:last-child, td:last-child { border-right: none; }
+    tr:last-child td { border-bottom: none; }
+
+    /* =========================================================
+       SƠ ĐỒ & BIỂU ĐỒ SVG + MODAL PHÓNG TO (#svgModal)
+    ========================================================== */
+    .diagram-box {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      max-width: 820px;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .btn-zoom {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-zoom:hover {
+      background: #e0f2fe;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.86);
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1020px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-close-modal {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      overflow: auto;
+      padding: 14px;
+      text-align: center;
+      background: #f8fafc;
+      flex: 1;
+    }
+
+    #zoomContainer {
+      display: inline-block;
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    #zoomContainer svg {
+      width: 820px;
+      max-width: none;
+      height: auto;
+    }
+
+    /* =========================================================
+       TAB 2: SUB-TABS BÀI MẪU
+    ========================================================== */
+    .sample-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 16px 0 14px;
+    }
+
+    @media (max-width: 600px) {
+      .sample-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sample-tab-btn {
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .sample-tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.22);
+    }
+
+    .sample-panel {
+      display: none;
+      background: #ffffff;
+      border: 1.5px solid #bae6fd;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .sample-panel.active { display: block; }
+
+    .sample-title {
+      margin: 0 0 12px;
+      font-size: 1.04rem;
+      color: var(--navy);
+      text-align: center;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .sample-part {
+      margin-bottom: 10px;
+      padding: 11px 13px;
+      border-radius: 9px;
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    .sp-1 { background: #f0fdfa; border-left: 4px solid #0f766e; }
+    .sp-2 { background: #f0f9ff; border-left: 4px solid #0284c7; }
+    .sp-3 { background: #fffbeb; border-left: 4px solid #d97706; }
+    .sp-4 { background: #f0fdf4; border-left: 4px solid #15803d; }
+
+    .sp-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+      color: #ffffff;
+    }
+
+    .sp-1 .sp-badge { background: #0f766e; }
+    .sp-2 .sp-badge { background: #0284c7; }
+    .sp-3 .sp-badge { background: #d97706; }
+    .sp-4 .sp-badge { background: #15803d; }
+
+    /* =========================================================
+       TAB 3: GÓC THỰC HÀNH VIẾT & NỘP BÀI
+    ========================================================== */
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .topic-chips {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .topic-chips {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .topic-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      font-size: 0.89rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .topic-chip.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .topic-chip input {
+      accent-color: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .step-builder {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .editor-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 6px;
+    }
+
+    .word-count-pill {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #99f6e4;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .checklist-box {
+      background: var(--warn-bg);
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0 14px;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .checklist-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chk-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .chk-item input {
+      transform: scale(1.15);
+      accent-color: var(--success);
+    }
+
+    /* =========================================================
+       TAB 4: LUYỆN TẬP CỦNG CỐ (10 ĐIỂM)
+    ========================================================== */
+    .quiz-divider {
+      margin: 18px 0 12px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-left: 5px solid var(--navy);
+      border-radius: 8px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.94rem;
+    }
+
+    .pts-tag {
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 0.78rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .q-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #ffffff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .q-card.correct { border-color: #22c55e; background: #f0fdf4; }
+    .q-card.wrong { border-color: #ef4444; background: #fef2f2; }
+    .q-card.partial { border-color: #f59e0b; background: #fffbeb; }
+
+    .q-text {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .q-num {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .quote-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 10px 13px;
+      border-radius: 8px;
+      margin: 0 0 10px;
+      font-style: italic;
+      color: #0c4a6e;
+      font-size: 0.93rem;
+    }
+
+    .opt-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #ffffff;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .opt-label:hover {
+      border-color: #5eead4;
+      background: var(--primary-soft);
+    }
+
+    .opt-label input[type="radio"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .opt-label.opt-correct {
+      border-color: #16a34a !important;
+      background: var(--success-bg) !important;
+      font-weight: 600;
+    }
+
+    .opt-label.opt-wrong {
+      border-color: #dc2626 !important;
+      background: var(--danger-bg) !important;
+    }
+
+    .tf-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #ffffff;
+    }
+
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tf-text { flex: 1 1 240px; }
+    .tf-btns { display: flex; gap: 8px; flex-shrink: 0; }
+
+    .tf-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: #f8fafc;
+    }
+
+    .tf-choice input {
+      accent-color: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .tf-item.tf-right { border-color: #22c55e; background: var(--success-bg); }
+    .tf-item.tf-wrong { border-color: #ef4444; background: var(--danger-bg); }
+
+    .sa-hint {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .sa-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .sa-input {
+      width: 190px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+    }
+
+    .sa-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .sa-input.sa-right { border-color: #16a34a; background: var(--success-bg); color: #14532d; }
+    .sa-input.sa-wrong { border-color: #dc2626; background: var(--danger-bg); color: #7f1d1d; }
+
+    .sa-unit { font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+
+    .explain-box {
+      display: none;
+      margin-top: 9px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      font-size: 0.89rem;
+      color: #1e293b;
+    }
+
+    .explain-box.show { display: block; }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-navy:hover { background: var(--accent-dark); }
+    .btn-navy:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover { background: var(--primary-soft); }
+
+    .btn-danger-outline {
+      background: #ffffff;
+      color: var(--danger);
+      border: 1.5px solid #fca5a5;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-danger-outline:hover { background: var(--danger-bg); border-color: var(--danger); }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+      border: 2px solid #93c5fd;
+    }
+
+    .result-box.show { display: block; }
+
+    .result-score-big {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .result-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+      font-size: 0.9rem;
+    }
+
+    .result-pill {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .sync-msg {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    /* Toast */
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1200;
+      max-width: 92%;
+      width: 410px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      color: #ffffff;
+      background: var(--success);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      display: none;
+    }
+
+    .toast-box.show { display: block; }
+    .toast-box.error { background: var(--danger); }
+
+    footer {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY TOP BAR -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="btn-home">← Trang chủ</a>
+      <span class="topbar-title">Bài 19 — Địa lí 12</span>
+      <div class="font-controls" aria-label="Chỉnh cỡ chữ">
+        <button type="button" class="btn-font" onclick="changeFont(-0.1)" title="Giảm cỡ chữ">A-</button>
+        <button type="button" class="btn-font" onclick="resetFont()" title="Cỡ chữ mặc định">A</button>
+        <button type="button" class="btn-font" onclick="changeFont(0.1)" title="Tăng cỡ chữ">A+</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="hero-badge">🛠️ BÀI THỰC HÀNH • SGK KẾT NỐI TRI THỨC</div>
+    <h1>Bài 19: Thực hành: Vẽ biểu đồ, nhận xét và giải thích tình hình phát triển ngành công nghiệp</h1>
+  </header>
+
+  <main class="container">
+    <!-- THANH 4 TAB CUỘN NGANG -->
+    <div class="tabs-bar-wrap">
+      <div class="tabs-scroll" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-guide" onclick="switchTab('tab-guide')">📘 1. Hướng dẫn</button>
+        <button type="button" class="tab-btn" data-tab="tab-sample" onclick="switchTab('tab-sample')">📊 2. Biểu đồ &amp; Mẫu</button>
+        <button type="button" class="tab-btn" data-tab="tab-write" onclick="switchTab('tab-write')">✍️ 3. Thực hành viết</button>
+        <button type="button" class="tab-btn quiz-tab" data-tab="tab-quiz" onclick="switchTab('tab-quiz')">🎯 4. Củng cố (10đ)</button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TAB 1: HƯỚNG DẪN & BẢNG SỐ LIỆU
+    ========================================================== -->
+    <section id="tab-guide" class="tab-panel active">
+      <div class="sec-header">📘 1. Yêu cầu thực hành &amp; Xử lí số liệu Bảng 19</div>
+      <div class="sec-body">
+        <div class="theory-block">
+          <h3>🎯 Mục tiêu &amp; Yêu cầu thực hành (chuẩn SGK)</h3>
+          <ul class="theory-list">
+            <li>Dựa vào <strong>Bảng 19</strong> (Giá trị sản xuất ngành công nghiệp của nước ta giai đoạn 2010 – 2021):</li>
+            <li><strong>Yêu cầu 1:</strong> Vẽ biểu đồ thể hiện giá trị sản xuất ngành công nghiệp nước ta giai đoạn 2010 – 2021.</li>
+            <li><strong>Yêu cầu 2:</strong> Nhận xét và giải thích sự thay đổi giá trị sản xuất ngành công nghiệp của nước ta giai đoạn trên.</li>
+          </ul>
+        </div>
+
+        <!-- Bảng 19 -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bảng 19 – Giá trị sản xuất ngành công nghiệp nước ta giai đoạn 2010 – 2021</th>
+                <th class="num-col">2010</th>
+                <th class="num-col">2015</th>
+                <th class="num-col">2020</th>
+                <th class="num-col">2021</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background:#f0fdfa;">
+                <td><strong>Giá trị sản xuất (nghìn tỉ đồng)</strong></td>
+                <td class="num-col"><strong>3 045,6</strong></td>
+                <td class="num-col"><strong>6 817,3</strong></td>
+                <td class="num-col"><strong>11 880,4</strong></td>
+                <td class="num-col"><strong>13 026,8</strong></td>
+              </tr>
+              <tr>
+                <td>Tăng thêm so với mốc trước (nghìn tỉ đồng)</td>
+                <td class="num-col">—</td>
+                <td class="num-col" style="color:#15803d; font-weight:700;">+3 771,7</td>
+                <td class="num-col" style="color:#15803d; font-weight:700;">+5 063,1</td>
+                <td class="num-col" style="color:#15803d; font-weight:700;">+1 146,4</td>
+              </tr>
+              <tr>
+                <td>Tốc độ tăng trưởng (coi năm 2010 = 100%)</td>
+                <td class="num-col">100,0%</td>
+                <td class="num-col">223,8%</td>
+                <td class="num-col">390,1%</td>
+                <td class="num-col" style="color:#0284c7; font-weight:700;">427,7%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="font-size: 0.83rem; color: var(--muted); margin-top: -10px; margin-bottom: 12px; text-align: right;">
+          <em>(Đơn vị: nghìn tỉ đồng — Nguồn: Niên giám thống kê Việt Nam 2016, 2022)</em>
+        </div>
+
+        <div class="highlight-note">
+          <strong>📌 Điểm nhấn số liệu cần nhớ:</strong> Giai đoạn 2010 – 2021, giá trị sản xuất ngành công nghiệp tăng thêm <strong>9 981,2 nghìn tỉ đồng</strong>, gấp <strong>4,3 lần</strong> (tăng trung bình <strong>907,4 nghìn tỉ đồng/năm</strong>).
+        </div>
+
+        <h3 style="margin: 14px 0 8px; color: var(--primary-dark); font-size: 1rem;">📊 Bảng tra cứu nhanh kĩ năng chọn biểu đồ (chuẩn Đề TN THPT 2024 &amp; 2025)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 28%;">Dạng biểu đồ</th>
+                <th style="width: 72%;">Dấu hiệu nhận biết &amp; Lưu ý quan trọng</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background:#f0fdfa;">
+                <td><strong>Cột đơn / Cột nhóm</strong></td>
+                <td>Thể hiện <strong>quy mô, sản lượng, giá trị</strong> qua các năm (<strong>phù hợp nhất cho Bảng 19</strong>; chú ý chia đúng khoảng cách năm: 2010→2015 là 5 năm, 2015→2020 là 5 năm, 2020→2021 là 1 năm).</td>
+              </tr>
+              <tr>
+                <td><strong>Tròn</strong></td>
+                <td>Thể hiện <strong>cơ cấu</strong> hoặc <strong>quy mô và cơ cấu</strong> (1 – 3 năm).</td>
+              </tr>
+              <tr>
+                <td><strong>Miền</strong></td>
+                <td>Thể hiện <strong>sự chuyển dịch / thay đổi cơ cấu</strong> theo thời gian (từ 4 năm trở lên, đơn vị %).</td>
+              </tr>
+              <tr>
+                <td><strong>Đường</strong></td>
+                <td>Thể hiện <strong>tốc độ tăng trưởng (%)</strong>, diễn biến qua nhiều năm.</td>
+              </tr>
+              <tr>
+                <td><strong>Kết hợp (Cột + Đường)</strong></td>
+                <td>Thể hiện <strong>2 đại lượng có đơn vị khác nhau</strong> trên cùng bảng số liệu.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="highlight-note" style="background: #f0f9ff; border-color: #38bdf8;">
+          <strong style="color: #0369a1;">🧮 4 Công thức tính nhanh cho phần Trả lời ngắn:</strong><br/>
+          1) <strong>Tăng thêm (hiệu số)</strong> = Giá trị năm sau − Giá trị năm đầu<br/>
+          2) <strong>Tăng gấp mấy lần</strong> = Giá trị năm sau ÷ Giá trị năm đầu<br/>
+          3) <strong>Tốc độ tăng trưởng (%)</strong> = (Giá trị năm sau ÷ Giá trị năm gốc) × 100<br/>
+          4) <strong>Giá trị thành phần</strong> = (Tổng giá trị × Tỉ trọng %) ÷ 100
+        </div>
+
+        <!-- SƠ ĐỒ QUY TRÌNH 4 BƯỚC (#svg-quytrinh) -->
+        <div class="diagram-box">
+          <svg id="svg-quytrinh" viewBox="0 0 820 200" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-quytrinh', 'Sơ đồ quy trình thực hành 4 bước — Bài 19')">
+            <rect x="0" y="0" width="820" height="200" rx="12" fill="#f8fafc"/>
+            <rect x="155" y="10" width="510" height="34" rx="9" fill="#0f766e"/>
+            <text x="410" y="32" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">QUY TRÌNH THỰC HÀNH 4 BƯỚC (BÀI 19)</text>
+
+            <!-- Mũi tên nối -->
+            <line x1="200" y1="120" x2="216" y2="120" stroke="#0f766e" stroke-width="2.8"/>
+            <polygon points="216,115 225,120 216,125" fill="#0f766e"/>
+            <line x1="400" y1="120" x2="416" y2="120" stroke="#0284c7" stroke-width="2.8"/>
+            <polygon points="416,115 425,120 416,125" fill="#0284c7"/>
+            <line x1="600" y1="120" x2="616" y2="120" stroke="#d97706" stroke-width="2.8"/>
+            <polygon points="616,115 625,120 616,125" fill="#d97706"/>
+
+            <!-- Bước 1 -->
+            <rect x="14" y="56" width="186" height="130" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
+            <rect x="14" y="56" width="186" height="26" rx="7" fill="#0f766e"/>
+            <text x="107" y="74" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">BƯỚC 1: CHỌN BIỂU ĐỒ</text>
+            <text x="24" y="102" font-size="11" fill="#0f172a">• Dạng: <tspan font-weight="bold" fill="#0f766e">Biểu đồ cột đơn</tspan>.</text>
+            <text x="24" y="122" font-size="11" fill="#0f172a">• Chia đúng tỉ lệ khoảng</text>
+            <text x="32" y="138" font-size="11" fill="#0f172a">cách năm trên trục hoành:</text>
+            <text x="32" y="158" font-size="11.2" font-weight="700" fill="#0369a1">tỉ lệ 5 – 5 – 1 năm.</text>
+
+            <!-- Bước 2 -->
+            <rect x="225" y="56" width="175" height="130" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>
+            <rect x="225" y="56" width="175" height="26" rx="7" fill="#0284c7"/>
+            <text x="312" y="74" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">BƯỚC 2: VẼ &amp; HOÀN THIỆN</text>
+            <text x="235" y="102" font-size="11" fill="#0f172a">• Trục tung: nghìn tỉ đồng.</text>
+            <text x="235" y="122" font-size="11" fill="#0f172a">• Trục hoành: Năm.</text>
+            <text x="235" y="142" font-size="11" fill="#0f172a">• Ghi số trên đỉnh cột,</text>
+            <text x="243" y="158" font-size="11" font-weight="700" fill="#0369a1">tên biểu đồ và nguồn.</text>
+
+            <!-- Bước 3 -->
+            <rect x="425" y="56" width="175" height="130" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+            <rect x="425" y="56" width="175" height="26" rx="7" fill="#d97706"/>
+            <text x="512" y="74" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">BƯỚC 3: NHẬN XÉT</text>
+            <text x="435" y="102" font-size="11" fill="#0f172a">• Xu hướng chung (tăng).</text>
+            <text x="435" y="122" font-size="11" fill="#0f172a">• Mức tăng tổng (+9 981,2</text>
+            <text x="443" y="138" font-size="11" fill="#0f172a">nghìn tỉ; gấp 4,3 lần).</text>
+            <text x="435" y="158" font-size="11" font-weight="700" fill="#b45309">• So sánh từng giai đoạn.</text>
+
+            <!-- Bước 4 -->
+            <rect x="625" y="56" width="181" height="130" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="1.8"/>
+            <rect x="625" y="56" width="181" height="26" rx="7" fill="#15803d"/>
+            <text x="715" y="74" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">BƯỚC 4: GIẢI THÍCH</text>
+            <text x="635" y="102" font-size="11" fill="#0f172a">• Đường lối CNH – HĐH.</text>
+            <text x="635" y="122" font-size="11" fill="#0f172a">• Thu hút vốn FDI, KH–CN.</text>
+            <text x="635" y="142" font-size="11" fill="#0f172a">• Thị trường xuất khẩu,</text>
+            <text x="643" y="158" font-size="11" font-weight="700" fill="#15803d">lao động &amp; cơ sở hạ tầng.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ quy trình thực hành 4 bước (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-quytrinh', 'Sơ đồ quy trình thực hành 4 bước — Bài 19')">🔍 Phóng to</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: BIỂU ĐỒ CHUẨN & BÀI MẪU THAM KHẢO
+    ========================================================== -->
+    <section id="tab-sample" class="tab-panel">
+      <div class="sec-header blue">📊 2. Biểu đồ cột chuẩn (tỉ lệ năm 5–5–1) &amp; 2 Bài mẫu tham khảo</div>
+      <div class="sec-body">
+        <!-- BIỂU ĐỒ CỘT SVG (#svg-bieudo-cot) -->
+        <div class="diagram-box">
+          <svg id="svg-bieudo-cot" viewBox="0 0 780 400" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-bieudo-cot', 'Biểu đồ giá trị sản xuất ngành công nghiệp nước ta giai đoạn 2010 – 2021')">
+            <rect x="0" y="0" width="780" height="400" rx="12" fill="#ffffff"/>
+            <text x="390" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#115e59">BIỂU ĐỒ GIÁ TRỊ SẢN XUẤT NGÀNH CÔNG NGHIỆP NƯỚC TA GIAI ĐOẠN 2010 – 2021</text>
+
+            <!-- Đơn vị trục tung -->
+            <text x="26" y="60" font-size="11.5" font-weight="700" fill="#475569">(nghìn tỉ đồng)</text>
+
+            <!-- Hệ trục tọa độ: đáy y=330, đỉnh trục tung y=78 (14 000 = 252px => 2 000 = 36px) -->
+            <line x1="90" y1="330" x2="720" y2="330" stroke="#334155" stroke-width="2"/>
+            <polygon points="720,326 730,330 720,334" fill="#334155"/>
+            <text x="735" y="334" font-size="12" font-weight="700" fill="#334155">Năm</text>
+
+            <line x1="90" y1="68" x2="90" y2="330" stroke="#334155" stroke-width="2"/>
+            <polygon points="86,68 90,58 94,68" fill="#334155"/>
+
+            <!-- Vạch chia & lưới ngang nét đứt -->
+            <text x="80" y="334" text-anchor="end" font-size="11.5" fill="#475569">0</text>
+
+            <line x1="90" y1="294" x2="705" y2="294" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+            <text x="80" y="298" text-anchor="end" font-size="11.5" fill="#475569">2 000</text>
+
+            <line x1="90" y1="258" x2="705" y2="258" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+            <text x="80" y="262" text-anchor="end" font-size="11.5" fill="#475569">4 000</text>
+
+            <line x1="90" y1="222" x2="705" y2="222" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+            <text x="80" y="226" text-anchor="end" font-size="11.5" fill="#475569">6 000</text>
+
+            <line x1="90" y1="186" x2="705" y2="186" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+            <text x="80" y="190" text-anchor="end" font-size="11.5" fill="#475569">8 000</text>
+
+            <line x1="90" y1="150" x2="705" y2="150" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+            <text x="80" y="154" text-anchor="end" font-size="11.5" fill="#475569">10 000</text>
+
+            <line x1="90" y1="114" x2="705" y2="114" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+            <text x="80" y="118" text-anchor="end" font-size="11.5" fill="#475569">12 000</text>
+
+            <line x1="90" y1="78" x2="705" y2="78" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+            <text x="80" y="82" text-anchor="end" font-size="11.5" fill="#475569">14 000</text>
+
+            <!-- Tỉ lệ trục hoành chuẩn 1 năm = 40px: 2010 (x=150), 2015 (x=350), 2020 (x=550), 2021 (x=590) -->
+            <!-- Cột 2010: 3 045,6 -> h=54.82, y=275.18, w=32 (x=134..166) -->
+            <rect x="134" y="275.2" width="32" height="54.8" rx="3" fill="#0d9488"/>
+            <text x="150" y="268" text-anchor="middle" font-size="11.8" font-weight="700" fill="#0f766e">3 045,6</text>
+            <text x="150" y="350" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">2010</text>
+
+            <!-- Cột 2015: 6 817,3 -> h=122.71, y=207.29, w=32 (x=334..366) -->
+            <rect x="334" y="207.3" width="32" height="122.7" rx="3" fill="#0f766e"/>
+            <text x="350" y="200" text-anchor="middle" font-size="11.8" font-weight="700" fill="#0f766e">6 817,3</text>
+            <text x="350" y="350" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">2015</text>
+
+            <!-- Cột 2020: 11 880,4 -> h=213.85, y=116.15, w=32 (x=534..566) -->
+            <rect x="534" y="116.2" width="32" height="213.8" rx="3" fill="#0284c7"/>
+            <text x="546" y="109" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">11 880,4</text>
+            <text x="550" y="350" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">2020</text>
+
+            <!-- Cột 2021: 13 026,8 -> h=234.48, y=95.52, w=32 (x=574..606) -->
+            <rect x="574" y="95.5" width="32" height="234.5" rx="3" fill="#0369a1"/>
+            <text x="602" y="88" text-anchor="middle" font-size="11.8" font-weight="700" fill="#0f294a">13 026,8</text>
+            <text x="594" y="350" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">2021</text>
+
+            <!-- Ghi chú khoảng cách năm -->
+            <text x="250" y="366" text-anchor="middle" font-size="10.5" fill="#64748b">← 5 năm →</text>
+            <text x="450" y="366" text-anchor="middle" font-size="10.5" fill="#64748b">← 5 năm →</text>
+            <text x="572" y="366" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">1 năm</text>
+
+            <!-- Nguồn -->
+            <text x="720" y="388" text-anchor="end" font-size="10.8" fill="#475569">Nguồn: Niên giám thống kê Việt Nam 2016, 2022</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Biểu đồ cột đơn chuẩn tỉ lệ khoảng cách năm (1 năm = 40px). Bấm vào hình để phóng to.</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-bieudo-cot', 'Biểu đồ giá trị sản xuất ngành công nghiệp nước ta giai đoạn 2010 – 2021')">🔍 Phóng to</button>
+          </div>
+        </div>
+
+        <!-- 2 Sub-tabs bài mẫu -->
+        <div class="sample-tabs">
+          <button type="button" class="sample-tab-btn active" id="sub-btn-1" onclick="switchSample(1)">📄 Mẫu 1: Giá trị SX công nghiệp (2010 – 2021)</button>
+          <button type="button" class="sample-tab-btn" id="sub-btn-2" onclick="switchSample(2)">📈 Mẫu 2: Mở rộng — Chuyển dịch cơ cấu CN</button>
+        </div>
+
+        <!-- Mẫu 1 -->
+        <div class="sample-panel active" id="sample-panel-1">
+          <h3 class="sample-title">NHẬN XÉT VÀ GIẢI THÍCH GIÁ TRỊ SẢN XUẤT NGÀNH CÔNG NGHIỆP NƯỚC TA GIAI ĐOẠN 2010 – 2021</h3>
+          <div class="sample-part sp-1">
+            <span class="sp-badge">1. Mở bài</span><br/>
+            Qua biểu đồ cột thể hiện giá trị sản xuất ngành công nghiệp nước ta giai đoạn 2010 – 2021, ta thấy rõ quy mô và tốc độ phát triển mạnh mẽ của ngành công nghiệp trong thời kì đẩy mạnh công nghiệp hoá, hiện đại hoá đất nước.
+          </div>
+          <div class="sample-part sp-2">
+            <span class="sp-badge">2. Nhận xét khái quát</span><br/>
+            Trong giai đoạn 2010 – 2021, giá trị sản xuất ngành công nghiệp nước ta <strong>tăng liên tục và tăng rất nhanh</strong>: từ <strong>3 045,6 nghìn tỉ đồng</strong> (năm 2010) lên <strong>13 026,8 nghìn tỉ đồng</strong> (năm 2021), tức tăng thêm <strong>9 981,2 nghìn tỉ đồng</strong> và gấp <strong>4,3 lần</strong> (tốc độ tăng trưởng đạt 427,7%, bình quân mỗi năm tăng 907,4 nghìn tỉ đồng).
+          </div>
+          <div class="sample-part sp-3">
+            <span class="sp-badge">3. Nhận xét chi tiết theo từng giai đoạn</span><br/>
+            • <strong>Giai đoạn 2010 – 2015:</strong> Tăng thêm <strong>3 771,7 nghìn tỉ đồng</strong> (từ 3 045,6 lên 6 817,3 nghìn tỉ đồng, gấp 2,2 lần).<br/>
+            • <strong>Giai đoạn 2015 – 2020:</strong> Tăng mạnh và nhiều nhất, thêm <strong>5 063,1 nghìn tỉ đồng</strong> (từ 6 817,3 lên 11 880,4 nghìn tỉ đồng).<br/>
+            • <strong>Giai đoạn 2020 – 2021:</strong> Dù chịu ảnh hưởng nặng nề của đại dịch COVID-19 nhưng ngành vẫn duy trì đà tăng trưởng ấn tượng, tăng thêm <strong>1 146,4 nghìn tỉ đồng</strong> chỉ trong 1 năm (lên 13 026,8 nghìn tỉ đồng).
+          </div>
+          <div class="sample-part sp-4">
+            <span class="sp-badge">4. Giải thích nguyên nhân</span><br/>
+            Giá trị sản xuất công nghiệp tăng nhanh chủ yếu nhờ đường lối đẩy mạnh <strong>công nghiệp hoá, hiện đại hoá</strong>; môi trường đầu tư thông thoáng giúp <strong>thu hút mạnh vốn đầu tư nước ngoài (FDI)</strong>; mở rộng hệ thống <strong>khu công nghiệp, khu công nghệ cao</strong>; đẩy mạnh ứng dụng <strong>khoa học – công nghệ</strong>, nâng cao chất lượng lao động, cải thiện hạ tầng giao thông – năng lượng và <strong>mở rộng thị trường xuất khẩu</strong> (nhờ các hiệp định thương mại tự do FTA).
+          </div>
+        </div>
+
+        <!-- Mẫu 2 -->
+        <div class="sample-panel" id="sample-panel-2">
+          <h3 class="sample-title">MỞ RỘNG: NHẬN XÉT VÀ GIẢI THÍCH CHUYỂN DỊCH CƠ CẤU GIÁ TRỊ SẢN XUẤT CÔNG NGHIỆP (2010 – 2021)</h3>
+          <div class="sample-part sp-1">
+            <span class="sp-badge">1. Mở bài</span><br/>
+            Song song với sự mở rộng nhanh chóng về quy mô giá trị sản xuất, cơ cấu ngành công nghiệp nước ta giai đoạn 2010 – 2021 cũng có sự chuyển dịch hết sức tích cực theo cả cơ cấu ngành và cơ cấu thành phần kinh tế.
+          </div>
+          <div class="sample-part sp-2">
+            <span class="sp-badge">2. Nhận xét khái quát</span><br/>
+            Cơ cấu công nghiệp nước ta chuyển dịch đúng định hướng công nghiệp hoá, hiện đại hoá: giảm sự phụ thuộc vào khai thác tài nguyên thô, nâng cao vai trò của các ngành chế biến sâu và khu vực có vốn đầu tư nước ngoài.
+          </div>
+          <div class="sample-part sp-3">
+            <span class="sp-badge">3. Nhận xét chi tiết (có số liệu)</span><br/>
+            • <strong>Theo ngành:</strong> Nhóm ngành <strong>công nghiệp chế biến, chế tạo</strong> chiếm tỉ trọng cao nhất và tăng mạnh từ <strong>86,2%</strong> (2010) lên <strong>93,0%</strong> (2021); ngược lại, nhóm ngành <strong>khai khoáng</strong> giảm mạnh từ <strong>10,2%</strong> xuống còn <strong>3,0%</strong>.<br/>
+            • <strong>Theo thành phần kinh tế:</strong> Khu vực có vốn đầu tư nước ngoài (<strong>FDI</strong>) chiếm tỉ trọng lớn nhất và tăng nhanh nhất, từ <strong>51,4%</strong> (2010) lên <strong>59,1%</strong> (2021); khu vực ngoài Nhà nước tăng lên 34,4%, còn khu vực Nhà nước giảm xuống 6,5% nhưng vẫn nắm giữ các ngành then chốt.
+          </div>
+          <div class="sample-part sp-4">
+            <span class="sp-badge">4. Giải thích nguyên nhân</span><br/>
+            Sự chuyển dịch này là kết quả của quá trình <strong>hội nhập kinh tế quốc tế sâu rộng</strong>, chính sách thu hút đầu tư nước ngoài chọn lọc vào các ngành công nghệ cao (điện tử, máy vi tính, cơ khí...), yêu cầu <strong>nâng cao giá trị gia tăng</strong> trong chuỗi giá trị toàn cầu, sử dụng tiết kiệm tài nguyên và hướng tới <strong>phát triển công nghiệp xanh, bền vững</strong>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 3: GÓC THỰC HÀNH VIẾT & NỘP BÀI
+    ========================================================== -->
+    <section id="tab-write" class="tab-panel">
+      <div class="sec-header amber">✍️ 3. Góc thực hành viết nhận xét, giải thích &amp; nộp bài</div>
+      <div class="sec-body">
+        <div class="student-grid">
+          <div class="field">
+            <label for="writeName">Họ và tên học sinh (*)</label>
+            <input type="text" id="writeName" placeholder="Ví dụ: Nguyễn Văn An" oninput="syncStudentFrom('write')" />
+          </div>
+          <div class="field">
+            <label for="writeClass">Lớp (*)</label>
+            <input type="text" id="writeClass" placeholder="Ví dụ: 12A1" oninput="syncStudentFrom('write')" />
+          </div>
+          <button type="button" class="btn-primary" onclick="saveStudentInfo(true, 'write')">Lưu thông tin</button>
+        </div>
+
+        <div style="font-weight: 800; font-size: 0.92rem; color: var(--primary-dark); margin-bottom: 8px;">Bước 1: Chọn đề tài thực hành:</div>
+        <div class="topic-chips">
+          <label class="topic-chip selected" id="chip-t1">
+            <input type="radio" name="writeTopic" value="t1" checked onchange="onTopicChange()" />
+            <span>📊 Giá trị sản xuất ngành công nghiệp (2010 – 2021)</span>
+          </label>
+          <label class="topic-chip" id="chip-t2">
+            <input type="radio" name="writeTopic" value="t2" onchange="onTopicChange()" />
+            <span>📈 Chuyển dịch cơ cấu ngành công nghiệp (2010 – 2021)</span>
+          </label>
+        </div>
+
+        <div class="step-builder">
+          <div style="font-weight: 800; color: var(--primary-dark);">Bước 2: Điền 4 phần gợi ý (hệ thống tự động lưu nháp mỗi khi gõ):</div>
+          <div class="field">
+            <label for="inp1">(1) Loại biểu đồ lựa chọn &amp; lưu ý khi vẽ:</label>
+            <textarea id="inp1" rows="2" oninput="saveDraft()"></textarea>
+          </div>
+          <div class="field">
+            <label for="inp2">(2) Nhận xét khái quát (xu hướng chung, mức tăng tổng):</label>
+            <textarea id="inp2" rows="2" oninput="saveDraft()"></textarea>
+          </div>
+          <div class="field">
+            <label for="inp3">(3) Nhận xét chi tiết từng giai đoạn / thành phần (có số liệu):</label>
+            <textarea id="inp3" rows="3" oninput="saveDraft()"></textarea>
+          </div>
+          <div class="field">
+            <label for="inp4">(4) Giải thích nguyên nhân:</label>
+            <textarea id="inp4" rows="3" oninput="saveDraft()"></textarea>
+          </div>
+          <div class="quiz-actions" style="margin-top: 2px;">
+            <button type="button" class="btn-primary" onclick="mergeArticle()">✨ Ghép thành bài hoàn chỉnh</button>
+            <button type="button" class="btn-danger-outline" onclick="clearDraft()">🗑️ Xoá nháp</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="editor-meta">
+            <label for="finalArticle" style="margin:0; font-size:0.95rem; font-weight:800; color:var(--navy);">Bước 3: Bài làm hoàn chỉnh (em có thể chỉnh sửa trực tiếp):</label>
+            <span class="word-count-pill" id="wordCountDisplay">0 từ</span>
+          </div>
+          <textarea id="finalArticle" rows="9" placeholder="Bấm '✨ Ghép thành bài hoàn chỉnh' ở trên hoặc tự gõ bài làm của em vào đây..." oninput="onFinalInput()"></textarea>
+        </div>
+
+        <div class="checklist-box">
+          <strong style="color: #b45309;">✅ Checklist 4 tiêu chí tự kiểm tra (tự động bật tích xanh khi ghép bài):</strong>
+          <div class="checklist-grid">
+            <label class="chk-item"><input type="checkbox" id="chk1" onchange="saveDraft()" /> Đủ cấu trúc 4 phần</label>
+            <label class="chk-item"><input type="checkbox" id="chk2" onchange="saveDraft()" /> Có dẫn chứng số liệu</label>
+            <label class="chk-item"><input type="checkbox" id="chk3" onchange="saveDraft()" /> Có giải thích nguyên nhân</label>
+            <label class="chk-item"><input type="checkbox" id="chk4" onchange="saveDraft()" /> Độ dài ≥ 80 từ</label>
+          </div>
+        </div>
+
+        <div class="quiz-actions">
+          <button type="button" class="btn-navy" onclick="submitWriting()">📤 Nộp bài thực hành cho cô</button>
+          <button type="button" class="btn-secondary" onclick="copyArticle()">📋 Sao chép bài</button>
+        </div>
+        <div class="sync-msg" id="write-sync" style="min-height: 1.2em;"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 4: LUYỆN TẬP CỦNG CỐ (10 ĐIỂM — CHUẨN ĐỀ TN THPT)
+    ========================================================== -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="sec-header navy">🎯 4. Luyện tập củng cố (10 điểm — Chuẩn Đề thi TN THPT 2024 &amp; 2025)</div>
+      <div class="sec-body">
+        <div class="student-grid">
+          <div class="field">
+            <label for="quizName">Họ và tên học sinh (*)</label>
+            <input type="text" id="quizName" placeholder="Ví dụ: Nguyễn Văn An" oninput="syncStudentFrom('quiz')" />
+          </div>
+          <div class="field">
+            <label for="quizClass">Lớp (*)</label>
+            <input type="text" id="quizClass" placeholder="Ví dụ: 12A1" oninput="syncStudentFrom('quiz')" />
+          </div>
+          <button type="button" class="btn-primary" onclick="saveStudentInfo(true, 'quiz')">Lưu thông tin</button>
+        </div>
+
+        <div id="quiz-container"></div>
+      </div>
+    </section>
+
+    <footer>
+      Trường Trung cấp Kỹ thuật Vân Phong • Bài 19 – Địa lí 12 (Kết nối tri thức) • Chuẩn đề thi Tốt nghiệp THPT
+    </footer>
+  </main>
+
+  <!-- MODAL PHÓNG TO SVG (#svgModal) -->
+  <div class="modal-backdrop" id="svgModal" onclick="if(event.target===this) closeZoom()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="zoomTitle">Sơ đồ minh họa</strong>
+        <div class="font-controls">
+          <button type="button" class="btn-font" onclick="zoomDiagram(-0.2)">➖ Thu nhỏ</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0)">100%</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0.2)">➕ Phóng to</button>
+          <button type="button" class="btn-close-modal" onclick="closeZoom()">× Đóng</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="zoomContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH GOOGLE APPS SCRIPT (Tự động lấy từ localStorage nếu đã cấu hình)
+    // =========================================================================
+    const GAS_URL = (function () {
+      try { return localStorage.getItem("diali12_gas_url") || ""; } catch (e) { return ""; }
+    })();
+
+    // =========================================================================
+    // NGÂN HÀNG CÂU HỎI CỦNG CỐ TAB 4 (9 TN = 4,5đ + 2 Đ/S = 4,0đ + 3 TLN = 1,5đ)
+    // =========================================================================
+    const QUIZ_RAW = {
+      mcq: [
+        {
+          q: "Để thể hiện giá trị sản xuất ngành công nghiệp của nước ta giai đoạn 2010 – 2021 (đơn vị: nghìn tỉ đồng), biểu đồ nào thích hợp nhất?",
+          opts: ["Biểu đồ cột.", "Biểu đồ miền.", "Biểu đồ tròn.", "Biểu đồ kết hợp."],
+          ans: 0,
+          exp: "[Nhận biết] Bảng 19 chỉ có 1 đại lượng tuyệt đối (nghìn tỉ đồng) qua các năm nên biểu đồ cột đơn là thích hợp nhất."
+        },
+        {
+          q: "Khi vẽ biểu đồ cột thể hiện số liệu các năm 2010, 2015, 2020, 2021, cần đặc biệt lưu ý điều nào sau đây?",
+          opts: [
+            "Chia đúng tỉ lệ khoảng cách giữa các năm trên trục hoành.",
+            "Vẽ khoảng cách giữa tất cả các cột hoàn toàn bằng nhau.",
+            "Không cần ghi giá trị số liệu trên đỉnh mỗi cột.",
+            "Đổi toàn bộ đơn vị nghìn tỉ đồng sang đơn vị phần trăm (%)."
+          ],
+          ans: 0,
+          exp: "[Nhận biết] Khoảng cách thời gian không đều (5 năm – 5 năm – 1 năm) nên bắt buộc phải chia đúng tỉ lệ khoảng cách năm trên trục hoành."
+        },
+        {
+          q: "Căn cứ vào Bảng 19, giá trị sản xuất ngành công nghiệp nước ta tăng nhiều nhất trong giai đoạn nào sau đây?",
+          opts: ["2015 – 2020.", "2010 – 2015.", "2020 – 2021.", "Các giai đoạn tăng bằng nhau."],
+          ans: 0,
+          exp: "[Thông hiểu] Giai đoạn 2015 – 2020 tăng 5 063,1 nghìn tỉ đồng, cao hơn 2010 – 2015 (+3 771,7) và 2020 – 2021 (+1 146,4)."
+        },
+        {
+          q: "Để thể hiện sự thay đổi cơ cấu giá trị sản xuất công nghiệp phân theo ngành của nước ta giai đoạn 2010 – 2021 (4 mốc năm, đơn vị %), dạng biểu đồ nào thích hợp nhất?",
+          opts: ["Biểu đồ miền.", "Biểu đồ cột đơn.", "Biểu đồ đường.", "Biểu đồ kết hợp."],
+          ans: 0,
+          exp: "[Thông hiểu — chuẩn Đề TN 2024] Thể hiện sự thay đổi / chuyển dịch cơ cấu (%) qua từ 4 mốc thời gian trở lên thích hợp nhất là biểu đồ miền."
+        },
+        {
+          q: "Giai đoạn 2010 – 2021, giá trị sản xuất công nghiệp của nước ta có đặc điểm nào sau đây?",
+          opts: [
+            "Tăng liên tục và tăng rất nhanh qua các năm.",
+            "Tăng chậm và giảm mạnh vào năm 2021.",
+            "Biến động thất thường và có xu hướng giảm.",
+            "Giữ nguyên không đổi trong giai đoạn 2015 – 2021."
+          ],
+          ans: 0,
+          exp: "[Thông hiểu] Giá trị sản xuất công nghiệp tăng liên tục từ 3 045,6 (2010) → 6 817,3 (2015) → 11 880,4 (2020) → 13 026,8 nghìn tỉ đồng (2021)."
+        },
+        {
+          q: "Nhóm ngành nào sau đây chiếm tỉ trọng cao nhất và giữ vai trò động lực tăng trưởng của công nghiệp nước ta hiện nay?",
+          opts: [
+            "Công nghiệp chế biến, chế tạo.",
+            "Công nghiệp khai khoáng.",
+            "Sản xuất và phân phối điện, khí đốt.",
+            "Cung cấp nước, quản lí và xử lí rác thải."
+          ],
+          ans: 0,
+          exp: "[Nhận biết] Công nghiệp chế biến, chế tạo chiếm tỉ trọng áp đảo (93,0% năm 2021) và là động lực tăng trưởng chính."
+        },
+        {
+          q: "Giá trị sản xuất ngành công nghiệp nước ta giai đoạn 2010 – 2021 tăng nhanh chủ yếu do",
+          opts: [
+            "đẩy mạnh công nghiệp hoá, thu hút vốn đầu tư nước ngoài, mở rộng thị trường xuất khẩu.",
+            "tăng mạnh khai thác khoáng sản thô, thu hẹp khu công nghiệp, giảm lao động có tay nghề.",
+            "chỉ tập trung vào khu vực Nhà nước, hạn chế nhập khẩu máy móc, đóng cửa thị trường.",
+            "giảm tỉ trọng ngành chế biến, duy trì sản xuất thủ công, thu hẹp giao thông vận tải."
+          ],
+          ans: 0,
+          exp: "[Vận dụng — chuẩn Đề TN 2025] Công nghiệp hoá, thu hút vốn FDI và mở rộng thị trường xuất khẩu là 3 động lực chủ yếu giúp công nghiệp tăng nhanh."
+        },
+        {
+          q: "Công nghiệp nước ta chuyển dịch theo hướng tăng tỉ trọng ngành chế biến, chế tạo và giảm tỉ trọng ngành khai khoáng chủ yếu nhằm",
+          opts: [
+            "nâng cao giá trị gia tăng, sử dụng hợp lí tài nguyên, phát triển bền vững.",
+            "tăng cường xuất khẩu nguyên liệu thô, giảm nhu cầu điện năng, thu hẹp đô thị.",
+            "giảm số lượng lao động công nghiệp, hạn chế ứng dụng công nghệ, tăng nhập siêu.",
+            "duy trì các ngành hiệu quả thấp, tăng phát thải khí nhà kính, mở rộng khai thác mỏ."
+          ],
+          ans: 0,
+          exp: "[Vận dụng — chuẩn Đề TN 2025] Giảm khai khoáng, tăng chế biến – chế tạo nhằm nâng giá trị gia tăng, tiết kiệm tài nguyên và phát triển bền vững."
+        },
+        {
+          q: "Giải pháp chủ yếu để nâng cao sức cạnh tranh của sản phẩm công nghiệp Việt Nam trên thị trường quốc tế hiện nay là",
+          opts: [
+            "ứng dụng công nghệ cao, nâng cao chất lượng lao động, phát triển công nghiệp hỗ trợ.",
+            "tăng sử dụng lao động phổ thông, kéo dài thời gian gia công, giảm tiêu chuẩn môi trường.",
+            "hạn chế liên kết với doanh nghiệp nước ngoài, giảm đầu tư máy móc, chỉ bán nội địa.",
+            "tăng khai thác tài nguyên không tái tạo, giảm chế biến sâu, thu hẹp khu công nghệ cao."
+          ],
+          ans: 0,
+          exp: "[Vận dụng — chuẩn Đề TN 2024–2025] Công nghệ cao, nhân lực chất lượng và công nghiệp hỗ trợ giúp nâng tỉ lệ nội địa hoá và sức cạnh tranh quốc tế."
+        }
+      ],
+      tf: [
+        {
+          stem: "Cho Bảng 19 về giá trị sản xuất ngành công nghiệp nước ta giai đoạn 2010 – 2021 (nghìn tỉ đồng):",
+          quote: "“Năm 2010: 3 045,6 | Năm 2015: 6 817,3 | Năm 2020: 11 880,4 | Năm 2021: 13 026,8 (Nguồn: Niên giám thống kê Việt Nam 2016, 2022).”",
+          items: [
+            { text: "Giá trị sản xuất ngành công nghiệp nước ta tăng liên tục trong giai đoạn 2010 – 2021.", ans: true, exp: "Đúng. Tăng liên tục qua cả 4 mốc năm từ 3 045,6 lên 13 026,8 nghìn tỉ đồng." },
+            { text: "Giai đoạn 2010 – 2015 có mức tăng giá trị sản xuất nhiều hơn giai đoạn 2015 – 2020.", ans: false, exp: "Sai. Giai đoạn 2010 – 2015 tăng 3 771,7 nghìn tỉ đồng; giai đoạn 2015 – 2020 tăng 5 063,1 nghìn tỉ đồng." },
+            { text: "Năm 2021 so với năm 2010, giá trị sản xuất ngành công nghiệp nước ta tăng gấp 4,3 lần.", ans: true, exp: "Đúng. 13 026,8 ÷ 3 045,6 ≈ 4,28 → làm tròn là 4,3 lần." },
+            { text: "Biểu đồ miền là dạng biểu đồ thích hợp nhất để thể hiện giá trị sản xuất ngành công nghiệp của bảng số liệu trên.", ans: false, exp: "Sai. Bảng chỉ có 1 chỉ tiêu tuyệt đối (nghìn tỉ đồng) nên thích hợp nhất là biểu đồ cột đơn." }
+          ]
+        },
+        {
+          stem: "Cho thông tin sau về tình hình phát triển ngành công nghiệp nước ta:",
+          quote: "“Giai đoạn 2010 – 2021, sản xuất công nghiệp nước ta đạt tốc độ tăng trưởng cao, đóng góp quan trọng vào tăng trưởng kinh tế và xuất khẩu. Cơ cấu ngành công nghiệp chuyển dịch mạnh theo hướng tăng tỉ trọng công nghiệp chế biến, chế tạo; khu vực có vốn đầu tư nước ngoài (FDI) giữ vai trò ngày càng lớn, thúc đẩy chuyển giao công nghệ và hội nhập sâu vào chuỗi giá trị toàn cầu.”",
+          items: [
+            { text: "Ngành công nghiệp có vai trò quan trọng đối với tăng trưởng kinh tế và xuất khẩu của nước ta.", ans: true, exp: "Đúng. Thông tin nêu trực tiếp trong ngữ liệu." },
+            { text: "Cơ cấu ngành công nghiệp nước ta hiện nay chuyển dịch theo hướng tăng mạnh tỉ trọng ngành khai khoáng.", ans: false, exp: "Sai. Chuyển dịch theo hướng giảm tỉ trọng khai khoáng, tăng tỉ trọng công nghiệp chế biến, chế tạo." },
+            { text: "Việc thu hút vốn đầu tư nước ngoài (FDI) góp phần thúc đẩy chuyển giao công nghệ và mở rộng thị trường xuất khẩu.", ans: true, exp: "Đúng. Được nêu rõ trong đoạn thông tin." },
+            { text: "Để phát triển công nghiệp bền vững, nước ta cần tập trung khai thác tối đa tài nguyên khoáng sản thô để xuất khẩu.", ans: false, exp: "Sai. Cần giảm xuất khẩu thô, đẩy mạnh chế biến sâu, công nghệ cao và bảo vệ môi trường." }
+          ]
+        }
+      ],
+      sa: [
+        {
+          q: "Căn cứ vào Bảng 19, tính giá trị sản xuất ngành công nghiệp nước ta năm 2021 tăng thêm bao nhiêu nghìn tỉ đồng so với năm 2010 (làm tròn kết quả đến một chữ số thập phân)?",
+          unit: "nghìn tỉ đồng",
+          ans: 9981.2,
+          exp: "13 026,8 − 3 045,6 = 9 981,2 (nghìn tỉ đồng)."
+        },
+        {
+          q: "Căn cứ vào Bảng 19, cho biết giá trị sản xuất ngành công nghiệp nước ta năm 2021 gấp bao nhiêu lần năm 2010 (làm tròn kết quả đến một chữ số thập phân)?",
+          unit: "lần",
+          ans: 4.3,
+          exp: "13 026,8 ÷ 3 045,6 ≈ 4,277 → làm tròn đến một chữ số thập phân là 4,3 (lần)."
+        },
+        {
+          q: "Năm 2021, tổng giá trị sản xuất ngành công nghiệp của nước ta đạt 13 026,8 nghìn tỉ đồng, trong đó nhóm ngành công nghiệp chế biến, chế tạo chiếm 93,0%. Tính giá trị sản xuất của nhóm ngành công nghiệp chế biến, chế tạo năm 2021 (đơn vị: nghìn tỉ đồng, làm tròn kết quả đến một chữ số thập phân)?",
+          unit: "nghìn tỉ đồng",
+          ans: 12114.9,
+          exp: "13 026,8 × 93,0 ÷ 100 = 12 114,924 → làm tròn đến một chữ số thập phân là 12 114,9 (nghìn tỉ đồng)."
+        }
+      ]
+    };
+
+    let quizState = null;
+
+    // ---------- TOAST NOTIFICATION ----------
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toastBox");
+      el.textContent = msg;
+      el.className = "toast-box show" + (isError ? " error" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.className = "toast-box"; }, 3400);
+    }
+
+    // ---------- FONT SIZE CONTROLS ----------
+    let fontScale = 1;
+    try { fontScale = parseFloat(localStorage.getItem("diali12_font_scale") || "1"); } catch (e) {}
+    function applyFont() {
+      fontScale = Math.min(1.4, Math.max(0.85, Math.round(fontScale * 10) / 10));
+      document.documentElement.style.setProperty("--fs-scale", fontScale);
+      try { localStorage.setItem("diali12_font_scale", fontScale); } catch (e) {}
+    }
+    function changeFont(delta) { fontScale += delta; applyFont(); }
+    function resetFont() { fontScale = 1; applyFont(); }
+
+    // ---------- TAB SWITCHING ----------
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function switchSample(num) {
+      document.getElementById("sub-btn-1").classList.toggle("active", num === 1);
+      document.getElementById("sub-btn-2").classList.toggle("active", num === 2);
+      document.getElementById("sample-panel-1").classList.toggle("active", num === 1);
+      document.getElementById("sample-panel-2").classList.toggle("active", num === 2);
+    }
+
+    // ---------- SVG ZOOM MODAL (#svgModal) ----------
+    let currentZoom = 1;
+    function openZoom(svgId, title) {
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl) return;
+      document.getElementById("zoomTitle").textContent = title;
+      const container = document.getElementById("zoomContainer");
+      container.innerHTML = "";
+      const clone = svgEl.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.removeAttribute("onclick");
+      clone.style.cursor = "default";
+      container.appendChild(clone);
+      currentZoom = 1;
+      container.style.transform = "scale(1)";
+      document.getElementById("svgModal").classList.add("open");
+    }
+    function zoomDiagram(delta) {
+      if (delta === 0) currentZoom = 1;
+      else currentZoom = Math.min(2.2, Math.max(0.6, Math.round((currentZoom + delta) * 10) / 10));
+      document.getElementById("zoomContainer").style.transform = `scale(${currentZoom})`;
+    }
+    function closeZoom() {
+      document.getElementById("svgModal").classList.remove("open");
+    }
+
+    // ---------- STUDENT INFO (ĐỒNG BỘ 2 CHIỀU TAB 3 & TAB 4) ----------
+    function loadStudentInfo() {
+      let savedName = "", savedClass = "";
+      try {
+        savedName = localStorage.getItem("diali12_student_name") || "";
+        savedClass = localStorage.getItem("diali12_student_class") || "";
+      } catch (e) {}
+      document.getElementById("writeName").value = savedName;
+      document.getElementById("writeClass").value = savedClass;
+      document.getElementById("quizName").value = savedName;
+      document.getElementById("quizClass").value = savedClass;
+    }
+
+    function syncStudentFrom(source) {
+      const name = document.getElementById(source + "Name").value;
+      const cls = document.getElementById(source + "Class").value;
+      const other = source === "write" ? "quiz" : "write";
+      document.getElementById(other + "Name").value = name;
+      document.getElementById(other + "Class").value = cls;
+    }
+
+    function saveStudentInfo(showFeedback, source = "write") {
+      syncStudentFrom(source);
+      const name = document.getElementById(source + "Name").value.trim();
+      const cls = document.getElementById(source + "Class").value.trim();
+      if (!name || !cls) {
+        if (showFeedback) showToast("Vui lòng nhập đầy đủ Họ tên và Lớp!", true);
+        return false;
+      }
+      try {
+        localStorage.setItem("diali12_student_name", name);
+        localStorage.setItem("diali12_student_class", cls);
+      } catch (e) {}
+      if (showFeedback) showToast(`Đã lưu: ${name} – Lớp ${cls}`);
+      return true;
+    }
+
+    // ---------- TAB 3: GÓC THỰC HÀNH VIẾT & LƯU NHÁP ----------
+    const TOPIC_PLACEHOLDERS = {
+      t1: {
+        title: "NHẬN XÉT VÀ GIẢI THÍCH GIÁ TRỊ SẢN XUẤT NGÀNH CÔNG NGHIỆP (2010 – 2021)",
+        p1: "VD: Chọn biểu đồ cột đơn; lưu ý chia đúng tỉ lệ khoảng cách năm trên trục hoành (5–5–1), ghi số liệu trên đỉnh cột, tên biểu đồ và nguồn...",
+        p2: "VD: Giai đoạn 2010 – 2021, giá trị sản xuất ngành công nghiệp tăng liên tục và rất nhanh, từ 3 045,6 lên 13 026,8 nghìn tỉ đồng (tăng 9 981,2 nghìn tỉ, gấp 4,3 lần)...",
+        p3: "VD: Giai đoạn 2010 – 2015 tăng 3 771,7 nghìn tỉ; giai đoạn 2015 – 2020 tăng nhiều nhất (+5 063,1 nghìn tỉ); 2020 – 2021 vẫn tăng 1 146,4 nghìn tỉ...",
+        p4: "VD: Do đường lối CNH–HĐH, thu hút mạnh vốn FDI, mở rộng KCN/KCNC, ứng dụng KH–CN, nâng cao chất lượng lao động và mở rộng thị trường xuất khẩu..."
+      },
+      t2: {
+        title: "NHẬN XÉT VÀ GIẢI THÍCH CHUYỂN DỊCH CƠ CẤU NGÀNH CÔNG NGHIỆP (2010 – 2021)",
+        p1: "VD: Chọn biểu đồ miền (nếu 4 mốc năm %) hoặc biểu đồ tròn (nếu 2 năm 2010 & 2021), chú giải rõ các nhóm ngành / thành phần kinh tế...",
+        p2: "VD: Cơ cấu ngành công nghiệp chuyển dịch tích cực theo hướng CNH–HĐH, giảm phụ thuộc khai thác tài nguyên và tăng tỉ trọng chế biến sâu...",
+        p3: "VD: Theo ngành: chế biến, chế tạo tăng 86,2% → 93,0%; khai khoáng giảm 10,2% → 3,0%. Theo thành phần: FDI tăng 51,4% → 59,1%...",
+        p4: "VD: Do hội nhập quốc tế sâu rộng, chính sách thu hút đầu tư chọn lọc vào công nghệ cao, nâng cao giá trị gia tăng và phát triển bền vững..."
+      }
+    };
+
+    function getSelectedTopic() {
+      const r = document.querySelector('input[name="writeTopic"]:checked');
+      return r ? r.value : "t1";
+    }
+
+    function onTopicChange() {
+      const t = getSelectedTopic();
+      document.getElementById("chip-t1").classList.toggle("selected", t === "t1");
+      document.getElementById("chip-t2").classList.toggle("selected", t === "t2");
+      const ph = TOPIC_PLACEHOLDERS[t];
+      document.getElementById("inp1").placeholder = ph.p1;
+      document.getElementById("inp2").placeholder = ph.p2;
+      document.getElementById("inp3").placeholder = ph.p3;
+      document.getElementById("inp4").placeholder = ph.p4;
+      saveDraft();
+    }
+
+    function countWords(text) {
+      const cleaned = text.trim();
+      return cleaned ? cleaned.split(/\s+/).length : 0;
+    }
+
+    function updateWordCountAndChecklist() {
+      const text = document.getElementById("finalArticle").value;
+      const words = countWords(text);
+      document.getElementById("wordCountDisplay").textContent = `${words} từ`;
+      document.getElementById("chk4").checked = words >= 80;
+    }
+
+    function onFinalInput() {
+      updateWordCountAndChecklist();
+      saveDraft();
+    }
+
+    function mergeArticle() {
+      const t = getSelectedTopic();
+      const p1 = document.getElementById("inp1").value.trim();
+      const p2 = document.getElementById("inp2").value.trim();
+      const p3 = document.getElementById("inp3").value.trim();
+      const p4 = document.getElementById("inp4").value.trim();
+
+      if (!p1 && !p2 && !p3 && !p4) {
+        showToast("Em hãy điền nội dung vào ít nhất một ô trước khi ghép nhé!", true);
+        document.getElementById("inp1").focus();
+        return;
+      }
+
+      const lines = [TOPIC_PLACEHOLDERS[t].title, ""];
+      if (p1) { lines.push("1. Biểu đồ lựa chọn & lưu ý khi vẽ:"); lines.push(p1); lines.push(""); }
+      if (p2) { lines.push("2. Nhận xét khái quát:"); lines.push(p2); lines.push(""); }
+      if (p3) { lines.push("3. Nhận xét chi tiết:"); lines.push(p3); lines.push(""); }
+      if (p4) { lines.push("4. Giải thích nguyên nhân:"); lines.push(p4); }
+
+      const merged = lines.join("\n").trim();
+      document.getElementById("finalArticle").value = merged;
+
+      // Tự động bật tích xanh checklist
+      document.getElementById("chk1").checked = !!(p1 && p2 && p3 && p4);
+      document.getElementById("chk2").checked = /\d/.test(p2 + " " + p3);
+      document.getElementById("chk3").checked = p4.length >= 15;
+      updateWordCountAndChecklist();
+
+      saveDraft();
+      showToast("✨ Đã ghép thành bài hoàn chỉnh và cập nhật checklist!");
+    }
+
+    function copyArticle() {
+      const ta = document.getElementById("finalArticle");
+      if (!ta.value.trim()) {
+        showToast("Chưa có nội dung bài làm để sao chép!", true);
+        return;
+      }
+      ta.select();
+      ta.setSelectionRange(0, 99999);
+      try {
+        document.execCommand("copy");
+        showToast("📋 Đã sao chép bài làm vào bộ nhớ tạm!");
+      } catch (e) {
+        showToast("Không thể sao chép tự động, em hãy bôi đen và copy thủ công nhé!", true);
+      }
+    }
+
+    function saveDraft() {
+      try {
+        const draft = {
+          topic: getSelectedTopic(),
+          p1: document.getElementById("inp1").value,
+          p2: document.getElementById("inp2").value,
+          p3: document.getElementById("inp3").value,
+          p4: document.getElementById("inp4").value,
+          finalText: document.getElementById("finalArticle").value,
+          chk1: document.getElementById("chk1").checked,
+          chk2: document.getElementById("chk2").checked,
+          chk3: document.getElementById("chk3").checked,
+          chk4: document.getElementById("chk4").checked
+        };
+        localStorage.setItem("diali12_bai19_draft", JSON.stringify(draft));
+      } catch (e) {}
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem("diali12_bai19_draft");
+        if (!raw) { onTopicChange(); return; }
+        const d = JSON.parse(raw);
+        if (d.topic) {
+          const r = document.querySelector(`input[name="writeTopic"][value="${d.topic}"]`);
+          if (r) r.checked = true;
+        }
+        document.getElementById("inp1").value = d.p1 || "";
+        document.getElementById("inp2").value = d.p2 || "";
+        document.getElementById("inp3").value = d.p3 || "";
+        document.getElementById("inp4").value = d.p4 || "";
+        document.getElementById("finalArticle").value = d.finalText || "";
+        document.getElementById("chk1").checked = !!d.chk1;
+        document.getElementById("chk2").checked = !!d.chk2;
+        document.getElementById("chk3").checked = !!d.chk3;
+        document.getElementById("chk4").checked = !!d.chk4;
+      } catch (e) {}
+      onTopicChange();
+      updateWordCountAndChecklist();
+    }
+
+    function clearDraft() {
+      ["inp1", "inp2", "inp3", "inp4", "finalArticle"].forEach(id => document.getElementById(id).value = "");
+      ["chk1", "chk2", "chk3", "chk4"].forEach(id => document.getElementById(id).checked = false);
+      updateWordCountAndChecklist();
+      try { localStorage.removeItem("diali12_bai19_draft"); } catch (e) {}
+      showToast("🗑️ Đã xoá bản nháp!");
+    }
+
+    function submitWriting() {
+      if (!saveStudentInfo(false, "write")) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp trước khi nộp bài nhé!", true);
+        document.getElementById("writeName").focus();
+        return;
+      }
+      const text = document.getElementById("finalArticle").value.trim();
+      const words = countWords(text);
+      if (words < 20) {
+        showToast("Bài viết còn quá ngắn (cần ít nhất 20 từ). Em hãy hoàn thiện rồi nộp nhé!", true);
+        document.getElementById("finalArticle").focus();
+        return;
+      }
+
+      const syncEl = document.getElementById("write-sync");
+      if (!GAS_URL) {
+        syncEl.style.color = "#15803d";
+        syncEl.textContent = "✅ Đã lưu bài thực hành thành công trên máy! Em có thể bấm '📋 Sao chép bài' để gửi nộp ngay cho cô.";
+        showToast("✅ Đã lưu bài thành công trên máy!");
+        return;
+      }
+
+      syncEl.style.color = "#0369a1";
+      syncEl.textContent = "⏳ Đang gửi bài thực hành về bảng theo dõi của cô...";
+
+      fetch(GAS_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sheetName: "Địa 12 - Bài 19",
+          hoTen: document.getElementById("writeName").value.trim(),
+          lop: document.getElementById("writeClass").value.trim(),
+          bai: "Bài 19: Thực hành vẽ biểu đồ & nhận xét công nghiệp",
+          diem: "Đã nộp bài thực hành",
+          chiTiet: `[${words} từ] ${text}`,
+          thoiGian: new Date().toLocaleString("vi-VN")
+        })
+      })
+      .then(() => {
+        syncEl.style.color = "#15803d";
+        syncEl.textContent = "✅ Đã gửi bài thực hành thành công lên hệ thống của cô!";
+        showToast("📤 Đã nộp bài thành công!");
+      })
+      .catch(() => {
+        syncEl.style.color = "#d97706";
+        syncEl.textContent = "⚠️ Chưa gửi được trực tuyến, nhưng bài đã lưu trên máy. Em có thể bấm '📋 Sao chép bài' để gửi cho cô.";
+        showToast("Đã lưu bài trên máy!", false);
+      });
+    }
+
+    // ---------- TAB 4: LUYỆN TẬP CỦNG CỐ (10 ĐIỂM) ----------
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function parseVNNumber(str) {
+      if (!str) return NaN;
+      const cleaned = str.trim().replace(/\s+/g, "").replace(",", ".");
+      if (!/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+      return parseFloat(cleaned);
+    }
+
+    function prepareQuiz(shuffleQuestions) {
+      let mcqList = QUIZ_RAW.mcq.map(item => {
+        const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+        return { q: item.q, opts: shuffleArray(indexed), exp: item.exp };
+      });
+      if (shuffleQuestions) mcqList = shuffleArray(mcqList);
+
+      const tfList = QUIZ_RAW.tf.map(item => ({
+        stem: item.stem,
+        quote: item.quote,
+        items: item.items.map(it => ({ ...it }))
+      }));
+
+      const saList = QUIZ_RAW.sa.map(item => ({ ...item }));
+      quizState = { mcq: mcqList, tf: tfList, sa: saList, submitted: false };
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider">
+          <span>PHẦN I. Trắc nghiệm 4 lựa chọn (9 câu – 0,5 điểm/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      quizState.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="q-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="q-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="q_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="q-mcq-exp-${idx}"><strong>Giải thích:</strong> ${item.exp}</div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN II. Trắc nghiệm Đúng / Sai (2 câu – 1 ý: 0,2đ; 2 ý: 0,5đ; 3 ý: 1,0đ; 4 ý: 2,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      quizState.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="q-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            <div class="quote-box">${item.quote}</div>
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="q-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice"><input type="radio" name="q_tf_${idx}_${si}" value="true" /> Đúng</label>
+                    <label class="tf-choice"><input type="radio" name="q_tf_${idx}_${si}" value="false" /> Sai</label>
+                  </div>
+                </div>
+                <div class="explain-box" id="q-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN III. Trả lời ngắn (3 câu – 0,5 điểm/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập số (dùng dấu phẩy <strong>,</strong> hoặc dấu chấm <strong>.</strong> đều được chấm đúng), không ghi đơn vị.</div>
+      `;
+
+      quizState.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="q-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="q-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="q-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-navy" id="btn-submit-quiz" onclick="submitQuiz()">✅ Chấm điểm</button>
+          <button type="button" class="btn-secondary" onclick="retryQuiz()">🔄 Làm lại &amp; xáo trộn câu hỏi</button>
+        </div>
+        <div class="result-box" id="quiz-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitQuiz() {
+      let mcqRight = 0;
+      quizState.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="q_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`q-mcq-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+        document.querySelectorAll(`input[name="q_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`q-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) document.getElementById(`q-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+        }
+        document.getElementById(`q-mcq-exp-${idx}`).classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.5 * 100) / 100;
+
+      const tfScale = [0, 0.2, 0.5, 1.0, 2.0];
+      let scoreP2 = 0, tfSubRight = 0;
+      quizState.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="q_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`q-tf-${idx}-sub-${si}`);
+          document.querySelectorAll(`input[name="q_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRight++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          document.getElementById(`q-tf-exp-${idx}-${si}`).classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScale[subRight]) * 100) / 100;
+        const card = document.getElementById(`q-tf-${idx}`);
+        card.classList.add(subRight === 4 ? "correct" : subRight === 0 ? "wrong" : "partial");
+      });
+
+      let saRight = 0;
+      quizState.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`q-sa-inp-${idx}`);
+        const card = document.getElementById(`q-sa-${idx}`);
+        inp.disabled = true;
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.011) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        document.getElementById(`q-sa-exp-${idx}`).classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.5 * 100) / 100;
+      const total = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+
+      quizState.submitted = true;
+      document.getElementById("btn-submit-quiz").disabled = true;
+
+      // Lưu điểm cao nhất về index.html
+      const scoreText = total.toFixed(2).replace(/\.00$/, "");
+      try {
+        const prevHome = parseFloat((localStorage.getItem("diali12_score_bai19") || "").replace(",", "."));
+        if (isNaN(prevHome) || total > prevHome) {
+          localStorage.setItem("diali12_score_bai19", scoreText.replace(".", ","));
+        }
+      } catch (e) {}
+
+      let remark = "Em hãy xem kĩ giải thích từng câu và bấm Làm lại để củng cố kĩ năng biểu đồ nhé!";
+      if (total >= 8.5) remark = "Xuất sắc! Em đã nắm rất vững kĩ năng vẽ, nhận xét biểu đồ và kiến thức ngành công nghiệp.";
+      else if (total >= 6.5) remark = "Khá tốt! Xem lại các câu sai để đạt điểm tối đa nhé.";
+      else if (total >= 5) remark = "Đạt yêu cầu! Ôn lại bảng chọn biểu đồ và 4 công thức rồi thử làm lại nhé.";
+
+      const resBox = document.getElementById("quiz-result");
+      resBox.innerHTML = `
+        <div class="result-score-big">🏆 Tổng điểm Bài 19: ${total.toFixed(2)} / 10,0 điểm</div>
+        <div>${remark}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/9 câu (${scoreP1.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRight}/8 ý (${scoreP2.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/3 câu (${scoreP3.toFixed(2)}đ)</span>
+        </div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      showToast(`Đã chấm điểm: ${total.toFixed(2)} / 10 điểm!`);
+    }
+
+    function retryQuiz() {
+      prepareQuiz(true);
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("🔄 Đã xáo trộn lại câu hỏi và đáp án!");
+    }
+
+    // ---------- INIT ----------
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFont();
+      loadStudentInfo();
+      loadDraft();
+      prepareQuiz(false);
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,2593 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Bài 25: Phát triển kinh tế – xã hội ở Đồng bằng sông Hồng — Địa lí 12</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --primary-soft: #f0fdfa;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --accent-soft: #f0f9ff;
+      --navy: #0f294a;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --radius: 14px;
+      --shadow: 0 4px 14px rgba(15, 118, 110, 0.08);
+      --fs: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--fs));
+    }
+
+    body {
+      margin: 0;
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       TOPBAR CỐ ĐỊNH (STICKY)
+    ========================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9px;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-dark);
+    }
+
+    .topbar-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .btn-font {
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-font:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    /* =========================================================
+       HEADER CARD (HERO)
+    ========================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 12px 0;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #115e59 0%, #0f766e 55%, #0284c7 100%);
+      color: #ffffff;
+      padding: 22px 18px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(15, 118, 110, 0.22);
+      margin-bottom: 14px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 8px;
+    }
+
+    header.hero h1 {
+      margin: 0;
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.32;
+    }
+
+    @media (max-width: 640px) {
+      header.hero h1 {
+        font-size: 1.18rem;
+      }
+      .topbar-title {
+        font-size: 0.82rem;
+      }
+    }
+
+    /* =========================================================
+       THANH 5 TAB CUỘN NGANG
+    ========================================================== */
+    .tabs-bar-wrap {
+      position: sticky;
+      top: 49px;
+      z-index: 100;
+      background: rgba(241, 245, 249, 0.95);
+      backdrop-filter: blur(6px);
+      padding: 8px 0 10px;
+      margin-bottom: 10px;
+    }
+
+    .tabs-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .tabs-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+
+    .tab-btn.exam-tab.active {
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* =========================================================
+       CARDS, THEORY BOXES, TABLES
+    ========================================================== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sec-header {
+      background: linear-gradient(90deg, #0f766e, #0d9488);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 12px 12px 0 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+    }
+
+    .sec-header.blue {
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+    }
+
+    .sec-header.green {
+      background: linear-gradient(90deg, #166534, #15803d);
+    }
+
+    .sec-header.navy {
+      background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 55%, #0f766e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sec-body {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 12px 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .theory-block {
+      background: var(--primary-soft);
+      border: 1px solid #99f6e4;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+    }
+
+    .theory-block h3 {
+      margin: 0 0 6px;
+      font-size: 1.01rem;
+      color: var(--primary-dark);
+    }
+
+    .theory-list {
+      margin: 4px 0 0;
+      padding-left: 19px;
+    }
+
+    .theory-list li {
+      margin-bottom: 7px;
+    }
+
+    .keyword-box {
+      background: var(--warn-bg);
+      border: 1.5px dashed #f59e0b;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+
+    .keyword-box strong {
+      color: var(--warn);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 0.91rem;
+    }
+
+    th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid #99f6e4;
+      border-right: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th.num-col, td.num-col {
+      text-align: center;
+    }
+
+    th:last-child, td:last-child { border-right: none; }
+    tr:last-child td { border-bottom: none; }
+
+    /* =========================================================
+       SƠ ĐỒ SVG & MODAL PHÓNG TO (#svgModal)
+    ========================================================== */
+    .diagram-box {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      max-width: 820px;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .btn-zoom {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-zoom:hover {
+      background: #e0f2fe;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.88);
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1040px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-close-modal {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      overflow: auto;
+      padding: 14px;
+      text-align: center;
+      background: #f8fafc;
+      flex: 1;
+    }
+
+    #zoomContainer {
+      display: inline-block;
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    #zoomContainer svg {
+      width: 820px;
+      max-width: none;
+      height: auto;
+    }
+
+    /* =========================================================
+       QUIZ & EXAM UI
+    ========================================================== */
+    .quiz-divider {
+      margin: 18px 0 12px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.93rem;
+    }
+
+    .quiz-divider.navy { border-left-color: var(--navy); }
+
+    .pts-tag {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.78rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .quiz-divider.navy .pts-tag { background: var(--navy); }
+
+    .q-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #ffffff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .q-card.correct { border-color: #22c55e; background: #f0fdf4; }
+    .q-card.wrong { border-color: #ef4444; background: #fef2f2; }
+    .q-card.partial { border-color: #f59e0b; background: #fffbeb; }
+
+    .q-text {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .q-num {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .quote-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 10px 13px;
+      border-radius: 8px;
+      margin: 0 0 10px;
+      font-style: italic;
+      color: #0c4a6e;
+      font-size: 0.92rem;
+    }
+
+    .opt-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #ffffff;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .opt-label:hover {
+      border-color: #5eead4;
+      background: var(--primary-soft);
+    }
+
+    .opt-label input[type="radio"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .opt-label.opt-correct {
+      border-color: #16a34a !important;
+      background: var(--ok-bg) !important;
+      font-weight: 600;
+    }
+
+    .opt-label.opt-wrong {
+      border-color: #dc2626 !important;
+      background: var(--bad-bg) !important;
+    }
+
+    .tf-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #ffffff;
+    }
+
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tf-text { flex: 1 1 240px; }
+    .tf-btns { display: flex; gap: 8px; flex-shrink: 0; }
+
+    .tf-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: #f8fafc;
+    }
+
+    .tf-choice input {
+      accent-color: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .tf-item.tf-right { border-color: #22c55e; background: var(--ok-bg); }
+    .tf-item.tf-wrong { border-color: #ef4444; background: var(--bad-bg); }
+
+    .sa-hint {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .sa-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .sa-input {
+      width: 190px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--text);
+      outline: none;
+    }
+
+    .sa-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .sa-input.sa-right { border-color: #16a34a; background: var(--ok-bg); color: #14532d; }
+    .sa-input.sa-wrong { border-color: #dc2626; background: var(--bad-bg); color: #7f1d1d; }
+
+    .sa-unit { font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+
+    .explain-box {
+      display: none;
+      margin-top: 9px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      font-size: 0.89rem;
+      color: #1e293b;
+    }
+
+    .explain-box.show { display: block; }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-navy:hover { background: var(--accent-dark); }
+    .btn-navy:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover { background: var(--primary-soft); }
+
+    .btn-retry-sync {
+      margin-top: 8px;
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1.5px solid #f59e0b;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+      border: 2px solid #93c5fd;
+    }
+
+    .result-box.show { display: block; }
+
+    .result-score-big {
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .result-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+      font-size: 0.9rem;
+    }
+
+    .result-pill {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .sync-msg {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    /* Student Form & Timer */
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .field input:focus { border-color: var(--primary); }
+
+    .timer-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #fef08a;
+    }
+
+    .timer-badge.urgent {
+      background: var(--bad);
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    .floating-timer {
+      position: fixed;
+      top: 58px;
+      right: 12px;
+      z-index: 150;
+      background: var(--navy);
+      color: #fef08a;
+      border: 2px solid #f59e0b;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.28);
+      display: none;
+    }
+
+    .floating-timer.show { display: inline-flex; }
+    .floating-timer.urgent { background: var(--bad); color: #ffffff; border-color: #fecaca; }
+
+    .exam-start-box {
+      text-align: center;
+      padding: 22px 14px;
+      border: 2px dashed #93c5fd;
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Toast (#toast) */
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1200;
+      max-width: 92%;
+      width: 400px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      color: #ffffff;
+      background: var(--ok);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      display: none;
+    }
+
+    .toast-box.show { display: block; }
+    .toast-box.error { background: var(--bad); }
+
+    footer {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR CỐ ĐỊNH -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="btn-home">← Trang chủ</a>
+      <span class="topbar-title">Địa lí 12 • Bài 25</span>
+      <div class="font-controls" aria-label="Điều chỉnh cỡ chữ">
+        <button type="button" class="btn-font" onclick="changeFont(-0.1)" title="Giảm cỡ chữ">A-</button>
+        <button type="button" class="btn-font" onclick="resetFont()" title="Cỡ chữ mặc định">A</button>
+        <button type="button" class="btn-font" onclick="changeFont(0.1)" title="Tăng cỡ chữ">A+</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ĐỒNG HỒ NỔI KHI ĐANG THI -->
+  <div id="floatingTimer" class="floating-timer">⏱️ 50:00</div>
+
+  <!-- TOAST THÔNG BÁO (#toast) -->
+  <div id="toast" class="toast-box" role="status" aria-live="polite"></div>
+
+  <main class="container">
+    <!-- HEADER CARD -->
+    <header class="hero">
+      <div class="hero-badge">PHẦN 4 • ĐỊA LÍ CÁC VÙNG KINH TẾ - XÃ HỘI</div>
+      <h1>Bài 25: Phát triển kinh tế – xã hội ở Đồng bằng sông Hồng</h1>
+    </header>
+
+    <!-- THANH 5 TAB CUỘN NGANG -->
+    <div class="tabs-bar-wrap">
+      <div class="tabs-scroll" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-theory" onclick="switchTab('tab-theory')">📖 Lý thuyết</button>
+        <button type="button" class="tab-btn" data-tab="tab-m1" onclick="switchTab('tab-m1')">✍️ Luyện Mục 1</button>
+        <button type="button" class="tab-btn" data-tab="tab-m2" onclick="switchTab('tab-m2')">✍️ Luyện Mục 2</button>
+        <button type="button" class="tab-btn" data-tab="tab-m3" onclick="switchTab('tab-m3')">✍️ Luyện Mục 3</button>
+        <button type="button" class="tab-btn exam-tab" data-tab="tab-exam" onclick="switchTab('tab-exam')">⏱️ Kiểm tra 50p</button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TAB 1: LÝ THUYẾT CỐT LÕI (BÁM SÁT SGK 2025/2026) & 4 SƠ ĐỒ SVG
+    ========================================================== -->
+    <section id="tab-theory" class="tab-panel active">
+      <!-- SƠ ĐỒ 1: TỔNG QUAN BÀI 25 (#svg-overview) -->
+      <div class="card">
+        <h2 class="card-title">🗺️ Sơ đồ tổng quan Bài 25: Đồng bằng sông Hồng</h2>
+        <div class="diagram-box">
+          <svg id="svg-overview" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan Bài 25: Phát triển kinh tế – xã hội ở Đồng bằng sông Hồng')">
+            <rect x="0" y="0" width="820" height="265" rx="12" fill="#f0fdfa"/>
+            <rect x="120" y="14" width="580" height="42" rx="10" fill="#0f766e"/>
+            <text x="410" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">BÀI 25: PHÁT TRIỂN KINH TẾ – XÃ HỘI Ở ĐỒNG BẰNG SÔNG HỒNG</text>
+
+            <line x1="255" y1="56" x2="145" y2="88" stroke="#0f766e" stroke-width="2.5"/>
+            <line x1="410" y1="56" x2="410" y2="88" stroke="#0284c7" stroke-width="2.5"/>
+            <line x1="565" y1="56" x2="675" y2="88" stroke="#15803d" stroke-width="2.5"/>
+
+            <!-- Nhánh 1 -->
+            <rect x="18" y="88" width="254" height="162" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+            <text x="145" y="112" text-anchor="middle" font-size="12.8" font-weight="700" fill="#115e59">1. KHÁI QUÁT (2024)</text>
+            <text x="28" y="136" font-size="11.2" fill="#0f172a">• <tspan font-weight="700" fill="#0f766e">6 tỉnh/TP:</tspan> Hà Nội, Hải Phòng,</text>
+            <text x="36" y="152" font-size="10.9" fill="#475569">Bắc Ninh, Hưng Yên, Ninh Bình, QN.</text>
+            <text x="28" y="176" font-size="11.2" fill="#0f172a">• <tspan font-weight="700">Diện tích:</tspan> 23,94 nghìn km² (7,2%).</text>
+            <text x="28" y="198" font-size="11.2" fill="#0f172a">• <tspan font-weight="700" fill="#0369a1">Dân số:</tspan> 24,75 triệu (24,4% — #1).</text>
+            <text x="28" y="220" font-size="11.2" fill="#0f172a">• <tspan font-weight="700" fill="#b91c1c">Mật độ:</tspan> 1 034 ng/km² (cao nhất).</text>
+            <text x="28" y="240" font-size="11" fill="#475569">• 4 đặc khu biển đảo; thành thị 38,1%.</text>
+
+            <!-- Nhánh 2 -->
+            <rect x="283" y="88" width="254" height="162" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+            <text x="410" y="112" text-anchor="middle" font-size="12.8" font-weight="700" fill="#0369a1">2. THẾ MẠNH &amp; HẠN CHẾ</text>
+            <text x="293" y="136" font-size="11.2" fill="#0f172a">• <tspan font-weight="700" fill="#15803d">Tự nhiên:</tspan> Đất phù sa, mùa đông</text>
+            <text x="301" y="152" font-size="10.9" fill="#475569">lạnh (vụ đông), than &gt;90% nước, biển.</text>
+            <text x="293" y="176" font-size="11.2" fill="#0f172a">• <tspan font-weight="700" fill="#0369a1">KT – XH:</tspan> LĐ chất lượng hàng đầu,</text>
+            <text x="301" y="192" font-size="10.9" fill="#475569">hạ tầng đồng bộ, hút FDI, văn hoá.</text>
+            <text x="293" y="218" font-size="11.2" fill="#b91c1c">• <tspan font-weight="700">Hạn chế:</tspan> Bão, lũ, rét hại, BĐKH;</text>
+            <text x="301" y="234" font-size="10.9" fill="#b91c1c">dân quá đông, sức ép môi trường.</text>
+
+            <!-- Nhánh 3 -->
+            <rect x="548" y="88" width="254" height="162" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+            <text x="675" y="112" text-anchor="middle" font-size="12.8" font-weight="700" fill="#15803d">3. PHÁT TRIỂN KINH TẾ</text>
+            <text x="558" y="136" font-size="11.2" fill="#0f172a">• <tspan font-weight="700" fill="#15803d">Công nghiệp:</tspan> Dẫn đầu cả nước</text>
+            <text x="566" y="152" font-size="10.9" fill="#475569">(điện tử, ô tô, thực phẩm, nhiệt điện,</text>
+            <text x="566" y="168" font-size="10.9" fill="#475569">than; KCNC Hoà Lạc).</text>
+            <text x="558" y="194" font-size="11.2" fill="#0f172a">• <tspan font-weight="700" fill="#0369a1">Dịch vụ:</tspan> Tỉ trọng cao nhất GRDP</text>
+            <text x="566" y="210" font-size="10.9" fill="#475569">(GTVT đồng bộ, XK lớn nhất nước,</text>
+            <text x="566" y="226" font-size="10.9" fill="#475569">du lịch mũi nhọn, tài chính HN).</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Bấm vào sơ đồ để phóng to rõ nét trên điện thoại.</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan Bài 25: Phát triển kinh tế – xã hội ở Đồng bằng sông Hồng')">🔍 Phóng to</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MỤC 1: KHÁI QUÁT CHUNG -->
+      <div class="sec-header">1. Khái quát chung (Vị trí địa lí, phạm vi lãnh thổ &amp; Dân số)</div>
+      <div class="sec-body">
+        <div class="theory-block">
+          <h3>📌 Vị trí địa lí, Phạm vi lãnh thổ &amp; Dân số (Cập nhật 2024/2025)</h3>
+          <ul class="theory-list">
+            <li><strong>Phạm vi lãnh thổ:</strong> Gồm <strong>6 tỉnh/thành phố</strong>: Thủ đô <strong>Hà Nội</strong>, thành phố <strong>Hải Phòng</strong> và 4 tỉnh: <strong>Bắc Ninh, Hưng Yên, Ninh Bình, Quảng Ninh</strong>. Diện tích khoảng <strong>23,94 nghìn km²</strong> (chiếm <strong>7,2%</strong> diện tích cả nước, năm 2024). Vùng biển rộng với nhiều đảo, quần đảo, trong đó có <strong>4 đặc khu</strong>: <em>Cát Hải, Bạch Long Vĩ (Hải Phòng); Cô Tô, Vân Đồn (Quảng Ninh)</em>.</li>
+            <li><strong>Vị trí địa lí:</strong> Tiếp giáp <strong>Trung Quốc</strong> (phía bắc — Quảng Ninh), Trung du và miền núi phía Bắc, Bắc Trung Bộ và <strong>vịnh Bắc Bộ (Biển Đông)</strong>.</li>
+            <li><strong>Dân số (năm 2024):</strong> Đông nhất cả nước với <strong>24,75 triệu người</strong> (chiếm <strong>24,4%</strong> dân số cả nước); tỉ lệ tăng dân số <strong>1,77%</strong> (cao nhất cả nước); mật độ dân số <strong>1 034 người/km²</strong> (cao nhất cả nước); tỉ lệ dân thành thị <strong>38,1%</strong>. Nhiều dân tộc sinh sống: <em>Kinh, Dao, Tày, Sán Dìu, Mường...</em></li>
+          </ul>
+        </div>
+
+        <!-- Bảng 25.1 -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bảng 25.1 – Diện tích, Dân số, Mật độ dân số 6 tỉnh/TP vùng ĐBSH</th>
+                <th class="num-col">Diện tích<br/>(nghìn km²)</th>
+                <th class="num-col">Dân số<br/>(triệu người)</th>
+                <th class="num-col">Mật độ dân số<br/>(người/km²)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Hà Nội</strong></td><td class="num-col">3,36</td><td class="num-col">8,72</td><td class="num-col"><strong>2 595</strong></td></tr>
+              <tr><td><strong>Hải Phòng</strong></td><td class="num-col">3,19</td><td class="num-col">4,10</td><td class="num-col">1 284</td></tr>
+              <tr><td><strong>Hưng Yên</strong></td><td class="num-col">2,51</td><td class="num-col">3,21</td><td class="num-col">1 275</td></tr>
+              <tr><td><strong>Ninh Bình</strong></td><td class="num-col">3,94</td><td class="num-col">3,82</td><td class="num-col">968</td></tr>
+              <tr><td><strong>Bắc Ninh</strong></td><td class="num-col">4,71</td><td class="num-col">3,99</td><td class="num-col">846</td></tr>
+              <tr><td><strong>Quảng Ninh</strong></td><td class="num-col">6,21</td><td class="num-col">1,40</td><td class="num-col">224</td></tr>
+              <tr style="background:#f0fdfa;">
+                <td><strong>Toàn vùng (SGK 2024)</strong></td>
+                <td class="num-col"><strong>23,94 (7,2%)</strong></td>
+                <td class="num-col"><strong>24,75 (24,4%)</strong></td>
+                <td class="num-col"><strong>1 034</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- BIỂU ĐỒ SVG 2: MẬT ĐỘ DÂN SỐ 6 TỈNH/TP (#svg-chart-dan) -->
+        <div class="diagram-box">
+          <svg id="svg-chart-dan" viewBox="0 0 820 295" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-chart-dan', 'Biểu đồ mật độ dân số 6 tỉnh/TP và trung bình vùng Đồng bằng sông Hồng (người/km²)')">
+            <rect x="0" y="0" width="820" height="295" rx="12" fill="#ffffff"/>
+            <text x="410" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115e59">MẬT ĐỘ DÂN SỐ 6 TỈNH/TP VÀ TRUNG BÌNH VÙNG ĐỒNG BẰNG SÔNG HỒNG (người/km²)</text>
+
+            <!-- Scale: start x=165, 2600 = 546px => 1 = 0.21px -->
+            <!-- Hà Nội: 2595 -> 545px -->
+            <text x="155" y="64" text-anchor="end" font-size="12" font-weight="700" fill="#0f172a">Hà Nội</text>
+            <rect x="165" y="48" width="545" height="22" rx="4" fill="#b91c1c"/>
+            <text x="718" y="64" font-size="11.8" font-weight="700" fill="#b91c1c">2 595</text>
+
+            <!-- Hải Phòng: 1284 -> 269.6px -->
+            <text x="155" y="100" text-anchor="end" font-size="12" font-weight="700" fill="#0f172a">Hải Phòng</text>
+            <rect x="165" y="84" width="269.6" height="22" rx="4" fill="#0f766e"/>
+            <text x="443" y="100" font-size="11.8" font-weight="700" fill="#0f766e">1 284</text>
+
+            <!-- Hưng Yên: 1275 -> 267.8px -->
+            <text x="155" y="136" text-anchor="end" font-size="12" font-weight="700" fill="#0f172a">Hưng Yên</text>
+            <rect x="165" y="120" width="267.8" height="22" rx="4" fill="#0d9488"/>
+            <text x="441" y="136" font-size="11.8" font-weight="700" fill="#0f766e">1 275</text>
+
+            <!-- TB Toàn vùng: 1034 -> 217.1px -->
+            <text x="155" y="172" text-anchor="end" font-size="12" font-weight="700" fill="#0369a1">TB Toàn vùng</text>
+            <rect x="165" y="156" width="217.1" height="22" rx="4" fill="#0284c7"/>
+            <text x="390" y="172" font-size="11.8" font-weight="700" fill="#0369a1">1 034 (cao nhất nước)</text>
+
+            <!-- Ninh Bình: 968 -> 203.3px -->
+            <text x="155" y="208" text-anchor="end" font-size="12" font-weight="700" fill="#0f172a">Ninh Bình</text>
+            <rect x="165" y="192" width="203.3" height="22" rx="4" fill="#15803d"/>
+            <text x="376" y="208" font-size="11.8" font-weight="700" fill="#15803d">968</text>
+
+            <!-- Bắc Ninh: 846 -> 177.7px -->
+            <text x="155" y="244" text-anchor="end" font-size="12" font-weight="700" fill="#0f172a">Bắc Ninh</text>
+            <rect x="165" y="228" width="177.7" height="22" rx="4" fill="#d97706"/>
+            <text x="351" y="244" font-size="11.8" font-weight="700" fill="#b45309">846</text>
+
+            <!-- Quảng Ninh: 224 -> 47.0px -->
+            <text x="155" y="280" text-anchor="end" font-size="12" font-weight="700" fill="#0f172a">Quảng Ninh</text>
+            <rect x="165" y="264" width="47.0" height="22" rx="4" fill="#64748b"/>
+            <text x="220" y="280" font-size="11.8" font-weight="700" fill="#475569">224</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Biểu đồ so sánh mật độ dân số 6 tỉnh/TP và trung bình toàn vùng (bấm để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-chart-dan', 'Biểu đồ mật độ dân số 6 tỉnh/TP và trung bình vùng Đồng bằng sông Hồng (người/km²)')">🔍 Phóng to</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MỤC 2: THẾ MẠNH VÀ HẠN CHẾ -->
+      <div class="sec-header blue">2. Các thế mạnh và hạn chế đối với sự phát triển kinh tế – xã hội</div>
+      <div class="sec-body">
+        <div class="theory-block">
+          <h3>2.1. Điều kiện tự nhiên và tài nguyên thiên nhiên</h3>
+          <ul class="theory-list">
+            <li><strong>Địa hình &amp; đất:</strong> Đồng bằng châu thổ do hệ thống sông Hồng – sông Thái Bình bồi đắp, đất phù sa màu mỡ → chuyên canh lương thực, thực phẩm; rìa bắc, tây, tây nam có đồi núi đất feralit → cây công nghiệp, cây ăn quả; ven biển &amp; đảo (Quảng Ninh, Hải Phòng) → du lịch, nuôi trồng thuỷ sản.</li>
+            <li><strong>Khí hậu:</strong> Nhiệt đới ẩm gió mùa, có <strong>mùa đông lạnh</strong> (2–3 tháng &lt; 18°C) → phát triển nông nghiệp nhiệt đới và <strong>trồng cây ưa lạnh vụ đông</strong> (rau, khoai tây, ngô đông...), đa dạng sản phẩm.</li>
+            <li><strong>Nguồn nước:</strong> Sông ngòi dày đặc, nước ngầm phong phú, nhiều nguồn nước khoáng (<em>Quang Hanh – Quảng Ninh, Tiền Hải – Hưng Yên, Kênh Gà – Ninh Bình</em>) → phát triển du lịch nghỉ dưỡng.</li>
+            <li><strong>Rừng:</strong> Tập trung ở đồi núi rìa vùng, trên đảo và rừng ngập mặn ven biển; VQG Ba Vì (Hà Nội), Cát Bà (Hải Phòng); Khu dự trữ sinh quyển Cát Bà, Châu thổ sông Hồng.</li>
+            <li><strong>Khoáng sản:</strong> <strong>Than</strong> trữ lượng lớn nhất (chiếm <strong>trên 90%</strong> trữ lượng cả nước: than đá ở Quảng Ninh, than nâu ở các tỉnh phía nam vùng); đá vôi (Ninh Bình, Hải Phòng); sét, cao lanh (Hải Phòng, Quảng Ninh).</li>
+            <li><strong>Biển:</strong> Bờ biển từ Quảng Ninh đến Ninh Bình; quần thể <strong>Vịnh Hạ Long – quần đảo Cát Bà</strong> (Di sản thiên nhiên thế giới); ngư trường trọng điểm Hải Phòng – Quảng Ninh; nhiều vịnh, cửa sông → thuỷ sản, giao thông biển, du lịch.</li>
+            <li><strong>Hạn chế tự nhiên:</strong> Thiên tai (<em>bão, áp thấp nhiệt đới, lũ lụt, rét đậm, rét hại</em>), biến đổi khí hậu (<em>nước biển dâng, xâm nhập mặn</em>).</li>
+          </ul>
+        </div>
+
+        <div class="theory-block">
+          <h3>2.2. Điều kiện kinh tế – xã hội</h3>
+          <ul class="theory-list">
+            <li><strong>Thế mạnh:</strong> Dân số đông, lao động dồi dào, <strong>chất lượng cao hàng đầu cả nước</strong>; cơ sở hạ tầng &amp; CSVC–KT đồng bộ, hiện đại; chính sách tái cơ cấu (<em>kinh tế số, kinh tế xanh, kinh tế tuần hoàn</em>); sức hút vốn đầu tư lớn nhất là <strong>FDI</strong>; lịch sử – văn hoá lâu đời (di sản thế giới, di tích, lễ hội).</li>
+            <li><strong>Hạn chế:</strong> Dân số quá đông, mật độ cao → gây sức ép lớn lên việc làm, tài nguyên, môi trường; hạ tầng một số đô thị lớn quá tải.</li>
+          </ul>
+        </div>
+
+        <!-- SƠ ĐỒ SVG 3: ĐỐI CHIẾU THẾ MẠNH VS HẠN CHẾ (#svg-muc2-tm) -->
+        <div class="diagram-box">
+          <svg id="svg-muc2-tm" viewBox="0 0 820 260" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc2-tm', 'Sơ đồ Mục 2: Đối chiếu Thế mạnh và Hạn chế của Đồng bằng sông Hồng')">
+            <rect x="0" y="0" width="820" height="260" rx="12" fill="#ffffff"/>
+            <rect x="135" y="12" width="550" height="38" rx="10" fill="#0369a1"/>
+            <text x="410" y="36" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">ĐỐI CHIẾU THẾ MẠNH &amp; HẠN CHẾ (TỰ NHIÊN &amp; KINH TẾ – XÃ HỘI)</text>
+
+            <!-- Trái: Thế mạnh -->
+            <rect x="18" y="66" width="446" height="178" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+            <text x="241" y="90" text-anchor="middle" font-size="12.8" font-weight="700" fill="#15803d">✅ THẾ MẠNH NỔI BẬT</text>
+            <text x="30" y="114" font-size="11.2" fill="#0f172a">• <tspan font-weight="700" fill="#15803d">Đất &amp; khí hậu:</tspan> Đất phù sa màu mỡ; mùa đông lạnh trồng vụ đông.</text>
+            <text x="30" y="136" font-size="11.2" fill="#0f172a">• <tspan font-weight="700" fill="#0f766e">Khoáng sản &amp; biển:</tspan> Than &gt;90% nước (QN); Hạ Long–Cát Bà; ngư trường.</text>
+            <text x="30" y="158" font-size="11.2" fill="#0f172a">• <tspan font-weight="700" fill="#0369a1">Nước &amp; rừng:</tspan> Nước khoáng Quang Hanh, Tiền Hải, Kênh Gà; VQG Ba Vì.</text>
+            <text x="30" y="182" font-size="11.2" fill="#0f172a">• <tspan font-weight="700" fill="#b45309">Lao động &amp; hạ tầng:</tspan> LĐ chất lượng hàng đầu; hạ tầng đồng bộ, hút FDI.</text>
+            <text x="30" y="204" font-size="11.2" fill="#0f172a">• <tspan font-weight="700">Chính sách &amp; văn hoá:</tspan> Kinh tế số – xanh – tuần hoàn; di sản lâu đời.</text>
+            <text x="30" y="228" font-size="11" font-weight="700" fill="#15803d">→ Nền tảng toàn diện để phát triển công nghiệp &amp; dịch vụ hiện đại.</text>
+
+            <!-- Phải: Hạn chế -->
+            <rect x="480" y="66" width="322" height="178" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+            <text x="641" y="90" text-anchor="middle" font-size="12.8" font-weight="700" fill="#b91c1c">⚠️ HẠN CHẾ CHỦ YẾU</text>
+            <text x="492" y="116" font-size="11.3" font-weight="700" fill="#b91c1c">1. Tự nhiên:</text>
+            <text x="502" y="136" font-size="11.1" fill="#0f172a">• Thiên tai: bão, áp thấp nhiệt đới,</text>
+            <text x="510" y="152" font-size="11.1" fill="#475569">lũ lụt, rét đậm, rét hại.</text>
+            <text x="502" y="172" font-size="11.1" fill="#0f172a">• Biến đổi khí hậu: nước biển dâng,</text>
+            <text x="510" y="188" font-size="11.1" fill="#475569">xâm nhập mặn ven biển.</text>
+            <text x="492" y="212" font-size="11.3" font-weight="700" fill="#b45309">2. Kinh tế – xã hội:</text>
+            <text x="502" y="230" font-size="11.1" fill="#0f172a">• Dân quá đông → sức ép việc làm, MT, hạ tầng.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ đối chiếu Thế mạnh và Hạn chế của Đồng bằng sông Hồng (bấm để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc2-tm', 'Sơ đồ Mục 2: Đối chiếu Thế mạnh và Hạn chế của Đồng bằng sông Hồng')">🔍 Phóng to</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MỤC 3: MỘT SỐ VẤN ĐỀ PHÁT TRIỂN KINH TẾ – XÃ HỘI -->
+      <div class="sec-header green">3. Một số vấn đề phát triển kinh tế – xã hội (Công nghiệp &amp; Dịch vụ)</div>
+      <div class="sec-body">
+        <div class="theory-block">
+          <h3>3.1. Phát triển công nghiệp (Giá trị sản xuất ĐỨNG ĐẦU cả nước)</h3>
+          <ul class="theory-list">
+            <li>Cơ cấu ngành đa dạng, tăng trưởng nhanh; tập trung nhiều khu công nghiệp (<em>Hà Nội, Bắc Ninh, Hải Phòng, Quảng Ninh...</em>) và <strong>Khu công nghệ cao Hoà Lạc (Hà Nội)</strong>.</li>
+            <li><strong>Định hướng:</strong> hiện đại hoá, công nghệ cao, tham gia chuỗi giá trị toàn cầu, bảo vệ môi trường, phát triển bền vững.</li>
+          </ul>
+        </div>
+
+        <!-- Bảng 25.2 -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 28%;">Bảng 25.2 – Ngành công nghiệp nổi bật</th>
+                <th style="width: 44%;">Đặc điểm phát triển chính</th>
+                <th style="width: 28%;">Địa bàn phân bố trọng điểm</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Sản xuất sản phẩm điện tử, máy vi tính</strong></td>
+                <td>Phát triển rất nhanh (máy tính, điện tử tiêu dùng, thiết bị viễn thông), thu hút mạnh FDI.</td>
+                <td>Bắc Ninh, Hà Nội, Hải Phòng.</td>
+              </tr>
+              <tr>
+                <td><strong>Sản xuất ô tô và xe có động cơ khác</strong></td>
+                <td>Có doanh nghiệp FDI và doanh nghiệp lớn, tham gia chuỗi cung ứng toàn cầu.</td>
+                <td>Hà Nội, Hải Phòng, Ninh Bình.</td>
+              </tr>
+              <tr>
+                <td><strong>Chế biến thực phẩm &amp; Dệt, trang phục</strong></td>
+                <td>Phát triển dựa vào lao động dồi dào và thị trường tiêu thụ lớn.</td>
+                <td>Hà Nội, Ninh Bình, Hưng Yên.</td>
+              </tr>
+              <tr>
+                <td><strong>Nhiệt điện (chạy than)</strong></td>
+                <td>Công suất lớn, bảo đảm điện năng cho vùng và cả nước.</td>
+                <td>Hải Phòng, Phả Lại (Hải Phòng); Cẩm Phả, Quảng Ninh, Mông Dương (Quảng Ninh); Thái Bình (Hưng Yên).</td>
+              </tr>
+              <tr>
+                <td><strong>Khai thác than</strong></td>
+                <td>Chiếm phần lớn sản lượng cả nước; dừng một số mỏ lộ thiên, tăng công nghệ cao giảm thất thoát, ô nhiễm.</td>
+                <td>Quảng Ninh.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="theory-block">
+          <h3>3.2. Phát triển dịch vụ (Chiếm tỉ trọng CAO NHẤT trong GRDP của vùng)</h3>
+          <ul class="theory-list">
+            <li><strong>Giao thông vận tải:</strong> Mạng lưới đồng bộ, đầy đủ loại hình; đầu mối lớn nhất là <strong>Hà Nội</strong> và <strong>Hải Phòng</strong> (cảng biển quốc tế cửa ngõ phía Bắc); sân bay quốc tế <strong>Nội Bài, Cát Bi, Vân Đồn</strong>.</li>
+            <li><strong>Thương mại:</strong> Nội thương sôi động (Hà Nội, Hải Phòng), <strong>trị giá xuất khẩu lớn nhất cả nước</strong>.</li>
+            <li><strong>Du lịch:</strong> Ngành kinh tế mũi nhọn nhờ tài nguyên tự nhiên &amp; văn hoá phong phú (<em>Vịnh Hạ Long – Cát Bà, Tràng An, Hoàng thành Thăng Long...</em>).</li>
+            <li><strong>Tài chính – ngân hàng, bưu chính viễn thông, giáo dục – y tế:</strong> Phát triển mạnh, trung tâm là <strong>Hà Nội</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- SƠ ĐỒ SVG 4: 2 TRỤ CỘT KINH TẾ (#svg-muc3-kt) -->
+        <div class="diagram-box">
+          <svg id="svg-muc3-kt" viewBox="0 0 820 250" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc3-kt', 'Sơ đồ Mục 3: 2 trụ cột kinh tế Công nghiệp và Dịch vụ của Đồng bằng sông Hồng')">
+            <rect x="0" y="0" width="820" height="250" rx="12" fill="#ffffff"/>
+            <rect x="135" y="12" width="550" height="38" rx="10" fill="#15803d"/>
+            <text x="410" y="36" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">2 TRỤ CỘT KINH TẾ CỦA ĐỒNG BẰNG SÔNG HỒNG</text>
+
+            <rect x="18" y="66" width="382" height="168" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+            <text x="209" y="90" text-anchor="middle" font-size="12.8" font-weight="700" fill="#15803d">1. CÔNG NGHIỆP (ĐỨNG ĐẦU CẢ NƯỚC)</text>
+            <text x="30" y="114" font-size="11.2" fill="#0f172a">• <tspan font-weight="700">Điện tử, máy vi tính:</tspan> Bắc Ninh, Hà Nội, Hải Phòng.</text>
+            <text x="30" y="136" font-size="11.2" fill="#0f172a">• <tspan font-weight="700">Ô tô &amp; xe có động cơ:</tspan> Hà Nội, Hải Phòng, Ninh Bình.</text>
+            <text x="30" y="158" font-size="11.2" fill="#0f172a">• <tspan font-weight="700">Thực phẩm &amp; dệt may:</tspan> Hà Nội, Ninh Bình, Hưng Yên.</text>
+            <text x="30" y="180" font-size="11.2" fill="#0f172a">• <tspan font-weight="700">Nhiệt điện &amp; Than:</tspan> Quảng Ninh, Hải Phòng, Hưng Yên.</text>
+            <text x="30" y="204" font-size="11.1" font-weight="700" fill="#0f766e">• KCNC Hoà Lạc; nhiều KCN lớn.</text>
+            <text x="30" y="222" font-size="10.9" fill="#15803d">→ Hiện đại hoá, công nghệ cao, chuỗi giá trị, BVMT.</text>
+
+            <rect x="420" y="66" width="382" height="168" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+            <text x="611" y="90" text-anchor="middle" font-size="12.8" font-weight="700" fill="#0369a1">2. DỊCH VỤ (TỈ TRỌNG CAO NHẤT GRDP)</text>
+            <text x="432" y="114" font-size="11.2" fill="#0f172a">• <tspan font-weight="700" fill="#0369a1">GTVT đồng bộ:</tspan> Đầu mối Hà Nội, Hải Phòng;</text>
+            <text x="440" y="130" font-size="10.9" fill="#475569">sân bay QT Nội Bài, Cát Bi, Vân Đồn.</text>
+            <text x="432" y="154" font-size="11.2" fill="#0f172a">• <tspan font-weight="700" fill="#0f766e">Thương mại:</tspan> Nội thương sôi động;</text>
+            <text x="440" y="170" font-size="10.9" font-weight="700" fill="#15803d">trị giá xuất khẩu lớn nhất cả nước.</text>
+            <text x="432" y="194" font-size="11.2" fill="#0f172a">• <tspan font-weight="700" fill="#b45309">Du lịch mũi nhọn:</tspan> Hạ Long–Cát Bà, Tràng An, HN.</text>
+            <text x="432" y="218" font-size="11.2" fill="#0f172a">• <tspan font-weight="700">Tài chính, BCVT, GD–YT:</tspan> Trung tâm là Hà Nội.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ 2 trụ cột kinh tế Công nghiệp &amp; Dịch vụ (bấm để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc3-kt', 'Sơ đồ Mục 3: 2 trụ cột kinh tế Công nghiệp và Dịch vụ của Đồng bằng sông Hồng')">🔍 Phóng to</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BẢNG 4 CÔNG THỨC TÍNH NHANH -->
+      <div class="card">
+        <h2 class="card-title">🧮 Bảng 4 công thức tính nhanh chuẩn Đề thi TN THPT 2025</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 34%;">Dạng toán Trả lời ngắn</th>
+                <th style="width: 46%;">Công thức tính nhanh</th>
+                <th style="width: 20%;">Đơn vị</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Mật độ dân số</strong></td>
+                <td>Dân số (người) ÷ Diện tích (km²)</td>
+                <td>người/km²</td>
+              </tr>
+              <tr>
+                <td><strong>2. Giá trị thành phần</strong></td>
+                <td>Tổng × Tỉ trọng (%) ÷ 100</td>
+                <td>triệu người, tỉ USD</td>
+              </tr>
+              <tr>
+                <td><strong>3. Tỉ trọng (%)</strong></td>
+                <td>(Giá trị thành phần ÷ Tổng) × 100</td>
+                <td>%</td>
+              </tr>
+              <tr>
+                <td><strong>4. Biên độ nhiệt năm</strong></td>
+                <td>Nhiệt độ tháng cao nhất − Nhiệt độ tháng thấp nhất</td>
+                <td>°C</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2, 3, 4: LUYỆN TẬP TỪNG MỤC
+    ========================================================== -->
+    <section id="tab-m1" class="tab-panel">
+      <div class="sec-header">✍️ Luyện Mục 1: Khái quát chung (Thang 10 điểm)</div>
+      <div class="sec-body">
+        <div class="student-grid">
+          <div class="field"><label for="m1Name">Họ và tên (*)</label><input type="text" id="m1Name" placeholder="Ví dụ: Nguyễn Văn An" oninput="syncStudent('m1')" /></div>
+          <div class="field"><label for="m1Class">Lớp (*)</label><input type="text" id="m1Class" placeholder="Ví dụ: 12A1" oninput="syncStudent('m1')" /></div>
+          <button type="button" class="btn-primary" onclick="saveStudentInfo(true, 'm1')">Lưu thông tin</button>
+        </div>
+        <div id="quiz-m1"></div>
+      </div>
+    </section>
+
+    <section id="tab-m2" class="tab-panel">
+      <div class="sec-header blue">✍️ Luyện Mục 2: Thế mạnh &amp; Hạn chế (Thang 10 điểm)</div>
+      <div class="sec-body">
+        <div class="student-grid">
+          <div class="field"><label for="m2Name">Họ và tên (*)</label><input type="text" id="m2Name" placeholder="Ví dụ: Nguyễn Văn An" oninput="syncStudent('m2')" /></div>
+          <div class="field"><label for="m2Class">Lớp (*)</label><input type="text" id="m2Class" placeholder="Ví dụ: 12A1" oninput="syncStudent('m2')" /></div>
+          <button type="button" class="btn-primary" onclick="saveStudentInfo(true, 'm2')">Lưu thông tin</button>
+        </div>
+        <div id="quiz-m2"></div>
+      </div>
+    </section>
+
+    <section id="tab-m3" class="tab-panel">
+      <div class="sec-header green">✍️ Luyện Mục 3: Công nghiệp &amp; Dịch vụ (Thang 10 điểm)</div>
+      <div class="sec-body">
+        <div class="student-grid">
+          <div class="field"><label for="m3Name">Họ và tên (*)</label><input type="text" id="m3Name" placeholder="Ví dụ: Nguyễn Văn An" oninput="syncStudent('m3')" /></div>
+          <div class="field"><label for="m3Class">Lớp (*)</label><input type="text" id="m3Class" placeholder="Ví dụ: 12A1" oninput="syncStudent('m3')" /></div>
+          <button type="button" class="btn-primary" onclick="saveStudentInfo(true, 'm3')">Lưu thông tin</button>
+        </div>
+        <div id="quiz-m3"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 5: KIỂM TRA 50 PHÚT
+    ========================================================== -->
+    <section id="tab-exam" class="tab-panel">
+      <div class="sec-header navy">
+        <span>⏱️ KIỂM TRA 50 PHÚT — BÀI 25 (CHUẨN ĐỀ THI TN THPT)</span>
+        <span class="timer-badge" id="examTimerBadge">⏱️ 50:00</span>
+      </div>
+      <div class="sec-body">
+        <div class="student-grid">
+          <div class="field"><label for="examName">Họ và tên học sinh (*)</label><input type="text" id="examName" placeholder="Ví dụ: Nguyễn Văn An" oninput="syncStudent('exam')" /></div>
+          <div class="field"><label for="examClass">Lớp (*)</label><input type="text" id="examClass" placeholder="Ví dụ: 12A1" oninput="syncStudent('exam')" /></div>
+          <button type="button" class="btn-primary" onclick="saveStudentInfo(true, 'exam')">Lưu thông tin</button>
+        </div>
+
+        <div class="keyword-box" style="margin-bottom: 14px; background: #eff6ff; border-color: #93c5fd;">
+          <strong style="color: #0f294a;">📌 Cấu trúc chuẩn đề thi TN THPT 2025 (28 câu — 10,0 điểm — 50 phút):</strong><br/>
+          • <strong>Phần I (18 câu TN – 4,5đ):</strong> 6 câu/mục × 3 mục (0,25đ/câu).<br/>
+          • <strong>Phần II (4 câu Đúng/Sai – 4,0đ):</strong> 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ.<br/>
+          • <strong>Phần III (6 câu Trả lời ngắn – 1,5đ):</strong> 2 câu/mục × 3 mục (0,25đ/câu).
+        </div>
+
+        <div id="examStartScreen" class="exam-start-box">
+          <p style="margin: 0 0 14px; font-weight: 600; color: #334155;">
+            Nhập đầy đủ <strong>Họ và tên</strong> và <strong>Lớp</strong> ở trên, sau đó bấm nút bên dưới để bắt đầu làm bài 50 phút.
+          </p>
+          <button type="button" class="btn-navy" onclick="startExam()">🚀 Bắt đầu làm bài (50 phút)</button>
+        </div>
+
+        <div id="quiz-exam" class="hidden"></div>
+      </div>
+    </section>
+
+    <footer>
+      Trường Trung cấp Kỹ thuật Vân Phong • Bài 25 – Địa lí 12 (Kết nối tri thức) • Chuẩn đề thi Tốt nghiệp THPT
+    </footer>
+  </main>
+
+  <!-- MODAL PHÓNG TO SVG (#svgModal) -->
+  <div class="modal-backdrop" id="svgModal" onclick="if(event.target===this) closeZoom()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="zoomTitle">Sơ đồ minh họa</strong>
+        <div class="font-controls">
+          <button type="button" class="btn-font" onclick="zoomDiagram(-0.2)">➖ Thu nhỏ</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0)">100%</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0.2)">➕ Phóng to</button>
+          <button type="button" class="btn-close-modal" onclick="closeZoom()">✕ Đóng</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="zoomContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH GOOGLE SHEET
+    // =========================================================================
+    const SHEET_URL = "https://script.google.com/macros/s/AKfycbxaPbm3T1Oo_lBM0-lbz_ess_wTcw6jXq2-sbiIOiGxSKzYg7s--xu485bi7j5f1GIwPA/exec";
+    const SHEET_NAME = "Địa 12 - Bài 25";
+
+    // =========================================================================
+    // NGÂN HÀNG 51 CÂU HỎI CHUẨN ĐỀ THI TN THPT 2024 & 2025
+    // (3 mục × [12 TN + 2 Đúng/Sai + 3 Trả lời ngắn])
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        id: "m1",
+        num: 1,
+        label: "Luyện Mục 1 (Khái quát)",
+        mcq: [
+          {
+            q: "Vùng Đồng bằng sông Hồng (bản cập nhật 2025/2026) bao gồm 6 tỉnh/thành phố nào sau đây?",
+            opts: [
+              "Hà Nội, Hải Phòng, Bắc Ninh, Hưng Yên, Ninh Bình, Quảng Ninh.",
+              "Hà Nội, Hải Phòng, Thái Nguyên, Lạng Sơn, Bắc Ninh, Quảng Ninh.",
+              "Hà Nội, Hải Phòng, Thanh Hoá, Nghệ An, Ninh Bình, Hưng Yên.",
+              "Hà Nội, Hải Phòng, Phú Thọ, Tuyên Quang, Bắc Ninh, Hưng Yên."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Theo bản cập nhật 2025/2026, Đồng bằng sông Hồng gồm 6 tỉnh/TP: Thủ đô Hà Nội, TP. Hải Phòng và 4 tỉnh Bắc Ninh, Hưng Yên, Ninh Bình, Quảng Ninh."
+          },
+          {
+            q: "Bốn đặc khu biển đảo thuộc vùng Đồng bằng sông Hồng là",
+            opts: [
+              "Cát Hải, Bạch Long Vĩ (Hải Phòng); Cô Tô, Vân Đồn (Quảng Ninh).",
+              "Phú Quốc, Kiên Hải (An Giang); Côn Đảo (TP.HCM); Lý Sơn (Quảng Ngãi).",
+              "Hoàng Sa (Đà Nẵng); Trường Sa (Khánh Hoà); Phú Quý (Lâm Đồng); Cồn Cỏ (Quảng Trị).",
+              "Cát Bà, Đồ Sơn (Hải Phòng); Tuần Châu, Hạ Long (Quảng Ninh)."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Vùng biển ĐBSH rộng với nhiều đảo, quần đảo, trong đó có 4 đặc khu: Cát Hải, Bạch Long Vĩ (Hải Phòng) và Cô Tô, Vân Đồn (Quảng Ninh)."
+          },
+          {
+            q: "Ở phía bắc (qua địa phận tỉnh Quảng Ninh), Đồng bằng sông Hồng tiếp giáp với quốc gia nào sau đây?",
+            opts: ["Trung Quốc.", "Lào.", "Cam-pu-chia.", "Thái Lan."],
+            ans: 0,
+            exp: "[Nhận biết] ĐBSH tiếp giáp Trung Quốc (phía bắc - Quảng Ninh), Trung du và miền núi phía Bắc, Bắc Trung Bộ và vịnh Bắc Bộ (Biển Đông)."
+          },
+          {
+            q: "Đặc điểm dân số nổi bật nhất của vùng Đồng bằng sông Hồng năm 2024 là",
+            opts: [
+              "số dân đông nhất (24,75 triệu người), tỉ lệ tăng dân số (1,77%) và mật độ dân số (1 034 người/km²) cao nhất cả nước.",
+              "mật độ dân số thấp nhất cả nước nhưng diện tích tự nhiên lớn nhất cả nước.",
+              "chỉ có duy nhất dân tộc Kinh sinh sống và tỉ lệ dân thành thị đạt trên 70%.",
+              "quy mô dân số đứng thứ 3 cả nước và có xu hướng giảm nhanh."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Năm 2024: dân số 24,75 triệu (24,4% cả nước — đông nhất), tăng 1,77% (cao nhất), mật độ 1 034 người/km² (cao nhất), thành thị 38,1%."
+          },
+          {
+            q: "Căn cứ Bảng 25.1, tỉnh/thành phố nào trong vùng Đồng bằng sông Hồng có diện tích lớn nhất nhưng mật độ dân số thấp nhất?",
+            opts: [
+              "Quảng Ninh (6,21 nghìn km²; 224 người/km²).",
+              "Hà Nội (3,36 nghìn km²; 2 595 người/km²).",
+              "Hưng Yên (2,51 nghìn km²; 1 275 người/km²).",
+              "Hải Phòng (3,19 nghìn km²; 1 284 người/km²)."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu — đọc bảng số liệu] Quảng Ninh có diện tích lớn nhất vùng (6,21 nghìn km²) nhưng mật độ thấp nhất (224 người/km²) do nhiều đồi núi và đảo."
+          },
+          {
+            q: "Căn cứ Bảng 25.1, ba tỉnh/thành phố có mật độ dân số CAO HƠN mức trung bình toàn vùng (1 034 người/km²) là",
+            opts: [
+              "Hà Nội, Hải Phòng và Hưng Yên.",
+              "Bắc Ninh, Ninh Bình và Quảng Ninh.",
+              "Hà Nội, Bắc Ninh và Ninh Bình.",
+              "Hải Phòng, Hưng Yên và Quảng Ninh."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Hà Nội (2 595), Hải Phòng (1 284) và Hưng Yên (1 275) đều cao hơn mức trung bình toàn vùng (1 034 người/km²)."
+          },
+          {
+            q: "Căn cứ Bảng 25.1, tỉnh/thành phố nào có quy mô dân số và mật độ dân số CAO NHẤT vùng Đồng bằng sông Hồng?",
+            opts: [
+              "Hà Nội (8,72 triệu người; 2 595 người/km²).",
+              "Hải Phòng (4,10 triệu người; 1 284 người/km²).",
+              "Bắc Ninh (3,99 triệu người; 846 người/km²).",
+              "Ninh Bình (3,82 triệu người; 968 người/km²)."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Thủ đô Hà Nội dẫn đầu vùng cả về quy mô dân số (8,72 triệu người) lẫn mật độ dân số (2 595 người/km²)."
+          },
+          {
+            q: "Vị trí địa lí vừa tiếp giáp vịnh Bắc Bộ (Biển Đông), vừa giáp Trung Quốc và các vùng kinh tế lớn tạo thuận lợi chủ yếu nào cho Đồng bằng sông Hồng?",
+            opts: [
+              "Mở rộng giao lưu kinh tế trong nước và quốc tế bằng cả đường bộ, đường biển, đường hàng không.",
+              "Giúp vùng hoàn toàn không chịu ảnh hưởng của bão và gió mùa Đông Bắc.",
+              "Thuận lợi để vùng có diện tích tự nhiên lớn nhất trong 6 vùng kinh tế – xã hội.",
+              "Làm giảm mật độ dân số của Thủ đô Hà Nội xuống dưới mức trung bình cả nước."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Vị trí cầu nối đất liền – biển đảo – biên giới giúp ĐBSH giao lưu thuận lợi cả trong và ngoài nước."
+          },
+          {
+            q: "Các dân tộc sinh sống chủ yếu ở vùng Đồng bằng sông Hồng là",
+            opts: [
+              "Kinh, Dao, Tày, Sán Dìu, Mường...",
+              "Khơ-me, Chăm, Hoa, Gia-rai...",
+              "Ê-đê, Ba-na, Xơ-đăng, Cơ-ho...",
+              "Chỉ có duy nhất dân tộc Kinh."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Vùng có nhiều dân tộc sinh sống: Kinh, Dao, Tày, Sán Dìu, Mường..."
+          },
+          {
+            q: "Tỉ lệ tăng dân số của Đồng bằng sông Hồng (1,77% năm 2024) cao nhất cả nước chủ yếu do",
+            opts: [
+              "kinh tế phát triển năng động, thu hút mạnh lao động nhập cư từ các vùng khác đến làm việc và sinh sống.",
+              "tỉ suất sinh tự nhiên của vùng cao nhất cả nước và không thực hiện chính sách dân số.",
+              "vùng có tỉ lệ dân nông thôn cao nhất cả nước nên nhu cầu lao động nông nghiệp tăng vọt.",
+              "diện tích tự nhiên của vùng lớn nhất cả nước nên còn rất nhiều đất trống."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn đề 2025] ĐBSH là trung tâm kinh tế, công nghiệp, giáo dục hàng đầu nên thu hút lượng lớn dân nhập cư (tăng cơ học cao)."
+          },
+          {
+            q: "Bốn đặc khu Cát Hải, Bạch Long Vĩ (Hải Phòng) và Cô Tô, Vân Đồn (Quảng Ninh) có ý nghĩa chiến lược chủ yếu nào đối với vùng?",
+            opts: [
+              "Phát triển tổng hợp kinh tế biển (du lịch, cảng biển, thuỷ sản) gắn với bảo vệ chủ quyền, an ninh quốc phòng.",
+              "Phát triển chuyên canh cây lúa nước và cây công nghiệp lâu năm quy mô lớn nhất vùng.",
+              "Cung cấp toàn bộ nguồn than nâu và đá vôi cho các nhà máy nhiệt điện phía Bắc.",
+              "Là nơi tập trung mật độ dân số cao nhất vùng Đồng bằng sông Hồng."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn đề 2024] Hệ thống đảo và 4 đặc khu vừa giàu tiềm năng kinh tế biển vừa giữ vị trí tiền tiêu bảo vệ chủ quyền trên vịnh Bắc Bộ."
+          },
+          {
+            q: "Sự phân bố dân số chênh lệch rất lớn giữa Hà Nội (2 595 người/km²) và Quảng Ninh (224 người/km²) phản ánh điều gì?",
+            opts: [
+              "Mức độ tập trung dân cư phụ thuộc chặt chẽ vào đặc điểm địa hình, lịch sử khai thác và vai trò trung tâm đô thị.",
+              "Quảng Ninh không có tiềm năng phát triển kinh tế biển và du lịch.",
+              "Hà Nội có diện tích tự nhiên lớn gấp 10 lần tỉnh Quảng Ninh.",
+              "Dân cư trong vùng Đồng bằng sông Hồng phân bố hoàn toàn đồng đều."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Hà Nội là Thủ đô, địa hình đồng bằng nên mật độ rất cao; Quảng Ninh có diện tích lớn nhất vùng nhưng nhiều đồi núi và đảo nên mật độ thấp."
+          }
+        ],
+        tf: [
+          {
+            stem: "Cho thông tin sau về vùng Đồng bằng sông Hồng (năm 2024):",
+            quote: "“Đồng bằng sông Hồng gồm 6 tỉnh/thành phố (Hà Nội, Hải Phòng, Bắc Ninh, Hưng Yên, Ninh Bình, Quảng Ninh) với diện tích 23,94 nghìn km² (chiếm 7,2% cả nước). Năm 2024, dân số của vùng đạt 24,75 triệu người (chiếm 24,4% cả nước), tỉ lệ tăng dân số 1,77% và mật độ dân số 1 034 người/km² — đều cao nhất cả nước; tỉ lệ dân thành thị đạt 38,1%.”",
+            items: [
+              { text: "Đồng bằng sông Hồng là vùng có số dân đông nhất và mật độ dân số cao nhất cả nước.", ans: true, exp: "[Nhận biết] Đúng. 24,75 triệu người (24,4% cả nước) và 1 034 người/km² đều cao nhất nước." },
+              { text: "Đồng bằng sông Hồng chiếm gần 1/4 dân số cả nước nhưng diện tích chỉ chiếm 7,2% diện tích cả nước.", ans: true, exp: "[Thông hiểu] Đúng. 24,4% (gần 25% = 1/4) trên diện tích nhỏ (7,2%)." },
+              { text: "Tỉ lệ dân thành thị của vùng năm 2024 (38,1%) đã vượt quá một nửa tổng số dân toàn vùng.", ans: false, exp: "[Nhận biết — bẫy số liệu] Sai. 38,1% vẫn thấp hơn 50% (dân nông thôn chiếm 61,9%)." },
+              { text: "Dân số đông và mật độ dân số quá cao vừa tạo thị trường tiêu thụ lớn, vừa gây sức ép nặng nề lên việc làm, hạ tầng đô thị và môi trường.", ans: true, exp: "[Vận dụng] Đúng. Đây là tính hai mặt rõ rệt của đặc điểm dân số vùng ĐBSH." }
+            ]
+          },
+          {
+            stem: "Cho Bảng 25.1 về diện tích, dân số và mật độ dân số 6 tỉnh/TP vùng Đồng bằng sông Hồng:",
+            quote: "“• Hà Nội: 3,36 nghìn km² | 8,72 triệu | 2 595 ng/km². • Hải Phòng: 3,19 nghìn km² | 4,10 triệu | 1 284 ng/km². • Bắc Ninh: 4,71 nghìn km² | 3,99 triệu | 846 ng/km². • Ninh Bình: 3,94 nghìn km² | 3,82 triệu | 968 ng/km². • Hưng Yên: 2,51 nghìn km² | 3,21 triệu | 1 275 ng/km². • Quảng Ninh: 6,21 nghìn km² | 1,40 triệu | 224 ng/km².”",
+            items: [
+              { text: "Hưng Yên là tỉnh có diện tích tự nhiên nhỏ nhất trong 6 tỉnh/thành phố của vùng.", ans: true, exp: "[Nhận biết] Đúng. Hưng Yên có diện tích 2,51 nghìn km², nhỏ nhất trong 6 địa phương." },
+              { text: "Quảng Ninh có diện tích lớn nhất vùng nhưng số dân ít nhất vùng.", ans: true, exp: "[Nhận biết] Đúng. Quảng Ninh rộng 6,21 nghìn km² nhưng dân số 1,40 triệu người." },
+              { text: "Mật độ dân số của Thủ đô Hà Nội thấp hơn mật độ dân số của thành phố Hải Phòng.", ans: false, exp: "[Nhận biết — bẫy ngược] Sai. Hà Nội (2 595 ng/km²) cao hơn gấp đôi Hải Phòng (1 284 ng/km²)." },
+              { text: "Mật độ dân số cao ở Hà Nội, Hải Phòng và Hưng Yên đòi hỏi các địa phương này phải chú trọng quy hoạch đô thị xanh, giao thông công cộng và bảo vệ môi trường.", ans: true, exp: "[Vận dụng] Đúng. Giúp giảm quá tải hạ tầng và nâng cao chất lượng sống." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Năm 2024, Đồng bằng sông Hồng có diện tích 23,94 nghìn km² và số dân 24,75 triệu người (24 750 nghìn người). Tính mật độ dân số của vùng (đơn vị: người/km², làm tròn kết quả đến hàng đơn vị).",
+            unit: "người/km²",
+            ans: 1034,
+            exp: "Mật độ dân số = 24 750 000 ÷ 23 940 ≈ 1 033,83 → làm tròn đến hàng đơn vị là 1034 (người/km²)."
+          },
+          {
+            q: "Năm 2024, số dân của Đồng bằng sông Hồng là 24,75 triệu người, trong đó tỉ lệ dân thành thị chiếm 38,1%. Tính số dân thành thị của vùng năm 2024 (đơn vị: triệu người, làm tròn kết quả đến một chữ số thập phân).",
+            unit: "triệu người",
+            ans: 9.4,
+            exp: "Số dân thành thị = 24,75 × 38,1 ÷ 100 = 9,42975 → làm tròn đến một chữ số thập phân là 9,4 (triệu người)."
+          },
+          {
+            q: "Năm 2024, Đồng bằng sông Hồng chiếm 24,4% dân số cả nước và chiếm 7,2% diện tích cả nước. Cho biết tỉ trọng dân số của vùng cao gấp bao nhiêu lần tỉ trọng diện tích của vùng (làm tròn kết quả đến một chữ số thập phân).",
+            unit: "lần",
+            ans: 3.4,
+            exp: "Số lần gấp = 24,4 ÷ 7,2 ≈ 3,3888 → làm tròn đến một chữ số thập phân là 3,4 (lần)."
+          }
+        ]
+      },
+      {
+        id: "m2",
+        num: 2,
+        label: "Luyện Mục 2 (Thế mạnh & Hạn chế)",
+        mcq: [
+          {
+            q: "Khí hậu nhiệt đới ẩm gió mùa có mùa đông lạnh (2 – 3 tháng dưới 18°C) tạo thế mạnh nông nghiệp độc đáo nào cho Đồng bằng sông Hồng?",
+            opts: [
+              "Phát triển nông nghiệp nhiệt đới và trồng cây ưa lạnh vụ đông (rau, khoai tây, ngô đông...), đa dạng sản phẩm.",
+              "Chỉ trồng được duy nhất cây lúa nước, không trồng được rau màu.",
+              "Phát triển chuyên canh cây cao su và hồ tiêu lớn nhất cả nước.",
+              "Hoàn toàn không xảy ra rét đậm, rét hại ảnh hưởng đến cây trồng."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Mùa đông lạnh giúp ĐBSH có vụ đông trở thành vụ sản xuất chính với nhiều cây ưa lạnh (rau, khoai tây, ngô đông...)."
+          },
+          {
+            q: "Ý nghĩa chủ yếu của việc phát triển đa dạng cây thực phẩm ở Đồng bằng sông Hồng là",
+            opts: [
+              "phát huy thế mạnh, đáp ứng nhu cầu thị trường.",
+              "thay thế hoàn toàn diện tích trồng lúa nước trong vùng.",
+              "giảm tỉ trọng của ngành công nghiệp chế biến, chế tạo.",
+              "chỉ phục vụ nhu cầu xuất khẩu sang thị trường châu Phi."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn Câu 71 Đề TN 2024] ĐBSH có đất phù sa, mùa đông lạnh và dân cư đông, đô thị nhiều nên phát triển đa dạng cây thực phẩm giúp phát huy thế mạnh tự nhiên và đáp ứng nhu cầu thị trường lớn."
+          },
+          {
+            q: "Loại khoáng sản có trữ lượng lớn nhất ở Đồng bằng sông Hồng (chiếm trên 90% trữ lượng cả nước) là",
+            opts: [
+              "than (than đá ở Quảng Ninh, than nâu ở các tỉnh phía nam vùng).",
+              "a-pa-tít và đất hiếm.",
+              "bô-xít và quặng sắt.",
+              "dầu mỏ và khí tự nhiên."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Than là khoáng sản có trữ lượng lớn nhất vùng, chiếm trên 90% trữ lượng cả nước (than đá ở Quảng Ninh, than nâu ở các tỉnh phía nam vùng)."
+          },
+          {
+            q: "Các nguồn nước khoáng nổi tiếng phục vụ phát triển du lịch nghỉ dưỡng ở Đồng bằng sông Hồng là",
+            opts: [
+              "Quang Hanh (Quảng Ninh), Tiền Hải (Hưng Yên), Kênh Gà (Ninh Bình).",
+              "Bình Châu (Bà Rịa – Vũng Tàu), Vĩnh Hảo (Bình Thuận).",
+              "Kim Bôi (Phú Thọ), Mỹ Lâm (Tuyên Quang).",
+              "Đảnh Thạnh (Khánh Hoà), Hội Vân (Bình Định)."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Ba nguồn nước khoáng tiêu biểu trong vùng là Quang Hanh (Quảng Ninh), Tiền Hải (Hưng Yên) và Kênh Gà (Ninh Bình)."
+          },
+          {
+            q: "Di sản thiên nhiên thế giới nổi tiếng nằm ở vùng biển Đồng bằng sông Hồng là",
+            opts: [
+              "quần thể Vịnh Hạ Long – quần đảo Cát Bà.",
+              "Vườn quốc gia Phong Nha – Kẻ Bàng.",
+              "Quần thể di tích Cố đô Huế.",
+              "Thánh địa Mỹ Sơn và Phố cổ Hội An."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Quần thể Vịnh Hạ Long – quần đảo Cát Bà là Di sản thiên nhiên thế giới liên tỉnh đầu tiên của Việt Nam."
+          },
+          {
+            q: "Hai Khu dự trữ sinh quyển thế giới tiêu biểu của vùng Đồng bằng sông Hồng là",
+            opts: [
+              "Cát Bà và Châu thổ sông Hồng.",
+              "Cần Giờ và Cát Tiên.",
+              "Cù Lao Chàm và Núi Chúa.",
+              "Mũi Cà Mau và Kiên Giang."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Vùng có VQG Ba Vì (Hà Nội), Cát Bà (Hải Phòng) và 2 Khu dự trữ sinh quyển thế giới là Cát Bà và Châu thổ sông Hồng."
+          },
+          {
+            q: "Thế mạnh nổi bật nhất về nguồn lao động của vùng Đồng bằng sông Hồng so với các vùng khác là",
+            opts: [
+              "lao động dồi dào và có chất lượng cao hàng đầu cả nước.",
+              "tỉ lệ lao động chưa qua đào tạo cao nhất cả nước.",
+              "phân bố hoàn toàn ở khu vực miền núi, làm nông nghiệp là chủ yếu.",
+              "chi phí lao động thấp nhất nhưng thiếu kinh nghiệm sản xuất."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] ĐBSH tập trung nhiều trường đại học, viện nghiên cứu, cơ sở đào tạo nên có nguồn lao động dồi dào, chất lượng cao hàng đầu cả nước."
+          },
+          {
+            q: "Hạn chế chủ yếu về mặt tự nhiên gây trở ngại cho phát triển kinh tế – xã hội ở Đồng bằng sông Hồng là",
+            opts: [
+              "thiên tai (bão, áp thấp nhiệt đới, lũ lụt, rét đậm, rét hại) và biến đổi khí hậu (nước biển dâng, xâm nhập mặn).",
+              "thiếu hoàn toàn hệ thống sông ngòi và nguồn nước ngọt cho sản xuất.",
+              "địa hình 100% là núi cao hiểm trở gây chia cắt giao thông.",
+              "khí hậu khô nóng kéo dài 10 tháng trong năm không có mưa."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Bão, áp thấp nhiệt đới, lũ lụt, rét đậm rét hại cùng nước biển dâng, xâm nhập mặn là những hạn chế tự nhiên lớn."
+          },
+          {
+            q: "Hạn chế chủ yếu về mặt kinh tế – xã hội ở Đồng bằng sông Hồng hiện nay là",
+            opts: [
+              "dân số quá đông, mật độ cao gây sức ép lớn lên việc làm, tài nguyên, môi trường và quá tải hạ tầng đô thị.",
+              "thiếu vốn đầu tư nước ngoài và cơ sở hạ tầng giao thông kém phát triển nhất nước.",
+              "thiếu hụt nguồn lao động có trình độ chuyên môn kĩ thuật.",
+              "thị trường tiêu thụ tại chỗ quá nhỏ hẹp không đủ tiêu thụ hàng hoá."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Mật độ dân số 1 034 người/km² (cao nhất nước) gây áp lực lớn lên việc làm, môi trường và hạ tầng đô thị lớn."
+          },
+          {
+            q: "Ngư trường trọng điểm nằm trong vùng biển Đồng bằng sông Hồng là",
+            opts: [
+              "ngư trường Hải Phòng – Quảng Ninh.",
+              "ngư trường Cà Mau – Kiên Giang.",
+              "ngư trường Ninh Thuận – Bình Thuận – Bà Rịa – Vũng Tàu.",
+              "ngư trường quần đảo Trường Sa."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Vùng biển ĐBSH có ngư trường trọng điểm Hải Phòng – Quảng Ninh, nhiều vịnh và cửa sông thuận lợi cho thuỷ sản, cảng biển và du lịch."
+          },
+          {
+            q: "Chính sách tái cơ cấu kinh tế ở Đồng bằng sông Hồng hiện nay đang hướng tới ba trụ cột hiện đại nào?",
+            opts: [
+              "Kinh tế số, kinh tế xanh và kinh tế tuần hoàn.",
+              "Kinh tế tự cung tự túc, kinh tế khai thác thô và kinh tế bao cấp.",
+              "Chỉ tập trung duy nhất vào kinh tế nông nghiệp truyền thống.",
+              "Hạn chế thu hút vốn đầu tư nước ngoài (FDI) vào khu công nghiệp."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Chính sách tái cơ cấu vùng ĐBSH đẩy mạnh kinh tế số, kinh tế xanh và kinh tế tuần hoàn."
+          },
+          {
+            q: "Giải pháp chủ yếu để giảm sức ép về việc làm, môi trường và quá tải hạ tầng đô thị ở Đồng bằng sông Hồng là",
+            opts: [
+              "phát triển đô thị vệ tinh, đẩy mạnh công nghiệp công nghệ cao – dịch vụ và đầu tư hạ tầng xanh, giao thông công cộng.",
+              "tập trung xây dựng thêm nhiều khu công nghiệp nặng ngay trong trung tâm nội đô Hà Nội.",
+              "thu hẹp diện tích rừng ngập mặn ven biển và khu dự trữ sinh quyển để mở rộng đất ở.",
+              "ngừng phát triển các ngành dịch vụ và thương mại để hạn chế lao động nhập cư."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn đề 2024] Giãn dân ra đô thị vệ tinh, chuyển sang ngành công nghệ cao – dịch vụ ít ô nhiễm và đầu tư giao thông công cộng là giải pháp căn cơ."
+          }
+        ],
+        tf: [
+          {
+            stem: "Cho thông tin sau về điều kiện tự nhiên và tài nguyên thiên nhiên Đồng bằng sông Hồng:",
+            quote: "“Đồng bằng sông Hồng có đất phù sa màu mỡ do hệ thống sông Hồng – sông Thái Bình bồi đắp; khí hậu nhiệt đới ẩm gió mùa có mùa đông lạnh (2–3 tháng dưới 18°C); khoáng sản nổi bật là than (chiếm trên 90% trữ lượng cả nước); bờ biển từ Quảng Ninh đến Ninh Bình với quần thể Vịnh Hạ Long – quần đảo Cát Bà. Tuy nhiên, vùng chịu nhiều thiên tai và biến đổi khí hậu.”",
+            items: [
+              { text: "Đất phù sa màu mỡ của hệ thống sông Hồng – sông Thái Bình thuận lợi chuyên canh cây lương thực, thực phẩm.", ans: true, exp: "[Nhận biết] Đúng. Là đồng bằng châu thổ lớn thứ hai cả nước." },
+              { text: "Nhờ có mùa đông lạnh nên Đồng bằng sông Hồng trồng được nhiều loại cây ưa lạnh vụ đông như rau, khoai tây, ngô đông.", ans: true, exp: "[Nhận biết] Đúng. Đây là lợi thế khí hậu đặc sắc của vùng." },
+              { text: "Đồng bằng sông Hồng hoàn toàn không có tài nguyên khoáng sản phục vụ công nghiệp năng lượng và vật liệu xây dựng.", ans: false, exp: "[Nhận biết — bẫy phủ định] Sai. Vùng chiếm trên 90% trữ lượng than cả nước, ngoài ra còn có đá vôi, sét, cao lanh." },
+              { text: "Nước biển dâng và xâm nhập mặn do biến đổi khí hậu là những thách thức đòi hỏi vùng phải bảo vệ rừng ngập mặn ven biển và nâng cấp hệ thống đê điều.", ans: true, exp: "[Vận dụng] Đúng. Giải pháp thích ứng thiết thực cho các tỉnh ven biển của vùng." }
+            ]
+          },
+          {
+            stem: "Cho thông tin sau về điều kiện kinh tế – xã hội vùng Đồng bằng sông Hồng:",
+            quote: "“Đồng bằng sông Hồng có dân số đông, nguồn lao động dồi dào với chất lượng cao hàng đầu cả nước; cơ sở hạ tầng đồng bộ, hiện đại; sức hút vốn đầu tư nước ngoài (FDI) rất lớn và lịch sử – văn hoá lâu đời. Tuy nhiên, dân số quá đông và mật độ cao gây sức ép lớn lên việc làm, môi trường và làm quá tải hạ tầng một số đô thị lớn.”",
+            items: [
+              { text: "Nguồn lao động có chất lượng cao hàng đầu cả nước là thế mạnh kinh tế – xã hội nổi bật của vùng.", ans: true, exp: "[Nhận biết] Đúng. Thông tin nêu trực tiếp trong ngữ liệu." },
+              { text: "Sức hút vốn đầu tư trực tiếp nước ngoài (FDI) của Đồng bằng sông Hồng rất thấp do thiếu cơ sở hạ tầng.", ans: false, exp: "[Nhận biết — bẫy ngược] Sai. Vùng có hạ tầng đồng bộ, hiện đại và sức hút vốn FDI rất lớn." },
+              { text: "Lịch sử – văn hoá lâu đời với nhiều di sản thế giới, di tích và lễ hội là tài nguyên quý để phát triển du lịch văn hoá.", ans: true, exp: "[Thông hiểu] Đúng. Tiêu biểu như Hoàng thành Thăng Long, Tràng An, các lễ hội truyền thống." },
+              { text: "Chuyển dịch mạnh sang kinh tế số, kinh tế xanh và kinh tế tuần hoàn là hướng đi phù hợp để vừa tăng trưởng nhanh vừa giảm áp lực môi trường.", ans: true, exp: "[Vận dụng] Đúng. Phù hợp với chính sách tái cơ cấu kinh tế bền vững của vùng." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Năm 2024, dân số Đồng bằng sông Hồng là 24,75 triệu người và tỉ lệ dân thành thị là 38,1%. Tính số dân nông thôn của vùng năm 2024 (đơn vị: triệu người, làm tròn kết quả đến một chữ số thập phân).",
+            unit: "triệu người",
+            ans: 15.3,
+            exp: "Tỉ lệ dân nông thôn = 100% − 38,1% = 61,9% → Số dân nông thôn = 24,75 × 61,9 ÷ 100 = 15,32025 ≈ 15,3 (triệu người)."
+          },
+          {
+            q: "Năm 2024, mật độ dân số của Đồng bằng sông Hồng là 1 034 người/km², của Trung du và miền núi phía Bắc là 136 người/km². Cho biết mật độ dân số của Đồng bằng sông Hồng cao gấp bao nhiêu lần Trung du và miền núi phía Bắc (làm tròn kết quả đến một chữ số thập phân).",
+            unit: "lần",
+            ans: 7.6,
+            exp: "Số lần gấp = 1 034 ÷ 136 ≈ 7,6029 → làm tròn đến một chữ số thập phân là 7,6 (lần)."
+          },
+          {
+            q: "Tại trạm khí tượng Láng (Hà Nội), nhiệt độ trung bình tháng cao nhất là 29,4°C (tháng 7) và tháng thấp nhất là 16,6°C (tháng 1). Tính biên độ nhiệt độ trung bình năm tại trạm Láng (đơn vị: °C, làm tròn kết quả đến một chữ số thập phân).",
+            unit: "°C",
+            ans: 12.8,
+            exp: "Biên độ nhiệt năm = 29,4 − 16,6 = 12,8 (°C)."
+          }
+        ]
+      },
+      {
+        id: "m3",
+        num: 3,
+        label: "Luyện Mục 3 (Công nghiệp & Dịch vụ)",
+        mcq: [
+          {
+            q: "Vị thế của ngành công nghiệp vùng Đồng bằng sông Hồng so với cả nước hiện nay là",
+            opts: [
+              "giá trị sản xuất công nghiệp đứng đầu cả nước, cơ cấu ngành đa dạng và tăng trưởng nhanh.",
+              "giá trị sản xuất công nghiệp đứng thứ 4 cả nước, chủ yếu là khai khoáng thô.",
+              "chỉ tập trung phát triển công nghiệp chế biến nông sản nhỏ lẻ.",
+              "chưa hình thành khu công nghiệp và khu công nghệ cao."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] ĐBSH có giá trị sản xuất công nghiệp đứng đầu cả nước, cơ cấu đa dạng, nhiều KCN và Khu công nghệ cao Hoà Lạc."
+          },
+          {
+            q: "Ngành công nghiệp sản xuất sản phẩm điện tử, máy vi tính ở Đồng bằng sông Hồng phát triển rất nhanh và phân bố trọng điểm tại ba địa phương nào?",
+            opts: [
+              "Bắc Ninh, Hà Nội và Hải Phòng.",
+              "Ninh Bình, Hưng Yên và Quảng Ninh.",
+              "Quảng Ninh, Ninh Bình và Bắc Ninh.",
+              "Chỉ tập trung duy nhất ở tỉnh Hưng Yên."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Bảng 25.2: Sản xuất sản phẩm điện tử, máy vi tính phát triển mạnh tại Bắc Ninh, Hà Nội và Hải Phòng."
+          },
+          {
+            q: "Ngành công nghiệp sản xuất ô tô và xe có động cơ khác ở Đồng bằng sông Hồng (có doanh nghiệp FDI, tham gia chuỗi cung ứng toàn cầu) phân bố trọng điểm ở",
+            opts: [
+              "Hà Nội, Hải Phòng và Ninh Bình.",
+              "Quảng Ninh, Bắc Ninh và Hưng Yên.",
+              "Chỉ tập trung ở tỉnh Quảng Ninh.",
+              "Chưa phát triển ở bất kì tỉnh nào trong vùng."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Bảng 25.2: Sản xuất ô tô và xe có động cơ khác tập trung tại Hà Nội, Hải Phòng và Ninh Bình."
+          },
+          {
+            q: "Các nhà máy nhiệt điện chạy than công suất lớn ở vùng Đồng bằng sông Hồng là",
+            opts: [
+              "Hải Phòng, Phả Lại (Hải Phòng); Cẩm Phả, Quảng Ninh, Mông Dương (Quảng Ninh); Thái Bình (Hưng Yên).",
+              "Phú Mỹ, Cà Mau, Nhơn Trạch, Ô Môn.",
+              "Sơn La, Hoà Bình, Lai Châu, Ialy.",
+              "Vĩnh Tân, Duyên Hải, Sông Hậu."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Bảng 25.2: Các nhà máy nhiệt điện than lớn nằm ở Hải Phòng (Hải Phòng, Phả Lại), Quảng Ninh (Cẩm Phả, Quảng Ninh, Mông Dương) và Hưng Yên (Thái Bình)."
+          },
+          {
+            q: "Ngành khai thác than ở Quảng Ninh hiện nay đang thực hiện giải pháp bảo vệ môi trường quan trọng nào?",
+            opts: [
+              "Dừng một số mỏ lộ thiên, tăng cường ứng dụng công nghệ cao để giảm thất thoát tài nguyên và ô nhiễm môi trường.",
+              "Mở rộng tối đa các mỏ khai thác lộ thiên gần vịnh Hạ Long.",
+              "Quay lại phương pháp khai thác thủ công không cần máy móc.",
+              "Ngừng hoàn toàn việc cung cấp than cho các nhà máy nhiệt điện."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Quảng Ninh dừng một số mỏ lộ thiên, tăng công nghệ cao nhằm giảm thất thoát và bảo vệ môi trường cảnh quan."
+          },
+          {
+            q: "Trong cơ cấu GRDP của vùng Đồng bằng sông Hồng hiện nay, khu vực kinh tế nào chiếm tỉ trọng CAO NHẤT?",
+            opts: [
+              "Dịch vụ.",
+              "Nông nghiệp, lâm nghiệp và thuỷ sản.",
+              "Công nghiệp khai khoáng.",
+              "Thuế sản phẩm trừ trợ cấp sản phẩm."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Dịch vụ phát triển mạnh, chiếm tỉ trọng cao nhất trong GRDP của vùng ĐBSH."
+          },
+          {
+            q: "Dịch vụ tiêu dùng ngày càng phát triển ở Đồng bằng sông Hồng chủ yếu do",
+            opts: [
+              "sản xuất phát triển, mức sống của người dân tăng, mạng lưới đô thị mở rộng.",
+              "nông nghiệp hàng hoá phát triển, lao động có chuyên môn, cơ cấu dân số trẻ.",
+              "thu hút nhiều dự án đầu tư, có cơ sở hạ tầng hiện đại, tỉ lệ dân nhập cư tăng.",
+              "tài nguyên khoáng sản phong phú, khí hậu có mùa đông lạnh, nhiều đảo ven bờ."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn Câu 5 Đề TN 2025] Sản xuất phát triển, mức sống người dân tăng và mạng lưới đô thị mở rộng là 3 nguyên nhân trực tiếp thúc đẩy dịch vụ tiêu dùng."
+          },
+          {
+            q: "Ba cảng hàng không quốc tế quan trọng của vùng Đồng bằng sông Hồng hiện nay là",
+            opts: [
+              "Nội Bài (Hà Nội), Cát Bi (Hải Phòng) và Vân Đồn (Quảng Ninh).",
+              "Nội Bài, Đà Nẵng và Tân Sơn Nhất.",
+              "Cát Bi, Phú Bài và Cam Ranh.",
+              "Vân Đồn, Vinh và Cần Thơ."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Vùng có 3 sân bay quốc tế là Nội Bài, Cát Bi và Vân Đồn, cùng 2 đầu mối GTVT lớn nhất là Hà Nội và Hải Phòng."
+          },
+          {
+            q: "Về hoạt động thương mại, Đồng bằng sông Hồng có vị thế nổi bật nào so với cả nước hiện nay?",
+            opts: [
+              "Nội thương sôi động và có trị giá xuất khẩu lớn nhất cả nước.",
+              "Chỉ phát triển nội thương, chưa có hoạt động xuất nhập khẩu.",
+              "Trị giá xuất khẩu thấp nhất trong các vùng kinh tế – xã hội.",
+              "Hoạt động thương mại chỉ tập trung duy nhất ở tỉnh Ninh Bình."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] ĐBSH có nội thương rất sôi động (Hà Nội, Hải Phòng) và trị giá xuất khẩu lớn nhất cả nước."
+          },
+          {
+            q: "Các lĩnh vực dịch vụ chất lượng cao như tài chính – ngân hàng, bưu chính viễn thông, giáo dục – y tế ở Đồng bằng sông Hồng có trung tâm lớn nhất là",
+            opts: ["Hà Nội.", "Ninh Bình.", "Hưng Yên.", "Bắc Ninh."],
+            ans: 0,
+            exp: "[Nhận biết] Thủ đô Hà Nội là trung tâm tài chính – ngân hàng, bưu chính viễn thông, giáo dục – đào tạo và y tế hàng đầu của vùng và cả nước."
+          },
+          {
+            q: "Ngành công nghiệp chế biến thực phẩm và dệt, sản xuất trang phục phát triển mạnh ở Hà Nội, Ninh Bình, Hưng Yên chủ yếu dựa vào hai lợi thế nào?",
+            opts: [
+              "Nguồn lao động dồi dào và thị trường tiêu thụ lớn.",
+              "Trữ lượng than đá lớn nhất cả nước và nhiều cảng nước sâu.",
+              "Diện tích rừng tự nhiên rộng và nhiều mỏ kim loại màu.",
+              "Mật độ dân số thưa thớt và khí hậu cận xích đạo nóng quanh năm."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Bảng 25.2: Chế biến thực phẩm và dệt, sản xuất trang phục phát triển mạnh nhờ lao động dồi dào và thị trường tiêu thụ rộng lớn."
+          },
+          {
+            q: "Giải pháp chủ yếu để chuyển dịch công nghiệp vùng Đồng bằng sông Hồng theo hướng hiện đại và bền vững là",
+            opts: [
+              "phát triển công nghiệp công nghệ cao, tham gia chuỗi giá trị toàn cầu và tăng cường bảo vệ môi trường.",
+              "mở rộng các mỏ than lộ thiên, tăng tỉ trọng ngành thâm dụng tài nguyên và lao động giản đơn.",
+              "ngừng thu hút vốn FDI vào các khu công nghiệp ở Bắc Ninh, Hải Phòng và Hà Nội.",
+              "chỉ tập trung phát triển nhiệt điện than để tăng nhanh sản lượng điện."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn đề 2024] Hiện đại hoá, công nghệ cao, tham gia chuỗi giá trị toàn cầu và bảo vệ môi trường là định hướng phát triển công nghiệp bền vững của vùng."
+          }
+        ],
+        tf: [
+          {
+            stem: "Cho thông tin sau về ngành công nghiệp vùng Đồng bằng sông Hồng:",
+            quote: "“Đồng bằng sông Hồng có giá trị sản xuất công nghiệp đứng đầu cả nước, tập trung nhiều khu công nghiệp và Khu công nghệ cao Hoà Lạc (Hà Nội). Các ngành nổi bật gồm: điện tử – máy vi tính (Bắc Ninh, Hà Nội, Hải Phòng), ô tô (Hà Nội, Hải Phòng, Ninh Bình), chế biến thực phẩm – dệt may, nhiệt điện than và khai thác than (Quảng Ninh).”",
+            items: [
+              { text: "Đồng bằng sông Hồng là vùng có giá trị sản xuất công nghiệp đứng đầu cả nước.", ans: true, exp: "[Nhận biết] Đúng. Thông tin nêu trực tiếp trong ngữ liệu." },
+              { text: "Khu công nghệ cao Hoà Lạc nằm ở thành phố Hải Phòng.", ans: false, exp: "[Nhận biết — bẫy địa danh] Sai. Khu công nghệ cao Hoà Lạc thuộc Thủ đô HÀ NỘI." },
+              { text: "Ngành sản xuất sản phẩm điện tử, máy vi tính và ô tô giúp công nghiệp vùng tham gia sâu vào chuỗi cung ứng toàn cầu.", ans: true, exp: "[Thông hiểu] Đúng. Đây là các ngành công nghệ cao, thu hút mạnh doanh nghiệp FDI." },
+              { text: "Việc dừng một số mỏ than lộ thiên ở Quảng Ninh và áp dụng công nghệ cao giúp giảm thất thoát tài nguyên và bảo vệ môi trường vịnh Hạ Long.", ans: true, exp: "[Vận dụng] Đúng. Hài hoà giữa phát triển công nghiệp khai khoáng với du lịch và môi trường." }
+            ]
+          },
+          {
+            stem: "Cho thông tin sau về ngành dịch vụ vùng Đồng bằng sông Hồng:",
+            quote: "“Dịch vụ chiếm tỉ trọng cao nhất trong GRDP của Đồng bằng sông Hồng. Giao thông vận tải đồng bộ với hai đầu mối lớn nhất là Hà Nội và Hải Phòng cùng 3 sân bay quốc tế (Nội Bài, Cát Bi, Vân Đồn). Vùng có trị giá xuất khẩu lớn nhất cả nước; du lịch là ngành kinh tế mũi nhọn với nhiều di sản nổi tiếng (Vịnh Hạ Long – Cát Bà, Tràng An, Hoàng thành Thăng Long...).”",
+            items: [
+              { text: "Dịch vụ là khu vực kinh tế chiếm tỉ trọng cao nhất trong cơ cấu GRDP của vùng Đồng bằng sông Hồng.", ans: true, exp: "[Nhận biết] Đúng. Nêu trực tiếp trong đoạn thông tin." },
+              { text: "Đồng bằng sông Hồng có trị giá xuất khẩu hàng hoá lớn nhất cả nước.", ans: true, exp: "[Nhận biết] Đúng. Nhờ công nghiệp điện tử, chế biến phát triển mạnh và hạ tầng cảng biển – sân bay thuận lợi." },
+              { text: "Hải Phòng chỉ phát triển giao thông đường bộ, chưa có cảng biển quốc tế và sân bay quốc tế.", ans: false, exp: "[Nhận biết — bẫy phủ định] Sai. Hải Phòng có cảng biển quốc tế cửa ngõ phía Bắc và sân bay quốc tế Cát Bi." },
+              { text: "Phát triển đồng bộ giao thông vận tải, thương mại và du lịch góp phần khẳng định vai trò đầu tàu kinh tế phía Bắc của Đồng bằng sông Hồng.", ans: true, exp: "[Vận dụng] Đúng. Tạo sức lan toả mạnh mẽ tới các vùng lân cận." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Năm 2024, tổng diện tích của Đồng bằng sông Hồng là 23,94 nghìn km², trong đó Quảng Ninh có diện tích 6,21 nghìn km². Tính tỉ trọng diện tích của tỉnh Quảng Ninh trong toàn vùng (đơn vị: %, làm tròn kết quả đến một chữ số thập phân).",
+            unit: "%",
+            ans: 25.9,
+            exp: "Tỉ trọng diện tích Quảng Ninh = (6,21 ÷ 23,94) × 100 ≈ 25,9398% → làm tròn đến một chữ số thập phân là 25,9 (%)."
+          },
+          {
+            q: "Thủ đô Hà Nội có diện tích 3,36 nghìn km² và dân số 8,72 triệu người (8 720 nghìn người). Tính mật độ dân số của Thủ đô Hà Nội (đơn vị: người/km², làm tròn kết quả đến hàng đơn vị).",
+            unit: "người/km²",
+            ans: 2595,
+            exp: "Mật độ dân số Hà Nội = 8 720 000 ÷ 3 360 ≈ 2 595,238 → làm tròn đến hàng đơn vị là 2595 (người/km²)."
+          },
+          {
+            q: "Một năm cả nước có tổng trị giá xuất khẩu đạt 405,9 tỉ USD, trong đó vùng Đồng bằng sông Hồng chiếm 35,2%. Tính trị giá xuất khẩu của vùng Đồng bằng sông Hồng (đơn vị: tỉ USD, làm tròn kết quả đến một chữ số thập phân).",
+            unit: "tỉ USD",
+            ans: 142.9,
+            exp: "Trị giá xuất khẩu ĐBSH = 405,9 × 35,2 ÷ 100 = 142,8768 → làm tròn đến một chữ số thập phân là 142,9 (tỉ USD)."
+          }
+        ]
+      }
+    ];
+
+    const sectionState = {};
+    let examState = null;
+    let examTimerInterval = null;
+    let examRemainingSeconds = 50 * 60;
+    const lastPayloads = {};
+
+    // ---------- TOAST NOTIFICATION (#toast) ----------
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = "toast-box show" + (isError ? " error" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.className = "toast-box"; }, 3400);
+    }
+
+    // ---------- FONT SIZE CONTROLS (diali12_fontsize) ----------
+    let fontScale = 1;
+    try { fontScale = parseFloat(localStorage.getItem("diali12_fontsize") || "1"); } catch (e) {}
+    function applyFont() {
+      fontScale = Math.min(1.4, Math.max(0.85, Math.round(fontScale * 10) / 10));
+      document.documentElement.style.setProperty("--fs", fontScale);
+      try { localStorage.setItem("diali12_fontsize", fontScale); } catch (e) {}
+    }
+    function changeFont(delta) { fontScale += delta; applyFont(); }
+    function resetFont() { fontScale = 1; applyFont(); }
+
+    // ---------- TAB SWITCHING ----------
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ---------- SVG ZOOM MODAL (#svgModal) ----------
+    let currentZoom = 1;
+    function openZoom(svgId, title) {
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl) return;
+      document.getElementById("zoomTitle").textContent = title;
+      const container = document.getElementById("zoomContainer");
+      container.innerHTML = "";
+      const clone = svgEl.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.removeAttribute("onclick");
+      clone.style.cursor = "default";
+      container.appendChild(clone);
+      currentZoom = 1;
+      container.style.transform = "scale(1)";
+      document.getElementById("svgModal").classList.add("open");
+    }
+    function zoomDiagram(delta) {
+      if (delta === 0) currentZoom = 1;
+      else currentZoom = Math.min(2.2, Math.max(0.6, Math.round((currentZoom + delta) * 10) / 10));
+      document.getElementById("zoomContainer").style.transform = `scale(${currentZoom})`;
+    }
+    function closeZoom() {
+      document.getElementById("svgModal").classList.remove("open");
+    }
+
+    // ---------- STUDENT INFO (ĐỒNG BỘ GIỮA TẤT CẢ CÁC TAB) ----------
+    const STUDENT_PREFIXES = ["m1", "m2", "m3", "exam"];
+
+    function loadStudentInfo() {
+      let savedName = "", savedClass = "";
+      try {
+        savedName = localStorage.getItem("diali12_student_name") || "";
+        savedClass = localStorage.getItem("diali12_student_class") || "";
+      } catch (e) {}
+      STUDENT_PREFIXES.forEach(p => {
+        const nEl = document.getElementById(p + "Name");
+        const cEl = document.getElementById(p + "Class");
+        if (nEl) nEl.value = savedName;
+        if (cEl) cEl.value = savedClass;
+      });
+    }
+
+    function syncStudent(sourcePrefix) {
+      const name = document.getElementById(sourcePrefix + "Name").value;
+      const cls = document.getElementById(sourcePrefix + "Class").value;
+      STUDENT_PREFIXES.forEach(p => {
+        if (p !== sourcePrefix) {
+          document.getElementById(p + "Name").value = name;
+          document.getElementById(p + "Class").value = cls;
+        }
+      });
+    }
+
+    function saveStudentInfo(showFeedback, prefix) {
+      syncStudent(prefix);
+      const name = document.getElementById(prefix + "Name").value.trim();
+      const cls = document.getElementById(prefix + "Class").value.trim();
+      if (!name || !cls) {
+        if (showFeedback) showToast("Vui lòng nhập đầy đủ Họ và tên và Lớp!", true);
+        return false;
+      }
+      try {
+        localStorage.setItem("diali12_student_name", name);
+        localStorage.setItem("diali12_student_class", cls);
+      } catch (e) {}
+      if (showFeedback) showToast(`Đã lưu: ${name} – Lớp ${cls}`);
+      return true;
+    }
+
+    // ---------- UTILITIES ----------
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function cloneAndShuffleMcq(item) {
+      const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      return { q: item.q, opts: shuffleArray(indexed), exp: item.exp };
+    }
+
+    function cloneTf(item) {
+      return { stem: item.stem, quote: item.quote, items: item.items.map(it => ({ ...it })) };
+    }
+
+    function parseVNNumber(str) {
+      if (!str) return NaN;
+      const cleaned = str.trim().replace(/\s+/g, "").replace(",", ".");
+      if (!/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+      return parseFloat(cleaned);
+    }
+
+    function saveBestScoreToHome(score) {
+      const scoreText = score.toFixed(2).replace(/\.00$/, "");
+      try {
+        const prevHome = parseFloat((localStorage.getItem("diali12_score_bai25") || "").replace(",", "."));
+        if (isNaN(prevHome) || score > prevHome) {
+          localStorage.setItem("diali12_score_bai25", scoreText.replace(".", ","));
+        }
+      } catch (e) {}
+    }
+
+    function sendScoreToSheet(key, syncElId, retryBtnId) {
+      const payload = lastPayloads[key];
+      if (!payload) return;
+      const syncEl = document.getElementById(syncElId);
+      const retryBtn = document.getElementById(retryBtnId);
+      if (syncEl) {
+        syncEl.style.color = "#0369a1";
+        syncEl.textContent = "⏳ Đang gửi điểm về bảng theo dõi của giáo viên...";
+      }
+      if (retryBtn) retryBtn.classList.add("hidden");
+
+      fetch(SHEET_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        if (syncEl) {
+          syncEl.style.color = "#15803d";
+          syncEl.textContent = "✅ Đã gửi kết quả thành công lên hệ thống theo dõi!";
+        }
+      })
+      .catch(() => {
+        if (syncEl) {
+          syncEl.style.color = "#b45309";
+          syncEl.textContent = "⚠️ Chưa gửi được trực tuyến (mạng chập chờn), điểm đã lưu trên máy của em.";
+        }
+        if (retryBtn) retryBtn.classList.remove("hidden");
+      });
+    }
+
+    // ---------- A. LUYỆN TẬP TỪNG MỤC (9 TN + 2 Đ/S + 3 TLN = 10Đ) ----------
+    function prepareSectionState(sec, shuffleQuestions) {
+      const mcqSource = shuffleQuestions ? shuffleArray(sec.mcq) : sec.mcq.slice();
+      const mcqList = mcqSource.slice(0, 9).map(cloneAndShuffleMcq);
+      const tfList = (shuffleQuestions ? shuffleArray(sec.tf) : sec.tf).map(cloneTf);
+      const saList = (shuffleQuestions ? shuffleArray(sec.sa) : sec.sa).map(item => ({ ...item }));
+      sectionState[sec.id] = { meta: sec, mcq: mcqList, tf: tfList, sa: saList, submitted: false };
+    }
+
+    function renderSectionQuiz(secId) {
+      const st = sectionState[secId];
+      const container = document.getElementById(`quiz-${secId}`);
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider">
+          <span>PHẦN I. Trắc nghiệm 4 lựa chọn (9 câu – 0,5đ/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      st.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="${secId}-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="${secId}_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="${secId}-mcq-exp-${idx}"><strong>Giải thích:</strong> ${item.exp}</div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN II. Đúng / Sai (2 câu – 1 ý: 0,2đ; 2 ý: 0,5đ; 3 ý: 1,0đ; 4 ý: 2,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      st.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            <div class="quote-box">${item.quote}</div>
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="${secId}-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice"><input type="radio" name="${secId}_tf_${idx}_${si}" value="true" /> Đúng</label>
+                    <label class="tf-choice"><input type="radio" name="${secId}_tf_${idx}_${si}" value="false" /> Sai</label>
+                  </div>
+                </div>
+                <div class="explain-box" id="${secId}-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN III. Trả lời ngắn (3 câu – 0,5đ/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập số (dùng dấu phẩy <strong>,</strong> hoặc dấu chấm <strong>.</strong> đều được chấm đúng), không ghi đơn vị.</div>
+      `;
+
+      st.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="${secId}-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="${secId}-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-primary" id="${secId}-btn-submit" onclick="submitSection('${secId}')">✅ Nộp bài &amp; Xem điểm</button>
+          <button type="button" class="btn-secondary" onclick="retrySection('${secId}')">🔄 Làm lại đề mới</button>
+        </div>
+        <div class="result-box" id="${secId}-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitSection(secId) {
+      const st = sectionState[secId];
+      if (!saveStudentInfo(false, secId)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp trước khi nộp bài nhé!", true);
+        document.getElementById(secId + "Name").focus();
+        return;
+      }
+
+      let mcqRight = 0;
+      st.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="${secId}_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`${secId}-mcq-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+        document.querySelectorAll(`input[name="${secId}_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`${secId}-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) document.getElementById(`${secId}-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+        }
+        document.getElementById(`${secId}-mcq-exp-${idx}`).classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.5 * 100) / 100;
+
+      const tfScale = [0, 0.2, 0.5, 1.0, 2.0];
+      let scoreP2 = 0, tfSubRight = 0;
+      st.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="${secId}_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`${secId}-tf-${idx}-sub-${si}`);
+          document.querySelectorAll(`input[name="${secId}_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRight++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          document.getElementById(`${secId}-tf-exp-${idx}-${si}`).classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScale[subRight]) * 100) / 100;
+        const card = document.getElementById(`${secId}-tf-${idx}`);
+        card.classList.add(subRight === 4 ? "correct" : subRight === 0 ? "wrong" : "partial");
+      });
+
+      let saRight = 0;
+      st.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`${secId}-sa-inp-${idx}`);
+        const card = document.getElementById(`${secId}-sa-${idx}`);
+        inp.disabled = true;
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.011) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        document.getElementById(`${secId}-sa-exp-${idx}`).classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.5 * 100) / 100;
+      const total = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+
+      st.submitted = true;
+      document.getElementById(`${secId}-btn-submit`).disabled = true;
+
+      let remark = "Em hãy xem lại phần giải thích và bấm Làm lại đề mới để rèn luyện thêm nhé!";
+      if (total >= 8.5) remark = "Xuất sắc! Em đã nắm rất chắc kiến thức mục này.";
+      else if (total >= 6.5) remark = "Khá tốt! Xem lại các câu sai để đạt điểm tối đa nhé.";
+      else if (total >= 5) remark = "Đạt yêu cầu! Ôn lại các từ khoá và công thức rồi thử lại nhé.";
+
+      const resBox = document.getElementById(`${secId}-result`);
+      resBox.innerHTML = `
+        <div class="result-score-big">🎯 Điểm Luyện Mục ${st.meta.num}: ${total.toFixed(2)} / 10 điểm</div>
+        <div>${remark}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/9 câu (${scoreP1.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRight}/8 ý (${scoreP2.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/3 câu (${scoreP3.toFixed(2)}đ)</span>
+        </div>
+        <div class="sync-msg" id="${secId}-sync"></div>
+        <button type="button" id="${secId}-retry-sync" class="btn-retry-sync hidden" onclick="sendScoreToSheet('${secId}', '${secId}-sync', '${secId}-retry-sync')">🔄 Gửi lại điểm</button>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      showToast(`Hoàn thành Luyện Mục ${st.meta.num}: ${total.toFixed(2)} / 10 điểm!`);
+
+      lastPayloads[secId] = {
+        sheetName: SHEET_NAME,
+        name: document.getElementById(secId + "Name").value.trim(),
+        className: document.getElementById(secId + "Class").value.trim(),
+        section: st.meta.label,
+        score: total.toFixed(2),
+        maxScore: 10,
+        details: `PI: ${mcqRight}/9 (${scoreP1.toFixed(2)}đ) | PII: ${tfSubRight}/8 ý (${scoreP2.toFixed(2)}đ) | PIII: ${saRight}/3 (${scoreP3.toFixed(2)}đ)`,
+        timestamp: new Date().toLocaleString("vi-VN")
+      };
+      sendScoreToSheet(secId, `${secId}-sync`, `${secId}-retry-sync`);
+    }
+
+    function retrySection(secId) {
+      const sec = QUIZ_DATA.find(s => s.id === secId);
+      if (!sec) return;
+      prepareSectionState(sec, true);
+      renderSectionQuiz(secId);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(`Đã xáo trộn lại đề Mục ${sec.num}!`);
+    }
+
+    // ---------- B. KIỂM TRA 50 PHÚT (18 TN + 4 Đ/S + 6 TLN) ----------
+    function updateExamTimerUI() {
+      const mins = String(Math.floor(examRemainingSeconds / 60)).padStart(2, "0");
+      const secs = String(examRemainingSeconds % 60).padStart(2, "0");
+      const text = `⏱️ ${mins}:${secs}`;
+      const badge = document.getElementById("examTimerBadge");
+      const floatEl = document.getElementById("floatingTimer");
+      badge.textContent = text;
+      badge.classList.toggle("urgent", examRemainingSeconds <= 300);
+      floatEl.textContent = text;
+      floatEl.classList.toggle("urgent", examRemainingSeconds <= 300);
+    }
+
+    function startCountdown() {
+      clearInterval(examTimerInterval);
+      examRemainingSeconds = 50 * 60;
+      document.getElementById("floatingTimer").classList.add("show");
+      updateExamTimerUI();
+      examTimerInterval = setInterval(() => {
+        examRemainingSeconds--;
+        updateExamTimerUI();
+        if (examRemainingSeconds <= 0) {
+          clearInterval(examTimerInterval);
+          showToast("⏰ Hết 50 phút! Hệ thống tự động nộp bài.", true);
+          if (examState && !examState.submitted) submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function prepareExamState() {
+      let pickedMcq = [];
+      let allTf = [];
+      let pickedSa = [];
+      QUIZ_DATA.forEach(sec => {
+        pickedMcq = pickedMcq.concat(shuffleArray(sec.mcq).slice(0, 6).map(cloneAndShuffleMcq));
+        allTf = allTf.concat(sec.tf.map(cloneTf));
+        pickedSa = pickedSa.concat(shuffleArray(sec.sa).slice(0, 2).map(item => ({ ...item })));
+      });
+      examState = {
+        mcq: shuffleArray(pickedMcq),
+        tf: shuffleArray(allTf).slice(0, 4),
+        sa: shuffleArray(pickedSa),
+        submitted: false
+      };
+    }
+
+    function startExam() {
+      if (!saveStudentInfo(false, "exam")) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp trước khi bắt đầu!", true);
+        document.getElementById("examName").focus();
+        return;
+      }
+      prepareExamState();
+      document.getElementById("examStartScreen").classList.add("hidden");
+      const container = document.getElementById("quiz-exam");
+      container.classList.remove("hidden");
+      renderExamQuiz();
+      startCountdown();
+      showToast("Đã bắt đầu tính giờ 50 phút!");
+    }
+
+    function renderExamQuiz() {
+      const container = document.getElementById("quiz-exam");
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider navy">
+          <span>PHẦN I. Trắc nghiệm 4 lựa chọn (18 câu – 0,25đ/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      examState.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="exam-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="exam_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="exam-mcq-exp-${idx}"><strong>Giải thích:</strong> ${item.exp}</div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN II. Đúng / Sai (4 câu – 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      examState.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            <div class="quote-box">${item.quote}</div>
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="exam-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice"><input type="radio" name="exam_tf_${idx}_${si}" value="true" /> Đúng</label>
+                    <label class="tf-choice"><input type="radio" name="exam_tf_${idx}_${si}" value="false" /> Sai</label>
+                  </div>
+                </div>
+                <div class="explain-box" id="exam-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN III. Trả lời ngắn (6 câu – 0,25đ/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập số (dùng dấu phẩy <strong>,</strong> hoặc dấu chấm <strong>.</strong> đều được chấm đúng), không ghi đơn vị.</div>
+      `;
+
+      examState.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="exam-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="exam-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-navy" id="exam-btn-submit" onclick="submitExam(false)">✅ Nộp bài Kiểm tra 50 phút</button>
+          <button type="button" class="btn-secondary" onclick="retryExam()">🔄 Làm lại đề mới</button>
+        </div>
+        <div class="result-box" id="exam-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitExam(isAuto) {
+      if (!isAuto && !saveStudentInfo(false, "exam")) {
+        showToast("Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi nộp bài!", true);
+        document.getElementById("examName").focus();
+        return;
+      }
+
+      clearInterval(examTimerInterval);
+      document.getElementById("floatingTimer").classList.remove("show");
+
+      const studentName = document.getElementById("examName").value.trim() || "Chưa nhập tên";
+      const studentClass = document.getElementById("examClass").value.trim() || "Chưa nhập lớp";
+
+      let mcqRight = 0;
+      examState.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="exam_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`exam-mcq-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+        document.querySelectorAll(`input[name="exam_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`exam-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) document.getElementById(`exam-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+        }
+        document.getElementById(`exam-mcq-exp-${idx}`).classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.25 * 100) / 100;
+
+      const tfScaleExam = [0, 0.1, 0.25, 0.5, 1.0];
+      let scoreP2 = 0, tfSubRight = 0;
+      examState.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="exam_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`exam-tf-${idx}-sub-${si}`);
+          document.querySelectorAll(`input[name="exam_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRight++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          document.getElementById(`exam-tf-exp-${idx}-${si}`).classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleExam[subRight]) * 100) / 100;
+        const card = document.getElementById(`exam-tf-${idx}`);
+        card.classList.add(subRight === 4 ? "correct" : subRight === 0 ? "wrong" : "partial");
+      });
+
+      let saRight = 0;
+      examState.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`exam-sa-inp-${idx}`);
+        const card = document.getElementById(`exam-sa-${idx}`);
+        inp.disabled = true;
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.011) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        document.getElementById(`exam-sa-exp-${idx}`).classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.25 * 100) / 100;
+      const totalScore = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+
+      examState.submitted = true;
+      document.getElementById("exam-btn-submit").disabled = true;
+      saveBestScoreToHome(totalScore);
+
+      const elapsed = 50 * 60 - examRemainingSeconds;
+      const eMin = String(Math.floor(elapsed / 60)).padStart(2, "0");
+      const eSec = String(elapsed % 60).padStart(2, "0");
+      const timeStr = `${eMin}:${eSec}`;
+      const detailStr = `PI: ${mcqRight}/18 (${scoreP1.toFixed(2)}đ) | PII: ${tfSubRight}/16 ý (${scoreP2.toFixed(2)}đ) | PIII: ${saRight}/6 (${scoreP3.toFixed(2)}đ) | TG: ${timeStr}`;
+
+      const resBox = document.getElementById("exam-result");
+      resBox.innerHTML = `
+        <div class="result-score-big" style="color: #0f294a;">🏆 Điểm Kiểm tra 50 phút Bài 25: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/18 câu (${scoreP1.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRight}/16 ý (${scoreP2.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/6 câu (${scoreP3.toFixed(2)}đ)</span>
+          <span class="result-pill">Thời gian: ${timeStr}</span>
+        </div>
+        <div class="sync-msg" id="exam-sync"></div>
+        <button type="button" id="exam-retry-sync" class="btn-retry-sync hidden" onclick="sendScoreToSheet('exam', 'exam-sync', 'exam-retry-sync')">🔄 Gửi lại điểm</button>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      showToast(`Đã nộp bài! Tổng điểm: ${totalScore.toFixed(2)} / 10`);
+
+      lastPayloads.exam = {
+        sheetName: SHEET_NAME,
+        name: studentName,
+        className: studentClass,
+        section: "Kiểm tra 50 phút",
+        score: totalScore.toFixed(2),
+        maxScore: 10,
+        details: detailStr,
+        timestamp: new Date().toLocaleString("vi-VN")
+      };
+      sendScoreToSheet("exam", "exam-sync", "exam-retry-sync");
+    }
+
+    function retryExam() {
+      prepareExamState();
+      renderExamQuiz();
+      startCountdown();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("Đã tạo bộ đề mới (50 phút)!");
+    }
+
+    // ---------- INIT ----------
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFont();
+      loadStudentInfo();
+      QUIZ_DATA.forEach(sec => {
+        prepareSectionState(sec, false);
+        renderSectionQuiz(sec.id);
+      });
+    });
+  </script>
+</body>
+</html>

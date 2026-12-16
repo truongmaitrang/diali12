@@ -1,0 +1,2356 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Bài 20: Vai trò, các nhân tố ảnh hưởng đến sự phát triển và phân bố các ngành dịch vụ — Địa lí 12</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --primary-soft: #f0fdfa;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --accent-soft: #f0f9ff;
+      --navy: #0f294a;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --bg: #f0fdfa;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 4px 14px rgba(15, 118, 110, 0.08);
+      --fs-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--fs-scale));
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       STICKY TOP BAR
+    ========================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9px;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .btn-home:hover {
+      background: var(--primary-dark);
+    }
+
+    .topbar-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .btn-font {
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-font:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    /* =========================================================
+       HERO HEADER
+    ========================================================== */
+    header.hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
+      color: #ffffff;
+      padding: 22px 16px 26px;
+      text-align: center;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 6px 20px rgba(15, 118, 110, 0.22);
+      margin-bottom: 16px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin-bottom: 8px;
+    }
+
+    header.hero h1 {
+      margin: 0;
+      font-size: 1.38rem;
+      font-weight: 800;
+      line-height: 1.34;
+    }
+
+    @media (max-width: 640px) {
+      header.hero h1 {
+        font-size: 1.16rem;
+      }
+      .topbar-title {
+        font-size: 0.82rem;
+      }
+    }
+
+    /* =========================================================
+       CONTAINER & THANH 4 TAB CUỘN NGANG
+    ========================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 12px;
+    }
+
+    .tabs-bar-wrap {
+      position: sticky;
+      top: 49px;
+      z-index: 100;
+      background: rgba(240, 253, 250, 0.95);
+      backdrop-filter: blur(6px);
+      padding: 8px 0 10px;
+      margin-bottom: 12px;
+    }
+
+    .tabs-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .tabs-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+
+    .tab-btn.exam-tab.active {
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* =========================================================
+       CARDS, THEORY BOXES, TABLES
+    ========================================================== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sec-header {
+      background: linear-gradient(90deg, #0f766e, #0d9488);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 12px 12px 0 0;
+      font-size: 1.06rem;
+      font-weight: 800;
+    }
+
+    .sec-header.blue {
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+    }
+
+    .sec-header.navy {
+      background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 55%, #0f766e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sec-body {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 12px 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .theory-block {
+      background: var(--primary-soft);
+      border: 1px solid #99f6e4;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+    }
+
+    .theory-block h3 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+    }
+
+    .theory-list {
+      margin: 4px 0 0;
+      padding-left: 19px;
+    }
+
+    .theory-list li {
+      margin-bottom: 7px;
+    }
+
+    .keyword-box {
+      background: var(--amber-soft);
+      border: 1px dashed #f59e0b;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+
+    .keyword-box strong {
+      color: #b45309;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 0.92rem;
+    }
+
+    th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid #99f6e4;
+      border-right: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th.num-col, td.num-col {
+      text-align: center;
+    }
+
+    th:last-child, td:last-child {
+      border-right: none;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* =========================================================
+       SƠ ĐỒ SVG & MODAL PHÓNG TO
+    ========================================================== */
+    .diagram-box {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      max-width: 820px;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .btn-zoom {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-zoom:hover {
+      background: #e0f2fe;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.86);
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1020px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-close-modal {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      overflow: auto;
+      padding: 14px;
+      text-align: center;
+      background: #f8fafc;
+      flex: 1;
+    }
+
+    #zoomContainer {
+      display: inline-block;
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    #zoomContainer svg {
+      width: 820px;
+      max-width: none;
+      height: auto;
+    }
+
+    /* =========================================================
+       QUIZ & EXAM UI
+    ========================================================== */
+    .quiz-divider {
+      margin: 18px 0 12px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.94rem;
+    }
+
+    .quiz-divider.navy {
+      border-left-color: var(--navy);
+    }
+
+    .pts-tag {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.78rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .quiz-divider.navy .pts-tag {
+      background: var(--navy);
+    }
+
+    .q-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #ffffff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .q-card.correct { border-color: #22c55e; background: #f0fdf4; }
+    .q-card.wrong { border-color: #ef4444; background: #fef2f2; }
+    .q-card.partial { border-color: #f59e0b; background: #fffbeb; }
+
+    .q-text {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .q-num {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .quote-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 10px 13px;
+      border-radius: 8px;
+      margin: 0 0 10px;
+      font-style: italic;
+      color: #0c4a6e;
+      font-size: 0.93rem;
+    }
+
+    .opt-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #ffffff;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .opt-label:hover {
+      border-color: #5eead4;
+      background: var(--primary-soft);
+    }
+
+    .opt-label input[type="radio"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .opt-label.opt-correct {
+      border-color: #16a34a !important;
+      background: #dcfce7 !important;
+      font-weight: 600;
+    }
+
+    .opt-label.opt-wrong {
+      border-color: #dc2626 !important;
+      background: #fee2e2 !important;
+    }
+
+    .tf-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #ffffff;
+    }
+
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tf-text {
+      flex: 1 1 240px;
+    }
+
+    .tf-btns {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tf-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: #f8fafc;
+    }
+
+    .tf-choice input {
+      accent-color: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .tf-item.tf-right { border-color: #22c55e; background: #dcfce7; }
+    .tf-item.tf-wrong { border-color: #ef4444; background: #fee2e2; }
+
+    .sa-hint {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .sa-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .sa-input {
+      width: 190px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+    }
+
+    .sa-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .sa-input.sa-right { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .sa-input.sa-wrong { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+
+    .sa-unit {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .explain-box {
+      display: none;
+      margin-top: 9px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      font-size: 0.89rem;
+      color: #1e293b;
+    }
+
+    .explain-box.show {
+      display: block;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-navy:hover { background: var(--accent-dark); }
+    .btn-navy:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover { background: var(--primary-soft); }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+      border: 2px solid #93c5fd;
+    }
+
+    .result-box.show { display: block; }
+
+    .result-score-big {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .result-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+      font-size: 0.9rem;
+    }
+
+    .result-pill {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .sync-msg {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    /* Exam Form & Timer */
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.98rem;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--primary);
+    }
+
+    .timer-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #fef08a;
+    }
+
+    .timer-badge.urgent {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    .floating-timer {
+      position: fixed;
+      top: 58px;
+      right: 12px;
+      z-index: 150;
+      background: var(--navy);
+      color: #fef08a;
+      border: 2px solid #f59e0b;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.28);
+      display: none;
+    }
+
+    .floating-timer.show { display: inline-flex; }
+    .floating-timer.urgent { background: #dc2626; color: #ffffff; border-color: #fecaca; }
+
+    .exam-start-box {
+      text-align: center;
+      padding: 22px 14px;
+      border: 2px dashed #93c5fd;
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Toast */
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1200;
+      max-width: 92%;
+      width: 400px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      color: #ffffff;
+      background: #15803d;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      display: none;
+    }
+
+    .toast-box.show { display: block; }
+    .toast-box.error { background: #b91c1c; }
+
+    footer {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY TOP BAR -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="index.html" class="btn-home">← Trang chủ</a>
+        <span class="topbar-title">Địa lí 12 • Bài 20</span>
+      </div>
+      <div class="font-controls" aria-label="Chỉnh cỡ chữ">
+        <button type="button" class="btn-font" onclick="changeFont(-0.1)" title="Giảm cỡ chữ">A-</button>
+        <button type="button" class="btn-font" onclick="resetFont()" title="Cỡ chữ mặc định">A</button>
+        <button type="button" class="btn-font" onclick="changeFont(0.1)" title="Tăng cỡ chữ">A+</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ĐỒNG HỒ NỔI KHI ĐANG THI -->
+  <div id="floatingTimer" class="floating-timer">⏱️ 50:00</div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="hero-badge">🌍 Phần 3: Địa lí các ngành kinh tế</div>
+    <h1>BÀI 20: VAI TRÒ, CÁC NHÂN TỐ ẢNH HƯỞNG ĐẾN SỰ PHÁT TRIỂN VÀ PHÂN BỐ CÁC NGÀNH DỊCH VỤ</h1>
+  </header>
+
+  <main class="container">
+    <!-- THANH 4 TAB CUỘN NGANG CỐ ĐỊNH -->
+    <div class="tabs-bar-wrap">
+      <div class="tabs-scroll" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-theory" onclick="switchTab('tab-theory')">📖 Lý thuyết &amp; Sơ đồ</button>
+        <button type="button" class="tab-btn" data-tab="tab-muc1" onclick="switchTab('tab-muc1')">✍️ Luyện Mục 1</button>
+        <button type="button" class="tab-btn" data-tab="tab-muc2" onclick="switchTab('tab-muc2')">✍️ Luyện Mục 2</button>
+        <button type="button" class="tab-btn exam-tab" data-tab="tab-exam" onclick="switchTab('tab-exam')">📝 Kiểm tra 50 phút</button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TAB 1: LÝ THUYẾT & SƠ ĐỒ (BÁM SÁT 100% SGK KNTT)
+    ========================================================== -->
+    <section id="tab-theory" class="tab-panel active">
+      <!-- SƠ ĐỒ 1: TỔNG QUAN BÀI 20 -->
+      <div class="card">
+        <h2 class="card-title">🗺️ Sơ đồ tổng quan Bài 20: Vai trò &amp; Nhân tố ảnh hưởng ngành dịch vụ</h2>
+        <div class="diagram-box">
+          <svg id="svg-overview" viewBox="0 0 820 270" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan Bài 20: Vai trò và các nhân tố ảnh hưởng đến ngành dịch vụ')">
+            <rect x="0" y="0" width="820" height="270" rx="12" fill="#f0fdfa"/>
+            <rect x="115" y="14" width="590" height="42" rx="10" fill="#0f766e"/>
+            <text x="410" y="40" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">BÀI 20: VAI TRÒ &amp; CÁC NHÂN TỐ ẢNH HƯỞNG ĐẾN NGÀNH DỊCH VỤ</text>
+
+            <line x1="290" y1="56" x2="210" y2="88" stroke="#0f766e" stroke-width="2.5"/>
+            <line x1="530" y1="56" x2="610" y2="88" stroke="#0284c7" stroke-width="2.5"/>
+
+            <!-- Khối trái: I. 5 Vai trò cốt lõi -->
+            <rect x="18" y="88" width="382" height="166" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+            <text x="209" y="112" text-anchor="middle" font-size="13" font-weight="bold" fill="#115e59">I. 5 VAI TRÒ CỐT LÕI CỦA NGÀNH DỊCH VỤ</text>
+            <text x="30" y="136" font-size="11.3" fill="#0f172a">1. <tspan font-weight="bold" fill="#0f766e">Kinh tế:</tspan> Chiếm 41,2% GDP (2021), thúc đẩy CNH–HĐH.</text>
+            <text x="30" y="158" font-size="11.3" fill="#0f172a">2. <tspan font-weight="bold" fill="#0369a1">Hội nhập:</tspan> Nâng trình độ SX, kết nối ngành – vùng – thế giới.</text>
+            <text x="30" y="180" font-size="11.3" fill="#0f172a">3. <tspan font-weight="bold" fill="#15803d">Chuyển đổi số:</tspan> Tiên phong CĐS, kinh tế chia sẻ, kinh tế số.</text>
+            <text x="30" y="202" font-size="11.3" fill="#0f172a">4. <tspan font-weight="bold" fill="#b45309">Xã hội:</tspan> Việc làm, nâng mức sống, giảm nghèo, xã hội số.</text>
+            <text x="30" y="224" font-size="11.3" fill="#0f172a">5. <tspan font-weight="bold" fill="#0f766e">Môi trường:</tspan> Dùng hiệu quả tài nguyên, kinh tế bền vững.</text>
+
+            <!-- Khối phải: II. 6 Nhóm nhân tố ảnh hưởng -->
+            <rect x="420" y="88" width="382" height="166" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+            <text x="611" y="112" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">II. 6 NHÓM NHÂN TỐ ẢNH HƯỞNG</text>
+            <text x="432" y="136" font-size="11.4" font-weight="bold" fill="#0369a1">• 5 nhân tố Kinh tế – Xã hội (quyết định):</text>
+            <text x="442" y="156" font-size="11.2" fill="#0f172a">1) Trình độ phát triển kinh tế</text>
+            <text x="442" y="174" font-size="11.2" fill="#0f172a">2) Dân cư và nguồn lao động (ĐNB, ĐBSH mạnh nhất)</text>
+            <text x="442" y="192" font-size="11.2" fill="#0f172a">3) Thị trường • 4) CSVC–KT &amp; KH–CN • 5) Chính sách</text>
+            <text x="432" y="218" font-size="11.4" font-weight="bold" fill="#15803d">• 1 nhóm Vị trí địa lí &amp; Tự nhiên:</text>
+            <text x="442" y="238" font-size="11.2" fill="#0f172a">6) Vị trí địa lí, địa hình, sông hồ, sinh vật, nước khoáng</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Bấm vào sơ đồ để phóng to rõ nét trên điện thoại.</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan Bài 20: Vai trò và các nhân tố ảnh hưởng đến ngành dịch vụ')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MỤC 1: VAI TRÒ CỦA CÁC NGÀNH DỊCH VỤ -->
+      <div class="sec-header">1. Vai trò của các ngành dịch vụ</div>
+      <div class="sec-body">
+        <div class="theory-block">
+          <h3>📌 5 vai trò cốt lõi của ngành dịch vụ (SGK Địa lí 12)</h3>
+          <ul class="theory-list">
+            <li><strong>1. Đối với tăng trưởng kinh tế &amp; CNH–HĐH:</strong> Chiếm tỉ trọng cao nhất trong cơ cấu GDP nước ta (<strong>41,2% năm 2021</strong>), góp phần quan trọng thực hiện công nghiệp hoá, hiện đại hoá đất nước.</li>
+            <li><strong>2. Đối với sản xuất &amp; hội nhập quốc tế:</strong> Nâng cao trình độ sản xuất trong nước, tăng cường hội nhập với thế giới (nâng cao hiệu quả sản xuất hàng hoá, kết nối chặt chẽ giữa các ngành và các vùng kinh tế).</li>
+            <li><strong>3. Đối với đổi mới &amp; chuyển đổi số:</strong> Thúc đẩy quá trình đổi mới, hiện đại hoá nền kinh tế; <strong>tiên phong trong chuyển đổi số quốc gia</strong>, đẩy nhanh đổi mới sáng tạo, hỗ trợ phát triển <strong>kinh tế chia sẻ, kinh tế số</strong>.</li>
+            <li><strong>4. Đối với xã hội &amp; đời sống:</strong> Tạo nhiều việc làm, nâng cao trình độ lao động và chất lượng cuộc sống người dân; hỗ trợ <strong>xoá đói, giảm nghèo</strong> (nhất là vùng miền núi, hải đảo); chuyển đổi số góp phần nâng cao năng suất lao động và hình thành <strong>xã hội số</strong>.</li>
+            <li><strong>5. Đối với tài nguyên &amp; môi trường:</strong> Tác động tích cực đến việc sử dụng hiệu quả tài nguyên thiên nhiên, bảo vệ môi trường, góp phần xây dựng nền <strong>kinh tế bền vững</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- Bảng 20.1 -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bảng 20.1 – Cơ cấu GDP theo khu vực kinh tế nước ta năm 2010 và 2021 (%)</th>
+                <th class="num-col">Năm 2010</th>
+                <th class="num-col">Năm 2021</th>
+                <th class="num-col">Thay đổi (2010 – 2021)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Nông nghiệp, lâm nghiệp và thuỷ sản</td>
+                <td class="num-col">15,4</td>
+                <td class="num-col">12,6</td>
+                <td class="num-col" style="color:#dc2626; font-weight:700;">−2,8%</td>
+              </tr>
+              <tr>
+                <td>Công nghiệp và xây dựng</td>
+                <td class="num-col">33,0</td>
+                <td class="num-col">37,5</td>
+                <td class="num-col" style="color:#15803d; font-weight:700;">+4,5%</td>
+              </tr>
+              <tr style="background:#f0fdfa;">
+                <td><strong>Dịch vụ</strong></td>
+                <td class="num-col"><strong>40,6</strong></td>
+                <td class="num-col"><strong>41,2</strong></td>
+                <td class="num-col" style="color:#0284c7; font-weight:700;">+0,6%</td>
+              </tr>
+              <tr>
+                <td>Thuế sản phẩm trừ trợ cấp sản phẩm</td>
+                <td class="num-col">11,0</td>
+                <td class="num-col">8,7</td>
+                <td class="num-col" style="color:#64748b; font-weight:700;">−2,3%</td>
+              </tr>
+              <tr style="background:#f8fafc;">
+                <td><strong>Tổng số</strong></td>
+                <td class="num-col"><strong>100,0</strong></td>
+                <td class="num-col"><strong>100,0</strong></td>
+                <td class="num-col">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- SƠ ĐỒ 2: 5 VAI TRÒ (#svg-muc1) -->
+        <div class="diagram-box">
+          <svg id="svg-muc1" viewBox="0 0 820 235" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: 5 vai trò của ngành dịch vụ ở Việt Nam')">
+            <rect x="0" y="0" width="820" height="235" rx="12" fill="#ffffff"/>
+            <rect x="175" y="12" width="470" height="38" rx="10" fill="#0f766e"/>
+            <text x="410" y="36" text-anchor="middle" font-size="13.8" font-weight="bold" fill="#ffffff">5 VAI TRÒ CỐT LÕI CỦA CÁC NGÀNH DỊCH VỤ</text>
+
+            <rect x="14" y="68" width="150" height="152" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
+            <text x="89" y="92" text-anchor="middle" font-size="11.8" font-weight="bold" fill="#115e59">1. KINH TẾ</text>
+            <text x="22" y="116" font-size="10.8" fill="#0f172a">• Chiếm <tspan font-weight="bold" fill="#0f766e">41,2% GDP</tspan></text>
+            <text x="28" y="132" font-size="10.6" fill="#475569">(năm 2021).</text>
+            <text x="22" y="156" font-size="10.8" fill="#0f172a">• Góp phần thúc</text>
+            <text x="28" y="172" font-size="10.8" fill="#0f172a">đẩy CNH – HĐH</text>
+            <text x="28" y="188" font-size="10.8" fill="#0f172a">đất nước.</text>
+
+            <rect x="174" y="68" width="150" height="152" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>
+            <text x="249" y="92" text-anchor="middle" font-size="11.8" font-weight="bold" fill="#0369a1">2. HỘI NHẬP</text>
+            <text x="182" y="116" font-size="10.8" fill="#0f172a">• Nâng trình độ SX</text>
+            <text x="188" y="132" font-size="10.8" fill="#0f172a">trong nước.</text>
+            <text x="182" y="156" font-size="10.8" fill="#0f172a">• Kết nối các ngành,</text>
+            <text x="188" y="172" font-size="10.8" fill="#0f172a">vùng kinh tế &amp;</text>
+            <text x="188" y="188" font-size="10.8" font-weight="bold" fill="#0369a1">hội nhập thế giới.</text>
+
+            <rect x="334" y="68" width="152" height="152" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="1.8"/>
+            <text x="410" y="92" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#15803d">3. CHUYỂN ĐỔI SỐ</text>
+            <text x="342" y="116" font-size="10.8" fill="#0f172a">• Tiên phong <tspan font-weight="bold" fill="#15803d">CĐS</tspan></text>
+            <text x="348" y="132" font-size="10.8" fill="#0f172a">quốc gia, đổi mới</text>
+            <text x="348" y="148" font-size="10.8" fill="#0f172a">sáng tạo.</text>
+            <text x="342" y="172" font-size="10.8" fill="#0f172a">• Hỗ trợ <tspan font-weight="bold">kinh tế</tspan></text>
+            <text x="348" y="188" font-size="10.8" font-weight="bold" fill="#0f172a">chia sẻ, kinh tế số.</text>
+
+            <rect x="496" y="68" width="150" height="152" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+            <text x="571" y="92" text-anchor="middle" font-size="11.8" font-weight="bold" fill="#b45309">4. XÃ HỘI</text>
+            <text x="504" y="116" font-size="10.8" fill="#0f172a">• Tạo việc làm, nâng</text>
+            <text x="510" y="132" font-size="10.8" fill="#0f172a">mức sống, giảm</text>
+            <text x="510" y="148" font-size="10.8" fill="#0f172a">nghèo (miền núi,</text>
+            <text x="510" y="164" font-size="10.8" fill="#0f172a">hải đảo).</text>
+            <text x="504" y="188" font-size="10.8" font-weight="bold" fill="#b45309">• Hình thành XH số.</text>
+
+            <rect x="656" y="68" width="150" height="152" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+            <text x="731" y="92" text-anchor="middle" font-size="11.8" font-weight="bold" fill="#0f766e">5. MÔI TRƯỜNG</text>
+            <text x="664" y="118" font-size="10.8" fill="#0f172a">• Sử dụng hiệu quả</text>
+            <text x="670" y="134" font-size="10.8" fill="#0f172a">tài nguyên thiên</text>
+            <text x="670" y="150" font-size="10.8" fill="#0f172a">nhiên &amp; BVMT.</text>
+            <text x="664" y="176" font-size="10.8" font-weight="bold" fill="#0f766e">• Xây dựng nền</text>
+            <text x="670" y="192" font-size="10.8" font-weight="bold" fill="#0f766e">kinh tế bền vững.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ 5 vai trò của ngành dịch vụ (bấm để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: 5 vai trò của ngành dịch vụ ở Việt Nam')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MỤC 2: CÁC NHÂN TỐ ẢNH HƯỞNG -->
+      <div class="sec-header blue">2. Các nhân tố ảnh hưởng đến sự phát triển và phân bố các ngành dịch vụ</div>
+      <div class="sec-body">
+        <div class="theory-block">
+          <h3>📌 6 nhóm nhân tố ảnh hưởng (SGK Địa lí 12)</h3>
+          <ul class="theory-list">
+            <li><strong>1. Trình độ phát triển kinh tế:</strong> Sự phát triển và phân bố nông – công nghiệp quyết định tốc độ tăng trưởng, nâng cao trình độ, mở rộng quy mô dịch vụ; năng suất lao động tăng &amp; sản xuất trong nước phát triển mở rộng phạm vi dịch vụ kinh doanh và tiêu dùng; các vùng KTTĐ, KCN thúc đẩy GTVT, xuất nhập khẩu, bưu chính viễn thông. <em>(Hạn chế: sự chênh lệch trình độ phát triển giữa các vùng/địa phương gây trở ngại cho hội nhập và nâng cao hiệu quả).</em></li>
+            <li><strong>2. Dân cư và nguồn lao động:</strong> Là động lực phát triển dịch vụ. Dân số đông, mức sống nâng cao → tăng nhu cầu di chuyển, du lịch, mua sắm, giải trí; lực lượng lao động dồi dào, trình độ nâng lên → đẩy nhanh tốc độ, đa dạng hoá cơ cấu; đô thị hoá mở rộng mạng lưới. Hai vùng đông dân, chất lượng sống cao phát triển mạnh dịch vụ: <strong>Đông Nam Bộ</strong> và <strong>Đồng bằng sông Hồng</strong>.</li>
+            <li><strong>3. Thị trường:</strong> Thị trường trong nước lớn, đa dạng, nhu cầu tăng → nâng cao chất lượng và mở rộng loại hình; tính cạnh tranh cao → thúc đẩy đổi mới sáng tạo; thị trường bên ngoài mở rộng → đẩy nhanh hội nhập quốc tế.</li>
+            <li><strong>4. Cơ sở vật chất – kĩ thuật và khoa học – công nghệ:</strong> CSVCKT không ngừng nâng cấp → thu hút đầu tư, nâng cao chất lượng &amp; hiệu quả (GTVT, thương mại, du lịch...); KH–CN thay đổi toàn diện hoạt động dịch vụ, thúc đẩy chuyển đổi số và phát triển bền vững.</li>
+            <li><strong>5. Chính sách:</strong> Định hướng và tạo cơ hội phát triển (chính sách chuyển đổi mô hình tăng trưởng, chiến lược phát triển dịch vụ, kí kết các FTA thế hệ mới giúp hội nhập khu vực và thế giới).</li>
+            <li><strong>6. Vị trí địa lí, điều kiện tự nhiên và tài nguyên thiên nhiên:</strong>
+              <br/>• <em>Vị trí địa lí:</em> Nằm trong khu vực kinh tế năng động châu Á – Thái Bình Dương, trên các tuyến thương mại – vận tải lớn, cầu nối Đông Nam Á lục địa và hải đảo → mở rộng XNK, liên kết tuyến du lịch, cung ứng logistics, kết nối GTVT.
+              <br/>• <em>Địa hình:</em> Ảnh hưởng xây dựng mạng lưới &amp; hướng tuyến GTVT, vị trí cảng biển; địa hình đa dạng, cảnh quan đẹp → du lịch núi, biển đảo (Sa Pa, Đà Lạt, Hạ Long, Phú Quốc...).
+              <br/>• <em>Sông, hồ, sinh vật, nước khoáng:</em> Mạng lưới sông hồ dày đặc → GTVT đường thuỷ, buôn bán &amp; du lịch trên sông (ĐBSCL, ĐBSH); nước khoáng, hệ sinh thái → du lịch sinh thái, nghỉ dưỡng chăm sóc sức khoẻ.
+              <br/>• <em>Khó khăn:</em> Địa hình chia cắt mạnh, biến đổi khí hậu và thiên tai gây trở ngại cho GTVT, thương mại, du lịch.
+            </li>
+          </ul>
+        </div>
+
+        <!-- Bảng 20.2 (Số liệu Đề thi TN THPT 2025 - Mã đề 0904) -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bảng 20.2 – Cơ cấu doanh thu du lịch lữ hành theo thành phần kinh tế (%) <em>(Đề TN 2025)</em></th>
+                <th class="num-col">Năm 2015</th>
+                <th class="num-col">Năm 2022</th>
+                <th class="num-col">Thay đổi (2015 – 2022)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Kinh tế Nhà nước</strong></td>
+                <td class="num-col">15,8</td>
+                <td class="num-col"><strong>6,2</strong></td>
+                <td class="num-col" style="color:#dc2626; font-weight:700;">−9,6%</td>
+              </tr>
+              <tr style="background:#f0fdfa;">
+                <td><strong>Kinh tế ngoài Nhà nước</strong></td>
+                <td class="num-col">73,7</td>
+                <td class="num-col"><strong>91,3</strong></td>
+                <td class="num-col" style="color:#15803d; font-weight:700;">+17,6%</td>
+              </tr>
+              <tr>
+                <td><strong>Khu vực có vốn đầu tư nước ngoài</strong></td>
+                <td class="num-col">10,5</td>
+                <td class="num-col"><strong>2,5</strong></td>
+                <td class="num-col" style="color:#dc2626; font-weight:700;">−8,0%</td>
+              </tr>
+              <tr style="background:#f8fafc;">
+                <td><strong>Tổng số</strong></td>
+                <td class="num-col"><strong>100,0</strong></td>
+                <td class="num-col"><strong>100,0</strong></td>
+                <td class="num-col">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- SƠ ĐỒ 3: BIỂU ĐỒ CỘT NHÓM CƠ CẤU DOANH THU DU LỊCH LỮ HÀNH (#svg-chart-dv) -->
+        <div class="diagram-box">
+          <svg id="svg-chart-dv" viewBox="0 0 820 275" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-chart-dv', 'Biểu đồ cơ cấu doanh thu du lịch lữ hành theo thành phần kinh tế năm 2015 và 2022 (%)')">
+            <rect x="0" y="0" width="820" height="275" rx="12" fill="#ffffff"/>
+            <text x="410" y="22" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0369a1">CƠ CẤU DOANH THU DU LỊCH LỮ HÀNH THEO THÀNH PHẦN KINH TẾ 2015 &amp; 2022 (%)</text>
+
+            <!-- Chú giải -->
+            <rect x="290" y="34" width="16" height="12" rx="3" fill="#94a3b8"/>
+            <text x="312" y="44" font-size="12" font-weight="bold" fill="#475569">Năm 2015</text>
+            <rect x="425" y="34" width="16" height="12" rx="3" fill="#0f766e"/>
+            <text x="447" y="44" font-size="12" font-weight="bold" fill="#0f766e">Năm 2022</text>
+
+            <!-- Trục: đáy y=225, 100% = 155px => 1% = 1.55px -->
+            <line x1="85" y1="225" x2="760" y2="225" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="85" y1="65" x2="85" y2="225" stroke="#94a3b8" stroke-width="1.5"/>
+
+            <line x1="85" y1="147.5" x2="760" y2="147.5" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+            <text x="76" y="151" text-anchor="end" font-size="11" fill="#64748b">50%</text>
+            <line x1="85" y1="70" x2="760" y2="70" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+            <text x="76" y="74" text-anchor="end" font-size="11" fill="#64748b">100%</text>
+            <text x="76" y="229" text-anchor="end" font-size="11" fill="#64748b">0%</text>
+
+            <!-- Nhóm 1: Kinh tế Nhà nước (15.8% -> h=24.5; 6.2% -> h=9.6) -->
+            <rect x="145" y="200.5" width="58" height="24.5" rx="4" fill="#94a3b8"/>
+            <text x="174" y="194" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#475569">15,8%</text>
+            <rect x="213" y="215.4" width="58" height="9.6" rx="3" fill="#0f766e"/>
+            <text x="242" y="209" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#dc2626">6,2%</text>
+            <text x="208" y="248" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Kinh tế Nhà nước</text>
+
+            <!-- Nhóm 2: Kinh tế ngoài Nhà nước (73.7% -> h=114.2; 91.3% -> h=141.5) -->
+            <rect x="355" y="110.8" width="58" height="114.2" rx="4" fill="#94a3b8"/>
+            <text x="384" y="104" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#475569">73,7%</text>
+            <rect x="423" y="83.5" width="58" height="141.5" rx="4" fill="#0f766e"/>
+            <text x="452" y="77" text-anchor="middle" font-size="11.8" font-weight="bold" fill="#15803d">91,3%</text>
+            <text x="418" y="248" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Kinh tế ngoài Nhà nước</text>
+
+            <!-- Nhóm 3: Khu vực có vốn ĐTNN (10.5% -> h=16.3; 2.5% -> h=3.9) -->
+            <rect x="565" y="208.7" width="58" height="16.3" rx="4" fill="#94a3b8"/>
+            <text x="594" y="202" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#475569">10,5%</text>
+            <rect x="633" y="221.1" width="58" height="3.9" rx="2" fill="#0f766e"/>
+            <text x="662" y="214" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#dc2626">2,5%</text>
+            <text x="628" y="248" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Khu vực có vốn ĐTNN</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Biểu đồ cột nhóm cơ cấu doanh thu du lịch lữ hành năm 2015 &amp; 2022 (bấm để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-chart-dv', 'Biểu đồ cơ cấu doanh thu du lịch lữ hành theo thành phần kinh tế năm 2015 và 2022 (%)')">🔍 Phóng to biểu đồ</button>
+          </div>
+        </div>
+
+        <!-- SƠ ĐỒ 4: 6 NHÂN TỐ ẢNH HƯỞNG (#svg-muc2) -->
+        <div class="diagram-box">
+          <svg id="svg-muc2" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc2', 'Sơ đồ Mục 2: 6 nhân tố ảnh hưởng đến sự phát triển và phân bố các ngành dịch vụ')">
+            <rect x="0" y="0" width="820" height="265" rx="12" fill="#ffffff"/>
+            <rect x="135" y="12" width="550" height="40" rx="10" fill="#0369a1"/>
+            <text x="410" y="37" text-anchor="middle" font-size="13.8" font-weight="bold" fill="#ffffff">6 NHÂN TỐ ẢNH HƯỞNG ĐẾN PHÁT TRIỂN &amp; PHÂN BỐ DỊCH VỤ</text>
+
+            <!-- Nhóm 1: 5 nhân tố Kinh tế - Xã hội -->
+            <rect x="16" y="68" width="466" height="182" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+            <text x="249" y="92" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0369a1">NHÓM 1: 5 NHÂN TỐ KINH TẾ – XÃ HỘI (QUYẾT ĐỊNH)</text>
+            <text x="28" y="116" font-size="11.2" fill="#0f172a">1. <tspan font-weight="bold" fill="#0369a1">Trình độ phát triển KT:</tspan> Quy mô nông–CN, KTTĐ, KCN quyết định tốc độ.</text>
+            <text x="28" y="140" font-size="11.2" fill="#0f172a">2. <tspan font-weight="bold" fill="#0369a1">Dân cư &amp; lao động:</tspan> Động lực phát triển (ĐNB, ĐBSH đông dân, sống cao).</text>
+            <text x="28" y="164" font-size="11.2" fill="#0f172a">3. <tspan font-weight="bold" fill="#0369a1">Thị trường:</tspan> Nội địa lớn, cạnh tranh thúc đẩy sáng tạo; mở rộng hội nhập.</text>
+            <text x="28" y="188" font-size="11.2" fill="#0f172a">4. <tspan font-weight="bold" fill="#0369a1">CSVC–KT &amp; KH–CN:</tspan> Nâng cấp hạ tầng, thúc đẩy chuyển đổi số, bền vững.</text>
+            <text x="28" y="212" font-size="11.2" fill="#0f172a">5. <tspan font-weight="bold" fill="#0369a1">Chính sách:</tspan> Định hướng mô hình tăng trưởng, chiến lược DV, kí kết FTA.</text>
+            <text x="28" y="236" font-size="10.8" fill="#dc2626">→ Khó khăn: Chênh lệch trình độ phát triển giữa các vùng, địa phương.</text>
+
+            <!-- Nhóm 2: Vị trí địa lí & Tự nhiên -->
+            <rect x="498" y="68" width="306" height="182" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+            <text x="651" y="92" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#15803d">NHÓM 2: VỊ TRÍ ĐỊA LÍ &amp; TỰ NHIÊN</text>
+            <text x="510" y="116" font-size="11.2" fill="#0f172a">• <tspan font-weight="bold" fill="#15803d">Vị trí:</tspan> Khu vực năng động châu Á – TBD,</text>
+            <text x="518" y="132" font-size="10.9" fill="#475569">cầu nối ĐNÁ → XNK, logistics, tuyến du lịch.</text>
+            <text x="510" y="156" font-size="11.2" fill="#0f172a">• <tspan font-weight="bold" fill="#15803d">Địa hình:</tspan> Tuyến GTVT, cảng biển; cảnh</text>
+            <text x="518" y="172" font-size="10.9" fill="#475569">quan du lịch (Sa Pa, Đà Lạt, Hạ Long, Phú Quốc).</text>
+            <text x="510" y="196" font-size="11.2" fill="#0f172a">• <tspan font-weight="bold" fill="#15803d">Sông, hồ, SV, nước khoáng:</tspan> GTVT thuỷ,</text>
+            <text x="518" y="212" font-size="10.9" fill="#475569">du lịch sông nước (ĐBSCL), nghỉ dưỡng.</text>
+            <text x="510" y="236" font-size="10.8" fill="#dc2626">→ Khó khăn: Địa hình chia cắt, thiên tai, BĐKH.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ 6 nhân tố ảnh hưởng đến sự phát triển và phân bố ngành dịch vụ.</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc2', 'Sơ đồ Mục 2: 6 nhân tố ảnh hưởng đến sự phát triển và phân bố các ngành dịch vụ')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BẢNG TỔNG KẾT & 4 CÔNG THỨC TÍNH NHANH -->
+      <div class="card">
+        <h2 class="card-title">📊 Bảng tổng kết nhanh &amp; 4 công thức tính nhanh hay ra thi TN THPT</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 34%;">Dạng toán Trả lời ngắn (Phần III)</th>
+                <th style="width: 44%;">Công thức tính nhanh</th>
+                <th style="width: 22%;">Đơn vị thường gặp</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Giá trị thành phần từ Tổng &amp; Tỉ trọng (%)</strong></td>
+                <td>(Tổng giá trị × Tỉ trọng %) ÷ 100</td>
+                <td>nghìn tỉ đồng, tỉ USD</td>
+              </tr>
+              <tr>
+                <td><strong>2. Tính Tỉ trọng (%)</strong></td>
+                <td>(Giá trị thành phần ÷ Tổng giá trị) × 100</td>
+                <td>%</td>
+              </tr>
+              <tr>
+                <td><strong>3. Chênh lệch tỉ trọng (% tăng/giảm)</strong></td>
+                <td>Tỉ trọng năm sau − Tỉ trọng năm trước</td>
+                <td>%</td>
+              </tr>
+              <tr>
+                <td><strong>4. Tốc độ tăng / Gấp mấy lần</strong></td>
+                <td>Giá trị năm sau ÷ Giá trị năm trước</td>
+                <td>lần</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2 & TAB 3: LUYỆN TẬP TỪNG MỤC
+    ========================================================== -->
+    <section id="tab-muc1" class="tab-panel">
+      <div class="sec-header">✍️ Luyện Mục 1: Vai trò của các ngành dịch vụ (Thang 10 điểm)</div>
+      <div class="sec-body"><div id="quiz-muc1"></div></div>
+    </section>
+
+    <section id="tab-muc2" class="tab-panel">
+      <div class="sec-header blue">✍️ Luyện Mục 2: Các nhân tố ảnh hưởng đến ngành dịch vụ (Thang 10 điểm)</div>
+      <div class="sec-body"><div id="quiz-muc2"></div></div>
+    </section>
+
+    <!-- =========================================================
+         TAB 4: KIỂM TRA 50 PHÚT
+    ========================================================== -->
+    <section id="tab-exam" class="tab-panel">
+      <div class="sec-header navy">
+        <span>📝 KIỂM TRA 50 PHÚT — BÀI 20 (CHUẨN ĐỀ THI TN THPT)</span>
+        <span class="timer-badge" id="examTimerBadge">⏱️ 50:00</span>
+      </div>
+      <div class="sec-body">
+        <div class="student-grid" id="examStudentForm">
+          <div class="field">
+            <label for="studentName">Họ và tên học sinh (*)</label>
+            <input type="text" id="studentName" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="studentClass">Lớp (*)</label>
+            <input type="text" id="studentClass" placeholder="Ví dụ: 12A1" />
+          </div>
+          <button type="button" class="btn-primary" onclick="saveStudentInfo(true)">Lưu thông tin</button>
+        </div>
+
+        <div class="keyword-box" style="margin-bottom: 14px; background: #eff6ff; border-color: #93c5fd;">
+          <strong style="color: #0f294a;">📌 Cấu trúc đề thi chuẩn Bộ GD&amp;ĐT (28 câu — 10,0 điểm — 50 phút):</strong><br/>
+          • <strong>Phần I (18 câu TN – 4,5đ):</strong> 9 câu Mục 1 + 9 câu Mục 2 (0,25đ/câu).<br/>
+          • <strong>Phần II (4 câu Đúng/Sai – 4,0đ):</strong> 2 câu Mục 1 + 2 câu Mục 2 (1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ).<br/>
+          • <strong>Phần III (6 câu Trả lời ngắn – 1,5đ):</strong> 3 câu Mục 1 + 3 câu Mục 2 (0,25đ/câu).
+        </div>
+
+        <div id="examStartScreen" class="exam-start-box">
+          <p style="margin: 0 0 14px; font-weight: 600; color: #334155;">
+            Nhập đầy đủ <strong>Họ và tên</strong> và <strong>Lớp</strong> ở trên, sau đó bấm nút bên dưới để bắt đầu làm bài 50 phút.
+          </p>
+          <button type="button" class="btn-navy" onclick="startExam()">🚀 Bắt đầu làm bài (50 phút)</button>
+        </div>
+
+        <div id="quiz-exam" class="hidden"></div>
+      </div>
+    </section>
+
+    <footer>
+      Trường Trung cấp Kỹ thuật Vân Phong • Bài 20 – Địa lí 12 (Kết nối tri thức) • Chuẩn đề thi Tốt nghiệp THPT
+    </footer>
+  </main>
+
+  <!-- MODAL PHÓNG TO SVG -->
+  <div class="modal-backdrop" id="zoomModal" onclick="if(event.target===this) closeZoom()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="zoomTitle">Sơ đồ minh họa</strong>
+        <div class="font-controls">
+          <button type="button" class="btn-font" onclick="zoomDiagram(-0.2)">➖ Thu nhỏ</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0)">100%</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0.2)">➕ Phóng to</button>
+          <button type="button" class="btn-close-modal" onclick="closeZoom()">× Đóng</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="zoomContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH GOOGLE SHEET (Đổi URL này nếu dùng link Google Sheet Địa lí riêng)
+    // =========================================================================
+    const SHEET_URL = "https://script.google.com/macros/s/AKfycbxaPbm3T1Oo_lBM0-lbz_ess_wTcw6jXq2-sbiIOiGxSKzYg7s--xu485bi7j5f1GIwPA/exec";
+    const SHEET_NAME = "Địa 12 - Bài 20";
+
+    // =========================================================================
+    // NGÂN HÀNG 34 CÂU HỎI CHUẨN ĐỀ THI TN THPT 2024 & 2025
+    // (24 TN + 4 Đúng/Sai + 6 Trả lời ngắn)
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        id: "muc1",
+        num: 1,
+        mcq: [
+          {
+            q: "Trong cơ cấu GDP nước ta hiện nay (năm 2021), khu vực dịch vụ có đặc điểm nào sau đây?",
+            opts: [
+              "Chiếm tỉ trọng cao nhất (41,2%), góp phần thực hiện công nghiệp hoá, hiện đại hoá đất nước.",
+              "Chiếm tỉ trọng thấp nhất và có xu hướng giảm nhanh qua các năm.",
+              "Chiếm tỉ trọng thấp hơn khu vực nông nghiệp, lâm nghiệp và thuỷ sản.",
+              "Không đóng góp vào quá trình đổi mới và hội nhập quốc tế của đất nước."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Theo Bảng 20.1, dịch vụ chiếm 41,2% GDP (2021) — cao nhất trong các khu vực kinh tế, góp phần thực hiện CNH – HĐH."
+          },
+          {
+            q: "Vai trò của các ngành dịch vụ đối với quá trình chuyển đổi số quốc gia ở nước ta hiện nay là",
+            opts: [
+              "tiên phong trong chuyển đổi số quốc gia, đẩy nhanh đổi mới sáng tạo, hỗ trợ kinh tế chia sẻ và kinh tế số.",
+              "chỉ tập trung duy trì phương thức giao dịch truyền thống bằng tiền mặt.",
+              "làm chậm quá trình ứng dụng công nghệ thông tin trong quản lí doanh nghiệp.",
+              "chỉ áp dụng chuyển đổi số trong ngành khai thác khoáng sản."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Ngành dịch vụ tiên phong trong chuyển đổi số quốc gia, đẩy nhanh đổi mới sáng tạo, hỗ trợ kinh tế chia sẻ, kinh tế số."
+          },
+          {
+            q: "Vai trò xã hội nổi bật của các ngành dịch vụ ở vùng miền núi và hải đảo nước ta là",
+            opts: [
+              "tạo việc làm, nâng cao thu nhập, hỗ trợ xoá đói, giảm nghèo và cải thiện chất lượng cuộc sống.",
+              "thu hẹp mạng lưới giao thông vận tải và thông tin liên lạc.",
+              "làm giảm trình độ học vấn và năng suất lao động của người dân địa phương.",
+              "chỉ phục vụ nhu cầu giải trí của khách du lịch nước ngoài."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Dịch vụ tạo việc làm, nâng cao trình độ lao động, chất lượng cuộc sống và hỗ trợ xoá đói, giảm nghèo (nhất là miền núi, hải đảo)."
+          },
+          {
+            q: "Đối với tài nguyên thiên nhiên và môi trường, sự phát triển của các ngành dịch vụ có vai trò nào sau đây?",
+            opts: [
+              "Tác động tích cực đến sử dụng hiệu quả tài nguyên thiên nhiên, bảo vệ môi trường và xây dựng nền kinh tế bền vững.",
+              "Làm gia tăng tốc độ khai thác cạn kiệt các mỏ khoáng sản không tái tạo.",
+              "Gây ô nhiễm môi trường nặng nề hơn tất cả các ngành công nghiệp khai khoáng.",
+              "Tách biệt hoàn toàn mục tiêu phát triển kinh tế khỏi mục tiêu bảo vệ môi trường."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Dịch vụ tác động tích cực đến sử dụng hiệu quả tài nguyên thiên nhiên, bảo vệ môi trường, góp phần xây dựng nền kinh tế bền vững."
+          },
+          {
+            q: "Căn cứ Bảng 20.1 (Cơ cấu GDP theo khu vực kinh tế năm 2010 và 2021), nhận xét nào sau đây đúng?",
+            opts: [
+              "Tỉ trọng ngành dịch vụ luôn cao nhất và tăng từ 40,6% lên 41,2%.",
+              "Tỉ trọng ngành nông nghiệp, lâm nghiệp và thuỷ sản tăng liên tục.",
+              "Năm 2021, công nghiệp và xây dựng chiếm tỉ trọng cao hơn ngành dịch vụ.",
+              "Tỉ trọng thuế sản phẩm trừ trợ cấp sản phẩm tăng thêm 2,3%."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu — đọc bảng số liệu] Dịch vụ tăng từ 40,6% (2010) lên 41,2% (2021) và luôn chiếm tỉ trọng cao nhất."
+          },
+          {
+            q: "Theo Bảng 20.1, giai đoạn 2010 – 2021, hai khu vực kinh tế có tỉ trọng trong GDP TĂNG là",
+            opts: [
+              "Công nghiệp và xây dựng; Dịch vụ.",
+              "Nông nghiệp, lâm nghiệp và thuỷ sản; Dịch vụ.",
+              "Công nghiệp và xây dựng; Thuế sản phẩm trừ trợ cấp sản phẩm.",
+              "Nông nghiệp, lâm nghiệp và thuỷ sản; Thuế sản phẩm trừ trợ cấp sản phẩm."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Công nghiệp – xây dựng tăng 4,5% (33,0% → 37,5%) và Dịch vụ tăng 0,6% (40,6% → 41,2%)."
+          },
+          {
+            q: "Các ngành dịch vụ góp phần nâng cao hiệu quả sản xuất hàng hoá trong nước chủ yếu thông qua việc",
+            opts: [
+              "kết nối các ngành – các vùng kinh tế, cung ứng vốn – vận tải – thông tin và mở rộng tiêu thụ sản phẩm.",
+              "trực tiếp khai thác toàn bộ nguyên liệu khoáng sản cho ngành công nghiệp nặng.",
+              "thay thế hoàn toàn vai trò sản xuất lương thực của ngành nông nghiệp.",
+              "giảm khối lượng hàng hoá lưu thông giữa các vùng kinh tế."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Dịch vụ đóng vai trò cầu nối giữa sản xuất và tiêu dùng, kết nối các ngành và các vùng kinh tế."
+          },
+          {
+            q: "Quá trình chuyển đổi số trong các ngành dịch vụ mang lại tác động trực tiếp nào về mặt xã hội?",
+            opts: [
+              "Nâng cao năng suất lao động, cải thiện chất lượng dịch vụ và góp phần hình thành xã hội số.",
+              "Làm tăng tỉ lệ lao động thủ công giản đơn trong khu vực nông thôn.",
+              "Hạn chế khả năng tiếp cận thông tin và giáo dục của người dân.",
+              "Thu hẹp phạm vi hoạt động của thương mại điện tử và tài chính số."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Chuyển đổi số trong dịch vụ nâng cao năng suất lao động, chất lượng cuộc sống và thúc đẩy hình thành xã hội số."
+          },
+          {
+            q: "Ý nghĩa chủ yếu của việc phát triển đa dạng các ngành dịch vụ đối với quá trình hội nhập quốc tế của nước ta là",
+            opts: [
+              "tăng cường kết nối thương mại – vận tải – tài chính, nâng cao sức cạnh tranh và mở rộng thị trường toàn cầu.",
+              "giảm sự phụ thuộc vào xuất khẩu hàng hoá, đóng cửa thị trường nội địa và hạn chế vốn đầu tư.",
+              "tập trung phát triển kinh tế tự cấp tự túc, giữ nguyên cơ cấu lao động thuần nông.",
+              "chỉ thu hút khách du lịch nội địa, giảm giao lưu văn hoá với các nước trong khu vực."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn đề 2024] Dịch vụ (logistics, thương mại, tài chính, du lịch, viễn thông) là cầu nối trực tiếp giúp Việt Nam hội nhập sâu vào kinh tế thế giới."
+          },
+          {
+            q: "Vì sao sự phát triển của các ngành dịch vụ (như du lịch sinh thái, dịch vụ môi trường, logistics xanh) lại góp phần xây dựng nền kinh tế bền vững?",
+            opts: [
+              "Giảm tiêu hao tài nguyên không tái tạo, nâng cao hiệu quả sử dụng tài nguyên và gắn tăng trưởng với bảo vệ môi trường.",
+              "Tăng tối đa lượng chất thải công nghiệp ra môi trường nhưng tạo doanh thu cao.",
+              "Ngừng hoàn toàn mọi hoạt động sản xuất nông nghiệp và công nghiệp trên cả nước.",
+              "Chỉ tập trung khai thác tài nguyên rừng tự nhiên để phục vụ thương mại."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Dịch vụ xanh sử dụng ít tài nguyên thô, giảm phát thải và tạo giá trị gia tăng cao gắn với bảo vệ môi trường."
+          },
+          {
+            q: "Vai trò của các ngành dịch vụ đối với chuyển dịch cơ cấu lao động ở nước ta hiện nay là",
+            opts: [
+              "thu hút ngày càng nhiều lao động, nâng cao trình độ chuyên môn và giảm tỉ trọng lao động nông nghiệp.",
+              "làm tăng nhanh tỉ trọng lao động nông nghiệp ở khu vực nông thôn.",
+              "giảm nhu cầu đào tạo nghề và kĩ năng số cho lực lượng lao động trẻ.",
+              "chỉ tạo việc làm thời vụ cho lao động chưa qua đào tạo."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Dịch vụ mở rộng tạo nhiều việc làm mới, thúc đẩy chuyển dịch cơ cấu lao động theo hướng hiện đại."
+          },
+          {
+            q: "Giải pháp chủ yếu để phát huy hơn nữa vai trò tiên phong chuyển đổi số của các ngành dịch vụ nước ta là",
+            opts: [
+              "đầu tư hạ tầng số đồng bộ, phát triển nhân lực công nghệ và hoàn thiện khung pháp lí cho kinh tế số.",
+              "hạn chế thanh toán không dùng tiền mặt, duy trì giao dịch giấy tờ truyền thống.",
+              "giảm đầu tư cho mạng lưới viễn thông và internet tại khu vực nông thôn, miền núi.",
+              "chỉ cho phép doanh nghiệp Nhà nước tham gia lĩnh vực thương mại điện tử."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn đề 2024] Hạ tầng số, nhân lực chất lượng cao và thể chế phù hợp là 3 trụ cột để dịch vụ dẫn dắt chuyển đổi số."
+          }
+        ],
+        tf: [
+          {
+            stem: "Cho thông tin sau (SGK Địa lí 12 — Kết nối tri thức):",
+            quote: "“Các ngành dịch vụ chiếm tỉ trọng cao trong GDP (41,2% năm 2021), góp phần thực hiện công nghiệp hoá, hiện đại hoá đất nước; nâng cao trình độ sản xuất trong nước, tăng cường hội nhập thế giới; tiên phong trong chuyển đổi số quốc gia, hỗ trợ kinh tế chia sẻ, kinh tế số; tạo việc làm, hỗ trợ xoá đói giảm nghèo và góp phần xây dựng nền kinh tế bền vững.”",
+            items: [
+              { text: "Năm 2021, các ngành dịch vụ chiếm 41,2% trong cơ cấu GDP của nước ta.", ans: true, exp: "[Nhận biết] Đúng. Thông tin nêu trực tiếp trong ngữ liệu." },
+              { text: "Ngành dịch vụ giữ vai trò tiên phong trong chuyển đổi số quốc gia và hỗ trợ phát triển kinh tế số.", ans: true, exp: "[Nhận biết] Đúng. Được nêu rõ trong đoạn thông tin." },
+              { text: "Sự phát triển của ngành dịch vụ chỉ có ý nghĩa ở các đô thị lớn, không giúp xoá đói giảm nghèo ở miền núi, hải đảo.", ans: false, exp: "[Thông hiểu — bẫy phủ định] Sai. Dịch vụ góp phần quan trọng tạo việc làm, hỗ trợ xoá đói giảm nghèo, nhất là ở miền núi và hải đảo." },
+              { text: "Đẩy mạnh chuyển đổi số trong dịch vụ giúp nâng cao năng suất lao động và thúc đẩy hình thành xã hội số.", ans: true, exp: "[Vận dụng] Đúng. Chuyển đổi số tối ưu hoá quy trình, tăng năng suất và hiện đại hoá đời sống xã hội." }
+            ]
+          },
+          {
+            stem: "Cho Bảng 20.1 về cơ cấu GDP theo khu vực kinh tế nước ta năm 2010 và năm 2021 (%):",
+            quote: "“• Nông nghiệp, lâm nghiệp và thuỷ sản: 15,4% (2010) → 12,6% (2021). • Công nghiệp và xây dựng: 33,0% (2010) → 37,5% (2021). • Dịch vụ: 40,6% (2010) → 41,2% (2021). • Thuế sản phẩm trừ trợ cấp sản phẩm: 11,0% (2010) → 8,7% (2021).”",
+            items: [
+              { text: "Giai đoạn 2010 – 2021, tỉ trọng khu vực dịch vụ tăng và luôn chiếm tỉ trọng cao nhất trong cơ cấu GDP.", ans: true, exp: "[Nhận biết] Đúng. Tăng từ 40,6% lên 41,2%, luôn đứng đầu." },
+              { text: "Giai đoạn 2010 – 2021, mức tăng tỉ trọng của khu vực dịch vụ lớn hơn mức tăng của khu vực công nghiệp và xây dựng.", ans: false, exp: "[Thông hiểu — bẫy so sánh] Sai. Dịch vụ tăng 0,6% (41,2 − 40,6), nhỏ hơn mức tăng của Công nghiệp – xây dựng là 4,5% (37,5 − 33,0)." },
+              { text: "Năm 2021, tổng tỉ trọng của khu vực công nghiệp – xây dựng và khu vực dịch vụ chiếm gần 80% GDP cả nước.", ans: true, exp: "[Thông hiểu] Đúng. 37,5% + 41,2% = 78,7% (gần 80%)." },
+              { text: "Sự chuyển dịch cơ cấu GDP giai đoạn 2010 – 2021 phản ánh đúng định hướng công nghiệp hoá, hiện đại hoá nền kinh tế nước ta.", ans: true, exp: "[Vận dụng] Đúng. Giảm tỉ trọng nông nghiệp, tăng tỉ trọng công nghiệp – xây dựng và dịch vụ." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Năm 2021, tổng GDP nước ta theo giá hiện hành là 8 479,7 nghìn tỉ đồng, trong đó ngành dịch vụ chiếm 41,2%. Tính giá trị GDP ngành dịch vụ năm 2021 (đơn vị: nghìn tỉ đồng, làm tròn kết quả đến một chữ số thập phân).",
+            unit: "nghìn tỉ đồng",
+            ans: 3493.6,
+            exp: "Giá trị GDP ngành dịch vụ = (8 479,7 × 41,2) ÷ 100 = 3 493,6364 → làm tròn đến một chữ số thập phân là 3493,6 (nghìn tỉ đồng)."
+          },
+          {
+            q: "Theo Bảng 20.1, năm 2021 tỉ trọng ngành dịch vụ trong GDP (41,2%) cao hơn tỉ trọng ngành nông nghiệp, lâm nghiệp và thuỷ sản (12,6%) bao nhiêu % (làm tròn kết quả đến một chữ số thập phân)?",
+            unit: "%",
+            ans: 28.6,
+            exp: "Chênh lệch tỉ trọng = 41,2 − 12,6 = 28,6 (%)."
+          },
+          {
+            q: "Năm 2022, tổng số lao động có việc làm nước ta là 50,6 triệu người, trong đó lao động trong khu vực dịch vụ là 19,7 triệu người. Tính tỉ lệ lao động khu vực dịch vụ trong tổng số lao động có việc làm năm 2022 (đơn vị: %, làm tròn kết quả đến một chữ số thập phân).",
+            unit: "%",
+            ans: 38.9,
+            exp: "Tỉ lệ lao động dịch vụ = (19,7 ÷ 50,6) × 100 ≈ 38,9328% → làm tròn đến một chữ số thập phân là 38,9 (%)."
+          }
+        ]
+      },
+      {
+        id: "muc2",
+        num: 2,
+        mcq: [
+          {
+            q: "Nhân tố nào sau đây quyết định tốc độ tăng trưởng, nâng cao trình độ và mở rộng quy mô các ngành dịch vụ nước ta?",
+            opts: [
+              "Trình độ phát triển kinh tế (sự phát triển và phân bố nông – công nghiệp).",
+              "Chỉ dựa vào số lượng bãi tắm và đảo ven bờ.",
+              "Sự phân bố của các mỏ than đá ở miền Bắc.",
+              "Tỉ lệ diện tích rừng đặc dụng trên cả nước."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Trình độ phát triển kinh tế (nông nghiệp, công nghiệp, vùng KTTĐ, KCN) quyết định tốc độ tăng trưởng, trình độ và quy mô dịch vụ."
+          },
+          {
+            q: "Hai vùng đông dân, có chất lượng cuộc sống cao và phát triển mạnh nhất các ngành dịch vụ ở nước ta hiện nay là",
+            opts: [
+              "Đông Nam Bộ và Đồng bằng sông Hồng.",
+              "Tây Nguyên và Trung du và miền núi Bắc Bộ.",
+              "Bắc Trung Bộ và Tây Nguyên.",
+              "Duyên hải Nam Trung Bộ và Trung du và miền núi Bắc Bộ."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Đông Nam Bộ và Đồng bằng sông Hồng là hai vùng đông dân, mức sống cao, đô thị hoá mạnh nên dịch vụ phát triển nhất cả nước."
+          },
+          {
+            q: "Dịch vụ tiêu dùng ngày càng phát triển ở Đồng bằng sông Hồng chủ yếu do",
+            opts: [
+              "sản xuất phát triển, mức sống của người dân tăng, mạng lưới đô thị mở rộng.",
+              "địa hình đồi núi cao, tài nguyên khoáng sản phong phú, diện tích rừng lớn.",
+              "mật độ dân số thưa thớt, giao thông đường sông là chủ yếu, khí hậu lạnh quanh năm.",
+              "chỉ tập trung phát triển nông nghiệp tự cấp tự túc, ít giao lưu với bên ngoài."
+            ],
+            ans: 0,
+            exp: "[Vận dụng — chuẩn Câu 5 Đề TN 2025] Sản xuất phát triển, mức sống người dân tăng và mạng lưới đô thị mở rộng là động lực trực tiếp thúc đẩy dịch vụ tiêu dùng ở ĐBSH."
+          },
+          {
+            q: "Căn cứ Bảng 20.2 (Cơ cấu doanh thu du lịch lữ hành theo thành phần kinh tế năm 2015 và 2022), nhận xét nào sau đây đúng?",
+            opts: [
+              "Năm 2022 so với năm 2015, tỉ trọng khu vực có vốn đầu tư nước ngoài giảm 8,0%.",
+              "Tỉ trọng khu vực có vốn đầu tư nước ngoài luôn cao nhất.",
+              "Tỉ trọng kinh tế ngoài Nhà nước luôn thấp hơn tỉ trọng kinh tế Nhà nước.",
+              "Năm 2022 so với năm 2015, tỉ trọng kinh tế Nhà nước tăng và kinh tế ngoài Nhà nước giảm."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu — chuẩn Câu 2 Đề TN 2025] Khu vực có vốn ĐTNN giảm từ 10,5% (2015) xuống 2,5% (2022), tức giảm đúng 8,0%."
+          },
+          {
+            q: "Tác động nổi bật nhất của nhân tố “thị trường” có tính cạnh tranh cao đối với các ngành dịch vụ là",
+            opts: [
+              "thúc đẩy đổi mới sáng tạo, nâng cao chất lượng và mở rộng đa dạng các loại hình dịch vụ.",
+              "làm thu hẹp quy mô và giảm chất lượng phục vụ của các doanh nghiệp dịch vụ.",
+              "hạn chế quá trình hội nhập kinh tế quốc tế của ngành thương mại và du lịch.",
+              "chỉ làm tăng giá dịch vụ mà không cải thiện chất lượng."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Thị trường lớn, đa dạng và cạnh tranh cao thúc đẩy đổi mới sáng tạo, nâng cao chất lượng và mở rộng loại hình dịch vụ."
+          },
+          {
+            q: "Nhân tố khoa học – công nghệ tác động như thế nào đến hoạt động của các ngành dịch vụ nước ta hiện nay?",
+            opts: [
+              "Thay đổi toàn diện hoạt động dịch vụ, thúc đẩy chuyển đổi số và phát triển bền vững.",
+              "Chỉ tác động đến ngành giao thông đường sắt, không ảnh hưởng đến thương mại.",
+              "Làm giảm tốc độ giao dịch trong ngành tài chính – ngân hàng và viễn thông.",
+              "Chỉ có vai trò ở giai đoạn đầu, hiện nay không còn quan trọng."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Khoa học – công nghệ làm thay đổi toàn diện hoạt động dịch vụ, thúc đẩy chuyển đổi số và phát triển bền vững."
+          },
+          {
+            q: "Việc Nhà nước kí kết các hiệp định thương mại tự do (FTA) thế hệ mới thuộc tác động của nhân tố nào và mang lại lợi ích gì?",
+            opts: [
+              "Nhân tố chính sách; định hướng, tạo cơ hội mở rộng thị trường và đẩy mạnh hội nhập khu vực, thế giới.",
+              "Nhân tố địa hình; giúp xây dựng thêm nhiều tuyến đường sắt xuyên núi.",
+              "Nhân tố tài nguyên nước; giúp phát triển du lịch sông nước ở Đồng bằng sông Cửu Long.",
+              "Nhân tố khí hậu; giúp giảm hoàn toàn ảnh hưởng của bão và áp thấp nhiệt đới."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Kí kết các FTA thế hệ mới là biểu hiện của nhân tố chính sách, mở rộng cơ hội xuất nhập khẩu và hội nhập quốc tế."
+          },
+          {
+            q: "Vị trí địa lí nằm trong khu vực kinh tế năng động châu Á – Thái Bình Dương, trên các tuyến thương mại – vận tải lớn tạo thuận lợi chủ yếu nào cho ngành dịch vụ nước ta?",
+            opts: [
+              "Mở rộng xuất nhập khẩu, cung ứng dịch vụ logistics, liên kết tuyến du lịch và kết nối giao thông vận tải quốc tế.",
+              "Hạn chế sự phát triển của hệ thống cảng biển nước sâu và cảng hàng không quốc tế.",
+              "Chỉ phát triển được giao thông đường bộ nội địa, ít thuận lợi giao thông đường biển.",
+              "Làm tăng chi phí vận chuyển hàng hoá xuất khẩu sang các nước Đông Nam Á."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Vị trí cầu nối ĐNÁ lục địa – hải đảo và nằm trên tuyến hàng hải, hàng không lớn rất thuận lợi cho XNK, logistics, GTVT và du lịch."
+          },
+          {
+            q: "Địa hình đa dạng với nhiều cảnh quan đẹp (Sa Pa, Đà Lạt, vịnh Hạ Long, Phú Quốc...) là thế mạnh tự nhiên trực tiếp để phát triển ngành dịch vụ nào?",
+            opts: [
+              "Du lịch (du lịch núi, du lịch biển đảo, nghỉ dưỡng).",
+              "Dịch vụ tài chính – ngân hàng quốc tế.",
+              "Dịch vụ bảo hiểm và kiểm toán doanh nghiệp.",
+              "Dịch vụ viễn thông vệ tinh."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Địa hình đa dạng, cảnh quan đẹp là tài nguyên quý để phát triển du lịch núi, du lịch biển đảo."
+          },
+          {
+            q: "Mạng lưới sông, hồ dày đặc ở Đồng bằng sông Cửu Long và Đồng bằng sông Hồng tạo thuận lợi trực tiếp cho hoạt động dịch vụ nào?",
+            opts: [
+              "Giao thông vận tải đường thuỷ, buôn bán và du lịch trên sông.",
+              "Xây dựng các khu nghỉ dưỡng trượt tuyết mùa đông.",
+              "Khai thác các nguồn nước khoáng nóng trên đỉnh núi cao.",
+              "Phát triển độc quyền vận tải đường hàng không."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Mạng lưới sông hồ dày đặc thuận lợi phát triển GTVT đường thuỷ, chợ nổi/buôn bán và du lịch sông nước."
+          },
+          {
+            q: "Khó khăn chủ yếu về mặt tự nhiên gây trở ngại cho hoạt động giao thông vận tải, thương mại và du lịch ở nước ta là",
+            opts: [
+              "địa hình chia cắt mạnh ở miền núi, biến đổi khí hậu và các loại thiên tai (bão, lũ lụt, sạt lở).",
+              "đường bờ biển quá ngắn, không có vũng vịnh để xây dựng cảng biển.",
+              "nhiệt độ quá thấp quanh năm làm đóng băng các tuyến đường thuỷ.",
+              "không có nguồn nước khoáng và hệ sinh thái rừng tự nhiên."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Địa hình chia cắt mạnh, biến đổi khí hậu và thiên tai là những trở ngại tự nhiên lớn đối với GTVT, thương mại, du lịch."
+          },
+          {
+            q: "Sự chênh lệch trình độ phát triển kinh tế giữa các vùng, địa phương ở nước ta gây ra hạn chế nào đối với ngành dịch vụ?",
+            opts: [
+              "Gây trở ngại cho quá trình hội nhập đồng bộ, làm mất cân đối mạng lưới và hạn chế nâng cao hiệu quả dịch vụ toàn quốc.",
+              "Giúp tất cả các vùng miền núi có mật độ dịch vụ cao hơn Đồng bằng sông Hồng.",
+              "Làm tăng nhanh tốc độ phát triển thương mại điện tử ở mọi vùng sâu, vùng xa.",
+              "Không ảnh hưởng gì đến sự phân bố của các trung tâm thương mại và du lịch."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Chênh lệch trình độ phát triển kinh tế giữa các vùng dẫn đến sự phân hoá mạnh về quy mô, chất lượng dịch vụ và gây trở ngại cho hội nhập."
+          }
+        ],
+        tf: [
+          {
+            stem: "Cho Bảng 20.2 về cơ cấu doanh thu du lịch lữ hành theo thành phần kinh tế nước ta năm 2015 và năm 2022 (%):",
+            quote: "“• Kinh tế Nhà nước: 15,8% (2015) → 6,2% (2022). • Kinh tế ngoài Nhà nước: 73,7% (2015) → 91,3% (2022). • Khu vực có vốn đầu tư nước ngoài: 10,5% (2015) → 2,5% (2022).”",
+            items: [
+              { text: "Kinh tế ngoài Nhà nước luôn chiếm tỉ trọng cao nhất trong cơ cấu doanh thu du lịch lữ hành nước ta.", ans: true, exp: "[Nhận biết] Đúng. Chiếm 73,7% (2015) và tăng lên 91,3% (2022)." },
+              { text: "Giai đoạn 2015 – 2022, tỉ trọng của kinh tế Nhà nước và khu vực có vốn đầu tư nước ngoài đều tăng.", ans: false, exp: "[Nhận biết — bẫy ngược xu hướng] Sai. Cả hai khu vực này đều GIẢM (Nhà nước giảm 9,6%, FDI giảm 8,0%)." },
+              { text: "Năm 2022, tỉ trọng kinh tế ngoài Nhà nước cao hơn kinh tế Nhà nước 85,1%.", ans: true, exp: "[Thông hiểu] Đúng. 91,3% − 6,2% = 85,1%." },
+              { text: "Tỉ trọng kinh tế ngoài Nhà nước tăng mạnh lên 91,3% phản ánh sự năng động của doanh nghiệp tư nhân và chính sách khuyến khích phát triển dịch vụ của Nhà nước.", ans: true, exp: "[Vận dụng] Đúng. Cơ chế thị trường và chính sách mở đã huy động mạnh nguồn lực tư nhân vào du lịch." }
+            ]
+          },
+          {
+            stem: "Cho thông tin sau về các nhân tố ảnh hưởng đến ngành dịch vụ nước ta:",
+            quote: "“Vị trí địa lí nằm trong khu vực kinh tế năng động châu Á – Thái Bình Dương giúp nước ta mở rộng xuất nhập khẩu, logistics và liên kết du lịch. Cơ sở vật chất – kĩ thuật nâng cấp, khoa học – công nghệ thay đổi toàn diện hoạt động dịch vụ và thúc đẩy chuyển đổi số. Tuy nhiên, địa hình chia cắt mạnh, biến đổi khí hậu và thiên tai gây nhiều trở ngại.”",
+            items: [
+              { text: "Vị trí địa lí thuận lợi tạo điều kiện cho nước ta mở rộng xuất nhập khẩu và phát triển dịch vụ logistics.", ans: true, exp: "[Nhận biết] Đúng. Thông tin nêu trực tiếp trong ngữ liệu." },
+              { text: "Địa hình chia cắt mạnh và thiên tai tạo thuận lợi để xây dựng mạng lưới giao thông vận tải dày đặc với chi phí thấp.", ans: false, exp: "[Thông hiểu — bẫy ngược] Sai. Địa hình chia cắt mạnh và thiên tai gây trở ngại lớn và làm tăng chi phí xây dựng, vận hành GTVT." },
+              { text: "Khoa học – công nghệ góp phần thay đổi toàn diện hoạt động dịch vụ và thúc đẩy chuyển đổi số.", ans: true, exp: "[Nhận biết] Đúng. Nêu trực tiếp trong đoạn thông tin." },
+              { text: "Để giảm thiểu tác động của biến đổi khí hậu và thiên tai đến ngành dịch vụ, cần chú trọng quy hoạch hạ tầng thích ứng và ứng dụng công nghệ dự báo hiện đại.", ans: true, exp: "[Vận dụng] Đúng. Giúp bảo vệ hạ tầng GTVT, thương mại, du lịch và duy trì hoạt động ổn định." }
+            ]
+          }
+        ],
+        sa: [
+          {
+            q: "Căn cứ Bảng 20.2, năm 2022 tỉ trọng doanh thu du lịch lữ hành của kinh tế ngoài Nhà nước (91,3%) tăng thêm bao nhiêu % so với năm 2015 (73,7%) (làm tròn kết quả đến một chữ số thập phân)?",
+            unit: "%",
+            ans: 17.6,
+            exp: "Mức tăng thêm = 91,3 − 73,7 = 17,6 (%)."
+          },
+          {
+            q: "Căn cứ Bảng 20.2, năm 2022 tỉ trọng doanh thu du lịch lữ hành của kinh tế Nhà nước (6,2%) giảm bao nhiêu % so với năm 2015 (15,8%) (làm tròn kết quả đến một chữ số thập phân)?",
+            unit: "%",
+            ans: 9.6,
+            exp: "Mức giảm = 15,8 − 6,2 = 9,6 (%)."
+          },
+          {
+            q: "Năm 2022, tổng mức bán lẻ hàng hoá và doanh thu dịch vụ tiêu dùng nước ta đạt 5 679,9 nghìn tỉ đồng, trong đó doanh thu bán lẻ hàng hoá đạt 4 475,9 nghìn tỉ đồng. Tính tỉ trọng doanh thu bán lẻ hàng hoá trong tổng mức bán lẻ hàng hoá và doanh thu dịch vụ tiêu dùng năm 2022 (đơn vị: %, làm tròn kết quả đến một chữ số thập phân).",
+            unit: "%",
+            ans: 78.8,
+            exp: "Tỉ trọng = (4 475,9 ÷ 5 679,9) × 100 ≈ 78,8024% → làm tròn đến một chữ số thập phân là 78,8 (%)."
+          }
+        ]
+      }
+    ];
+
+    const sectionState = {};
+    let examState = null;
+    let examTimerInterval = null;
+    let examRemainingSeconds = 50 * 60;
+
+    // ---------- TOAST NOTIFICATION ----------
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toastBox");
+      el.textContent = msg;
+      el.className = "toast-box show" + (isError ? " error" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.className = "toast-box"; }, 3400);
+    }
+
+    // ---------- FONT SIZE CONTROLS ----------
+    let fontScale = 1;
+    try { fontScale = parseFloat(localStorage.getItem("diali12_font_scale") || "1"); } catch (e) {}
+    function applyFont() {
+      fontScale = Math.min(1.4, Math.max(0.85, Math.round(fontScale * 10) / 10));
+      document.documentElement.style.setProperty("--fs-scale", fontScale);
+      try { localStorage.setItem("diali12_font_scale", fontScale); } catch (e) {}
+    }
+    function changeFont(delta) { fontScale += delta; applyFont(); }
+    function resetFont() { fontScale = 1; applyFont(); }
+
+    // ---------- TAB SWITCHING ----------
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ---------- SVG ZOOM MODAL ----------
+    let currentZoom = 1;
+    function openZoom(svgId, title) {
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl) return;
+      document.getElementById("zoomTitle").textContent = title;
+      const container = document.getElementById("zoomContainer");
+      container.innerHTML = "";
+      const clone = svgEl.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.removeAttribute("onclick");
+      clone.style.cursor = "default";
+      container.appendChild(clone);
+      currentZoom = 1;
+      container.style.transform = "scale(1)";
+      document.getElementById("zoomModal").classList.add("open");
+    }
+    function zoomDiagram(delta) {
+      if (delta === 0) currentZoom = 1;
+      else currentZoom = Math.min(2.2, Math.max(0.6, Math.round((currentZoom + delta) * 10) / 10));
+      document.getElementById("zoomContainer").style.transform = `scale(${currentZoom})`;
+    }
+    function closeZoom() {
+      document.getElementById("zoomModal").classList.remove("open");
+    }
+
+    // ---------- STUDENT INFO ----------
+    function loadStudentInfo() {
+      let savedName = "";
+      let savedClass = "";
+      try {
+        savedName = localStorage.getItem("diali12_student_name") || "";
+        savedClass = localStorage.getItem("diali12_student_class") || "";
+      } catch (e) {}
+      document.getElementById("studentName").value = savedName;
+      document.getElementById("studentClass").value = savedClass;
+    }
+
+    function saveStudentInfo(showFeedback) {
+      const name = document.getElementById("studentName").value.trim();
+      const cls = document.getElementById("studentClass").value.trim();
+      if (!name || !cls) {
+        if (showFeedback) showToast("Vui lòng nhập đầy đủ Họ tên và Lớp!", true);
+        return false;
+      }
+      try {
+        localStorage.setItem("diali12_student_name", name);
+        localStorage.setItem("diali12_student_class", cls);
+      } catch (e) {}
+      if (showFeedback) showToast(`Đã lưu: ${name} – Lớp ${cls}`);
+      return true;
+    }
+
+    // ---------- UTILITIES ----------
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function cloneAndShuffleMcq(item) {
+      const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      return { q: item.q, opts: shuffleArray(indexed), exp: item.exp };
+    }
+
+    function cloneTf(item) {
+      return { stem: item.stem, quote: item.quote, items: item.items.map(it => ({ ...it })) };
+    }
+
+    function parseVNNumber(str) {
+      if (!str) return NaN;
+      const cleaned = str.trim().replace(/\s+/g, "").replace(",", ".");
+      if (!/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+      return parseFloat(cleaned);
+    }
+
+    // ---------- A. LUYỆN TẬP TỪNG MỤC (9 TN + 2 Đ/S + 3 TLN = 10Đ) ----------
+    function prepareSectionState(sec, shuffleQuestions) {
+      const mcqSource = shuffleQuestions ? shuffleArray(sec.mcq) : sec.mcq.slice();
+      const mcqList = mcqSource.slice(0, 9).map(cloneAndShuffleMcq);
+      const tfList = (shuffleQuestions ? shuffleArray(sec.tf) : sec.tf).map(cloneTf);
+      const saList = (shuffleQuestions ? shuffleArray(sec.sa) : sec.sa).map(item => ({ ...item }));
+      sectionState[sec.id] = { meta: sec, mcq: mcqList, tf: tfList, sa: saList, submitted: false };
+    }
+
+    function renderSectionQuiz(secId) {
+      const st = sectionState[secId];
+      const container = document.getElementById(`quiz-${secId}`);
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider">
+          <span>PHẦN I. Trắc nghiệm 4 lựa chọn (9 câu – 0,5đ/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      st.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="${secId}-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="${secId}_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="${secId}-mcq-exp-${idx}"><strong>Giải thích:</strong> ${item.exp}</div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN II. Đúng / Sai (2 câu – 1 ý: 0,2đ; 2 ý: 0,5đ; 3 ý: 1,0đ; 4 ý: 2,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      st.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            <div class="quote-box">${item.quote}</div>
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="${secId}-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice"><input type="radio" name="${secId}_tf_${idx}_${si}" value="true" /> Đúng</label>
+                    <label class="tf-choice"><input type="radio" name="${secId}_tf_${idx}_${si}" value="false" /> Sai</label>
+                  </div>
+                </div>
+                <div class="explain-box" id="${secId}-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN III. Trả lời ngắn (3 câu – 0,5đ/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập số (dùng dấu phẩy <strong>,</strong> hoặc dấu chấm <strong>.</strong> đều được chấm đúng), không ghi đơn vị.</div>
+      `;
+
+      st.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="${secId}-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="${secId}-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-primary" id="${secId}-btn-submit" onclick="submitSection('${secId}')">✅ Chấm điểm</button>
+          <button type="button" class="btn-secondary" onclick="retrySection('${secId}')">🔄 Làm lại (Xáo trộn đề)</button>
+        </div>
+        <div class="result-box" id="${secId}-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitSection(secId) {
+      const st = sectionState[secId];
+      let mcqRight = 0;
+      st.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="${secId}_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`${secId}-mcq-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+        document.querySelectorAll(`input[name="${secId}_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`${secId}-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) document.getElementById(`${secId}-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+        }
+        document.getElementById(`${secId}-mcq-exp-${idx}`).classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.5 * 100) / 100;
+
+      const tfScale = [0, 0.2, 0.5, 1.0, 2.0];
+      let scoreP2 = 0, tfSubRight = 0;
+      st.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="${secId}_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`${secId}-tf-${idx}-sub-${si}`);
+          document.querySelectorAll(`input[name="${secId}_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRight++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          document.getElementById(`${secId}-tf-exp-${idx}-${si}`).classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScale[subRight]) * 100) / 100;
+        const card = document.getElementById(`${secId}-tf-${idx}`);
+        card.classList.add(subRight === 4 ? "correct" : subRight === 0 ? "wrong" : "partial");
+      });
+
+      let saRight = 0;
+      st.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`${secId}-sa-inp-${idx}`);
+        const card = document.getElementById(`${secId}-sa-${idx}`);
+        inp.disabled = true;
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.011) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        document.getElementById(`${secId}-sa-exp-${idx}`).classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.5 * 100) / 100;
+      const total = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+
+      st.submitted = true;
+      document.getElementById(`${secId}-btn-submit`).disabled = true;
+
+      let remark = "Em hãy xem lại phần giải thích và bấm Làm lại để rèn luyện thêm nhé!";
+      if (total >= 8.5) remark = "Xuất sắc! Em đã nắm rất chắc kiến thức mục này.";
+      else if (total >= 6.5) remark = "Khá tốt! Xem lại các câu sai để đạt điểm tối đa nhé.";
+      else if (total >= 5) remark = "Đạt yêu cầu! Ôn lại các từ khoá và công thức rồi thử lại nhé.";
+
+      const resBox = document.getElementById(`${secId}-result`);
+      resBox.innerHTML = `
+        <div class="result-score-big">🎯 Điểm Luyện Mục ${st.meta.num}: ${total.toFixed(2)} / 10 điểm</div>
+        <div>${remark}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/9 câu (${scoreP1.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRight}/8 ý (${scoreP2.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/3 câu (${scoreP3.toFixed(2)}đ)</span>
+        </div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      showToast(`Hoàn thành Luyện Mục ${st.meta.num}: ${total.toFixed(2)} / 10 điểm!`);
+    }
+
+    function retrySection(secId) {
+      const sec = QUIZ_DATA.find(s => s.id === secId);
+      if (!sec) return;
+      prepareSectionState(sec, true);
+      renderSectionQuiz(secId);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(`Đã xáo trộn lại đề Mục ${sec.num}!`);
+    }
+
+    // ---------- B. KIỂM TRA 50 PHÚT (18 TN + 4 Đ/S + 6 TLN) ----------
+    function updateExamTimerUI() {
+      const mins = String(Math.floor(examRemainingSeconds / 60)).padStart(2, "0");
+      const secs = String(examRemainingSeconds % 60).padStart(2, "0");
+      const text = `⏱️ ${mins}:${secs}`;
+      const badge = document.getElementById("examTimerBadge");
+      const floatEl = document.getElementById("floatingTimer");
+      badge.textContent = text;
+      badge.classList.toggle("urgent", examRemainingSeconds <= 300);
+      floatEl.textContent = text;
+      floatEl.classList.toggle("urgent", examRemainingSeconds <= 300);
+    }
+
+    function startCountdown() {
+      clearInterval(examTimerInterval);
+      examRemainingSeconds = 50 * 60;
+      document.getElementById("floatingTimer").classList.add("show");
+      updateExamTimerUI();
+      examTimerInterval = setInterval(() => {
+        examRemainingSeconds--;
+        updateExamTimerUI();
+        if (examRemainingSeconds <= 0) {
+          clearInterval(examTimerInterval);
+          showToast("⏰ Hết 50 phút! Hệ thống tự động nộp bài.", true);
+          if (examState && !examState.submitted) submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function prepareExamState() {
+      // 9 câu TN Mục 1 + 9 câu TN Mục 2 = 18 câu TN
+      // 2 câu Đ/S Mục 1 + 2 câu Đ/S Mục 2 = 4 câu Đ/S
+      // 3 câu TLN Mục 1 + 3 câu TLN Mục 2 = 6 câu TLN
+      let pickedMcq = [];
+      let pickedTf = [];
+      let pickedSa = [];
+      QUIZ_DATA.forEach(sec => {
+        pickedMcq = pickedMcq.concat(shuffleArray(sec.mcq).slice(0, 9).map(cloneAndShuffleMcq));
+        pickedTf = pickedTf.concat(sec.tf.map(cloneTf));
+        pickedSa = pickedSa.concat(sec.sa.map(item => ({ ...item })));
+      });
+      examState = {
+        mcq: shuffleArray(pickedMcq),
+        tf: shuffleArray(pickedTf),
+        sa: shuffleArray(pickedSa),
+        submitted: false
+      };
+    }
+
+    function startExam() {
+      if (!saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp trước khi bắt đầu!", true);
+        document.getElementById("studentName").focus();
+        return;
+      }
+      prepareExamState();
+      document.getElementById("examStartScreen").classList.add("hidden");
+      const container = document.getElementById("quiz-exam");
+      container.classList.remove("hidden");
+      renderExamQuiz();
+      startCountdown();
+      showToast("Đã bắt đầu tính giờ 50 phút!");
+    }
+
+    function renderExamQuiz() {
+      const container = document.getElementById("quiz-exam");
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider navy">
+          <span>PHẦN I. Trắc nghiệm 4 lựa chọn (18 câu – 0,25đ/câu)</span>
+          <span class="pts-tag">4,5 điểm</span>
+        </div>
+      `;
+
+      examState.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="exam-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="exam_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="exam-mcq-exp-${idx}"><strong>Giải thích:</strong> ${item.exp}</div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN II. Đúng / Sai (4 câu – 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      examState.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            <div class="quote-box">${item.quote}</div>
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="exam-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice"><input type="radio" name="exam_tf_${idx}_${si}" value="true" /> Đúng</label>
+                    <label class="tf-choice"><input type="radio" name="exam_tf_${idx}_${si}" value="false" /> Sai</label>
+                  </div>
+                </div>
+                <div class="explain-box" id="exam-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN III. Trả lời ngắn (6 câu – 0,25đ/câu)</span>
+          <span class="pts-tag">1,5 điểm</span>
+        </div>
+        <div class="sa-hint">💡 Chỉ nhập số (dùng dấu phẩy <strong>,</strong> hoặc dấu chấm <strong>.</strong> đều được chấm đúng), không ghi đơn vị.</div>
+      `;
+
+      examState.sa.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-sa-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="sa-row">
+              <input type="text" inputmode="decimal" class="sa-input" id="exam-sa-inp-${idx}" placeholder="Nhập kết quả..." autocomplete="off" />
+              <span class="sa-unit">(${item.unit})</span>
+            </div>
+            <div class="explain-box" id="exam-sa-exp-${idx}">
+              <strong>Đáp án đúng: ${String(item.ans).replace(".", ",")}</strong> — ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-navy" id="exam-btn-submit" onclick="submitExam(false)">✅ Nộp bài Kiểm tra 50 phút</button>
+          <button type="button" class="btn-secondary" onclick="retryExam()">🔄 Làm đề mới (Xáo trộn lại)</button>
+        </div>
+        <div class="result-box" id="exam-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitExam(isAuto) {
+      if (!isAuto && !saveStudentInfo(false)) {
+        showToast("Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi nộp bài!", true);
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      clearInterval(examTimerInterval);
+      document.getElementById("floatingTimer").classList.remove("show");
+
+      const studentName = document.getElementById("studentName").value.trim() || "Chưa nhập tên";
+      const studentClass = document.getElementById("studentClass").value.trim() || "Chưa nhập lớp";
+
+      let mcqRight = 0;
+      examState.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="exam_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`exam-mcq-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+        document.querySelectorAll(`input[name="exam_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`exam-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) document.getElementById(`exam-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+        }
+        document.getElementById(`exam-mcq-exp-${idx}`).classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.25 * 100) / 100;
+
+      const tfScaleExam = [0, 0.1, 0.25, 0.5, 1.0];
+      let scoreP2 = 0, tfSubRight = 0;
+      examState.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="exam_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`exam-tf-${idx}-sub-${si}`);
+          document.querySelectorAll(`input[name="exam_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRight++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          document.getElementById(`exam-tf-exp-${idx}-${si}`).classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleExam[subRight]) * 100) / 100;
+        const card = document.getElementById(`exam-tf-${idx}`);
+        card.classList.add(subRight === 4 ? "correct" : subRight === 0 ? "wrong" : "partial");
+      });
+
+      let saRight = 0;
+      examState.sa.forEach((item, idx) => {
+        const inp = document.getElementById(`exam-sa-inp-${idx}`);
+        const card = document.getElementById(`exam-sa-${idx}`);
+        inp.disabled = true;
+        const val = parseVNNumber(inp.value);
+        if (!isNaN(val) && Math.abs(val - item.ans) < 0.011) {
+          saRight++;
+          card.classList.add("correct");
+          inp.classList.add("sa-right");
+        } else {
+          card.classList.add("wrong");
+          inp.classList.add("sa-wrong");
+        }
+        document.getElementById(`exam-sa-exp-${idx}`).classList.add("show");
+      });
+      const scoreP3 = Math.round(saRight * 0.25 * 100) / 100;
+      const totalScore = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+
+      examState.submitted = true;
+      document.getElementById("exam-btn-submit").disabled = true;
+
+      // Lưu điểm cao nhất về index.html
+      const scoreText = totalScore.toFixed(2).replace(/\.00$/, "");
+      try {
+        const prevHome = parseFloat((localStorage.getItem("diali12_score_bai20") || "").replace(",", "."));
+        if (isNaN(prevHome) || totalScore > prevHome) {
+          localStorage.setItem("diali12_score_bai20", scoreText.replace(".", ","));
+        }
+      } catch (e) {}
+
+      const elapsed = 50 * 60 - examRemainingSeconds;
+      const eMin = String(Math.floor(elapsed / 60)).padStart(2, "0");
+      const eSec = String(elapsed % 60).padStart(2, "0");
+      const timeStr = `${eMin}:${eSec}`;
+      const nowStr = new Date().toLocaleString("vi-VN");
+
+      const resBox = document.getElementById("exam-result");
+      resBox.innerHTML = `
+        <div class="result-score-big" style="color: #0f294a;">🏆 Điểm Kiểm tra 50 phút Bài 20: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/18 câu (${scoreP1.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRight}/16 ý (${scoreP2.toFixed(2)}đ)</span>
+          <span class="result-pill">Phần III: ${saRight}/6 câu (${scoreP3.toFixed(2)}đ)</span>
+          <span class="result-pill">Thời gian: ${timeStr}</span>
+        </div>
+        <div class="sync-msg" id="exam-sync">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      showToast(`Đã nộp bài! Tổng điểm: ${totalScore.toFixed(2)} / 10`);
+
+      fetch(SHEET_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sheetName: SHEET_NAME,
+          hoTen: studentName,
+          lop: studentClass,
+          diem: totalScore.toFixed(2),
+          p1: scoreP1.toFixed(2),
+          p2: scoreP2.toFixed(2),
+          p3: scoreP3.toFixed(2),
+          thoiGian: timeStr,
+          ngayGio: nowStr
+        })
+      })
+      .then(() => {
+        const el = document.getElementById("exam-sync");
+        if (el) { el.style.color = "#15803d"; el.textContent = "✅ Đã gửi kết quả thành công lên hệ thống theo dõi!"; }
+      })
+      .catch(() => {
+        const el = document.getElementById("exam-sync");
+        if (el) { el.style.color = "#d97706"; el.textContent = "⚠️ Chưa gửi được trực tuyến, nhưng điểm đã lưu trên máy của em."; }
+      });
+    }
+
+    function retryExam() {
+      prepareExamState();
+      renderExamQuiz();
+      startCountdown();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("Đã tạo bộ đề mới (50 phút)!");
+    }
+
+    // ---------- INIT ----------
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFont();
+      loadStudentInfo();
+      QUIZ_DATA.forEach(sec => {
+        prepareSectionState(sec, false);
+        renderSectionQuiz(sec.id);
+      });
+    });
+  </script>
+</body>
+</html>
